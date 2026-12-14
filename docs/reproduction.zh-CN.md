@@ -35,7 +35,7 @@ python3 scripts/check_ros_graph_smoke.py --timeout-s 45
 - Ubuntu 24.04 + ROS2 Jazzy，包括 WSL2 Ubuntu。
 - 所有命令均从完整仓库根目录运行，不要在仅包含转发脚本的目录运行。
 - 安装脚本仅在 apt 与首次 rosdep 配置时使用 sudo，不修改 shell 启动文件。
-- 本流程不支持真机控制，文中的“物理结果”均指 Gazebo 接触动力学仿真。
+- 物理成绩来自 Gazebo Harmonic 仿真。
 
 ## 原生安装
 

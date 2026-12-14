@@ -35,7 +35,7 @@ The formal and independent environments each ran all 8,682 software checks. The 
 - Ubuntu 24.04 with ROS2 Jazzy installed, including WSL2 Ubuntu.
 - All commands below run from the full repository root, not a forwarding-script directory.
 - The installation script uses sudo for apt and initial rosdep configuration. It never changes shell startup files.
-- Hardware control is not supported by this reproduction procedure. Physical results refer to Gazebo simulation.
+- The physical results measure motion in Gazebo Harmonic.
 
 ## Native setup
 

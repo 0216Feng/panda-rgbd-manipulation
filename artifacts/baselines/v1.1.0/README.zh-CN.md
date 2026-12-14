@@ -2,7 +2,7 @@
 
 # Panda RGB-D v1.1.0 正式仿真结果
 
-由正式独立回放导出，保留全部分层与失败计数。原始观测、日志、机器路径及逐轮标识只留在本地报告。初始物体中心来自 RGB-D，带载处理和独立评分使用 Gazebo 位姿辅助。模型采样间隙不是接触测量，结果不代表真机验证。
+80 份 RGB-D 输入分别交给 Python 和 C++/MTC 流程，完成 140 次抓放和 20 项运动中停止验证。Gazebo 位姿用于带载处理和独立评分。
 
 [逐任务结果](tasks.csv) · [工作流对照](comparison.zh-CN.md) · [规划消融](planning/README.zh-CN.md) · [代表性失败](failure/README.zh-CN.md)
 

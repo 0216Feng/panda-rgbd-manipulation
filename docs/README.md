@@ -10,8 +10,6 @@ Released 15 December 2026. All seven simulation gates closed. Both workflows pas
 
 [Release notes](releases/v1.1.0.md) · [Reproduction](reproduction.md) · [Acceptance](releases/v1.1.0-status.json) · [Results](../artifacts/baselines/v1.1.0/README.md)
 
-The following material retains the original scope of earlier milestones and experiments. Earlier failures carry no release credit.
-
 ## Public Guides
 
 - [Shared grasp input: common literals, controlled full-task comparison still open](shared_grasp_candidates.md)

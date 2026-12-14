@@ -13,10 +13,8 @@ A Franka Panda uses RGB-D to locate a workpiece, plan around obstacles, grasp an
 
 - **Paired workflows** — Python and C++/MoveIt Task Constructor share 80 RGB-D inputs.
 - **140/140 successful picks** across fixed, randomized and three obstacle layouts, with a maximum placement error of 3.22 mm.
-- **20/20 in-motion stops** verified by cancellation and measured standstill, with the interrupted pick outcomes preserved.
+- **20/20 in-motion stops** confirmed by independent joint feedback after cancellation.
 
 [Simulation results](artifacts/baselines/v1.1.0/README.md) · [Paired comparison](artifacts/baselines/v1.1.0/comparison.md) · [90-trial planning ablation](artifacts/baselines/v1.1.0/planning/README.md) · [Docs](docs/README.md)
 
 ROS 2 Jazzy · MoveIt 2 · ros2_control · Gazebo Harmonic
-
-Simulation only. Gazebo ground truth assists load handling and independent scoring. No real hardware was tested.

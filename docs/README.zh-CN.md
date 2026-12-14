@@ -10,8 +10,6 @@
 
 [发版说明](releases/v1.1.0.zh-CN.md) · [复现](reproduction.zh-CN.md) · [七项验收](releases/v1.1.0-status.json) · [完整结果](../artifacts/baselines/v1.1.0/README.zh-CN.md)
 
-以下保留版本演进与原实验范围。早期未通过的结果没有计入本次验收。
-
 ## 双语公开指南
 
 - [共享抓取输入：共同数值，完整任务受控对比尚未通过](shared_grasp_candidates.zh-CN.md)

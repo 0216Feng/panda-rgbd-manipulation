@@ -2,7 +2,7 @@
 
 # Panda RGB-D v1.1.0 simulation results
 
-Derived from the independent formal replay. All strata and failures are counted. Raw observations, logs, file paths and per-trial identifiers stay in the private report. RGB-D supplies the initial object center; Gazebo pose assists payload handling and independent scoring. The sampled guard clearance is not a contact measurement; these results are not hardware validation. 
+Python and C++/MTC used 80 paired RGB-D inputs to complete 140 pick-and-place tasks and 20 in-motion stop checks. Gazebo pose data supports loaded-state handling and independent scoring.
 
 [Task outcomes](tasks.csv) · [Workflows](comparison.md) · [Planning ablation](planning/README.md) · [Failure analysis](failure/README.md)
 

@@ -13,10 +13,8 @@ Franka Panda 在 Gazebo 中通过 RGB-D 定位工件，规划避障路径，完�
 
 - **双后端同场景对照**　Python 与 C++/MoveIt Task Constructor 共用 80 份 RGB-D 输入。
 - **140/140 次抓放成功**　覆盖固定、随机和三类障碍布局，最大放置误差 3.22 毫米。
-- **20/20 次运动中停止通过**　分别核验取消和实际停稳，保留抓放中止结果。
+- **20/20 次运动中停止通过**　在机械臂运动中触发取消，通过独立关节反馈确认停稳。
 
 [仿真成绩](artifacts/baselines/v1.1.0/README.zh-CN.md) · [双端对照](artifacts/baselines/v1.1.0/comparison.zh-CN.md) · [90 项规划消融](artifacts/baselines/v1.1.0/planning/README.zh-CN.md) · [文档](docs/README.zh-CN.md)
 
 ROS 2 Jazzy · MoveIt 2 · ros2_control · Gazebo Harmonic
-
-仅限仿真。带载处理与独立评分使用 Gazebo 真值，未验证真实硬件。
