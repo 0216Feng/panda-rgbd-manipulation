@@ -252,6 +252,62 @@ def test_no_replanning_without_bounded_goal_and_joint_proof(monkeypatch, fault):
     assert f.node.dynamic_replan_count == 0
 
 
+@pytest.mark.parametrize("reverse", [False, True])
+def test_feedback_at_later_callback_time_cannot_start_the_window(monkeypatch, reverse):
+    f = fixture(monkeypatch)
+    f.owned.request(f.payload)
+    first, second = (f.terminal, f.acknowledge) if reverse else (f.acknowledge, f.terminal)
+    first()
+    f.move(seconds=0.008)
+    second()
+    boundary = f.tick.ros
+    f.move(seconds=0.0002, age=200000)
+    assert not f.owned.stop.samples and f.owned.stop.excluded[0]["stamp_ns"] == boundary
+    assert f.owned.stop.latest_at is None
+    for _ in range(10):
+        f.move()
+        f.owned.tick()
+    assert not f.plans
+    f.move()
+    f.owned.tick()
+    assert len(f.plans) == 1 and not f.failures
+    event = deepcopy(f.owned.event)
+    feedback = event["stop_feedback"]
+    assert feedback["samples"][0]["stamp_ns"] > boundary
+    assert feedback["elapsed_s"] - feedback["samples"][0]["elapsed_s"] >= 1
+    assert recovery.verify_event(event)
+    feedback["pre_boundary"][0]["stamp_ns"] = boundary + 1
+    with pytest.raises(ValueError, match="boundary"):
+        recovery.verify_event(event)
+
+
+def test_stuck_boundary_cannot_authorize_motion(monkeypatch):
+    f = fixture(monkeypatch)
+    f.owned.request(f.payload)
+    f.acknowledge()
+    f.terminal()
+    f.move(seconds=0.51, age=510000000)
+    f.owned.tick()
+    assert f.failures and not f.plans and not f.owned.stop.samples
+
+
+def test_live_joint_ahead_of_node_clock_waits_for_confirmation(monkeypatch):
+    f = fixture(monkeypatch)
+    f.owned.request(f.payload)
+    f.acknowledge()
+    f.terminal()
+    for _ in range(11):
+        f.move()
+    f.node.latest_joint_state.header.stamp = stamp(f.tick.ros + 1_000_000)
+    f.owned.tick()
+    assert not f.plans and not f.failures
+    f.tick.ros += 1_000_000
+    f.tick.wall += 0.001
+    f.owned.stop.on_clock(stamp(f.tick.ros), f.tick.wall)
+    f.owned.tick()
+    assert len(f.plans) == 1 and not f.failures
+
+
 def test_late_ack_or_timer_cannot_advance_replaced_or_inactive_session(monkeypatch):
     f = fixture(monkeypatch)
     f.owned.request(f.payload)

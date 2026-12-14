@@ -105,6 +105,25 @@ def test_reject_bad_report_inputs(fault):
         summarize(d)
 
 
+def test_missing_terminal_preserves_runtime_failure_and_planning_context():
+    from diagnostics.report_dynamic_series import failure_timeline
+
+    raw = """[gazebo_pick_pipeline]: Executing cartesian_pre_grasp_alignment.
+[gazebo_pick_pipeline]: Executing ompl_to_strict_pre_grasp.
+[gazebo_pick_pipeline]: Cartesian approach failed; planning to intermediate recovery candidate 1/4
+[move_group]: Planner 'OMPL' failed with error code FAILURE
+[move_group]: Unable to sample any valid states for goal tree
+[gazebo_pick_pipeline]: Switching to cube-equivalent grasp orientation yaw_offset=-90.0deg.
+[ERROR] [move_group_lifecycle-8]: process has died [pid 4025, exit code -11, cmd 'example']
+"""
+    summary = failure_timeline(raw)
+    assert summary["last_execution_started"] == "ompl_to_strict_pre_grasp"
+    assert summary["recovery_candidates"] == ["1/4"]
+    assert summary["equivalent_yaw_deg"] == ["-90.0"]
+    assert summary["planning_failures"] == summary["goal_sampling_errors"] == 1
+    assert summary["abnormal_exits"] == [dict(node="move_group_lifecycle-8", return_code=-11)]
+
+
 def test_refusal_reports_shutdown_and_trace_separately(tmp_path):
     from diagnostics.report_dynamic_series import refusal_observations
 

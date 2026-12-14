@@ -149,7 +149,72 @@ def verify_event(event):
         and event["replan_trigger_latency_s"] == (replan - request) / 1e9,
         "inconsistent callback clocks",
     )
+    check_boundary(observed, max(terminal, ack))
     return start
+
+
+class PostCancelStop(ClockAlignedStop):
+    """The first selected joint state must postdate both cancellation callbacks."""
+
+    def __init__(self):
+        super().__init__()
+        self.anchor_ns = None
+        self.excluded = []
+
+    def on_joint(self, message, now):
+        if self.started_at is not None and not self.samples and self.anchor_ns is not None:
+            try:
+                ns = stamp_ns(message.header.stamp)
+                if ns <= self.anchor_ns:
+                    positions, velocities = joints(message)
+                    elapsed = now - self.started_at
+                    if (
+                        ns <= 0
+                        or self.anchor_ns - ns > 500_000_000
+                        or not 0 <= elapsed <= 0.5
+                        or len(self.excluded) >= 32
+                    ):
+                        raise ValueError("stale feedback at cancellation boundary")
+                    self.excluded.append(
+                        dict(
+                            stamp_ns=ns,
+                            elapsed_s=elapsed,
+                            positions=positions,
+                            velocities=velocities,
+                        )
+                    )
+                    return
+            except (AttributeError, TypeError, ValueError) as exc:
+                self._fail(str(exc))
+                return
+        super().on_joint(message, now)
+
+    def fields(self, now):
+        return dict(super().fields(now), pre_boundary=deepcopy(self.excluded))
+
+
+def check_boundary(observed, anchor):
+    records = observed.get("pre_boundary", [])
+    require(type(records) is list and len(records) <= 32, "invalid boundary observations")
+    previous = -1.0
+    for sample in records:
+        at = sample["elapsed_s"]
+        stamp = sample["stamp_ns"]
+        require(
+            type(stamp) is int
+            and stamp > 0
+            and 0 <= anchor - stamp <= 500_000_000
+            and type(at) in (int, float)
+            and 0 <= at <= 0.5
+            and previous <= at < observed["samples"][0]["elapsed_s"]
+            and len(sample["positions"]) == len(sample["velocities"]) == 9
+            and all(
+                type(v) in (int, float) and isfinite(v)
+                for v in sample["positions"] + sample["velocities"]
+            ),
+            "invalid cancellation boundary sample",
+        )
+        previous = at
 
 
 class OwnedCancel(CancellationObservation):
@@ -184,7 +249,7 @@ class DynamicExecution:
         self.node, self.handle, self.future = node, handle, future
         self.step, self.callback, self.clock, self.now = step, callback, clock, now
         self.binding = identity(handle, trajectory)
-        self.stop = ClockAlignedStop()
+        self.stop = PostCancelStop()
         self.event = self.timer = self.observer = None
         self.closed = False
         self.issue = None
@@ -252,7 +317,7 @@ class DynamicExecution:
             try:
                 self.event["trigger"] = measured_arm_motion(
                     self.node.latest_joint_state,
-                    self.ros_ns() / 1e9,
+                    self.event["received_time_ns"] * 1e-9,
                     self.now() - self.node.latest_joint_state_received_monotonic_s,
                     self.start,
                 )
@@ -305,6 +370,7 @@ class DynamicExecution:
                 "dynamic replan unavailable or budget exhausted",
             )
             self.event["recovery_state"] = "OBSERVING"
+            self.stop.anchor_ns = max(ack, self.event["cancel_terminal_time_ns"])
             self.stop.start(self.now())
             self.timer = self.node.create_timer(0.02, self.tick, clock=self.clock)
         except (ValueError, KeyError, TypeError, AttributeError, RuntimeError) as error:
@@ -327,6 +393,10 @@ class DynamicExecution:
         if not self.stop.ready(now) or (ros - anchor) / 1e9 < self.node.dynamic_replan_settle_s:
             return
         try:
+            # A joint callback can arrive a tick ahead of the ROS clock.
+            # Wait within the same deadline instead of admitting a future state.
+            if stamp_ns(self.node.latest_joint_state.header.stamp) > ros:
+                return
             report = dict(
                 STOP_SPEC,
                 joint_names=JOINT_NAMES[:],

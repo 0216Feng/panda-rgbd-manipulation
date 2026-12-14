@@ -4,6 +4,7 @@ import argparse
 import json
 from math import isfinite
 from pathlib import Path
+import re
 from statistics import mean, stdev
 import sys
 
@@ -105,6 +106,26 @@ def summarize(proof):
     )
 
 
+def failure_timeline(text):
+    """Describe a refused launch, even if the pipeline never reached a terminal."""
+    stages = re.findall(r"\[gazebo_pick_pipeline\]: Executing ([a-zA-Z0-9_]+)", text)
+    ratios = re.findall(r"planning to intermediate recovery candidate (\d+/\d+)", text)
+    switches = re.findall(
+        r"Switching to cube-equivalent grasp orientation yaw_offset=([-.0-9]+)deg", text
+    )
+    exits = re.findall(
+        r"\[ERROR\] \[([^\]]+)\]: process has died \[pid \d+, exit code (-?\d+),", text
+    )
+    return dict(
+        last_execution_started=stages[-1] if stages else None,
+        recovery_candidates=ratios,
+        equivalent_yaw_deg=switches,
+        planning_failures=text.count("Planner 'OMPL' failed with error code"),
+        goal_sampling_errors=text.count("Unable to sample any valid states for goal tree"),
+        abnormal_exits=[dict(node=name, return_code=int(code)) for name, code in exits],
+    )
+
+
 def refusal_observations(path):
     """Preserve distinct task, physics and shutdown signals without revising a refusal."""
     receipt = path.with_suffix(".receipt.json")
@@ -154,6 +175,7 @@ def report(folder):
                 require_owned=True,
             )
             result["refused_log"] = check
+            result["failure_timeline"] = failure_timeline(data.decode("utf8", errors="replace"))
             if "terminal_states" in check:
                 records, _ = events(data.decode("utf8").splitlines())
                 pipe = records.get("pipeline", {})
