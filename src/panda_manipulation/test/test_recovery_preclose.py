@@ -71,6 +71,8 @@ def test_recovery_request_rejects_stale_or_unmeasured_inputs(damage):
 @pytest.mark.parametrize('fraction', [1.0, 0.99, 0.0])
 def test_real_dispatch_never_executes_partial_unmasked_recovery(monkeypatch, fraction):
     from panda_manipulation import payload_prediction
+    # Parsing the pipeline is fixture setup. Start the feedback clock afterwards.
+    dispatch = method('dispatch_cartesian_request')
     node, cart, response = recovery_setup()
     response.fraction = fraction
     received, failures, steps = [], [], []
@@ -84,10 +86,12 @@ def test_real_dispatch_never_executes_partial_unmasked_recovery(monkeypatch, fra
         check['private_prediction_sequence'] = 1
         success(response)
     monkeypatch.setattr(payload_prediction, 'call_prediction', private)
-    method('dispatch_cartesian_request')(node, cart, 'cartesian_grasp_recovery_reapproach', 'grasp_pose', lambda: None)
+    dispatch(node, cart, 'cartesian_grasp_recovery_reapproach', 'grasp_pose', lambda: None)
     check = node.recovery_preclose_approach_checks[0]
+    # Partial trajectories must be refused for their content, not stale fixture data.
+    assert check.get('private_prediction_sequence') == 1, failures
     if fraction == 1.0:
-        assert len(received) == 1 and not failures
+        assert len(received) == 1 and not failures, failures
         assert received[0].start_state.joint_state.position[-1] == 0.035
         assert node.payload_recovery_attempts[0]['preclose_check_index'] == 0
         assert check['success'] is True
