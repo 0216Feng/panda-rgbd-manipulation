@@ -105,12 +105,44 @@ def summarize(proof):
     )
 
 
+def refusal_observations(path):
+    """Preserve distinct task, physics and shutdown signals without revising a refusal."""
+    receipt = path.with_suffix(".receipt.json")
+    if not receipt.is_file():
+        return dict(issue="missing receipt")
+    try:
+        raw = series.read(receipt)
+        row = raw["outcome"]
+        lifecycle = raw["lifecycle"]
+        cleanup = lifecycle["cleanup"]
+        sdk = cleanup["gazebo_stop_service"]
+        trace = path.with_suffix(".steps")
+        return dict(
+            reason=row["reason"],
+            home=row.get("home_state"),
+            task=row.get("pipeline_state"),
+            placement=row.get("physical_state"),
+            perception=row.get("perception_state"),
+            launch_return_code=cleanup["launch_return_code"],
+            sdk_stop_acknowledged=sdk["acknowledged"],
+            sdk_clean_exit=sdk["clean_exit_observed"],
+            strict_shutdown=lifecycle["strict_shutdown_verified"],
+            sensor_runtime_verified=row.get("sensor_runtime", {}).get("verified"),
+            obstacle_witness=row.get("obstacle_witness"),
+            trace_sha256=series.digest(trace) if trace.is_file() else None,
+        )
+    except (OSError, ValueError, KeyError, AttributeError, TypeError) as error:
+        return dict(issue="unreadable receipt", reason=str(error))
+
+
 def report(folder):
     proof = series.review(folder)
     result = summarize(proof)
     if proof["refusal"] is not None:
         index = proof["refusal"]["slot"]
         path = folder / f"slot-{index:03d}" / "launch.log"
+        if proof["policy"] == series.POLICY:
+            result["refused_observations"] = refusal_observations(path)
         if path.is_file():
             scene = series.read(folder / "plan.json")["slots"][index - 1]["scenario"]
             data = path.read_bytes()

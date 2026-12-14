@@ -64,6 +64,22 @@ def verify_cancel(record, binding, step):
     )
 
 
+def tracked_contact(pairs):
+    """An invalid state alone does not identify the tracked obstacle."""
+    return (
+        type(pairs) is list
+        and bool(pairs)
+        and all(
+            type(pair) is list
+            and len(pair) == 2
+            and all(type(name) is str and name for name in pair)
+            and sorted(pair)[0] == "dynamic_obstacle_depth"
+            and sorted(pair)[1].startswith("panda_")
+            for pair in pairs
+        )
+    )
+
+
 def verify_event(event):
     """Regrade before invoking a new planner and again when reading the log."""
     binding = event["execution"]
@@ -74,6 +90,8 @@ def verify_event(event):
         and event["event"] == "trajectory_invalidated",
         "missing invalidation",
     )
+    if "collision_contacts" in event:
+        require(tracked_contact(event["collision_contacts"]), "unattributed invalid state")
     observed = event["stop_feedback"]
     require(
         observed["cancellation_goal_uuid"] == binding["goal_uuid"]
@@ -210,6 +228,7 @@ class DynamicExecution:
                     "obstacle",
                     "check_latency_s",
                     "collision_lead_time_s",
+                    "collision_contacts",
                 )
                 if k in payload
             }
@@ -227,6 +246,8 @@ class DynamicExecution:
             or obstacle["cluster_points"] <= 0
         ):
             self.issue = "invalid obstacle or trajectory observation"
+        if not tracked_contact(payload.get("collision_contacts")):
+            self.issue = "no exclusive tracked obstacle contact in the predicted trajectory"
         if self.start is not None:
             try:
                 self.event["trigger"] = measured_arm_motion(

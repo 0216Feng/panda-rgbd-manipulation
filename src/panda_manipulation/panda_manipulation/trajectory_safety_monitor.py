@@ -192,7 +192,8 @@ def main(args: List[str] | None = None) -> None:
             if (
                 self.active_step is not None
                 and not self.hazard_sent
-                and not self.check_busy
+                # Coalesce frames during a validity query. maybe_start_check
+                # still enforces a single in-flight check for this execution.
                 and self.pending_check_ns is None
             ):
                 self.pending_check_ns = self.get_clock().now().nanoseconds + self.scene_settle_ns
@@ -289,6 +290,10 @@ def main(args: List[str] | None = None) -> None:
                     ),
                     "check_latency_s": (now_ns - self.check_started_ns) / 1e9,
                     "obstacle": self.check_obstacle,
+                    "collision_contacts": [
+                        [pair.contact_body_1, pair.contact_body_2]
+                        for pair in getattr(response, "contacts", ())
+                    ],
                     "execution": owner,
                 }
                 message = String()

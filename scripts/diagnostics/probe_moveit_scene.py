@@ -199,7 +199,7 @@ def start(command, directory, name, exits):
                 exits[name] = "forced"
 
 
-def check(out, exits):
+def check(out, exits, *, extension=None):
     import yaml
     import rclpy
     from ament_index_python.packages import get_package_prefix
@@ -415,6 +415,36 @@ def check(out, exits):
                 "sensor negative control not observed or scene changed",
             )
             write(out / "no-cluster.json", dict(first=empty[0], sent=attempt))
+            if extension is not None:
+
+                def place_box(center):
+                    # Duplicate each point for the installed stride-six tracker.
+                    cloud = [
+                        (center[0] + x * 0.005, center[1] + y * 0.005, 0.30)
+                        for x in range(-9, 10)
+                        for y in range(-9, 10)
+                        for _ in range(6)
+                    ]
+                    before = len(tracks)
+                    points.publish(
+                        create_cloud_xyz32(
+                            Header(frame_id=FRAME, stamp=node.get_clock().now().to_msg()), cloud
+                        )
+                    )
+                    spin(lambda: len(tracks) > before, 3.0, "crossing observation")
+                    until = time.monotonic() + 3
+                    while time.monotonic() < until:
+                        current = read_box()
+                        if current and all(
+                            abs(a - b) < 1e-5 for a, b in zip(current["center"], center)
+                        ):
+                            compare(current, tracks[-1])
+                            return current
+                        rclpy.spin_once(node, timeout_sec=0.02)
+                    raise ValueError("latched obstacle never reached MoveIt")
+
+                extension(call, ik, translation, place_box)
+
             for label, y in [("blocked", 0.0), ("moved", 0.42)]:
                 before = len(tracks)
                 cloud = [

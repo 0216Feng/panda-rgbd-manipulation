@@ -120,6 +120,7 @@ def run(out):
     from ament_index_python.packages import get_package_prefix
     from geometry_msgs.msg import Pose
     from moveit_msgs.msg import DisplayTrajectory, RobotTrajectory, PlanningScene, CollisionObject
+    from moveit_msgs.msg import ContactInformation
     from moveit_msgs.srv import GetStateValidity
     from sensor_msgs.msg import JointState, PointCloud2
     from sensor_msgs_py.point_cloud2 import create_cloud_xyz32
@@ -151,6 +152,12 @@ def run(out):
         require(request.group_name == "panda_arm", "unexpected planning group")
         queries.append(list(request.robot_state.joint_state.position))
         response.valid = len(queries) == 1
+        if not response.valid:
+            response.contacts = [
+                ContactInformation(
+                    contact_body_1="panda_link6", contact_body_2="dynamic_obstacle_depth"
+                )
+            ]
         return response
 
     def pose(x, y, z):
@@ -270,6 +277,7 @@ def run(out):
         require(
             event == results["trajectory_safety_monitor"]
             and event["trajectory_index"] == 1
+            and event["collision_contacts"] == [["panda_link6", "dynamic_obstacle_depth"]]
             and queries == [[0.0] * 7, [0.01] * 7],
             "invalidation does not match the two validity checks",
         )

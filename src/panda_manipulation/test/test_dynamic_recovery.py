@@ -78,6 +78,7 @@ def fixture(monkeypatch):
         trajectory_index=2,
         check_latency_s=0.005,
         collision_lead_time_s=0.3,
+        collision_contacts=[["panda_link5", "dynamic_obstacle_depth"]],
         obstacle=dict(
             state="TRACKING", cluster_points=24, frame_id="panda_link0", center=[0.37, 0.0, 0.15]
         ),
@@ -115,6 +116,8 @@ def settle(f, **options):
 def test_requires_both_terminal_and_ack_before_sampling(monkeypatch, reverse):
     f = fixture(monkeypatch)
     assert f.owned.request(f.payload)
+    assert f.owned.event["collision_contacts"] == f.payload["collision_contacts"]
+    assert f.owned.event["collision_contacts"] is not f.payload["collision_contacts"]
     assert not f.owned.request(f.payload) and f.sent == [True]
     first, second = (f.terminal, f.acknowledge) if reverse else (f.acknowledge, f.terminal)
     first()
@@ -171,6 +174,9 @@ def test_stale_invalidation_cannot_cancel_another_execution(monkeypatch, field):
         "no-replan",
         "stale-trigger",
         "empty-obstacle",
+        "missing-pairs",
+        "other-pairs",
+        "mixed-pairs",
         "no-movement",
         "gap",
         "stale-header",
@@ -187,6 +193,12 @@ def test_no_replanning_without_bounded_goal_and_joint_proof(monkeypatch, fault):
         f.node.latest_joint_state_received_monotonic_s -= 2
     if fault == "no-movement":
         f.move(x=0.001)
+    if fault == "missing-pairs":
+        f.payload.pop("collision_contacts")
+    if fault == "other-pairs":
+        f.payload["collision_contacts"] = [["table", "panda_link3"]]
+    if fault == "mixed-pairs":
+        f.payload["collision_contacts"].append(["panda_link3", "panda_link5"])
     if fault == "empty-obstacle":
         f.payload["obstacle"] = None
     if fault == "no-budget":
@@ -295,7 +307,12 @@ def monitor_methods():
     from panda_manipulation import trajectory_safety_monitor
 
     tree = ast.parse(Path(trajectory_safety_monitor.__file__).read_text())
-    wanted = {"on_display_trajectory", "on_demo_state", "on_state_validity"}
+    wanted = {
+        "on_display_trajectory",
+        "on_demo_state",
+        "on_state_validity",
+        "on_obstacle_detection",
+    }
     nodes = [n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name in wanted]
     env = dict(
         json=json,
@@ -307,6 +324,34 @@ def monitor_methods():
     )
     exec(compile(ast.Module(body=nodes, type_ignores=[]), "safety_monitor", "exec"), env)
     return NS(**{k: env[k] for k in wanted})
+
+
+def test_frame_during_validity_query_retains_one_pending_check():
+    import json
+
+    method = monitor_methods().on_obstacle_detection
+    clock = NS(nanoseconds=1000)
+    node = NS(
+        active_step=STEP,
+        hazard_sent=False,
+        check_busy=True,
+        pending_check_ns=None,
+        scene_settle_ns=50,
+        get_clock=lambda: NS(now=lambda: clock),
+    )
+
+    def frame(x):
+        method(node, NS(data=json.dumps(dict(state="TRACKING", center=[x, 0, 0]))))
+
+    frame(1)
+    assert node.pending_check_ns == 1050 and node.check_busy
+    clock.nanoseconds += 10
+    frame(2)
+    assert node.pending_check_ns == 1050 and node.obstacle_payload["center"][0] == 2
+    node.hazard_sent = True
+    node.pending_check_ns = None
+    frame(3)
+    assert node.pending_check_ns is None
 
 
 def test_repeated_step_ignores_old_display_terminal_and_delayed_validity():

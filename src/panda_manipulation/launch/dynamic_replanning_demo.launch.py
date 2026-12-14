@@ -104,7 +104,9 @@ def generate_launch_description():
                 parameters=[
                     {
                         "use_sim_time": True,
-                        "collision_padding_m": 0.06,
+                    "collision_padding_m": 0.06,
+                    # Publish each new 10 Hz depth observation without a 150 ms backlog.
+                    "publish_period_s": 0.05,
                         "missing_detection_limit": 8,
                         "enable_motion_prediction": enable_motion_prediction,
                         "prediction_horizon_s": prediction_horizon_s,
@@ -119,7 +121,8 @@ def generate_launch_description():
                 parameters=[
                     {
                         "use_sim_time": True,
-                        "scene_settle_s": 0.20,
+                    "scene_settle_s": 0.05,
+                    "minimum_check_period_s": 0.05,
                         "maximum_state_samples": 30,
                     }
                 ],

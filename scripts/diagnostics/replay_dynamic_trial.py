@@ -159,6 +159,10 @@ def replay(path, *, require_startup=False):
             and event["obstacle"]["prediction_horizon_s"] == row["prediction_horizon_s"],
             "prediction settings differ from observed detection",
         )
+        if runtime is not None:
+            from panda_manipulation.dynamic_recovery import tracked_contact
+
+            require(tracked_contact(event.get("collision_contacts")), "unattributed invalid state")
         cancel = event["cancellation"]
         observation = event["stop_feedback"]
         cycles.append(
@@ -183,6 +187,13 @@ def replay(path, *, require_startup=False):
         == [r["step"] + "_dynamic_replan" for r in cycles],
         "step history differs from stop reports",
     )
+    if runtime is not None:
+        for cycle, alert in zip(cycles, alerts, strict=True):
+            cycle.update(
+                collision_contacts=alert["collision_contacts"],
+                collision_lead_time_s=alert["collision_lead_time_s"],
+                detected_center=alert["obstacle"]["center"],
+            )
     return dict(
         state="REPLAY_VERIFIED",
         log_sha256=claim["log_sha256"],

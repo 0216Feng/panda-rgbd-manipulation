@@ -103,3 +103,29 @@ def test_reject_bad_report_inputs(fault):
         d["refusal"]["slot"] = 3
     with pytest.raises(ValueError):
         summarize(d)
+
+
+def test_refusal_reports_shutdown_and_trace_separately(tmp_path):
+    from diagnostics.report_dynamic_series import refusal_observations
+
+    log = tmp_path / "launch.log"
+    assert refusal_observations(log)["issue"] == "missing receipt"
+    sdk = dict(acknowledged=True, clean_exit_observed=False)
+    cleanup = dict(gazebo_stop_service=sdk, launch_return_code=0)
+    row = dict(
+        reason="unclean shutdown",
+        home_state="SUCCESS",
+        pipeline_state="SUCCESS",
+        obstacle_witness=dict(state="INVALID", reason="truncated stream"),
+    )
+    receipt = log.with_suffix(".receipt.json")
+    series.write(
+        receipt, dict(lifecycle=dict(cleanup=cleanup, strict_shutdown_verified=False), outcome=row)
+    )
+    log.with_suffix(".steps").write_bytes(b"12 1200")
+    observed = refusal_observations(log)
+    assert observed["task"] == observed["home"] == "SUCCESS"
+    assert observed["sdk_stop_acknowledged"] and not observed["sdk_clean_exit"]
+    assert observed["obstacle_witness"]["state"] == "INVALID" and observed["trace_sha256"]
+    receipt.write_text("not json")
+    assert refusal_observations(log)["issue"] == "unreadable receipt"
