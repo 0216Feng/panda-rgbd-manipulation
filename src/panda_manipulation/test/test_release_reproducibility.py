@@ -248,6 +248,13 @@ def test_public_safe_stop_video_matches_strict_source_bound_evidence():
 
 
 def test_root_readmes_embed_lightweight_animated_gazebo_previews():
+    preview = 'docs/assets/demo/v1.1.0-showcase-preview.gif'
+    assert (ROOT/preview).read_bytes()[:6] in (b'GIF87a', b'GIF89a')
+    for name in ('README.md', 'README.zh-CN.md'):
+        page = (ROOT/name).read_text(encoding='utf-8')
+        assert preview in page and 'v1.1.0-showcase.mp4?raw=1' in page
+        assert '140/140' in page and '20/20' in page
+        assert 'v1.1.0-rc.' not in page and 'recovered_cohort_' not in page
     previews = (
         "gazebo_obstacle_pick_preview.gif",
         "gazebo_safe_stop_preview.gif",
@@ -258,25 +265,25 @@ def test_root_readmes_embed_lightweight_animated_gazebo_previews():
         assert 100_000 < len(data) < 5_000_000
         assert data[:6] in (b"GIF87a", b"GIF89a")
 
-    for readme in (ROOT / "README.md", ROOT / "README.zh-CN.md"):
+    for readme in (ROOT / "docs/experiments.md", ROOT / "docs/experiments.zh-CN.md"):
         text = readme.read_text(encoding="utf-8")
         for name in previews:
-            assert f"docs/assets/demo/{name}" in text
+            assert f"assets/demo/{name}" in text
         assert "_preview.webp" not in text
         assert (
-            '<a href="docs/assets/demo/gazebo_obstacle_pick.mp4"'
+            '<a href="assets/demo/gazebo_obstacle_pick.mp4"'
             not in text
         )
         assert (
-            '<a href="docs/assets/demo/gazebo_safe_stop.mp4"'
+            '<a href="assets/demo/gazebo_safe_stop.mp4"'
             not in text
         )
         assert (
-            'href="docs/assets/demo/gazebo_obstacle_pick.mp4?raw=1"'
+            'href="assets/demo/gazebo_obstacle_pick.mp4?raw=1"'
             in text
         )
         assert (
-            'href="docs/assets/demo/gazebo_safe_stop.mp4?raw=1"'
+            'href="assets/demo/gazebo_safe_stop.mp4?raw=1"'
             in text
         )
         assert "raw.githubusercontent.com" not in text
@@ -522,7 +529,7 @@ def test_public_m2_planning_artifact_is_source_bound_and_never_physical():
     assert all(row["physical_execution_verified"].lower() == "false" for row in rows)
     assert sum("bounded recovery" in row["failure_reason"] for row in rows) == 3
 
-    for readme in (ROOT / "README.md", ROOT / "README.zh-CN.md"):
+    for readme in (ROOT / "docs/experiments.md", ROOT / "docs/experiments.zh-CN.md"):
         text = readme.read_text(encoding="utf-8")
         assert "m2_grasp_candidate_planning_20260922" in text
 
@@ -593,7 +600,7 @@ def test_public_m2_planning_family_artifact_retains_successes_and_failures():
         for candidate in pilz["grasp_candidate_prevalidation_results"]
     )
 
-    for readme in (ROOT / "README.md", ROOT / "README.zh-CN.md"):
+    for readme in (ROOT / "docs/experiments.md", ROOT / "docs/experiments.zh-CN.md"):
         assert "m2_planning_families_20260922" in readme.read_text(encoding="utf-8")
 
 
@@ -658,7 +665,7 @@ def test_public_m2_90_trial_artifact_is_complete_and_honest():
     markdown = (evidence / "planning_summary.md").read_text()
     assert "163426648623846" not in markdown
     assert "## By Scenario Family" in markdown
-    for readme in (ROOT / "README.md", ROOT / "README.zh-CN.md"):
+    for readme in (ROOT / "docs/experiments.md", ROOT / "docs/experiments.zh-CN.md"):
         assert "m2_planning_families_90_20260922" in readme.read_text(
             encoding="utf-8"
         )
@@ -708,7 +715,7 @@ def test_public_m2_obstacle_full_pipeline_artifact_is_source_bound_and_plan_only
     assert provenance["trial_outcomes_modified"] is False
     assert provenance["physical_execution_verified"] is False
 
-    for readme in (ROOT / "README.md", ROOT / "README.zh-CN.md"):
+    for readme in (ROOT / "docs/experiments.md", ROOT / "docs/experiments.zh-CN.md"):
         assert "m2_obstacle_full_pipeline_plan_only_20260923" in readme.read_text(
             encoding="utf-8"
         )
@@ -762,7 +769,7 @@ def test_public_m2_three_scenario_full_pipeline_artifact_retains_failure():
     assert provenance["trial_outcomes_modified"] is False
     assert provenance["physical_execution_verified"] is False
 
-    for readme in (ROOT / "README.md", ROOT / "README.zh-CN.md"):
+    for readme in (ROOT / "docs/experiments.md", ROOT / "docs/experiments.zh-CN.md"):
         assert (
             "m2_obstacle_full_pipeline_three_scenario_20260923"
             in readme.read_text(encoding="utf-8")
@@ -814,7 +821,7 @@ def test_public_m2_mtc_smoke_is_source_bound_and_planning_only():
         assert machine_path not in log
     assert "geometric::RRTConnect" in log
 
-    for readme in (ROOT / "README.md", ROOT / "README.zh-CN.md"):
+    for readme in (ROOT / "docs/experiments.md", ROOT / "docs/experiments.zh-CN.md"):
         assert "m2_mtc_plan_smoke_20260923" in readme.read_text(encoding="utf-8")
 
 
@@ -856,7 +863,7 @@ def test_public_m2_mtc_multistage_smoke_retains_complete_serial_task():
     for machine_path in ("/home/", "/mnt/c/Users", "C:\\Users"):
         assert machine_path not in log
 
-    for readme in (ROOT / "README.md", ROOT / "README.zh-CN.md"):
+    for readme in (ROOT / "docs/experiments.md", ROOT / "docs/experiments.zh-CN.md"):
         assert "m2_mtc_multistage_plan_smoke_20260923" in readme.read_text(
             encoding="utf-8"
         )
@@ -923,7 +930,7 @@ def test_public_m2_mtc_collision_smoke_retains_audits_and_source_binding():
         assert "geometric::RRTConnect" in log
         for machine_path in ("/home/", "/mnt/c/Users", "C:\\Users"):
             assert machine_path not in log
-    for readme in (ROOT / "README.md", ROOT / "README.zh-CN.md"):
+    for readme in (ROOT / "docs/experiments.md", ROOT / "docs/experiments.zh-CN.md"):
         assert evidence.name in readme.read_text(encoding="utf-8")
 
 

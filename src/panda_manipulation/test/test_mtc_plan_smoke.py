@@ -437,7 +437,7 @@ def test_frozen_manipulation_cohort_retains_audits_and_source_binding(name):
     assert 'geometric::RRTConnect' in log
     for path in ('/home/', '/mnt/c/Users', 'C:\\Users'):
         assert path not in log
-    for path in (ROOT / 'README.md', ROOT / 'README.zh-CN.md'):
+    for path in (ROOT / 'docs/experiments.md', ROOT / 'docs/experiments.zh-CN.md'):
         assert evidence.name in path.read_text(encoding='utf-8')
 
 
@@ -684,5 +684,5 @@ def test_frozen_world_cohort_binds_geometry_models_and_expected_failures(
     log = (run / 'run.events.txt').read_text(encoding='utf-8')
     for local in ('/home/', '/mnt/c/Users', 'C:\\Users'):
         assert local not in log
-    for path in (ROOT / 'README.md', ROOT / 'README.zh-CN.md'):
+    for path in (ROOT / 'docs/experiments.md', ROOT / 'docs/experiments.zh-CN.md'):
         assert evidence.name in path.read_text(encoding='utf-8')

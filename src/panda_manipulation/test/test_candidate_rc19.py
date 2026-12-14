@@ -80,8 +80,8 @@ def test_gate_inventory_retains_original_criteria_and_does_not_promote_recovered
     assert '27/30' in physical['remaining'] and '9/10' in physical['remaining'] and '10/10' in physical['remaining']
 
 
-def test_bilingual_homepages_distinguish_current_candidate_from_historical_checkpoints():
-    for path in (ROOT/'README.md',ROOT/'README.zh-CN.md'):
+def test_bilingual_experiment_indexes_preserve_historical_checkpoints():
+    for path in (ROOT/'docs/experiments.md',ROOT/'docs/experiments.zh-CN.md'):
         text=path.read_text()
         assert 'v1.1.0-rc.19' in text and 'recovered_cohort_20261028/overview.png' in text
         assert 'v1.1.0-status.json' in text and 'verify_recovered_evidence.py' in text

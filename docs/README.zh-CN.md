@@ -4,6 +4,8 @@
 
 ## v1.1.0
 
+[历史实验索引](experiments.zh-CN.md)
+
 2026 年 12 月 15 日发布。七项仿真门槛已关闭。固定、随机、避障共 140 次抓放通过，另有 20 项运动中停止通过。规划消融 65/90 有解，未证明自定义目标带来性能收益。
 
 [发版说明](releases/v1.1.0.zh-CN.md) · [复现](reproduction.zh-CN.md) · [七项验收](releases/v1.1.0-status.json) · [完整结果](../artifacts/baselines/v1.1.0/README.zh-CN.md)
