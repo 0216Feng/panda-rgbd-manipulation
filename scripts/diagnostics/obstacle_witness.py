@@ -43,7 +43,57 @@ def overlay():
     ).read_bytes(), prefix / "lib/panda_gazebo_sensors/libpanda_obstacle_witness.so"
 
 
-def prepare(log, env):
+def selected_runtime():
+    from ament_index_python.packages import get_package_prefix
+    from panda_manipulation import sensor_runtime as sdk
+
+    prefix = Path(get_package_prefix("panda_gazebo_sensors"))
+    selected = sdk.select_sensor_library(prefix.parent.parent, "serialized")
+    require(Path(selected["library_path"]).is_relative_to(prefix), "foreign sensor overlay")
+    return sdk.freeze_sensor_runtime(selected)
+
+
+def verify_runtime(report, runtime, log_text):
+    """Match the pre-stop mapping to this launch and this exact installed SDK."""
+    require(
+        report["verified"] is True
+        and report["files_unchanged"] is True
+        and report["errors"] == []
+        and report["frozen_runtime"] == runtime,
+        "unverified sensor runtime",
+    )
+    observed = report["observed_sdk"]
+    identity = observed["identity"]
+    pids = re.findall(r"\[INFO\] \[gzserver-\d+\]: process started with pid \[(\d+)\]", log_text)
+    require(
+        observed["policy"] == "owned_sdk_sensor_maps_v1"
+        and observed["actual_process_maps"] is True
+        and observed["read_only"] is True
+        and observed["process_signals_sent"] is False
+        and observed["debugger_involved"] is False
+        and identity["tracer_pid"] == 0
+        and identity["parent"] == identity["group"] > 0
+        and identity["start_ticks"] > 0
+        and pids == [str(identity["pid"])]
+        and identity["executable"] == runtime["sdk_path"]
+        and observed["sdk_sha256"] == runtime["sdk_sha256"]
+        and observed["selected_sensor"] == runtime["selected_sensor"]
+        and observed["selected_sensor"]["implementation"] == "serialized",
+        "sensor mapping or launch identity differs",
+    )
+    return observed["selected_sensor"]["sha256"]
+
+
+def bound_world(template, plugin, token, runtime):
+    from panda_manipulation.sensor_runtime import bind_sensor_world
+
+    source = world_bytes(template, plugin, token)
+    if runtime is None:
+        return source
+    return bind_sensor_world(source, runtime["selected_sensor"])[0]
+
+
+def prepare(log, env, runtime=None):
     template, plugin = overlay()
     token = secrets.token_hex(16)
     world = log.with_suffix(".sdf").absolute()
@@ -51,7 +101,7 @@ def prepare(log, env):
     require(not trace.exists() and not trace.is_symlink(), "trace already exists")
     require(plugin.is_file(), "missing observer plugin")
     with world.open("xb") as out:
-        out.write(world_bytes(template, plugin, token))
+        out.write(bound_world(template, plugin, token, runtime))
     env["PANDA_OBSTACLE_TRACE"] = str(trace)
     return world, token
 
@@ -124,10 +174,10 @@ def grade(raw, token, home_ns):
     )
 
 
-def evidence(log, token, home):
+def evidence(log, token, home, runtime=None):
     template, plugin = overlay()
     sdf = log.with_suffix(".sdf").read_bytes()
-    require(sdf == world_bytes(template, plugin, token), "world changed")
+    require(sdf == bound_world(template, plugin, token, runtime), "world changed")
     summary = grade(log.with_suffix(".steps").read_bytes(), token, home["samples"][-1]["stamp_ns"])
     return dict(
         summary,

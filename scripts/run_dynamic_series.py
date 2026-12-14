@@ -110,6 +110,7 @@ def check_outputs(folder, slot, policy=POLICY):
             result.get("obstacle_witness", {}).get("state") == "CLEAR",
             "full physics-step coverage without obstacle contact required",
         )
+        require(result.get("sensor_sha256"), "verified serialized sensor mapping required")
     outcome = read(folder / "launch.receipt.json")["outcome"]
     s = slot["scenario"]
     require(

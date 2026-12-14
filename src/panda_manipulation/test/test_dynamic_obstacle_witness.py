@@ -113,3 +113,82 @@ def test_legacy_plan_readable_but_never_resumed(monkeypatch, tmp_path):
     assert proof["policy"] == series.LEGACY
     with pytest.raises(ValueError, match="unready"):
         series.next_slot(folder, proof)
+
+
+@pytest.mark.parametrize(
+    "fault",
+    [
+        "none",
+        "other_pid",
+        "duplicate_pid",
+        "stock",
+        "traced",
+        "unverified",
+        "changed",
+        "other_sdk",
+        "no_mapping",
+    ],
+)
+def test_sensor_receipt_belongs_to_this_launch(fault):
+    from copy import deepcopy
+
+    runtime = dict(
+        sdk_path="/gzserver",
+        sdk_sha256="1" * 64,
+        selected_sensor=dict(implementation="serialized", sha256="2" * 64),
+    )
+    identity = dict(
+        pid=23, parent=10, group=10, start_ticks=200, tracer_pid=0, executable="/gzserver"
+    )
+    observation = dict(
+        identity=identity,
+        policy="owned_sdk_sensor_maps_v1",
+        read_only=True,
+        process_signals_sent=False,
+        debugger_involved=False,
+        actual_process_maps=True,
+        sdk_sha256=runtime["sdk_sha256"],
+        selected_sensor=deepcopy(runtime["selected_sensor"]),
+    )
+    report = dict(
+        errors=[],
+        frozen_runtime=deepcopy(runtime),
+        verified=True,
+        files_unchanged=True,
+        observed_sdk=observation,
+    )
+    log = "[INFO] [gzserver-1]: process started with pid [23]\n"
+    if fault == "other_pid":
+        identity["pid"] = 24
+    if fault == "duplicate_pid":
+        log += log
+    if fault == "stock":
+        observation["selected_sensor"]["implementation"] = "stock"
+    if fault == "traced":
+        identity["tracer_pid"] = 77
+    if fault == "unverified":
+        report["verified"] = False
+    if fault == "changed":
+        report["files_unchanged"] = False
+    if fault == "other_sdk":
+        observation["sdk_sha256"] = "9" * 64
+    if fault == "no_mapping":
+        observation["actual_process_maps"] = False
+    if fault == "none":
+        assert witness.verify_runtime(report, runtime, log) == "2" * 64
+    else:
+        with pytest.raises(ValueError):
+            witness.verify_runtime(report, runtime, log)
+
+
+def test_sensor_selection_only_replaces_camera_system_filename(tmp_path):
+    token = "9" * 32
+    plugin = tmp_path / "probe.so"
+    library = str(tmp_path / "camera.so")
+    runtime = dict(selected_sensor=dict(library_path=library))
+    base = WORLD.read_bytes()
+    modified = witness.bound_world(base, plugin, token, runtime)
+    assert modified.count(library.encode()) == 1
+    assert modified.replace(library.encode(), b"gz-sim-sensors-system") == witness.world_bytes(
+        base, plugin, token
+    )

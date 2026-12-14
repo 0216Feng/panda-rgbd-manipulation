@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import select
 import signal
+import subprocess
 import threading
 import time
 
@@ -442,7 +443,8 @@ def quiesce_terminal_pipeline(log_path, launch_pid, environment):
 
 def finish_launch(process, environment, log_path, *, debug_gazebo=False,attach_gazebo=False,attach_bridge=False,
                   ordered_bridge=False,bridge_exit_policy=None,acquisition_expected=False,
-                  terminal_quiescence_diagnostic=False, terminal_observers_verified=False):
+                  terminal_quiescence_diagnostic=False, terminal_observers_verified=False,
+                  sdk_only=False):
     """Drain the owned launch pipe throughout Stop and SIGINT, retaining child exits."""
     drain_errors = []
 
@@ -480,6 +482,13 @@ def finish_launch(process, environment, log_path, *, debug_gazebo=False,attach_g
                    stop_gazebo_service(environment, log_path, process.pid))
     order=stop_ordered_bridges(log_path,process.pid,environment,server_stop,policy,
                                acquisition_expected=acquisition_expected) if policy else {}
+    # With only the SDK in the launch, its exit also ends the launch parent.
+    # Avoid interrupting the parent while it is returning its own exit status.
+    if sdk_only and server_stop['clean_exit_observed']:
+        try:
+            process.wait(timeout=2.0)
+        except subprocess.TimeoutExpired:
+            pass
     cleanup = stop_owned_group(process)
     cleanup.update(order)
     if quiescence is not None:

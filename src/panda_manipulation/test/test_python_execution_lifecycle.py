@@ -36,6 +36,23 @@ def fixture(tmp_path, monkeypatch, *, ack=True, graceful=True, complete=True, er
     return process, env, log, calls
 
 
+@pytest.mark.parametrize('case', ['clean', 'unconfirmed', 'timed_out'])
+def test_sdk_only_waits_for_parent_before_bounded_cleanup(tmp_path, monkeypatch, case):
+    import subprocess
+    process, env, log, calls = fixture(tmp_path, monkeypatch, ack=case != 'unconfirmed',
+                                       graceful=case == 'clean')
+    def wait(timeout):
+        calls.append(('wait', timeout))
+        if case == 'timed_out':
+            raise subprocess.TimeoutExpired('launch', timeout)
+        return 0
+    process.wait = wait
+    result = lifecycle.finish_launch(process, env, log, sdk_only=True)
+    assert result['strict_shutdown_verified'] == (case == 'clean')
+    assert calls[1:-1] == ([] if case == 'unconfirmed' else [('wait', 2.0)])
+    assert calls[-1] == ('parent', process)
+
+
 def test_retains_shutdown_exits_and_uses_cooperative_stop_then_parent_sigint(tmp_path, monkeypatch):
     process, env, log, calls = fixture(tmp_path, monkeypatch)
     result = lifecycle.finish_launch(process, env, log)

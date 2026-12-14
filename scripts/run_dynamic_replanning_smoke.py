@@ -131,7 +131,8 @@ def main() -> int:
     args = parser.parse_args()
     from run_gazebo_physics_benchmark import isolated_trial_environment, parse_home_feedback
     from python_execution_lifecycle import finish_launch
-    from diagnostics.obstacle_witness import prepare, evidence
+    from diagnostics.obstacle_witness import prepare, evidence, selected_runtime, verify_runtime
+    from panda_manipulation.sensor_runtime import SensorRuntimeObserver
 
     log_path = Path(args.log)
     receipt_path = log_path.with_suffix(".receipt.json")
@@ -139,7 +140,9 @@ def main() -> int:
     if log_path.exists() or receipt_path.exists():
         parser.error("use a fresh log path; earlier attempts are immutable")
     env = isolated_trial_environment(1)
-    world, token = prepare(log_path, env)
+    runtime = selected_runtime()
+    observer = SensorRuntimeObserver(runtime)
+    world, token = prepare(log_path, env, runtime)
     env["ROS_AUTOMATIC_DISCOVERY_RANGE"] = "LOCALHOST"
     env["RCUTILS_COLORIZED_OUTPUT"] = "0"
     command = [
@@ -187,6 +190,7 @@ def main() -> int:
     try:
         with log_file:
             while time.monotonic() - started < args.timeout_s:
+                observer.tick(log_path, process.pid, env, time.monotonic())
                 events = selector.select(timeout=0.5)
                 for key, _ in events:
                     line = key.fileobj.readline()
@@ -233,8 +237,15 @@ def main() -> int:
             lifecycle = finish_launch(process, env, log_path)
     elapsed_s = time.monotonic() - started
     success, audit, decision = verify_trial(log_path, args, lifecycle, pipeline, home)
+    sensor = observer.report()
     try:
-        contacts = evidence(log_path, token, home)
+        verify_runtime(sensor, runtime, log_path.read_text(encoding="utf8"))
+    except (KeyError, TypeError, ValueError) as error:
+        if success:
+            decision = str(error)
+        success = False
+    try:
+        contacts = evidence(log_path, token, home, runtime)
         if contacts["state"] != "CLEAR":
             if success:
                 decision = "obstacle witness: " + contacts["state"]
@@ -242,7 +253,7 @@ def main() -> int:
     except (OSError, KeyError, IndexError, TypeError, ValueError) as error:
         contacts = dict(state="INVALID", trial=token, reason=str(error))
         if success:
-            decision = "obstacle witness: " + str(error)
+            decision = str(error)
         success = False
     dynamic_events = list((pipeline or {}).get("dynamic_replan_events", []))
     output = {
@@ -286,6 +297,7 @@ def main() -> int:
         "reason": decision,
         "event_replay": audit,
         "obstacle_witness": contacts,
+        "sensor_runtime": sensor,
         "home_state": (home or {}).get("final_state"),
         "clean_shutdown": lifecycle["strict_shutdown_verified"],
     }

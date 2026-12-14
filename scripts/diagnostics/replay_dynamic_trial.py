@@ -118,18 +118,24 @@ def replay(path, *, require_startup=False):
         and verify_home_feedback(homes[0], pipeline)["final_state"] == "SUCCESS",
         "measured home missing or duplicated",
     )
+    clean = prove_exit(text, receipt["lifecycle"])
     contacts = {}
+    runtime = None
+    if "sensor_runtime" in row:
+        from diagnostics.obstacle_witness import selected_runtime, verify_runtime
+
+        runtime = selected_runtime()
+        contacts["sensor_sha256"] = verify_runtime(row["sensor_runtime"], runtime, text)
     if "obstacle_witness" in row:
         from diagnostics.obstacle_witness import evidence
 
         declared = row["obstacle_witness"]
-        measured = evidence(path, declared["trial"], homes[0])
+        measured = evidence(path, declared["trial"], homes[0], runtime)
         require(
             measured == declared and measured["state"] == "CLEAR",
             "obstacle witness conflict or contact",
         )
         contacts["obstacle_witness"] = measured
-    clean = prove_exit(text, receipt["lifecycle"])
     require(
         row["final_state"] == row["home_state"] == "SUCCESS" and row["clean_shutdown"] is True,
         "original outcome did not pass",

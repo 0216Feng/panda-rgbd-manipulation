@@ -63,6 +63,63 @@ def corruptions(original):
         yield name, code, records
 
 
+def challenge_obstacle(path, summary):
+    """Change one contact channel at a time without updating the original evidence."""
+    from diagnostics.obstacle_witness import grade
+
+    token = summary["trial"]
+    home = series.read(path.with_suffix(".receipt.json"))["home"]["samples"][-1]["stamp_ns"]
+    raw = path.with_suffix(".steps").read_bytes()
+    baseline = grade(raw, token, home)
+    series.require(
+        baseline["state"] == "CLEAR" and all(summary[k] == value for k, value in baseline.items()),
+        "control mismatch",
+    )
+    lines = raw.splitlines(keepends=True)
+    index = baseline["steps"] // 2
+    series.require(1 < index < baseline["steps"], "not enough samples to challenge")
+    entity = lines[0].split()[-1]
+    prefix = lines[index].rsplit(b" ", 1)[0] + b" "
+    before, after = b"".join(lines[:index]), b"".join(lines[index + 1 :])
+    cases = {}
+    for case, replacement, expected in (
+        ("one_contact", b"1 " + entity + b":987654321:probe", "CONTACT"),
+        ("missing_component", b"-1", "UNOBSERVED"),
+    ):
+        result = grade(before + prefix + replacement + b"\n" + after, token, home)
+        series.require(
+            result["state"] == expected and result["contact_steps"] + result["missing"] == 1,
+            "wrong single-step verdict",
+        )
+        cases[case] = expected
+    # Keep footer counts consistent where appropriate so the interior checks are exercised.
+    for case, mutated, expected in (
+        ("duplicate_iteration", before + lines[index - 1] + after, "discontinuity"),
+        (
+            "skipped_step",
+            before + b"".join(lines[index + 1 : -1]) + f"END {baseline['steps']-1}\n".encode(),
+            "discontinuity",
+        ),
+        ("ended_early", before + f"END {index-1}\n".encode(), "ended before home"),
+        ("truncated", raw[:-1], "truncated physics stream"),
+        (
+            "wrong_trial",
+            raw.replace(
+                token.encode(), ("0" if token[0] != "0" else "1").encode() + token[1:].encode(), 1
+            ),
+            "foreign physics stream",
+        ),
+    ):
+        try:
+            grade(mutated, token, home)
+        except ValueError as error:
+            series.require(expected in str(error), f"{case}: {error}")
+            cases[case] = expected
+        else:
+            raise ValueError("accepted changed stream: " + case)
+    return cases
+
+
 def challenge(folder):
     proof = series.review(folder)
     series.require(
@@ -96,14 +153,17 @@ def challenge(folder):
         series.require(
             len(codes) == 27 and check(records) == "OWNED_STOP_VERIFIED", "control drift"
         )
-        results.append(
-            dict(scene=scene["name"], log_sha256=verdict["log_sha256"], rejections=codes)
-        )
+        item = dict(scene=scene["name"], log_sha256=verdict["log_sha256"], rejections=codes)
+        if proof["policy"] == series.POLICY:
+            item["obstacle_checks"] = challenge_obstacle(path, verdict["obstacle_witness"])
+        results.append(item)
     series.require(proof == series.review(folder), "original evidence changed")
     return dict(
         head=proof["head"],
         cases=results,
-        negative_checks=sum(len(x["rejections"]) for x in results),
+        negative_checks=sum(
+            len(x["rejections"]) + len(x.get("obstacle_checks", {})) for x in results
+        ),
         new_trials=0,
     )
 
