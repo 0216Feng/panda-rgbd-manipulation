@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="470" viewBox="0 0 1560 470">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="40" y="44" font-family="sans-serif" font-size="24" font-weight="700" fill="#111827">Planning-only grasp candidate benchmark</text>
+<text x="40" y="70" font-family="sans-serif" font-size="13" fill="#475569">Fresh PlanningScene trials; no arm or gripper execution</text>
+<text x="40" y="112" font-family="sans-serif" font-size="14" font-weight="600" fill="#1f2937">Success rate</text>
+<text x="40" y="140" font-family="sans-serif" font-size="11" fill="#334155">ompl/RRTConnect</text>
+<rect x="40" y="150" width="255" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="40" y="150" width="255.00" height="24" rx="3" fill="#2563eb"/>
+<text x="46" y="167" font-family="monospace" font-size="12" fill="#0f172a">1.0000</text>
+<text x="340" y="112" font-family="sans-serif" font-size="14" font-weight="600" fill="#1f2937">Planning time (s)</text>
+<text x="340" y="140" font-family="sans-serif" font-size="11" fill="#334155">ompl/RRTConnect</text>
+<rect x="340" y="150" width="255" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="340" y="150" width="231.82" height="24" rx="3" fill="#2563eb"/>
+<text x="346" y="167" font-family="monospace" font-size="12" fill="#0f172a">0.0693</text>
+<text x="640" y="112" font-family="sans-serif" font-size="14" font-weight="600" fill="#1f2937">Path length (rad)</text>
+<text x="640" y="140" font-family="sans-serif" font-size="11" fill="#334155">ompl/RRTConnect</text>
+<rect x="640" y="150" width="255" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="640" y="150" width="231.82" height="24" rx="3" fill="#2563eb"/>
+<text x="646" y="167" font-family="monospace" font-size="12" fill="#0f172a">3.7647</text>
+<text x="940" y="112" font-family="sans-serif" font-size="14" font-weight="600" fill="#1f2937">Max joint step (rad)</text>
+<text x="940" y="140" font-family="sans-serif" font-size="11" fill="#334155">ompl/RRTConnect</text>
+<rect x="940" y="150" width="255" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="940" y="150" width="231.82" height="24" rx="3" fill="#2563eb"/>
+<text x="946" y="167" font-family="monospace" font-size="12" fill="#0f172a">0.0247</text>
+<text x="1240" y="112" font-family="sans-serif" font-size="14" font-weight="600" fill="#1f2937">Min obstacle clearance (m)</text>
+<text x="1240" y="140" font-family="sans-serif" font-size="11" fill="#334155">ompl/RRTConnect</text>
+<rect x="1240" y="150" width="255" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="1240" y="150" width="231.82" height="24" rx="3" fill="#2563eb"/>
+<text x="1246" y="167" font-family="monospace" font-size="12" fill="#0f172a">0.0016</text>
+</svg>

@@ -1,0 +1,7 @@
+Selected event occurrences from the original diagnostic
+Source SHA-256 1ab04be8eb779fbf405bca5c329c70af53d2b6cae0d1b2dc76d52f9f62c48a05
+600 tests, 0 errors, 0 failures, 0 skipped
+2 tests, 0 errors, 0 failures, 0 skipped
+8 tests, 0 errors, 0 failures, 0 skipped
+5 tests, 0 errors, 0 failures, 0 skipped
+615 tests, 0 errors, 0 failures, 0 skipped

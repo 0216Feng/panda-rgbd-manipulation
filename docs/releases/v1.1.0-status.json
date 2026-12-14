@@ -1,0 +1,91 @@
+{
+  "policy": "v1_1_acceptance_inventory_v1",
+  "review_date": "2026-12-15",
+  "version": "1.1.0",
+  "latest_physical_source": "581ee26e151f9230a63137922279b957eacbb19e",
+  "public_source": "2b98d89f452bf5b3500e06ea9d8d24524af73eef",
+  "acceptance_plan": "docs/releases/v1.1.0-acceptance.md",
+  "criteria_changed": false,
+  "stable_acceptance_completed": true,
+  "scope": "simulation",
+  "gates": [
+    {
+      "id": 1,
+      "name": "algorithm_depth",
+      "status": "CLOSED",
+      "remaining": "",
+      "evidence": [
+        "artifacts/baselines/v1.1.0/planning/independent-audit.json",
+        "artifacts/baselines/v1.1.0/planning/fixed-scores.json"
+      ],
+      "closed_on_source": "581ee26e151f9230a63137922279b957eacbb19e"
+    },
+    {
+      "id": 2,
+      "name": "native_full_task_capability",
+      "status": "CLOSED",
+      "remaining": "",
+      "evidence": [
+        "artifacts/baselines/v1.1.0/tasks.csv"
+      ],
+      "closed_on_source": "581ee26e151f9230a63137922279b957eacbb19e"
+    },
+    {
+      "id": 3,
+      "name": "controlled_comparison",
+      "status": "CLOSED",
+      "remaining": "",
+      "evidence": [
+        "artifacts/baselines/v1.1.0/paired.csv",
+        "artifacts/baselines/v1.1.0/comparison.md",
+        "artifacts/baselines/v1.1.0/physical/planning-control-coverage.json"
+      ],
+      "closed_on_source": "581ee26e151f9230a63137922279b957eacbb19e"
+    },
+    {
+      "id": 4,
+      "name": "physical_and_safety_regression",
+      "status": "CLOSED",
+      "remaining": "",
+      "evidence": [
+        "artifacts/baselines/v1.1.0/release_summary.json",
+        "artifacts/baselines/v1.1.0/strata.csv"
+      ],
+      "closed_on_source": "581ee26e151f9230a63137922279b957eacbb19e"
+    },
+    {
+      "id": 5,
+      "name": "service_health_and_reproducibility",
+      "status": "CLOSED",
+      "remaining": "",
+      "evidence": [
+        "artifacts/baselines/v1.1.0/records/independent-ubuntu.json",
+        "artifacts/baselines/v1.1.0/records/dependency-alignment.json"
+      ],
+      "closed_on_source": "581ee26e151f9230a63137922279b957eacbb19e"
+    },
+    {
+      "id": 6,
+      "name": "release_evidence",
+      "status": "CLOSED",
+      "remaining": "",
+      "evidence": [
+        "artifacts/baselines/v1.1.0/video.json",
+        "artifacts/baselines/v1.1.0/failure/evidence.json",
+        "artifacts/baselines/v1.1.0/layouts.svg"
+      ],
+      "closed_on_source": "581ee26e151f9230a63137922279b957eacbb19e"
+    },
+    {
+      "id": 7,
+      "name": "planning_contribution",
+      "status": "CLOSED",
+      "remaining": "",
+      "evidence": [
+        "artifacts/baselines/v1.1.0/planning/bounded-controls.json",
+        "artifacts/baselines/v1.1.0/planning/summary.json"
+      ],
+      "closed_on_source": "581ee26e151f9230a63137922279b957eacbb19e"
+    }
+  ]
+}

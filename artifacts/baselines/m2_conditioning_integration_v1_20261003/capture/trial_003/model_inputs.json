@@ -1,0 +1,18 @@
+{
+  "collision_mesh_files": {
+    "package://moveit_resources_panda_description/meshes/collision/finger.stl": "2d07a740392f3b9b0816f65d64fff9927d3d57c897870fc4b6ff9c56fff3a0c8",
+    "package://moveit_resources_panda_description/meshes/collision/hand.stl": "94493e94f30fe940f2c8ca2f155c3bbe67bbff406d3edf5e261670d2f0f6e2ed",
+    "package://moveit_resources_panda_description/meshes/collision/link0.stl": "dfc6d94330de8ddb005b311bfdba9f3b8e1aa7c256b71592ee7ff32cb9a9a5aa",
+    "package://moveit_resources_panda_description/meshes/collision/link1.stl": "e41a39a94108fcf56aacff603fc91ec80541f4c1af17b51a0de5617f5566e6d2",
+    "package://moveit_resources_panda_description/meshes/collision/link2.stl": "370f7605a0fae3529db169ded50f52f171024aa792d4d773bc84197301f6a039",
+    "package://moveit_resources_panda_description/meshes/collision/link3.stl": "0a8d638b9349c6c0eefc4e888636ac4838c4b27170f18a51699321118af709c1",
+    "package://moveit_resources_panda_description/meshes/collision/link4.stl": "0180ebb5772ec9840cb049750cffb29a9ddc90311752a16ea34757782ef9e48d",
+    "package://moveit_resources_panda_description/meshes/collision/link5.stl": "dd17e688c7870e722283525879643d53a74c0024d328b0e14b034b54c8b6c31a",
+    "package://moveit_resources_panda_description/meshes/collision/link6.stl": "20b768e99a0e0440b5754dcca108016434e57937cc356acd9c352ccd3cb27f77",
+    "package://moveit_resources_panda_description/meshes/collision/link7.stl": "92ac6afcf7574c034d3170d8a68e95ac9048ab9d0dd5bbd8311b86e551b9ab1c"
+  },
+  "collision_urdf_sha256": "32acbc234d106752b8e7ae8e3b74692e799aed8607df2f1de51c1d412b10a144",
+  "planning_configuration_sha256": "dac7da42fc672d029fe4bff8846015c3aebdc18e0d5d5c0a7d94ec96c5a04b74",
+  "schema_version": 1,
+  "sha256": "8966016bb3df6da91ddaca482bbfa7fcf2d7d043cd61bb282f2b44a8a1aa7568"
+}

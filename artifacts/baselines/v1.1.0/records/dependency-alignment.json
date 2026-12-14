@@ -1,0 +1,16 @@
+{
+  "base_unchanged_except_additions": true,
+  "before_sha256": "167368e403658faa659970414daa55165c9319fa4b20dc2da819ec86f78ca0fa",
+  "delta": {
+    "ros-jazzy-moveit-task-constructor-capabilities": "0.1.4-3noble.20260412.075213",
+    "ros-jazzy-moveit-task-constructor-demo": "0.1.4-3noble.20260412.081159",
+    "ros-jazzy-ros2-control-test-assets": "4.44.0-1noble.20260403.074054"
+  },
+  "inventory_sha256": "fdcd8eaf50d783db5eec5c6296347ba8fb49468c0147ea3cb281f34ba3850237",
+  "packages": 1843,
+  "apt_simulation_sha256": "948446187199b10fdb3199f68f7ec3d6085457e3d746681b466fbcc15238fd7a",
+  "installation_method": "dpkg --refuse-downgrade --skip-same-version --install",
+  "earlier_attempt": "apt-get --no-download could not resolve the local path. Repeating the inventory and signed simulation confirmed no package changes before dpkg.",
+  "package_audit_clean": true,
+  "guest": "PandaJazzyAudit"
+}

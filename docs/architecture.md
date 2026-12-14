@@ -2,6 +2,14 @@
 
 # Architecture
 
+## v1.1.0
+
+Released 15 December 2026. All seven simulation gates closed. Both workflows passed 140 pick-and-place tasks and 20 independent moving-stop checks in total. The planning ablation returned 65/90 successful plans and did not demonstrate an advantage for the custom cost.
+
+[Release notes](releases/v1.1.0.md) · [Reproduction](reproduction.md) · [Acceptance](releases/v1.1.0-status.json) · [Results](../artifacts/baselines/v1.1.0/README.md)
+
+The following material retains the original scope of earlier milestones and experiments. Earlier failures carry no release credit.
+
 ## Data Flow
 
 ```mermaid
@@ -90,6 +98,20 @@ flowchart LR
   `DisplayTrajectory` segment and publishes path length, joint step, velocity,
   acceleration, smoothness, tortuosity, terminal state, and joint-limit-margin
   metrics. The pick result and fresh-world benchmark retain its aggregates.
+- `trajectory_clearance_server`: a C++17 PlanningSceneMonitor service that
+  evaluates the combined OMPL plus Cartesian candidate trajectory, returns its
+  signed minimum robot-to-world distance, trajectory-point index, robot link,
+  and world object, and honors the active Allowed Collision Matrix. It returns
+  both the unfiltered scene minimum and a ranking distance with configured
+  support objects such as `table` excluded.
+- `panda_kinematics` and `grasp_scoring`: compute a finite-difference Panda
+  translational Jacobian along each collision-prevalidated contact path, retain
+  its worst isotropy and singular value, and combine those diagnostics with
+  joint-limit margin, measured obstacle clearance, and path cost using named,
+  reproducible score profiles.
+- `analyze_grasp_candidate_ablation.py`: replays fixed candidate telemetry under
+  `legacy`, `joint_margin`, and `full` profiles without claiming new physical
+  trials.
 - `dynamic_obstacle_perception_validator`: compares RGB-D obstacle estimates with Gazebo ground truth and reports position error, latency, and tracking span.
 - `run_dynamic_replanning_benchmark.py`: builds planner x dynamic-scenario x repeat matrices in isolated worlds and exports per-trial CSV plus grouped Markdown/SVG statistics for perception, safety-check, cancellation, replanning, OMPL cost, and physical placement.
 
@@ -97,10 +119,10 @@ flowchart LR
 
 MoveIt2 owns robot-state planning, collision checking, attached-object semantics, and OMPL/Cartesian trajectory generation. `ros2_control` executes the arm and both Panda finger joints in Gazebo. The Gazebo-specific robot description removes the unsupported physical mimic constraint while the MoveIt model retains Panda's original mimic semantics.
 
-The C++ metrics package is deliberately outside the command path: it subscribes
-to displayed trajectories and publishes diagnostics, but cannot plan, cancel,
-or execute motion. This makes the first Python-to-C++ migration step measurable
-without changing the validated manipulation behavior. Experiment source
+The C++ trajectory observer remains outside the command path: it only publishes
+diagnostics. The clearance service is queried during candidate selection and can
+change ranking or reject a signed negative-distance candidate, but it cannot
+plan, cancel, or execute motion. Experiment source
 fingerprints cover both ROS packages, so changing the observer invalidates an
 incompatible benchmark checkpoint. See
 [ADR 0001](adr/0001-cpp-trajectory-quality-observer.md).

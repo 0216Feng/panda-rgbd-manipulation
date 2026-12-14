@@ -1,0 +1,94 @@
+{
+  "fixed": {
+    "native": {
+      "passed": 10,
+      "planned": 10,
+      "min_lift_mm": 120.44945,
+      "max_error_mm": 0.031321,
+      "max_tilt_degrees": 0.000101,
+      "min_transfer_guard_mm": 44.956575,
+      "min_descent_guard_mm": 44.999999,
+      "median_numeric_calls": 10,
+      "median_charged_seconds": 13.771953,
+      "median_controller_wait_seconds": 100.931013
+    },
+    "python": {
+      "passed": 10,
+      "planned": 10,
+      "min_lift_mm": 120.459178,
+      "max_error_mm": 0.031352,
+      "max_tilt_degrees": 0.000097,
+      "min_transfer_guard_mm": 45,
+      "min_descent_guard_mm": 37.027334,
+      "median_numeric_calls": 11,
+      "median_charged_seconds": 27.044296,
+      "median_controller_wait_seconds": 146.48802
+    }
+  },
+  "random": {
+    "native": {
+      "passed": 30,
+      "planned": 30,
+      "min_lift_mm": 120.447017,
+      "max_error_mm": 2.133481,
+      "max_tilt_degrees": 0.000107,
+      "min_transfer_guard_mm": 37.88085,
+      "min_descent_guard_mm": 44.999999,
+      "median_numeric_calls": 7,
+      "median_charged_seconds": 10.509021,
+      "median_controller_wait_seconds": 101.696778
+    },
+    "python": {
+      "passed": 30,
+      "planned": 30,
+      "min_lift_mm": 120.457879,
+      "max_error_mm": 2.134508,
+      "max_tilt_degrees": 0.000095,
+      "min_transfer_guard_mm": 37.027763,
+      "min_descent_guard_mm": 36.881656,
+      "median_numeric_calls": 11,
+      "median_charged_seconds": 27.242343,
+      "median_controller_wait_seconds": 142.419182
+    }
+  },
+  "obstacle": {
+    "native": {
+      "passed": 30,
+      "planned": 30,
+      "min_lift_mm": 120.445795,
+      "max_error_mm": 3.217159,
+      "max_tilt_degrees": 0.000086,
+      "min_transfer_guard_mm": 44.918859,
+      "min_descent_guard_mm": 9.389705,
+      "median_numeric_calls": 7,
+      "median_charged_seconds": 11.318583,
+      "median_controller_wait_seconds": 116.041168
+    },
+    "python": {
+      "passed": 30,
+      "planned": 30,
+      "min_lift_mm": 120.449459,
+      "max_error_mm": 3.218162,
+      "max_tilt_degrees": 0.000095,
+      "min_transfer_guard_mm": 45,
+      "min_descent_guard_mm": 9.389764,
+      "median_numeric_calls": 9,
+      "median_charged_seconds": 25.279417,
+      "median_controller_wait_seconds": 145.60275
+    }
+  },
+  "stop": {
+    "native": {
+      "passed": 10,
+      "planned": 10,
+      "min_trigger_rad": 0.010088,
+      "min_observed_s": 1.005489
+    },
+    "python": {
+      "passed": 10,
+      "planned": 10,
+      "min_trigger_rad": 0.010088,
+      "min_observed_s": 1.093849
+    }
+  }
+}

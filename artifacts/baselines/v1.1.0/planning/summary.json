@@ -1,0 +1,1761 @@
+{
+  "schema_version": 1,
+  "protocol_id": "m2-conditioning-ablation-v1",
+  "complete": true,
+  "dataset_valid": true,
+  "expected_trials": 90,
+  "completed_trials": 90,
+  "audited_plan_successes": 65,
+  "evidence_faults": 0,
+  "worker_timeouts": 0,
+  "native_faults": 0,
+  "physical_execution_verified": false,
+  "stable_acceptance_completed": false,
+  "general_performance_improvement_demonstrated": false,
+  "groups": [
+    {
+      "planner": "PRMkConfigDefault",
+      "mode": "upstream",
+      "task_id": "baseline_free",
+      "attempts": 3,
+      "successes": 3,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "clearance_quality_applicable": false,
+      "clearance_quality_successes": 0,
+      "mean_pipeline_call_time_all_attempts_s": 9.223174333333333,
+      "failure_reasons": {},
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.255519,
+        "conditioning_max_condition": 2.704773,
+        "conditioning_min_joint_margin": 0.23169133333333333,
+        "conditioning_joint_path_length_l2_rad": 2.4464723333333334,
+        "conditioning_integrated_cost": 4.228839333333333,
+        "conditioning_max_joint_step_rad": 0.037206333333333334,
+        "integrated_squared_acceleration_rad2_s3": 48.054923333333335,
+        "planned_execution_duration_s": 2.529287666666667,
+        "minimum_clearance_m": null
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": 2.6457513110777274e-06,
+        "conditioning_max_condition": 0.00011252999600115592,
+        "conditioning_min_joint_margin": 1.1503622617822362e-05,
+        "conditioning_joint_path_length_l2_rad": 0.000126824025063617,
+        "conditioning_integrated_cost": 0.00022579046333580938,
+        "conditioning_max_joint_step_rad": 3.2145502536635757e-06,
+        "integrated_squared_acceleration_rad2_s3": 0.005492032167908248,
+        "planned_execution_duration_s": 0.00011119502386937227,
+        "minimum_clearance_m": null
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 3,
+        "conditioning_max_condition": 3,
+        "conditioning_min_joint_margin": 3,
+        "conditioning_joint_path_length_l2_rad": 3,
+        "conditioning_integrated_cost": 3,
+        "conditioning_max_joint_step_rad": 3,
+        "integrated_squared_acceleration_rad2_s3": 3,
+        "planned_execution_duration_s": 3,
+        "minimum_clearance_m": 0
+      }
+    },
+    {
+      "planner": "PRMkConfigDefault",
+      "mode": "upstream",
+      "task_id": "baseline_barrier",
+      "attempts": 3,
+      "successes": 3,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "clearance_quality_applicable": true,
+      "clearance_quality_successes": 3,
+      "mean_pipeline_call_time_all_attempts_s": 9.472657666666667,
+      "failure_reasons": {},
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.18597433333333332,
+        "conditioning_max_condition": 4.825104333333334,
+        "conditioning_min_joint_margin": 0.21130666666666667,
+        "conditioning_joint_path_length_l2_rad": 5.894870333333333,
+        "conditioning_integrated_cost": 10.411056666666667,
+        "conditioning_max_joint_step_rad": 0.047213,
+        "integrated_squared_acceleration_rad2_s3": 106.427307,
+        "planned_execution_duration_s": 4.542751333333333,
+        "minimum_clearance_m": 0.009655666666666667
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.04841967700566923,
+        "conditioning_max_condition": 1.8777332680528227,
+        "conditioning_min_joint_margin": 0.029609660017185825,
+        "conditioning_joint_path_length_l2_rad": 0.7033803773246262,
+        "conditioning_integrated_cost": 1.5219450485642818,
+        "conditioning_max_joint_step_rad": 0.0033511145906996403,
+        "integrated_squared_acceleration_rad2_s3": 7.720355892482351,
+        "planned_execution_duration_s": 0.5619964359000273,
+        "minimum_clearance_m": 0.0028870282875880057
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 3,
+        "conditioning_max_condition": 3,
+        "conditioning_min_joint_margin": 3,
+        "conditioning_joint_path_length_l2_rad": 3,
+        "conditioning_integrated_cost": 3,
+        "conditioning_max_joint_step_rad": 3,
+        "integrated_squared_acceleration_rad2_s3": 3,
+        "planned_execution_duration_s": 3,
+        "minimum_clearance_m": 3
+      }
+    },
+    {
+      "planner": "PRMkConfigDefault",
+      "mode": "upstream",
+      "task_id": "mirrored_barrier",
+      "attempts": 3,
+      "successes": 3,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "clearance_quality_applicable": true,
+      "clearance_quality_successes": 2,
+      "mean_pipeline_call_time_all_attempts_s": 9.177785333333333,
+      "failure_reasons": {},
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.168374,
+        "conditioning_max_condition": 6.014929333333333,
+        "conditioning_min_joint_margin": 0.22088966666666665,
+        "conditioning_joint_path_length_l2_rad": 4.603527333333333,
+        "conditioning_integrated_cost": 8.084832,
+        "conditioning_max_joint_step_rad": 0.036589666666666666,
+        "integrated_squared_acceleration_rad2_s3": 85.757406,
+        "planned_execution_duration_s": 3.915724,
+        "minimum_clearance_m": 0.006801333333333334
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.06830919644528106,
+        "conditioning_max_condition": 2.8987538394855696,
+        "conditioning_min_joint_margin": 0.018701536763948923,
+        "conditioning_joint_path_length_l2_rad": 1.983321757615323,
+        "conditioning_integrated_cost": 3.3495984457034553,
+        "conditioning_max_joint_step_rad": 0.005984524737465232,
+        "integrated_squared_acceleration_rad2_s3": 24.133315410228303,
+        "planned_execution_duration_s": 0.9144642335154504,
+        "minimum_clearance_m": 0.004965820912329938
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 3,
+        "conditioning_max_condition": 3,
+        "conditioning_min_joint_margin": 3,
+        "conditioning_joint_path_length_l2_rad": 3,
+        "conditioning_integrated_cost": 3,
+        "conditioning_max_joint_step_rad": 3,
+        "integrated_squared_acceleration_rad2_s3": 3,
+        "planned_execution_duration_s": 3,
+        "minimum_clearance_m": 3
+      }
+    },
+    {
+      "planner": "PRMkConfigDefault",
+      "mode": "upstream",
+      "task_id": "wide_free",
+      "attempts": 3,
+      "successes": 3,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "clearance_quality_applicable": false,
+      "clearance_quality_successes": 0,
+      "mean_pipeline_call_time_all_attempts_s": 8.755703666666667,
+      "failure_reasons": {},
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.2506316666666667,
+        "conditioning_max_condition": 2.814167,
+        "conditioning_min_joint_margin": 0.244744,
+        "conditioning_joint_path_length_l2_rad": 4.188388,
+        "conditioning_integrated_cost": 7.245456333333333,
+        "conditioning_max_joint_step_rad": 0.0435,
+        "integrated_squared_acceleration_rad2_s3": 79.01146,
+        "planned_execution_duration_s": 3.0902906666666667,
+        "minimum_clearance_m": null
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": 2.5166114784408054e-06,
+        "conditioning_max_condition": 3.637306695884773e-05,
+        "conditioning_min_joint_margin": 5.291502622123982e-06,
+        "conditioning_joint_path_length_l2_rad": 0.00012810542533409606,
+        "conditioning_integrated_cost": 0.0002141969498692197,
+        "conditioning_max_joint_step_rad": 0.0,
+        "integrated_squared_acceleration_rad2_s3": 0.004000273365656695,
+        "planned_execution_duration_s": 8.205079727434704e-05,
+        "minimum_clearance_m": null
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 3,
+        "conditioning_max_condition": 3,
+        "conditioning_min_joint_margin": 3,
+        "conditioning_joint_path_length_l2_rad": 3,
+        "conditioning_integrated_cost": 3,
+        "conditioning_max_joint_step_rad": 3,
+        "integrated_squared_acceleration_rad2_s3": 3,
+        "planned_execution_duration_s": 3,
+        "minimum_clearance_m": 0
+      }
+    },
+    {
+      "planner": "PRMkConfigDefault",
+      "mode": "upstream",
+      "task_id": "wide_barrier",
+      "attempts": 3,
+      "successes": 3,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "clearance_quality_applicable": true,
+      "clearance_quality_successes": 0,
+      "mean_pipeline_call_time_all_attempts_s": 9.433441333333333,
+      "failure_reasons": {},
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.220838,
+        "conditioning_max_condition": 3.4444383333333333,
+        "conditioning_min_joint_margin": 0.18654,
+        "conditioning_joint_path_length_l2_rad": 5.801636333333334,
+        "conditioning_integrated_cost": 10.453854999999999,
+        "conditioning_max_joint_step_rad": 0.0456,
+        "integrated_squared_acceleration_rad2_s3": 110.36602766666667,
+        "planned_execution_duration_s": 4.098741,
+        "minimum_clearance_m": 0.0027513333333333335
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.015330998825908245,
+        "conditioning_max_condition": 0.5304766825736388,
+        "conditioning_min_joint_margin": 0.06111923939317309,
+        "conditioning_joint_path_length_l2_rad": 1.2589296811412198,
+        "conditioning_integrated_cost": 2.381923227988887,
+        "conditioning_max_joint_step_rad": 0.005840376700179539,
+        "integrated_squared_acceleration_rad2_s3": 28.041283304754526,
+        "planned_execution_duration_s": 0.36782820499657176,
+        "minimum_clearance_m": 8.621678104251721e-06
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 3,
+        "conditioning_max_condition": 3,
+        "conditioning_min_joint_margin": 3,
+        "conditioning_joint_path_length_l2_rad": 3,
+        "conditioning_integrated_cost": 3,
+        "conditioning_max_joint_step_rad": 3,
+        "integrated_squared_acceleration_rad2_s3": 3,
+        "planned_execution_duration_s": 3,
+        "minimum_clearance_m": 3
+      }
+    },
+    {
+      "planner": "PRMkConfigDefault",
+      "mode": "control",
+      "task_id": "baseline_free",
+      "attempts": 3,
+      "successes": 3,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "clearance_quality_applicable": false,
+      "clearance_quality_successes": 0,
+      "mean_pipeline_call_time_all_attempts_s": 9.271946,
+      "failure_reasons": {},
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.255522,
+        "conditioning_max_condition": 2.704752,
+        "conditioning_min_joint_margin": 0.231703,
+        "conditioning_joint_path_length_l2_rad": 2.4465933333333334,
+        "conditioning_integrated_cost": 4.228970333333333,
+        "conditioning_max_joint_step_rad": 0.03720866666666667,
+        "integrated_squared_acceleration_rad2_s3": 48.06037466666667,
+        "planned_execution_duration_s": 2.529275,
+        "minimum_clearance_m": null
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.0,
+        "conditioning_max_condition": 5.307541803886371e-05,
+        "conditioning_min_joint_margin": 0.0,
+        "conditioning_joint_path_length_l2_rad": 0.0001558728113988048,
+        "conditioning_integrated_cost": 0.00026546060599120017,
+        "conditioning_max_joint_step_rad": 3.0550504633039203e-06,
+        "integrated_squared_acceleration_rad2_s3": 0.0008408384704177618,
+        "planned_execution_duration_s": 8.095060222132767e-05,
+        "minimum_clearance_m": null
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 3,
+        "conditioning_max_condition": 3,
+        "conditioning_min_joint_margin": 3,
+        "conditioning_joint_path_length_l2_rad": 3,
+        "conditioning_integrated_cost": 3,
+        "conditioning_max_joint_step_rad": 3,
+        "integrated_squared_acceleration_rad2_s3": 3,
+        "planned_execution_duration_s": 3,
+        "minimum_clearance_m": 0
+      }
+    },
+    {
+      "planner": "PRMkConfigDefault",
+      "mode": "control",
+      "task_id": "baseline_barrier",
+      "attempts": 3,
+      "successes": 3,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "clearance_quality_applicable": true,
+      "clearance_quality_successes": 2,
+      "mean_pipeline_call_time_all_attempts_s": 9.681385666666667,
+      "failure_reasons": {},
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.21894833333333333,
+        "conditioning_max_condition": 3.5989166666666663,
+        "conditioning_min_joint_margin": 0.17754233333333333,
+        "conditioning_joint_path_length_l2_rad": 4.629931666666667,
+        "conditioning_integrated_cost": 8.439831333333334,
+        "conditioning_max_joint_step_rad": 0.03797233333333334,
+        "integrated_squared_acceleration_rad2_s3": 73.23025033333333,
+        "planned_execution_duration_s": 4.070693666666666,
+        "minimum_clearance_m": 0.007708
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.024811844194523983,
+        "conditioning_max_condition": 0.8221402175507128,
+        "conditioning_min_joint_margin": 0.05198050188612392,
+        "conditioning_joint_path_length_l2_rad": 1.8156695215309235,
+        "conditioning_integrated_cost": 3.605190966485733,
+        "conditioning_max_joint_step_rad": 0.004864475751130161,
+        "integrated_squared_acceleration_rad2_s3": 0.5930156464624946,
+        "planned_execution_duration_s": 0.7960727594575342,
+        "minimum_clearance_m": 0.0049560075665801805
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 3,
+        "conditioning_max_condition": 3,
+        "conditioning_min_joint_margin": 3,
+        "conditioning_joint_path_length_l2_rad": 3,
+        "conditioning_integrated_cost": 3,
+        "conditioning_max_joint_step_rad": 3,
+        "integrated_squared_acceleration_rad2_s3": 3,
+        "planned_execution_duration_s": 3,
+        "minimum_clearance_m": 3
+      }
+    },
+    {
+      "planner": "PRMkConfigDefault",
+      "mode": "control",
+      "task_id": "mirrored_barrier",
+      "attempts": 3,
+      "successes": 3,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "clearance_quality_applicable": true,
+      "clearance_quality_successes": 2,
+      "mean_pipeline_call_time_all_attempts_s": 9.323460666666666,
+      "failure_reasons": {},
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.22330666666666665,
+        "conditioning_max_condition": 3.1755626666666665,
+        "conditioning_min_joint_margin": 0.172074,
+        "conditioning_joint_path_length_l2_rad": 4.517781333333334,
+        "conditioning_integrated_cost": 8.201139666666666,
+        "conditioning_max_joint_step_rad": 0.04342066666666666,
+        "integrated_squared_acceleration_rad2_s3": 89.15655699999999,
+        "planned_execution_duration_s": 3.8075243333333333,
+        "minimum_clearance_m": 0.005974333333333333
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.009133342451333645,
+        "conditioning_max_condition": 0.40801623960368705,
+        "conditioning_min_joint_margin": 0.05959003828661297,
+        "conditioning_joint_path_length_l2_rad": 1.136177456648975,
+        "conditioning_integrated_cost": 2.2299064599846634,
+        "conditioning_max_joint_step_rad": 0.007583943389380841,
+        "integrated_squared_acceleration_rad2_s3": 6.932373210109506,
+        "planned_execution_duration_s": 0.36281615630279407,
+        "minimum_clearance_m": 0.00542405773691001
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 3,
+        "conditioning_max_condition": 3,
+        "conditioning_min_joint_margin": 3,
+        "conditioning_joint_path_length_l2_rad": 3,
+        "conditioning_integrated_cost": 3,
+        "conditioning_max_joint_step_rad": 3,
+        "integrated_squared_acceleration_rad2_s3": 3,
+        "planned_execution_duration_s": 3,
+        "minimum_clearance_m": 3
+      }
+    },
+    {
+      "planner": "PRMkConfigDefault",
+      "mode": "control",
+      "task_id": "wide_free",
+      "attempts": 3,
+      "successes": 3,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "clearance_quality_applicable": false,
+      "clearance_quality_successes": 0,
+      "mean_pipeline_call_time_all_attempts_s": 9.092229333333334,
+      "failure_reasons": {},
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.25062966666666664,
+        "conditioning_max_condition": 2.8141983333333336,
+        "conditioning_min_joint_margin": 0.24473766666666666,
+        "conditioning_joint_path_length_l2_rad": 4.188277333333333,
+        "conditioning_integrated_cost": 7.245301,
+        "conditioning_max_joint_step_rad": 0.0435,
+        "integrated_squared_acceleration_rad2_s3": 79.01182633333333,
+        "planned_execution_duration_s": 3.0902433333333335,
+        "minimum_clearance_m": null
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": 5.773502691902032e-06,
+        "conditioning_max_condition": 0.00012549634788851217,
+        "conditioning_min_joint_margin": 1.550268793897767e-05,
+        "conditioning_joint_path_length_l2_rad": 4.2063444145027295e-05,
+        "conditioning_integrated_cost": 0.00012001249934892021,
+        "conditioning_max_joint_step_rad": 0.0,
+        "integrated_squared_acceleration_rad2_s3": 0.008891281422460894,
+        "planned_execution_duration_s": 5.960145412093585e-05,
+        "minimum_clearance_m": null
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 3,
+        "conditioning_max_condition": 3,
+        "conditioning_min_joint_margin": 3,
+        "conditioning_joint_path_length_l2_rad": 3,
+        "conditioning_integrated_cost": 3,
+        "conditioning_max_joint_step_rad": 3,
+        "integrated_squared_acceleration_rad2_s3": 3,
+        "planned_execution_duration_s": 3,
+        "minimum_clearance_m": 0
+      }
+    },
+    {
+      "planner": "PRMkConfigDefault",
+      "mode": "control",
+      "task_id": "wide_barrier",
+      "attempts": 3,
+      "successes": 3,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "clearance_quality_applicable": true,
+      "clearance_quality_successes": 0,
+      "mean_pipeline_call_time_all_attempts_s": 9.327913666666667,
+      "failure_reasons": {},
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.24512933333333334,
+        "conditioning_max_condition": 2.9036626666666665,
+        "conditioning_min_joint_margin": 0.24471,
+        "conditioning_joint_path_length_l2_rad": 4.957900333333333,
+        "conditioning_integrated_cost": 8.616912,
+        "conditioning_max_joint_step_rad": 0.0435,
+        "integrated_squared_acceleration_rad2_s3": 91.76114533333333,
+        "planned_execution_duration_s": 3.894223333333333,
+        "minimum_clearance_m": 0.0021233333333333334
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.009529166665209164,
+        "conditioning_max_condition": 0.15499632313165806,
+        "conditioning_min_joint_margin": 6.557438524293744e-06,
+        "conditioning_joint_path_length_l2_rad": 0.6079125717225573,
+        "conditioning_integrated_cost": 1.057760821569319,
+        "conditioning_max_joint_step_rad": 0.0,
+        "integrated_squared_acceleration_rad2_s3": 4.819387199926394,
+        "planned_execution_duration_s": 0.40828900975207894,
+        "minimum_clearance_m": 0.0010984226569646738
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 3,
+        "conditioning_max_condition": 3,
+        "conditioning_min_joint_margin": 3,
+        "conditioning_joint_path_length_l2_rad": 3,
+        "conditioning_integrated_cost": 3,
+        "conditioning_max_joint_step_rad": 3,
+        "integrated_squared_acceleration_rad2_s3": 3,
+        "planned_execution_duration_s": 3,
+        "minimum_clearance_m": 3
+      }
+    },
+    {
+      "planner": "PRMkConfigDefault",
+      "mode": "objective",
+      "task_id": "baseline_free",
+      "attempts": 3,
+      "successes": 3,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "clearance_quality_applicable": false,
+      "clearance_quality_successes": 0,
+      "mean_pipeline_call_time_all_attempts_s": 9.410693666666667,
+      "failure_reasons": {},
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.25552033333333335,
+        "conditioning_max_condition": 2.704887333333333,
+        "conditioning_min_joint_margin": 0.23169599999999999,
+        "conditioning_joint_path_length_l2_rad": 2.446460666666667,
+        "conditioning_integrated_cost": 4.228722,
+        "conditioning_max_joint_step_rad": 0.037205999999999996,
+        "integrated_squared_acceleration_rad2_s3": 48.049734666666666,
+        "planned_execution_duration_s": 2.52937,
+        "minimum_clearance_m": null
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": 2.8867513459670406e-06,
+        "conditioning_max_condition": 8.364408725857676e-05,
+        "conditioning_min_joint_margin": 1.2124355652978242e-05,
+        "conditioning_joint_path_length_l2_rad": 0.00017473503750922722,
+        "conditioning_integrated_cost": 0.00025729166329296356,
+        "conditioning_max_joint_step_rad": 1.7320508075666033e-06,
+        "integrated_squared_acceleration_rad2_s3": 0.007083810932915904,
+        "planned_execution_duration_s": 7.882258559577705e-05,
+        "minimum_clearance_m": null
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 3,
+        "conditioning_max_condition": 3,
+        "conditioning_min_joint_margin": 3,
+        "conditioning_joint_path_length_l2_rad": 3,
+        "conditioning_integrated_cost": 3,
+        "conditioning_max_joint_step_rad": 3,
+        "integrated_squared_acceleration_rad2_s3": 3,
+        "planned_execution_duration_s": 3,
+        "minimum_clearance_m": 0
+      }
+    },
+    {
+      "planner": "PRMkConfigDefault",
+      "mode": "objective",
+      "task_id": "baseline_barrier",
+      "attempts": 3,
+      "successes": 3,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "clearance_quality_applicable": true,
+      "clearance_quality_successes": 2,
+      "mean_pipeline_call_time_all_attempts_s": 9.723106666666666,
+      "failure_reasons": {},
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.1902623333333333,
+        "conditioning_max_condition": 4.932575,
+        "conditioning_min_joint_margin": 0.18979366666666667,
+        "conditioning_joint_path_length_l2_rad": 5.1802193333333335,
+        "conditioning_integrated_cost": 9.364643000000001,
+        "conditioning_max_joint_step_rad": 0.049300000000000004,
+        "integrated_squared_acceleration_rad2_s3": 106.41039333333333,
+        "planned_execution_duration_s": 3.802599,
+        "minimum_clearance_m": 0.008715333333333334
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.0635496843134042,
+        "conditioning_max_condition": 2.4839144726105205,
+        "conditioning_min_joint_margin": 0.036437812082139795,
+        "conditioning_joint_path_length_l2_rad": 0.5184017635968589,
+        "conditioning_integrated_cost": 1.144100513115871,
+        "conditioning_max_joint_step_rad": 0.005022947341949748,
+        "integrated_squared_acceleration_rad2_s3": 21.85752623014221,
+        "planned_execution_duration_s": 0.15215612168756137,
+        "minimum_clearance_m": 0.0050399033059507535
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 3,
+        "conditioning_max_condition": 3,
+        "conditioning_min_joint_margin": 3,
+        "conditioning_joint_path_length_l2_rad": 3,
+        "conditioning_integrated_cost": 3,
+        "conditioning_max_joint_step_rad": 3,
+        "integrated_squared_acceleration_rad2_s3": 3,
+        "planned_execution_duration_s": 3,
+        "minimum_clearance_m": 3
+      }
+    },
+    {
+      "planner": "PRMkConfigDefault",
+      "mode": "objective",
+      "task_id": "mirrored_barrier",
+      "attempts": 3,
+      "successes": 3,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "clearance_quality_applicable": true,
+      "clearance_quality_successes": 1,
+      "mean_pipeline_call_time_all_attempts_s": 9.758848333333335,
+      "failure_reasons": {},
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.194441,
+        "conditioning_max_condition": 4.617272666666667,
+        "conditioning_min_joint_margin": 0.19792666666666667,
+        "conditioning_joint_path_length_l2_rad": 5.378698333333333,
+        "conditioning_integrated_cost": 9.757617333333334,
+        "conditioning_max_joint_step_rad": 0.042459333333333335,
+        "integrated_squared_acceleration_rad2_s3": 97.63542733333333,
+        "planned_execution_duration_s": 4.456987,
+        "minimum_clearance_m": 0.0036466666666666665
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.08187918507166518,
+        "conditioning_max_condition": 2.7811156108015957,
+        "conditioning_min_joint_margin": 0.04700730290426513,
+        "conditioning_joint_path_length_l2_rad": 1.5613381366002475,
+        "conditioning_integrated_cost": 3.0919191163653252,
+        "conditioning_max_joint_step_rad": 0.009231627176902962,
+        "integrated_squared_acceleration_rad2_s3": 14.797360143370046,
+        "planned_execution_duration_s": 0.7360478465921899,
+        "minimum_clearance_m": 0.004959520776580469
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 3,
+        "conditioning_max_condition": 3,
+        "conditioning_min_joint_margin": 3,
+        "conditioning_joint_path_length_l2_rad": 3,
+        "conditioning_integrated_cost": 3,
+        "conditioning_max_joint_step_rad": 3,
+        "integrated_squared_acceleration_rad2_s3": 3,
+        "planned_execution_duration_s": 3,
+        "minimum_clearance_m": 3
+      }
+    },
+    {
+      "planner": "PRMkConfigDefault",
+      "mode": "objective",
+      "task_id": "wide_free",
+      "attempts": 3,
+      "successes": 3,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "clearance_quality_applicable": false,
+      "clearance_quality_successes": 0,
+      "mean_pipeline_call_time_all_attempts_s": 9.517382666666666,
+      "failure_reasons": {},
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.2506293333333333,
+        "conditioning_max_condition": 2.814235666666667,
+        "conditioning_min_joint_margin": 0.24473266666666665,
+        "conditioning_joint_path_length_l2_rad": 4.188368666666666,
+        "conditioning_integrated_cost": 7.2454513333333335,
+        "conditioning_max_joint_step_rad": 0.0435,
+        "integrated_squared_acceleration_rad2_s3": 79.00962366666667,
+        "planned_execution_duration_s": 3.090294,
+        "minimum_clearance_m": null
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": 3.7859388972137437e-06,
+        "conditioning_max_condition": 9.963098580921136e-05,
+        "conditioning_min_joint_margin": 1.2342339054383136e-05,
+        "conditioning_joint_path_length_l2_rad": 0.00013366126339907456,
+        "conditioning_integrated_cost": 0.00024109403421354762,
+        "conditioning_max_joint_step_rad": 0.0,
+        "integrated_squared_acceleration_rad2_s3": 0.0034444647382922662,
+        "planned_execution_duration_s": 7.787168933561683e-05,
+        "minimum_clearance_m": null
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 3,
+        "conditioning_max_condition": 3,
+        "conditioning_min_joint_margin": 3,
+        "conditioning_joint_path_length_l2_rad": 3,
+        "conditioning_integrated_cost": 3,
+        "conditioning_max_joint_step_rad": 3,
+        "integrated_squared_acceleration_rad2_s3": 3,
+        "planned_execution_duration_s": 3,
+        "minimum_clearance_m": 0
+      }
+    },
+    {
+      "planner": "PRMkConfigDefault",
+      "mode": "objective",
+      "task_id": "wide_barrier",
+      "attempts": 3,
+      "successes": 3,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "clearance_quality_applicable": true,
+      "clearance_quality_successes": 0,
+      "mean_pipeline_call_time_all_attempts_s": 9.739212333333333,
+      "failure_reasons": {},
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.23179933333333333,
+        "conditioning_max_condition": 3.305658,
+        "conditioning_min_joint_margin": 0.23807133333333333,
+        "conditioning_joint_path_length_l2_rad": 5.10666,
+        "conditioning_integrated_cost": 9.000302666666666,
+        "conditioning_max_joint_step_rad": 0.045587333333333334,
+        "integrated_squared_acceleration_rad2_s3": 100.21746166666667,
+        "planned_execution_duration_s": 3.980021,
+        "minimum_clearance_m": 0.002743666666666667
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.016941293644032435,
+        "conditioning_max_condition": 0.4259870859814884,
+        "conditioning_min_joint_margin": 0.011532283049480412,
+        "conditioning_joint_path_length_l2_rad": 0.44274465674584956,
+        "conditioning_integrated_cost": 0.8363327667467859,
+        "conditioning_max_joint_step_rad": 0.005817956714632151,
+        "integrated_squared_acceleration_rad2_s3": 10.209659703958076,
+        "planned_execution_duration_s": 0.1667042398231069,
+        "minimum_clearance_m": 6.806859285554046e-06
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 3,
+        "conditioning_max_condition": 3,
+        "conditioning_min_joint_margin": 3,
+        "conditioning_joint_path_length_l2_rad": 3,
+        "conditioning_integrated_cost": 3,
+        "conditioning_max_joint_step_rad": 3,
+        "integrated_squared_acceleration_rad2_s3": 3,
+        "planned_execution_duration_s": 3,
+        "minimum_clearance_m": 3
+      }
+    },
+    {
+      "planner": "RRTstarkConfigDefault",
+      "mode": "upstream",
+      "task_id": "baseline_free",
+      "attempts": 3,
+      "successes": 3,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "clearance_quality_applicable": false,
+      "clearance_quality_successes": 0,
+      "mean_pipeline_call_time_all_attempts_s": 9.055992,
+      "failure_reasons": {},
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.255522,
+        "conditioning_max_condition": 2.704795333333333,
+        "conditioning_min_joint_margin": 0.231703,
+        "conditioning_joint_path_length_l2_rad": 2.4464206666666666,
+        "conditioning_integrated_cost": 4.228687,
+        "conditioning_max_joint_step_rad": 0.03720366666666667,
+        "integrated_squared_acceleration_rad2_s3": 48.053865333333334,
+        "planned_execution_duration_s": 2.5292773333333334,
+        "minimum_clearance_m": null
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.0,
+        "conditioning_max_condition": 0.0001065660984240184,
+        "conditioning_min_joint_margin": 0.0,
+        "conditioning_joint_path_length_l2_rad": 9.651079386972835e-05,
+        "conditioning_integrated_cost": 0.0001241088232157681,
+        "conditioning_max_joint_step_rad": 5.773502691902031e-07,
+        "integrated_squared_acceleration_rad2_s3": 0.011419887054315162,
+        "planned_execution_duration_s": 0.00013687342084331674,
+        "minimum_clearance_m": null
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 3,
+        "conditioning_max_condition": 3,
+        "conditioning_min_joint_margin": 3,
+        "conditioning_joint_path_length_l2_rad": 3,
+        "conditioning_integrated_cost": 3,
+        "conditioning_max_joint_step_rad": 3,
+        "integrated_squared_acceleration_rad2_s3": 3,
+        "planned_execution_duration_s": 3,
+        "minimum_clearance_m": 0
+      }
+    },
+    {
+      "planner": "RRTstarkConfigDefault",
+      "mode": "upstream",
+      "task_id": "baseline_barrier",
+      "attempts": 3,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_rate_wilson95": [
+        0.0,
+        0.5614970317550454
+      ],
+      "clearance_quality_applicable": true,
+      "clearance_quality_successes": 0,
+      "mean_pipeline_call_time_all_attempts_s": 6.0391129999999995,
+      "failure_reasons": {
+        "Failing stage(s):\ntransfer above place (0/1): \n": 3
+      },
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": null,
+        "conditioning_max_condition": null,
+        "conditioning_min_joint_margin": null,
+        "conditioning_joint_path_length_l2_rad": null,
+        "conditioning_integrated_cost": null,
+        "conditioning_max_joint_step_rad": null,
+        "integrated_squared_acceleration_rad2_s3": null,
+        "planned_execution_duration_s": null,
+        "minimum_clearance_m": null
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": null,
+        "conditioning_max_condition": null,
+        "conditioning_min_joint_margin": null,
+        "conditioning_joint_path_length_l2_rad": null,
+        "conditioning_integrated_cost": null,
+        "conditioning_max_joint_step_rad": null,
+        "integrated_squared_acceleration_rad2_s3": null,
+        "planned_execution_duration_s": null,
+        "minimum_clearance_m": null
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0,
+        "conditioning_max_condition": 0,
+        "conditioning_min_joint_margin": 0,
+        "conditioning_joint_path_length_l2_rad": 0,
+        "conditioning_integrated_cost": 0,
+        "conditioning_max_joint_step_rad": 0,
+        "integrated_squared_acceleration_rad2_s3": 0,
+        "planned_execution_duration_s": 0,
+        "minimum_clearance_m": 0
+      }
+    },
+    {
+      "planner": "RRTstarkConfigDefault",
+      "mode": "upstream",
+      "task_id": "mirrored_barrier",
+      "attempts": 3,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_rate_wilson95": [
+        0.0,
+        0.5614970317550454
+      ],
+      "clearance_quality_applicable": true,
+      "clearance_quality_successes": 0,
+      "mean_pipeline_call_time_all_attempts_s": 5.873663666666666,
+      "failure_reasons": {
+        "Failing stage(s):\ntransfer above place (0/1): \n": 3
+      },
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": null,
+        "conditioning_max_condition": null,
+        "conditioning_min_joint_margin": null,
+        "conditioning_joint_path_length_l2_rad": null,
+        "conditioning_integrated_cost": null,
+        "conditioning_max_joint_step_rad": null,
+        "integrated_squared_acceleration_rad2_s3": null,
+        "planned_execution_duration_s": null,
+        "minimum_clearance_m": null
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": null,
+        "conditioning_max_condition": null,
+        "conditioning_min_joint_margin": null,
+        "conditioning_joint_path_length_l2_rad": null,
+        "conditioning_integrated_cost": null,
+        "conditioning_max_joint_step_rad": null,
+        "integrated_squared_acceleration_rad2_s3": null,
+        "planned_execution_duration_s": null,
+        "minimum_clearance_m": null
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0,
+        "conditioning_max_condition": 0,
+        "conditioning_min_joint_margin": 0,
+        "conditioning_joint_path_length_l2_rad": 0,
+        "conditioning_integrated_cost": 0,
+        "conditioning_max_joint_step_rad": 0,
+        "integrated_squared_acceleration_rad2_s3": 0,
+        "planned_execution_duration_s": 0,
+        "minimum_clearance_m": 0
+      }
+    },
+    {
+      "planner": "RRTstarkConfigDefault",
+      "mode": "upstream",
+      "task_id": "wide_free",
+      "attempts": 3,
+      "successes": 3,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "clearance_quality_applicable": false,
+      "clearance_quality_successes": 0,
+      "mean_pipeline_call_time_all_attempts_s": 8.834260666666667,
+      "failure_reasons": {},
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.250633,
+        "conditioning_max_condition": 2.8141443333333336,
+        "conditioning_min_joint_margin": 0.24470933333333333,
+        "conditioning_joint_path_length_l2_rad": 4.1882546666666665,
+        "conditioning_integrated_cost": 7.2453476666666665,
+        "conditioning_max_joint_step_rad": 0.0435,
+        "integrated_squared_acceleration_rad2_s3": 79.01412966666666,
+        "planned_execution_duration_s": 3.090209333333333,
+        "minimum_clearance_m": null
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": 3.0000000000030003e-06,
+        "conditioning_max_condition": 9.34897498838536e-05,
+        "conditioning_min_joint_margin": 7.094598884589686e-06,
+        "conditioning_joint_path_length_l2_rad": 0.00011024669307198876,
+        "conditioning_integrated_cost": 0.0001880008865228105,
+        "conditioning_max_joint_step_rad": 0.0,
+        "integrated_squared_acceleration_rad2_s3": 0.0055136529935587595,
+        "planned_execution_duration_s": 7.943131204590799e-05,
+        "minimum_clearance_m": null
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 3,
+        "conditioning_max_condition": 3,
+        "conditioning_min_joint_margin": 3,
+        "conditioning_joint_path_length_l2_rad": 3,
+        "conditioning_integrated_cost": 3,
+        "conditioning_max_joint_step_rad": 3,
+        "integrated_squared_acceleration_rad2_s3": 3,
+        "planned_execution_duration_s": 3,
+        "minimum_clearance_m": 0
+      }
+    },
+    {
+      "planner": "RRTstarkConfigDefault",
+      "mode": "upstream",
+      "task_id": "wide_barrier",
+      "attempts": 3,
+      "successes": 3,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "clearance_quality_applicable": true,
+      "clearance_quality_successes": 0,
+      "mean_pipeline_call_time_all_attempts_s": 9.223502333333332,
+      "failure_reasons": {},
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.24359033333333333,
+        "conditioning_max_condition": 3.0297586666666665,
+        "conditioning_min_joint_margin": 0.20870433333333333,
+        "conditioning_joint_path_length_l2_rad": 4.685162666666667,
+        "conditioning_integrated_cost": 8.314805666666667,
+        "conditioning_max_joint_step_rad": 0.041403666666666665,
+        "integrated_squared_acceleration_rad2_s3": 91.33330533333333,
+        "planned_execution_duration_s": 3.8765566666666667,
+        "minimum_clearance_m": 0.0027516666666666666
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.007039501710585288,
+        "conditioning_max_condition": 0.2262554617889551,
+        "conditioning_min_joint_margin": 0.044635221891834845,
+        "conditioning_joint_path_length_l2_rad": 0.16803543287751335,
+        "conditioning_integrated_cost": 0.35972471021926383,
+        "conditioning_max_joint_step_rad": 0.0005242349981957831,
+        "integrated_squared_acceleration_rad2_s3": 7.686606856410526,
+        "planned_execution_duration_s": 0.2720189615382232,
+        "minimum_clearance_m": 1.0115993936995771e-05
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 3,
+        "conditioning_max_condition": 3,
+        "conditioning_min_joint_margin": 3,
+        "conditioning_joint_path_length_l2_rad": 3,
+        "conditioning_integrated_cost": 3,
+        "conditioning_max_joint_step_rad": 3,
+        "integrated_squared_acceleration_rad2_s3": 3,
+        "planned_execution_duration_s": 3,
+        "minimum_clearance_m": 3
+      }
+    },
+    {
+      "planner": "RRTstarkConfigDefault",
+      "mode": "control",
+      "task_id": "baseline_free",
+      "attempts": 3,
+      "successes": 3,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "clearance_quality_applicable": false,
+      "clearance_quality_successes": 0,
+      "mean_pipeline_call_time_all_attempts_s": 8.891156,
+      "failure_reasons": {},
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.255522,
+        "conditioning_max_condition": 2.7048113333333332,
+        "conditioning_min_joint_margin": 0.231701,
+        "conditioning_joint_path_length_l2_rad": 2.446494,
+        "conditioning_integrated_cost": 4.228804,
+        "conditioning_max_joint_step_rad": 0.037206666666666666,
+        "integrated_squared_acceleration_rad2_s3": 48.05974633333334,
+        "planned_execution_duration_s": 2.529236,
+        "minimum_clearance_m": null
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.0,
+        "conditioning_max_condition": 6.785523806841914e-05,
+        "conditioning_min_joint_margin": 3.464101615141219e-06,
+        "conditioning_joint_path_length_l2_rad": 8.006872048432939e-05,
+        "conditioning_integrated_cost": 0.00010318430113150684,
+        "conditioning_max_joint_step_rad": 2.0816659994643256e-06,
+        "integrated_squared_acceleration_rad2_s3": 0.004822907560106638,
+        "planned_execution_duration_s": 3.843175770122509e-05,
+        "minimum_clearance_m": null
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 3,
+        "conditioning_max_condition": 3,
+        "conditioning_min_joint_margin": 3,
+        "conditioning_joint_path_length_l2_rad": 3,
+        "conditioning_integrated_cost": 3,
+        "conditioning_max_joint_step_rad": 3,
+        "integrated_squared_acceleration_rad2_s3": 3,
+        "planned_execution_duration_s": 3,
+        "minimum_clearance_m": 0
+      }
+    },
+    {
+      "planner": "RRTstarkConfigDefault",
+      "mode": "control",
+      "task_id": "baseline_barrier",
+      "attempts": 3,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_rate_wilson95": [
+        0.0,
+        0.5614970317550454
+      ],
+      "clearance_quality_applicable": true,
+      "clearance_quality_successes": 0,
+      "mean_pipeline_call_time_all_attempts_s": 5.844322333333333,
+      "failure_reasons": {
+        "Failing stage(s):\ntransfer above place (0/1): \n": 3
+      },
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": null,
+        "conditioning_max_condition": null,
+        "conditioning_min_joint_margin": null,
+        "conditioning_joint_path_length_l2_rad": null,
+        "conditioning_integrated_cost": null,
+        "conditioning_max_joint_step_rad": null,
+        "integrated_squared_acceleration_rad2_s3": null,
+        "planned_execution_duration_s": null,
+        "minimum_clearance_m": null
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": null,
+        "conditioning_max_condition": null,
+        "conditioning_min_joint_margin": null,
+        "conditioning_joint_path_length_l2_rad": null,
+        "conditioning_integrated_cost": null,
+        "conditioning_max_joint_step_rad": null,
+        "integrated_squared_acceleration_rad2_s3": null,
+        "planned_execution_duration_s": null,
+        "minimum_clearance_m": null
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0,
+        "conditioning_max_condition": 0,
+        "conditioning_min_joint_margin": 0,
+        "conditioning_joint_path_length_l2_rad": 0,
+        "conditioning_integrated_cost": 0,
+        "conditioning_max_joint_step_rad": 0,
+        "integrated_squared_acceleration_rad2_s3": 0,
+        "planned_execution_duration_s": 0,
+        "minimum_clearance_m": 0
+      }
+    },
+    {
+      "planner": "RRTstarkConfigDefault",
+      "mode": "control",
+      "task_id": "mirrored_barrier",
+      "attempts": 3,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_rate_wilson95": [
+        0.0,
+        0.5614970317550454
+      ],
+      "clearance_quality_applicable": true,
+      "clearance_quality_successes": 0,
+      "mean_pipeline_call_time_all_attempts_s": 5.77634,
+      "failure_reasons": {
+        "Failing stage(s):\ntransfer above place (0/1): \n": 3
+      },
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": null,
+        "conditioning_max_condition": null,
+        "conditioning_min_joint_margin": null,
+        "conditioning_joint_path_length_l2_rad": null,
+        "conditioning_integrated_cost": null,
+        "conditioning_max_joint_step_rad": null,
+        "integrated_squared_acceleration_rad2_s3": null,
+        "planned_execution_duration_s": null,
+        "minimum_clearance_m": null
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": null,
+        "conditioning_max_condition": null,
+        "conditioning_min_joint_margin": null,
+        "conditioning_joint_path_length_l2_rad": null,
+        "conditioning_integrated_cost": null,
+        "conditioning_max_joint_step_rad": null,
+        "integrated_squared_acceleration_rad2_s3": null,
+        "planned_execution_duration_s": null,
+        "minimum_clearance_m": null
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0,
+        "conditioning_max_condition": 0,
+        "conditioning_min_joint_margin": 0,
+        "conditioning_joint_path_length_l2_rad": 0,
+        "conditioning_integrated_cost": 0,
+        "conditioning_max_joint_step_rad": 0,
+        "integrated_squared_acceleration_rad2_s3": 0,
+        "planned_execution_duration_s": 0,
+        "minimum_clearance_m": 0
+      }
+    },
+    {
+      "planner": "RRTstarkConfigDefault",
+      "mode": "control",
+      "task_id": "wide_free",
+      "attempts": 3,
+      "successes": 3,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "clearance_quality_applicable": false,
+      "clearance_quality_successes": 0,
+      "mean_pipeline_call_time_all_attempts_s": 9.194541000000001,
+      "failure_reasons": {},
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.2506256666666667,
+        "conditioning_max_condition": 2.814308666666667,
+        "conditioning_min_joint_margin": 0.244744,
+        "conditioning_joint_path_length_l2_rad": 4.188364333333333,
+        "conditioning_integrated_cost": 7.245438666666667,
+        "conditioning_max_joint_step_rad": 0.0435,
+        "integrated_squared_acceleration_rad2_s3": 79.00725166666666,
+        "planned_execution_duration_s": 3.090313,
+        "minimum_clearance_m": null
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": 4.725815626241673e-06,
+        "conditioning_max_condition": 0.00011300147491665762,
+        "conditioning_min_joint_margin": 5.2915026221187376e-06,
+        "conditioning_joint_path_length_l2_rad": 0.00015885318169095374,
+        "conditioning_integrated_cost": 0.00026779158562816003,
+        "conditioning_max_joint_step_rad": 0.0,
+        "integrated_squared_acceleration_rad2_s3": 0.005005560541375707,
+        "planned_execution_duration_s": 7.11407056474199e-05,
+        "minimum_clearance_m": null
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 3,
+        "conditioning_max_condition": 3,
+        "conditioning_min_joint_margin": 3,
+        "conditioning_joint_path_length_l2_rad": 3,
+        "conditioning_integrated_cost": 3,
+        "conditioning_max_joint_step_rad": 3,
+        "integrated_squared_acceleration_rad2_s3": 3,
+        "planned_execution_duration_s": 3,
+        "minimum_clearance_m": 0
+      }
+    },
+    {
+      "planner": "RRTstarkConfigDefault",
+      "mode": "control",
+      "task_id": "wide_barrier",
+      "attempts": 3,
+      "successes": 3,
+      "success_rate": 1.0,
+      "success_rate_wilson95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "clearance_quality_applicable": true,
+      "clearance_quality_successes": 0,
+      "mean_pipeline_call_time_all_attempts_s": 8.852045333333333,
+      "failure_reasons": {},
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.23431133333333332,
+        "conditioning_max_condition": 2.814266,
+        "conditioning_min_joint_margin": 0.20590033333333335,
+        "conditioning_joint_path_length_l2_rad": 4.7548303333333335,
+        "conditioning_integrated_cost": 8.426945666666667,
+        "conditioning_max_joint_step_rad": 0.0411,
+        "integrated_squared_acceleration_rad2_s3": 94.04886733333333,
+        "planned_execution_duration_s": 3.912835333333333,
+        "minimum_clearance_m": 0.0027646666666666666
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.025784590753652335,
+        "conditioning_max_condition": 7.543871685004706e-05,
+        "conditioning_min_joint_margin": 0.03109490704815394,
+        "conditioning_joint_path_length_l2_rad": 0.24302916975197283,
+        "conditioning_integrated_cost": 0.47864611606209956,
+        "conditioning_max_joint_step_rad": 1.7320508075706095e-06,
+        "integrated_squared_acceleration_rad2_s3": 9.72783346301972,
+        "planned_execution_duration_s": 0.08071791645188418,
+        "minimum_clearance_m": 1.3279056191361403e-05
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 3,
+        "conditioning_max_condition": 3,
+        "conditioning_min_joint_margin": 3,
+        "conditioning_joint_path_length_l2_rad": 3,
+        "conditioning_integrated_cost": 3,
+        "conditioning_max_joint_step_rad": 3,
+        "integrated_squared_acceleration_rad2_s3": 3,
+        "planned_execution_duration_s": 3,
+        "minimum_clearance_m": 3
+      }
+    },
+    {
+      "planner": "RRTstarkConfigDefault",
+      "mode": "objective",
+      "task_id": "baseline_free",
+      "attempts": 3,
+      "successes": 1,
+      "success_rate": 0.3333333333333333,
+      "success_rate_wilson95": [
+        0.06149194472039632,
+        0.7923403991979523
+      ],
+      "clearance_quality_applicable": false,
+      "clearance_quality_successes": 0,
+      "mean_pipeline_call_time_all_attempts_s": 9.192479333333333,
+      "failure_reasons": {
+        "Failing stage(s):\nreturn home (0/1): \n": 2
+      },
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.255522,
+        "conditioning_max_condition": 2.704729,
+        "conditioning_min_joint_margin": 0.231703,
+        "conditioning_joint_path_length_l2_rad": 2.446478,
+        "conditioning_integrated_cost": 4.228771,
+        "conditioning_max_joint_step_rad": 0.037203,
+        "integrated_squared_acceleration_rad2_s3": 48.062268,
+        "planned_execution_duration_s": 2.529206,
+        "minimum_clearance_m": null
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": null,
+        "conditioning_max_condition": null,
+        "conditioning_min_joint_margin": null,
+        "conditioning_joint_path_length_l2_rad": null,
+        "conditioning_integrated_cost": null,
+        "conditioning_max_joint_step_rad": null,
+        "integrated_squared_acceleration_rad2_s3": null,
+        "planned_execution_duration_s": null,
+        "minimum_clearance_m": null
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 1,
+        "conditioning_max_condition": 1,
+        "conditioning_min_joint_margin": 1,
+        "conditioning_joint_path_length_l2_rad": 1,
+        "conditioning_integrated_cost": 1,
+        "conditioning_max_joint_step_rad": 1,
+        "integrated_squared_acceleration_rad2_s3": 1,
+        "planned_execution_duration_s": 1,
+        "minimum_clearance_m": 0
+      }
+    },
+    {
+      "planner": "RRTstarkConfigDefault",
+      "mode": "objective",
+      "task_id": "baseline_barrier",
+      "attempts": 3,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_rate_wilson95": [
+        0.0,
+        0.5614970317550454
+      ],
+      "clearance_quality_applicable": true,
+      "clearance_quality_successes": 0,
+      "mean_pipeline_call_time_all_attempts_s": 6.025473333333333,
+      "failure_reasons": {
+        "Failing stage(s):\ntransfer above place (0/1): \n": 3
+      },
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": null,
+        "conditioning_max_condition": null,
+        "conditioning_min_joint_margin": null,
+        "conditioning_joint_path_length_l2_rad": null,
+        "conditioning_integrated_cost": null,
+        "conditioning_max_joint_step_rad": null,
+        "integrated_squared_acceleration_rad2_s3": null,
+        "planned_execution_duration_s": null,
+        "minimum_clearance_m": null
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": null,
+        "conditioning_max_condition": null,
+        "conditioning_min_joint_margin": null,
+        "conditioning_joint_path_length_l2_rad": null,
+        "conditioning_integrated_cost": null,
+        "conditioning_max_joint_step_rad": null,
+        "integrated_squared_acceleration_rad2_s3": null,
+        "planned_execution_duration_s": null,
+        "minimum_clearance_m": null
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0,
+        "conditioning_max_condition": 0,
+        "conditioning_min_joint_margin": 0,
+        "conditioning_joint_path_length_l2_rad": 0,
+        "conditioning_integrated_cost": 0,
+        "conditioning_max_joint_step_rad": 0,
+        "integrated_squared_acceleration_rad2_s3": 0,
+        "planned_execution_duration_s": 0,
+        "minimum_clearance_m": 0
+      }
+    },
+    {
+      "planner": "RRTstarkConfigDefault",
+      "mode": "objective",
+      "task_id": "mirrored_barrier",
+      "attempts": 3,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_rate_wilson95": [
+        0.0,
+        0.5614970317550454
+      ],
+      "clearance_quality_applicable": true,
+      "clearance_quality_successes": 0,
+      "mean_pipeline_call_time_all_attempts_s": 6.251162333333333,
+      "failure_reasons": {
+        "Failing stage(s):\ntransfer above place (0/1): \n": 3
+      },
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": null,
+        "conditioning_max_condition": null,
+        "conditioning_min_joint_margin": null,
+        "conditioning_joint_path_length_l2_rad": null,
+        "conditioning_integrated_cost": null,
+        "conditioning_max_joint_step_rad": null,
+        "integrated_squared_acceleration_rad2_s3": null,
+        "planned_execution_duration_s": null,
+        "minimum_clearance_m": null
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": null,
+        "conditioning_max_condition": null,
+        "conditioning_min_joint_margin": null,
+        "conditioning_joint_path_length_l2_rad": null,
+        "conditioning_integrated_cost": null,
+        "conditioning_max_joint_step_rad": null,
+        "integrated_squared_acceleration_rad2_s3": null,
+        "planned_execution_duration_s": null,
+        "minimum_clearance_m": null
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0,
+        "conditioning_max_condition": 0,
+        "conditioning_min_joint_margin": 0,
+        "conditioning_joint_path_length_l2_rad": 0,
+        "conditioning_integrated_cost": 0,
+        "conditioning_max_joint_step_rad": 0,
+        "integrated_squared_acceleration_rad2_s3": 0,
+        "planned_execution_duration_s": 0,
+        "minimum_clearance_m": 0
+      }
+    },
+    {
+      "planner": "RRTstarkConfigDefault",
+      "mode": "objective",
+      "task_id": "wide_free",
+      "attempts": 3,
+      "successes": 1,
+      "success_rate": 0.3333333333333333,
+      "success_rate_wilson95": [
+        0.06149194472039632,
+        0.7923403991979523
+      ],
+      "clearance_quality_applicable": false,
+      "clearance_quality_successes": 0,
+      "mean_pipeline_call_time_all_attempts_s": 9.412407333333332,
+      "failure_reasons": {
+        "Failing stage(s):\nreturn home (0/1): \n": 2
+      },
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0.250622,
+        "conditioning_max_condition": 2.814407,
+        "conditioning_min_joint_margin": 0.244747,
+        "conditioning_joint_path_length_l2_rad": 4.188436,
+        "conditioning_integrated_cost": 7.24555,
+        "conditioning_max_joint_step_rad": 0.0435,
+        "integrated_squared_acceleration_rad2_s3": 79.003419,
+        "planned_execution_duration_s": 3.09037,
+        "minimum_clearance_m": null
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": null,
+        "conditioning_max_condition": null,
+        "conditioning_min_joint_margin": null,
+        "conditioning_joint_path_length_l2_rad": null,
+        "conditioning_integrated_cost": null,
+        "conditioning_max_joint_step_rad": null,
+        "integrated_squared_acceleration_rad2_s3": null,
+        "planned_execution_duration_s": null,
+        "minimum_clearance_m": null
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 1,
+        "conditioning_max_condition": 1,
+        "conditioning_min_joint_margin": 1,
+        "conditioning_joint_path_length_l2_rad": 1,
+        "conditioning_integrated_cost": 1,
+        "conditioning_max_joint_step_rad": 1,
+        "integrated_squared_acceleration_rad2_s3": 1,
+        "planned_execution_duration_s": 1,
+        "minimum_clearance_m": 0
+      }
+    },
+    {
+      "planner": "RRTstarkConfigDefault",
+      "mode": "objective",
+      "task_id": "wide_barrier",
+      "attempts": 3,
+      "successes": 0,
+      "success_rate": 0.0,
+      "success_rate_wilson95": [
+        0.0,
+        0.5614970317550454
+      ],
+      "clearance_quality_applicable": true,
+      "clearance_quality_successes": 0,
+      "mean_pipeline_call_time_all_attempts_s": 6.212474333333334,
+      "failure_reasons": {
+        "Failing stage(s):\ntransfer above place (0/1): \n": 3
+      },
+      "metric_means_success_only": {
+        "conditioning_min_sigma_m_per_rad": null,
+        "conditioning_max_condition": null,
+        "conditioning_min_joint_margin": null,
+        "conditioning_joint_path_length_l2_rad": null,
+        "conditioning_integrated_cost": null,
+        "conditioning_max_joint_step_rad": null,
+        "integrated_squared_acceleration_rad2_s3": null,
+        "planned_execution_duration_s": null,
+        "minimum_clearance_m": null
+      },
+      "metric_sample_stddev_success_only": {
+        "conditioning_min_sigma_m_per_rad": null,
+        "conditioning_max_condition": null,
+        "conditioning_min_joint_margin": null,
+        "conditioning_joint_path_length_l2_rad": null,
+        "conditioning_integrated_cost": null,
+        "conditioning_max_joint_step_rad": null,
+        "integrated_squared_acceleration_rad2_s3": null,
+        "planned_execution_duration_s": null,
+        "minimum_clearance_m": null
+      },
+      "metric_counts_success_only": {
+        "conditioning_min_sigma_m_per_rad": 0,
+        "conditioning_max_condition": 0,
+        "conditioning_min_joint_margin": 0,
+        "conditioning_joint_path_length_l2_rad": 0,
+        "conditioning_integrated_cost": 0,
+        "conditioning_max_joint_step_rad": 0,
+        "integrated_squared_acceleration_rad2_s3": 0,
+        "planned_execution_duration_s": 0,
+        "minimum_clearance_m": 0
+      }
+    }
+  ],
+  "matched_success_pairs": [
+    {
+      "reference": "upstream",
+      "task_id": "baseline_free",
+      "seed": 42,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": 5.462245479446259e-05
+    },
+    {
+      "reference": "upstream",
+      "task_id": "baseline_free",
+      "seed": 42,
+      "planner": "RRTstarkConfigDefault",
+      "relative_cost_reduction": -4.847979196735555e-05
+    },
+    {
+      "reference": "upstream",
+      "task_id": "baseline_free",
+      "seed": 71,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": -8.039919619794934e-06
+    },
+    {
+      "reference": "upstream",
+      "task_id": "baseline_free",
+      "seed": 103,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": 3.665524441940721e-05
+    },
+    {
+      "reference": "upstream",
+      "task_id": "baseline_barrier",
+      "seed": 42,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": -0.04547425175278828
+    },
+    {
+      "reference": "upstream",
+      "task_id": "baseline_barrier",
+      "seed": 71,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": 0.007767208380045695
+    },
+    {
+      "reference": "upstream",
+      "task_id": "baseline_barrier",
+      "seed": 103,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": 0.2932320343528293
+    },
+    {
+      "reference": "upstream",
+      "task_id": "mirrored_barrier",
+      "seed": 42,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": 0.11457200386610289
+    },
+    {
+      "reference": "upstream",
+      "task_id": "mirrored_barrier",
+      "seed": 71,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": 0.1293501829280991
+    },
+    {
+      "reference": "upstream",
+      "task_id": "mirrored_barrier",
+      "seed": 103,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": -1.4157491807181808
+    },
+    {
+      "reference": "upstream",
+      "task_id": "wide_free",
+      "seed": 42,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": -3.629958447319891e-05
+    },
+    {
+      "reference": "upstream",
+      "task_id": "wide_free",
+      "seed": 42,
+      "planner": "RRTstarkConfigDefault",
+      "relative_cost_reduction": -2.8017981747451603e-05
+    },
+    {
+      "reference": "upstream",
+      "task_id": "wide_free",
+      "seed": 71,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": 3.29863509657402e-05
+    },
+    {
+      "reference": "upstream",
+      "task_id": "wide_free",
+      "seed": 103,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": 5.382513125758178e-06
+    },
+    {
+      "reference": "upstream",
+      "task_id": "wide_barrier",
+      "seed": 42,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": -0.19491662556079573
+    },
+    {
+      "reference": "upstream",
+      "task_id": "wide_barrier",
+      "seed": 71,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": 0.37251565323077396
+    },
+    {
+      "reference": "upstream",
+      "task_id": "wide_barrier",
+      "seed": 103,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": 0.11105139696458478
+    },
+    {
+      "reference": "control",
+      "task_id": "baseline_free",
+      "seed": 42,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": 0.00010829325340105398
+    },
+    {
+      "reference": "control",
+      "task_id": "baseline_free",
+      "seed": 42,
+      "planner": "RRTstarkConfigDefault",
+      "relative_cost_reduction": 3.405128738688291e-05
+    },
+    {
+      "reference": "control",
+      "task_id": "baseline_free",
+      "seed": 71,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": -4.7059012711439165e-05
+    },
+    {
+      "reference": "control",
+      "task_id": "baseline_free",
+      "seed": 103,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": 0.00011492293187778689
+    },
+    {
+      "reference": "control",
+      "task_id": "baseline_barrier",
+      "seed": 42,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": 0.2602869486157562
+    },
+    {
+      "reference": "control",
+      "task_id": "baseline_barrier",
+      "seed": 71,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": -0.9795416068559568
+    },
+    {
+      "reference": "control",
+      "task_id": "baseline_barrier",
+      "seed": 103,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": -0.10054443990744537
+    },
+    {
+      "reference": "control",
+      "task_id": "mirrored_barrier",
+      "seed": 42,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": -0.03937432475757759
+    },
+    {
+      "reference": "control",
+      "task_id": "mirrored_barrier",
+      "seed": 71,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": -0.12069758522127459
+    },
+    {
+      "reference": "control",
+      "task_id": "mirrored_barrier",
+      "seed": 103,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": -0.40330669192613444
+    },
+    {
+      "reference": "control",
+      "task_id": "wide_free",
+      "seed": 42,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": -1.4491913512201867e-05
+    },
+    {
+      "reference": "control",
+      "task_id": "wide_free",
+      "seed": 42,
+      "planner": "RRTstarkConfigDefault",
+      "relative_cost_reduction": -4.347685064730421e-05
+    },
+    {
+      "reference": "control",
+      "task_id": "wide_free",
+      "seed": 71,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": 1.670047477656045e-05
+    },
+    {
+      "reference": "control",
+      "task_id": "wide_free",
+      "seed": 103,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": -6.445664565953518e-05
+    },
+    {
+      "reference": "control",
+      "task_id": "wide_barrier",
+      "seed": 42,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": 0.0036602936102104805
+    },
+    {
+      "reference": "control",
+      "task_id": "wide_barrier",
+      "seed": 71,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": -0.03981656518057154
+    },
+    {
+      "reference": "control",
+      "task_id": "wide_barrier",
+      "seed": 103,
+      "planner": "PRMkConfigDefault",
+      "relative_cost_reduction": -0.10631391360817946
+    }
+  ],
+  "comparisons": [
+    {
+      "reference": "upstream",
+      "successful_pairs": 17,
+      "median_relative_cost_reduction": 3.29863509657402e-05,
+      "success_rate_loss": 0.2333333333333334,
+      "descriptive_target_met": false
+    },
+    {
+      "reference": "control",
+      "successful_pairs": 17,
+      "median_relative_cost_reduction": -4.7059012711439165e-05,
+      "success_rate_loss": 0.2333333333333334,
+      "descriptive_target_met": false
+    }
+  ]
+}

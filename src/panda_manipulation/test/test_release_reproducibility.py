@@ -781,7 +781,7 @@ def test_public_m2_mtc_smoke_is_source_bound_and_planning_only():
         "README.zh-CN.md",
         "experiment_config.json",
         "result.json",
-        "run.log",
+        "run.events.txt",
         "source_manifest.json",
     }
     assert required == {path.name for path in evidence.iterdir()}
@@ -809,8 +809,8 @@ def test_public_m2_mtc_smoke_is_source_bound_and_planning_only():
         "src/panda_manipulation_cpp/package.xml",
         "src/panda_manipulation_cpp/src/mtc_plan_smoke.cpp",
     }
-    log = (evidence / "run.log").read_text()
-    for machine_path in ("/home/fixture", "/mnt/c/Users", "C:\\Users"):
+    log = (evidence / "run.events.txt").read_text()
+    for machine_path in ("/home/", "/mnt/c/Users", "C:\\Users"):
         assert machine_path not in log
     assert "geometric::RRTConnect" in log
 
@@ -830,7 +830,7 @@ def test_public_m2_mtc_multistage_smoke_retains_complete_serial_task():
         "README.zh-CN.md",
         "experiment_config.json",
         "result.json",
-        "run.log",
+        "run.events.txt",
         "source_manifest.json",
     }
     assert required == {path.name for path in evidence.iterdir()}
@@ -851,9 +851,9 @@ def test_public_m2_mtc_multistage_smoke_retains_complete_serial_task():
     assert result["solution_count"] >= 1
     assert result["execution_performed"] is False
     assert result["physical_execution_verified"] is False
-    log = (evidence / "run.log").read_text()
+    log = (evidence / "run.events.txt").read_text()
     assert log.count("geometric::RRTConnect") == 3
-    for machine_path in ("/home/fixture", "/mnt/c/Users", "C:\\Users"):
+    for machine_path in ("/home/", "/mnt/c/Users", "C:\\Users"):
         assert machine_path not in log
 
     for readme in (ROOT / "README.md", ROOT / "README.zh-CN.md"):
@@ -876,7 +876,7 @@ def test_public_m2_mtc_collision_smoke_retains_audits_and_source_binding():
         run = evidence / name
         assert {path.name for path in run.iterdir()} == {
             "result.json", "experiment_config.json", "source_manifest.json",
-            "run.log",
+            "run.events.txt",
         }
         result = json.loads((run / "result.json").read_text())
         config = json.loads((run / "experiment_config.json").read_text())
@@ -919,9 +919,9 @@ def test_public_m2_mtc_collision_smoke_retains_audits_and_source_binding():
             assert result["scene_profile"] == "none"
             assert result["scene_object_count"] == 0
             assert result["minimum_clearance_m"] is None
-        log = (run / "run.log").read_text()
+        log = (run / "run.events.txt").read_text()
         assert "geometric::RRTConnect" in log
-        for machine_path in ("/home/fixture", "/mnt/c/Users", "C:\\Users"):
+        for machine_path in ("/home/", "/mnt/c/Users", "C:\\Users"):
             assert machine_path not in log
     for readme in (ROOT / "README.md", ROOT / "README.zh-CN.md"):
         assert evidence.name in readme.read_text(encoding="utf-8")
@@ -1002,9 +1002,9 @@ def test_shared_scene_keeps_physical_regression_and_prior_timeout_separate():
         assert len(rows) == count
         assert all(row["final_state"] == expected for row in rows)
         for row in rows:
-            log = (base / directory / "logs" / f"trial_{int(row['trial']):03d}.log").read_text()
+            log = (base / directory / "logs" / f"trial_{int(row['trial']):03d}.events.txt").read_text()
             assert "Executing return_home." in log
-            for private_path in ("/home/fixture", "/mnt/c/Users", "C:\\Users"):
+            for private_path in ("/home/", "/mnt/c/Users", "C:\\Users"):
                 assert private_path not in log
     summary = json.loads((base / "cohort_summary.json").read_text())
     assert summary["retained_previous_source_diagnostic"]["not_pooled_with_180s_regression"]
@@ -1030,7 +1030,7 @@ def test_virtual_joint_evidence_retains_all_planning_results_and_explicit_hands(
     assert "ompl_to_approach_recovery" in rows[1]["failure_reason"]
     assert "180s" in rows[1]["failure_reason"]
     for index in range(1, 4):
-        log = (base / f"three_scenarios/logs/trial_{index:03d}.log").read_text(encoding="utf-8")
+        log = (base / f"three_scenarios/logs/trial_{index:03d}.events.txt").read_text(encoding="utf-8")
         assert "[ERROR] [trajectory_clearance_server-10]: process has died" in log
         assert "exit code -11" in log
     assert len(rows) == summary["python_three_scenarios"]["trials"] == 3
@@ -1128,9 +1128,9 @@ def test_virtual_joint_evidence_binds_inputs_negative_control_and_separate_physi
     assert graph["final_state"] == "SUCCESS"
     assert graph["scope"] == "synthetic_pose_ros_wiring_only"
     assert graph["physical_execution_verified"] is False
-    for log in base.rglob("*.log"):
+    for log in base.rglob("*.events.txt"):
         text = log.read_text(encoding="utf-8")
-        for machine_path in ("/home/fixture", "/mnt/c/Users", "C:\\Users"):
+        for machine_path in ("/home/", "/mnt/c/Users", "C:\\Users"):
             assert machine_path not in text
 
 
@@ -1139,7 +1139,7 @@ def test_native_plane_clearance_checkpoint_retains_real_controls_and_crash():
     summary = json.loads((base / "cohort_summary.json").read_text())
     before = json.loads((base / "crash_reproducer/result.json").read_text())
     assert before["final_state"] == "FAILED"
-    stack = (base / "crash_reproducer/launch.log").read_text()
+    stack = (base / "crash_reproducer/launch.events.txt").read_text()
     for frame in ("SIGSEGV", "__ccdSupport", "GJKDistance", "distanceRobot"):
         assert frame in stack
     assert summary["crash_reproducer"]["diagnostic_was_uncommitted_working_tree"]
@@ -1162,11 +1162,11 @@ def test_native_plane_clearance_checkpoint_retains_real_controls_and_crash():
     assert probe["virtual_finger_probe"]["blocked_contacts"] == [
         ["panda_leftfinger", "_virtual_gripper_probe"]]
     assert probe["ownership_probe"]["task_acm_preserved"] is True
-    assert "573 tests, 0 errors, 0 failures, 0 skipped" in (base / "runtime_test_result.log").read_text()
+    assert "573 tests, 0 errors, 0 failures, 0 skipped" in (base / "runtime_test_result.events.txt").read_text()
     assert summary["stable_m2_acceptance_completed"] is False
-    for log in base.rglob("*.log"):
+    for log in base.rglob("*.events.txt"):
         text = log.read_text(encoding="utf-8")
-        assert not any(path in text for path in ("/home/fixture", "/mnt/c/Users", "C:\\Users"))
+        assert not any(path in text for path in ("/home/", "/mnt/c/Users", "C:\\Users"))
 
 
 def test_plane_repair_cohorts_keep_source_bound_failures_and_separate_physics():
@@ -1199,7 +1199,7 @@ def test_plane_repair_cohorts_keep_source_bound_failures_and_separate_physics():
         candidates = row["grasp_candidate_prevalidation_results"]
         assert sum(c.get("scene_clearance_available", False) for c in candidates) == [10, 11, 11][index - 1]
         assert all(c.get("scene_clearance_available") is True for c in candidates if c["feasible"])
-        log = (base / f"three_scenarios/logs/trial_{index:03d}.log").read_text()
+        log = (base / f"three_scenarios/logs/trial_{index:03d}.events.txt").read_text()
         assert not any("trajectory_clearance_server" in line and "process has died" in line for line in log.splitlines())
         older = ROOT / f"artifacts/baselines/m2_virtual_joint_state_20260927/three_scenarios/worlds/ompl_RRTConnect_scenario_{index:03d}.sdf"
         current = base / f"three_scenarios/worlds/ompl_RRTConnect_scenario_{index:03d}.sdf"
@@ -1276,8 +1276,8 @@ def test_clearance_checkpoint_keeps_git_bindings_and_honest_shutdown_scope():
     assert software["colcon_reported_tests"] == 613
     assert software["errors"] == software["failures"] == software["skipped"] == 0
     assert software["installed_graph_clean_shutdown_verified"] is False
-    teardown = (base / "installed_graph/launch.log").read_text()
+    teardown = (base / "installed_graph/launch.events.txt").read_text()
     assert "SIGINT" in teardown and "rcl_shutdown already called" in teardown
-    for log in base.rglob("*.log"):
+    for log in base.rglob("*.events.txt"):
         text = log.read_text()
-        assert not any(path in text for path in ("/home/fixture", "/mnt/c/Users", "C:\\Users"))
+        assert not any(path in text for path in ("/home/", "/mnt/c/Users", "C:\\Users"))

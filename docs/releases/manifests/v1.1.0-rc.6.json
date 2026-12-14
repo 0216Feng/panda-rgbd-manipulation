@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "version": "1.1.0-rc.6",
+  "tag": "v1.1.0-rc.6",
+  "status": "release_candidate",
+  "date": "2026-09-27",
+  "base_tag": "v1.1.0-rc.5",
+  "source_boundary_commit": "824d6ff5aedd1676d5394ba16974a484589dc908",
+  "runtime_evidence_commit": "824d6ff5aedd1676d5394ba16974a484589dc908",
+  "tagged_commit": "resolved_by_annotated_tag",
+  "manifest_in_tag": true,
+  "validation": {
+    "scope": "software_and_mtc_static_sdf_geometry_planning",
+    "tests_total": 495,
+    "tests_failed": 0,
+    "tests_skipped": 0,
+    "pytest_cases": 489,
+    "installed_graph_smoke_passed": true,
+    "mtc_smoke_trials": 14,
+    "mtc_smoke_successes": 13,
+    "mtc_expected_rejections": 1,
+    "mtc_expected_outcomes_passed": 14,
+    "mtc_world_manipulation_trials": 10,
+    "mtc_world_manipulation_successes": 10,
+    "mtc_challenge_trials": 9,
+    "mtc_challenge_successes": 9,
+    "mtc_challenge_validated_states": 5957,
+    "mtc_challenge_directly_blocked_transfers": 0,
+    "runtime_source_file_count": 13,
+    "frozen_world_count": 11,
+    "runtime_sha256": "8f9a46a6dcda5e7071ef1be0dd34c3d47510ced3384e6ff7f6c45d1d5d0a1645",
+    "collision_model_input_sha256": "6bfc3821c9d2ab4c7d927ee5cb9144969043bed58639dd209b86fad6f26f5021",
+    "physical_execution_verified": false
+  },
+  "evidence": [
+    "artifacts/baselines/m2_mtc_gazebo_geometry_20260927/README.md",
+    "artifacts/baselines/m2_mtc_gazebo_geometry_20260927/cohort_summary.json",
+    "artifacts/baselines/m2_mtc_gazebo_geometry_20260927/cohort.csv",
+    "artifacts/baselines/m2_mtc_gazebo_geometry_20260927/software_validation.json",
+    "artifacts/baselines/m2_mtc_gazebo_geometry_20260927/installed_graph_result.json",
+    "artifacts/baselines/m2_mtc_gazebo_geometry_20260927/center_01/source_manifest.json",
+    "artifacts/baselines/m2_mtc_gazebo_geometry_20260927/center_01/model_inputs.json",
+    "artifacts/baselines/m2_mtc_gazebo_geometry_20260927/invalid_default_goal/result.json"
+  ],
+  "release_notes": [
+    "docs/releases/v1.1.0-rc.6.md",
+    "docs/releases/v1.1.0-rc.6.zh-CN.md"
+  ],
+  "publication": {
+    "state": "queued_local",
+    "remote": "origin",
+    "target_branch": "main",
+    "requires_explicit_authorization": true
+  }
+}

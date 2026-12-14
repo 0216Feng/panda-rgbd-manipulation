@@ -1,0 +1,32 @@
+{
+  "arguments": {
+    "challenge_jitter_m": 0.0,
+    "challenge_obstacles": true,
+    "challenge_scenario": null,
+    "direct_place_candidate_attempts": 8,
+    "force_grasp_yaw_deg": null,
+    "full_pipeline_plan_only": true,
+    "grasp_pitch_offset_deg": 0.0,
+    "grasp_samples_per_yaw": 3,
+    "gripper_open_position": 0.035,
+    "initial_finger_position": 0.024,
+    "planner_id": "RRTConnectkConfigDefault",
+    "planner_suite": false,
+    "planning_family_suite": false,
+    "planning_pipeline_id": "ompl",
+    "pre_place_candidate_attempts": 8,
+    "randomize_target": false,
+    "rotate_equivalent_approach": false,
+    "scene_profile": "gazebo_world",
+    "seed": 42,
+    "target_x_max": 0.56,
+    "target_x_min": 0.48,
+    "target_y_max": 0.06,
+    "target_y_min": -0.06,
+    "timeout_s": 180.0,
+    "trials": 3,
+    "validate_virtual_gripper": true
+  },
+  "schema_version": 1,
+  "source_sha256": "860a058b2255a49c26cbd8f03f202fdbe0db0aec2b611822a19a02df210a3a4a"
+}

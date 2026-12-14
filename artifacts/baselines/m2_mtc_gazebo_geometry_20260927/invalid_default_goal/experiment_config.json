@@ -1,0 +1,183 @@
+{
+  "challenge_scenario": null,
+  "grasp_pitch_families_deg": [
+    0.0,
+    -20.0,
+    20.0,
+    -35.0,
+    35.0
+  ],
+  "grasp_tcp_offset_m": 0.115,
+  "grasp_yaw_sample_count": 8,
+  "hold_after_result_s": 0.1,
+  "input_world_sha256": "4ec0d0655175adbd74f6203c230cc47f0ae76a474d40a4589f745496606b3edd",
+  "place_position": [
+    0.45,
+    -0.16,
+    0.041
+  ],
+  "planner_id": "RRTConnectkConfigDefault",
+  "runtime_package_versions": {
+    "geometric_shapes": "2.3.2",
+    "moveit_core": "2.12.4",
+    "moveit_resources_panda_description": "3.1.0",
+    "moveit_resources_panda_moveit_config": "3.1.0",
+    "moveit_task_constructor_core": "0.1.8"
+  },
+  "scene_geometry": {
+    "base_translation_world": [
+      0.0,
+      0.0,
+      0.72
+    ],
+    "boxes": [
+      {
+        "id": "robot_pedestal",
+        "pose_xyz": [
+          0.0,
+          0.0,
+          -0.36
+        ],
+        "size": [
+          0.24,
+          0.24,
+          0.72
+        ]
+      },
+      {
+        "id": "table",
+        "pose_xyz": [
+          0.65,
+          0.0,
+          -0.03
+        ],
+        "size": [
+          0.9,
+          1.1,
+          0.06
+        ]
+      },
+      {
+        "id": "work_table/front_left_leg/collision",
+        "pose_xyz": [
+          0.3,
+          0.45,
+          -0.39
+        ],
+        "size": [
+          0.08,
+          0.08,
+          0.66
+        ]
+      },
+      {
+        "id": "work_table/front_right_leg/collision",
+        "pose_xyz": [
+          0.3,
+          -0.45,
+          -0.39
+        ],
+        "size": [
+          0.08,
+          0.08,
+          0.66
+        ]
+      },
+      {
+        "id": "work_table/rear_left_leg/collision",
+        "pose_xyz": [
+          1.0,
+          0.45,
+          -0.39
+        ],
+        "size": [
+          0.08,
+          0.08,
+          0.66
+        ]
+      },
+      {
+        "id": "work_table/rear_right_leg/collision",
+        "pose_xyz": [
+          1.0,
+          -0.45,
+          -0.39
+        ],
+        "size": [
+          0.08,
+          0.08,
+          0.66
+        ]
+      },
+      {
+        "id": "target_cube",
+        "pose_xyz": [
+          0.52,
+          0.0,
+          0.04
+        ],
+        "size": [
+          0.05,
+          0.05,
+          0.08
+        ]
+      },
+      {
+        "id": "obstacle_block",
+        "pose_xyz": [
+          0.42,
+          0.3,
+          0.09
+        ],
+        "size": [
+          0.12,
+          0.12,
+          0.18
+        ]
+      },
+      {
+        "id": "static_auxiliary_obstacle",
+        "pose_xyz": [
+          0.37,
+          -0.24,
+          0.15
+        ],
+        "size": [
+          0.12,
+          0.12,
+          0.3
+        ]
+      }
+    ],
+    "frame_id": "panda_link0",
+    "mounting_contacts": [
+      {
+        "link": "panda_link0",
+        "object": "robot_pedestal"
+      }
+    ],
+    "planes": [
+      {
+        "coefficients": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "id": "ground_plane",
+        "pose_xyz": [
+          0.0,
+          0.0,
+          -0.72
+        ]
+      }
+    ]
+  },
+  "scene_profile": "gazebo_world",
+  "schema_version": 1,
+  "source_sha256": "8f9a46a6dcda5e7071ef1be0dd34c3d47510ced3384e6ff7f6c45d1d5d0a1645",
+  "task_profile": "manipulation",
+  "task_timeout_s": 40.0,
+  "use_rviz": false,
+  "world_sha256": "4ec0d0655175adbd74f6203c230cc47f0ae76a474d40a4589f745496606b3edd"
+}

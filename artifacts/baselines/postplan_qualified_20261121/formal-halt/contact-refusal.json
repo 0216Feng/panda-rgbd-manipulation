@@ -1,0 +1,26 @@
+{
+  "slot": "obstacle.negative_y_barrier.04.native",
+  "source": "72ae31e457ddddec527af313cd4052623d9cd52b",
+  "head": "ccac39a99c3bfd5f84420a8dc53e70bcba5d1f08fb51d0021cc6d13626c1e5a7",
+  "result_sha256": "c782765c4b2cb172b7cdf7d379ee113db8a1656f3e642de9ad2f13949a7f1c34",
+  "task_state": "FAILED",
+  "passes": false,
+  "integrity_verified": false,
+  "controller_failure": false,
+  "hold_reason": "postplan bilateral-only contact changed during observation",
+  "hold_commands": 0,
+  "observations": 8,
+  "elapsed_ms": 23.333846000241465,
+  "contact_change_ms_after_start": 20.229601999744773,
+  "final_bilateral": true,
+  "final_contact_pairs": [
+    "target_cube::target_link::collision|panda::panda_rightfinger::panda_rightfinger_collision",
+    "target_cube::target_link::collision|panda::panda_leftfinger::panda_leftfinger_collision"
+  ],
+  "final_finger_velocities_m_s": [
+    -0.08752898296548446,
+    -0.013026274390687403
+  ],
+  "native_node_exit": 1,
+  "caution": "The interval condition failed. The last frame does not identify which contact changed; no raw loss-frame or sustained slip proven."
+}

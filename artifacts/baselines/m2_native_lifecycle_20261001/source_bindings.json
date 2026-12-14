@@ -1,0 +1,67 @@
+[
+  {
+    "manifest": "diagnostic_01/source_manifest.json",
+    "source_commit": "ab648f866431f2db91596ae704238489d031a820",
+    "verified_file_bindings": 135
+  },
+  {
+    "manifest": "native_01/source_manifest.json",
+    "source_commit": "564c952980cd9540127ac6759ff58cd7e451eecd",
+    "verified_file_bindings": 138
+  },
+  {
+    "manifest": "native_02/source_manifest.json",
+    "source_commit": "dad63b61f22aac95f965dcd99e6fdccc057f203f",
+    "verified_file_bindings": 138
+  },
+  {
+    "manifest": "native_03/source_manifest.json",
+    "source_commit": "1b7569c2bf80b957833efb64ab8a076c9caa61fd",
+    "verified_file_bindings": 138
+  },
+  {
+    "manifest": "native_04/source_manifest.json",
+    "source_commit": "7e2d9886392255391d0772e669d6d25640d2d5e5",
+    "verified_file_bindings": 138
+  },
+  {
+    "manifest": "native_05/source_manifest.json",
+    "source_commit": "05f8b81d1c327dfbe53139cccc6db53749e1028f",
+    "verified_file_bindings": 138
+  },
+  {
+    "manifest": "native_debug_01/source_manifest.json",
+    "source_commit": "564c952980cd9540127ac6759ff58cd7e451eecd",
+    "verified_file_bindings": 138
+  },
+  {
+    "manifest": "native_debug_02/source_manifest.json",
+    "source_commit": "dad63b61f22aac95f965dcd99e6fdccc057f203f",
+    "verified_file_bindings": 138
+  },
+  {
+    "manifest": "native_debug_03/source_manifest.json",
+    "source_commit": "bf0bca75c3444c48b8fc1cc435f4901653c30525",
+    "verified_file_bindings": 138
+  },
+  {
+    "manifest": "native_debug_04/source_manifest.json",
+    "source_commit": "2ad00b6614b2e64ef3ce9294ed025a11c779e03a",
+    "verified_file_bindings": 138
+  },
+  {
+    "manifest": "confirmation_01/source_manifest.json",
+    "source_commit": "05f8b81d1c327dfbe53139cccc6db53749e1028f",
+    "verified_file_bindings": 138
+  },
+  {
+    "manifest": "confirmation_02/source_manifest.json",
+    "source_commit": "05f8b81d1c327dfbe53139cccc6db53749e1028f",
+    "verified_file_bindings": 138
+  },
+  {
+    "manifest": "confirmation_03/source_manifest.json",
+    "source_commit": "05f8b81d1c327dfbe53139cccc6db53749e1028f",
+    "verified_file_bindings": 138
+  }
+]

@@ -1,0 +1,360 @@
+name: "(noname)++++++"
+robot_state:
+  joint_state:
+    header:
+      stamp:
+        sec: 0
+        nanosec: 0
+      frame_id: ""
+    name: []
+    position: []
+    velocity: []
+    effort: []
+  multi_dof_joint_state:
+    header:
+      stamp:
+        sec: 0
+        nanosec: 0
+      frame_id: ""
+    joint_names: []
+    transforms: []
+    twist: []
+    wrench: []
+  attached_collision_objects:
+  -
+    link_name: "panda_hand"
+    object:
+      header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: "panda_hand"
+      pose:
+        position:
+          x: 1.7365869815016978e-07
+          y: -2.7576719167921611e-08
+          z: 0.11500007722992925
+        orientation:
+          x: 0.98480775300998002
+          y: -1.0316016034861998e-07
+          z: -0.17364817767947885
+          w: -1.4032192481716860e-07
+      id: "target_cube"
+      type:
+        key: ""
+        db: ""
+      primitives:
+      -
+        type: 1
+        dimensions:
+        - 0.050000000000000003
+        - 0.050000000000000003
+        - 0.080000000000000002
+        polygon:
+          points: []
+      primitive_poses:
+      -
+        position:
+          x: 0.0000000000000000
+          y: 0.0000000000000000
+          z: 0.0000000000000000
+        orientation:
+          x: 0.0000000000000000
+          y: 0.0000000000000000
+          z: 0.0000000000000000
+          w: 1.0000000000000000
+      meshes: []
+      mesh_poses: []
+      planes: []
+      plane_poses: []
+      subframe_names: []
+      subframe_poses: []
+      operation: 0x00
+    touch_links: []
+    detach_posture:
+      header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: ""
+      joint_names: []
+      points: []
+    weight: 0.0000000000000000
+  is_diff: false
+robot_model_name: "panda"
+fixed_frame_transforms: []
+allowed_collision_matrix:
+  entry_names:
+  - "panda_hand"
+  - "panda_leftfinger"
+  - "panda_link0"
+  - "panda_link1"
+  - "panda_link2"
+  - "panda_link3"
+  - "panda_link4"
+  - "panda_link5"
+  - "panda_link6"
+  - "panda_link7"
+  - "panda_rightfinger"
+  - "robot_pedestal"
+  - "table"
+  - "target_cube"
+  entry_values:
+  -
+    enabled:
+    - false
+    - true
+    - false
+    - false
+    - false
+    - true
+    - true
+    - false
+    - true
+    - true
+    - true
+    - false
+    - false
+    - false
+  -
+    enabled:
+    - true
+    - false
+    - false
+    - false
+    - false
+    - true
+    - true
+    - false
+    - true
+    - true
+    - true
+    - false
+    - false
+    - true
+  -
+    enabled:
+    - false
+    - false
+    - false
+    - true
+    - true
+    - true
+    - true
+    - false
+    - false
+    - false
+    - false
+    - true
+    - false
+    - false
+  -
+    enabled:
+    - false
+    - false
+    - true
+    - false
+    - true
+    - true
+    - true
+    - false
+    - false
+    - false
+    - false
+    - false
+    - false
+    - false
+  -
+    enabled:
+    - false
+    - false
+    - true
+    - true
+    - false
+    - true
+    - true
+    - false
+    - true
+    - false
+    - false
+    - false
+    - false
+    - false
+  -
+    enabled:
+    - true
+    - true
+    - true
+    - true
+    - true
+    - false
+    - true
+    - true
+    - true
+    - true
+    - true
+    - false
+    - false
+    - false
+  -
+    enabled:
+    - true
+    - true
+    - true
+    - true
+    - true
+    - true
+    - false
+    - true
+    - true
+    - true
+    - true
+    - false
+    - false
+    - false
+  -
+    enabled:
+    - false
+    - false
+    - false
+    - false
+    - false
+    - true
+    - true
+    - false
+    - true
+    - false
+    - false
+    - false
+    - false
+    - false
+  -
+    enabled:
+    - true
+    - true
+    - false
+    - false
+    - true
+    - true
+    - true
+    - true
+    - false
+    - true
+    - true
+    - false
+    - false
+    - false
+  -
+    enabled:
+    - true
+    - true
+    - false
+    - false
+    - false
+    - true
+    - true
+    - false
+    - true
+    - false
+    - true
+    - false
+    - false
+    - false
+  -
+    enabled:
+    - true
+    - true
+    - false
+    - false
+    - false
+    - true
+    - true
+    - false
+    - true
+    - true
+    - false
+    - false
+    - false
+    - true
+  -
+    enabled:
+    - false
+    - false
+    - true
+    - false
+    - false
+    - false
+    - false
+    - false
+    - false
+    - false
+    - false
+    - false
+    - false
+    - false
+  -
+    enabled:
+    - false
+    - false
+    - false
+    - false
+    - false
+    - false
+    - false
+    - false
+    - false
+    - false
+    - false
+    - false
+    - false
+    - true
+  -
+    enabled:
+    - false
+    - true
+    - false
+    - false
+    - false
+    - false
+    - false
+    - false
+    - false
+    - false
+    - true
+    - false
+    - true
+    - false
+  default_entry_names: []
+  default_entry_values: []
+link_padding: []
+link_scale: []
+object_colors: []
+world:
+  collision_objects: []
+  octomap:
+    header:
+      stamp:
+        sec: 0
+        nanosec: 0
+      frame_id: ""
+    origin:
+      position:
+        x: 0.0000000000000000
+        y: 0.0000000000000000
+        z: 0.0000000000000000
+      orientation:
+        x: 0.0000000000000000
+        y: 0.0000000000000000
+        z: 0.0000000000000000
+        w: 1.0000000000000000
+    octomap:
+      header:
+        stamp:
+          sec: 0
+          nanosec: 0
+        frame_id: ""
+      binary: false
+      id: ""
+      resolution: 0.0000000000000000
+      data: []
+is_diff: false

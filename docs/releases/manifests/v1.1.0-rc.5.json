@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "version": "1.1.0-rc.5",
+  "tag": "v1.1.0-rc.5",
+  "status": "release_candidate",
+  "date": "2026-09-27",
+  "base_tag": "v1.1.0-rc.4",
+  "source_boundary_commit": "3960bc01bdc144a43ebd90b0955c343c19729e23",
+  "runtime_evidence_commit": "3960bc01bdc144a43ebd90b0955c343c19729e23",
+  "tagged_commit": "resolved_by_annotated_tag",
+  "manifest_in_tag": true,
+  "validation": {
+    "scope": "software_and_mtc_manipulation_planning_semantics",
+    "tests_total": 437,
+    "tests_failed": 0,
+    "tests_skipped": 0,
+    "pytest_cases": 431,
+    "installed_graph_smoke_passed": true,
+    "mtc_smoke_trials": 5,
+    "mtc_smoke_successes": 5,
+    "mtc_manipulation_trials": 3,
+    "mtc_manipulation_successes": 3,
+    "mtc_manipulation_runtime_sha256": "d5f22f33a316237a67c89c0dfc4651896ba3851bc0b0fb3226df361ad6bd91c4",
+    "physical_execution_verified": false
+  },
+  "evidence": [
+    "artifacts/baselines/m2_mtc_manipulation_plan_smoke_20260927/README.md",
+    "artifacts/baselines/m2_mtc_manipulation_plan_smoke_20260927/manipulation_01/result.json",
+    "artifacts/baselines/m2_mtc_manipulation_plan_smoke_20260927/manipulation_02/result.json",
+    "artifacts/baselines/m2_mtc_manipulation_plan_smoke_20260927/manipulation_03/result.json",
+    "artifacts/baselines/m2_mtc_manipulation_plan_smoke_20260927/manipulation_01/source_manifest.json",
+    "artifacts/baselines/m2_mtc_manipulation_plan_smoke_20260927/single_goal/result.json",
+    "artifacts/baselines/m2_mtc_manipulation_plan_smoke_20260927/barrier/result.json"
+  ],
+  "release_notes": [
+    "docs/releases/v1.1.0-rc.5.md",
+    "docs/releases/v1.1.0-rc.5.zh-CN.md"
+  ],
+  "publication": {
+    "state": "queued_local",
+    "remote": "origin",
+    "target_branch": "main",
+    "requires_explicit_authorization": true
+  }
+}

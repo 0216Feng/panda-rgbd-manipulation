@@ -15,7 +15,7 @@ concurrency:
 jobs:
   software:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     defaults:
       run:
         shell: bash
@@ -23,23 +23,30 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - name: Validate public v1.1.0 evidence and bilingual release records
+        run: |
+          python3 scripts/verify_release_records.py
+          python3 scripts/verify_v110.py
       - name: Build the project dependency image
         run: docker build --tag panda-ci .
       - name: Build, test and verify installed ROS topic wiring
         run: |
-          docker run --name panda-ci-checks panda-ci bash -lc '
+          docker run --name panda-ci-checks --volume "$GITHUB_WORKSPACE/.git:/workspace/.git:ro" panda-ci bash -lc '
+            python3 scripts/verify_v110.py &&
             python3 scripts/generate_portfolio_assets.py --check &&
+            python3 scripts/verify_recovered_evidence.py &&
             SKIP_PHYSICAL=1 bash scripts/run_release_candidate_validation.sh &&
             source /opt/ros/jazzy/setup.bash &&
             source install/setup.bash &&
-            python3 scripts/check_ros_graph_smoke.py --timeout-s 45
+            python3 scripts/check_ros_graph_smoke.py --timeout-s 45 &&
+            python3 scripts/check_installed_workcell_verifier.py --output artifacts/runs/installed_verifier_smoke
           '
       - name: Collect diagnostics even on failure
         if: always()
         run: |
           mkdir -p ci-results
           if docker inspect panda-ci-checks >/dev/null 2>&1; then
-            for path in build/panda_manipulation/pytest.xml build/panda_manipulation_cpp/test_results log artifacts/runs/ros_graph_smoke; do
+            for path in build/panda_manipulation/pytest.xml build/panda_manipulation_cpp/test_results build/panda_gazebo_sensors/test_results build/panda_gazebo_sensors/sensor_stop_concurrency.json build/panda_gazebo_sensors/CMakeCache.txt log artifacts/runs/ros_graph_smoke artifacts/runs/installed_verifier_smoke/result.json; do
               docker cp "panda-ci-checks:/workspace/$path" ci-results/ || printf 'Unavailable: %s\n' "$path"
             done
           fi

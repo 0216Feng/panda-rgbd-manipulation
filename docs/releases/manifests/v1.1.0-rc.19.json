@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "version": "1.1.0-rc.19",
+  "tag": "v1.1.0-rc.19",
+  "tag_state": "not_created_pending_authorization",
+  "status": "release_candidate",
+  "date": "2026-10-28",
+  "base_tag": "v1.1.0-rc.18",
+  "source_boundary_commit": "ce7729807308fa721ffcc3eed82dfb5937dc936b",
+  "runtime_evidence_commit": "ce7729807308fa721ffcc3eed82dfb5937dc936b",
+  "tagged_commit": "resolved_by_annotated_tag",
+  "manifest_in_tag": true,
+  "representative_failure": {
+    "case_id": "random.negative_y.01.python",
+    "capture_state": "FAILED",
+    "reason": "direct-place candidate validation failed: private Cartesian path incomplete",
+    "direct_place_candidates_rejected": 4,
+    "original_capture_sha256": "a31642f90eb08a89f099a85b8327d3b1fe374107c82a3d3f6db04448cccbeb27",
+    "planning_repair_claimed": false
+  },
+  "validation": {
+    "scope": "frozen_execution_source_software_and_retrospectively_recovered_simulation_cohort",
+    "tests_total": 4517,
+    "pytest_cases": 4517,
+    "software_source_commit": "ce7729807308fa721ffcc3eed82dfb5937dc936b",
+    "cpp_unit_tests_rerun": false,
+    "tests_failed": 0,
+    "tests_skipped": 0,
+    "planned_task_slots": 60,
+    "task_attempts": 61,
+    "retained_user_interruptions": 1,
+    "native_successes": 30,
+    "native_planned": 30,
+    "python_successes": 29,
+    "python_planned": 30,
+    "new_executions": 34,
+    "new_successes": 34,
+    "all_original_failures_retained": true,
+    "recovered_bridge_gate_passed": true,
+    "old_v1_gate_awarded": false,
+    "ordinary_v2_gate_awarded": false,
+    "private_capture_replay_performed_by_public_verifier": false,
+    "continuous_collision_proof": false,
+    "framework_ranking_supported": false,
+    "clean_environment_reproduction_completed": false,
+    "stable_m2_acceptance_completed": false
+  },
+  "packaging_validation": {
+    "scope": "precommit_worktree_python_regression_public_evidence_and_release_orchestration",
+    "pytest_cases": 4563,
+    "tests_failed": 0,
+    "tests_skipped": 0,
+    "focused_cases": 46,
+    "public_git_source_bindings_verified": 1195,
+    "public_package_bytes": 445585,
+    "cpp_unit_tests_rerun": false,
+    "actual_container_build_performed": false,
+    "three_package_command_fixtures_passed": true,
+    "private_capture_replay_by_public_verifier": false
+  },
+  "evidence": [
+    "artifacts/baselines/recovered_cohort_20261028/archive_manifest.json",
+    "artifacts/baselines/recovered_cohort_20261028/evidence.json",
+    "artifacts/baselines/recovered_cohort_20261028/README.md",
+    "artifacts/baselines/recovered_cohort_20261028/README.zh-CN.md",
+    "artifacts/baselines/recovered_cohort_20261028/overview.png",
+    "docs/known_terminal_recovery.md",
+    "docs/known_terminal_recovery.zh-CN.md",
+    "docs/releases/history/rc19-status.json"
+  ],
+  "release_notes": [
+    "docs/releases/v1.1.0-rc.19.md",
+    "docs/releases/v1.1.0-rc.19.zh-CN.md"
+  ],
+  "publication": {
+    "state": "queued_local",
+    "remote": "origin",
+    "target_branch": "main",
+    "requires_explicit_authorization": true,
+    "raw_private_notes_included": false
+  },
+  "publication_view": "Historical reference. Private logs and raw captures remain outside the public repository."
+}

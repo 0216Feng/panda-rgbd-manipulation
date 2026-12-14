@@ -31,3 +31,12 @@ Dockerfile text eol=lf
 
 src/panda_manipulation_cpp/third_party/franka_analytical_ik/franka_ik_He.hpp -text -whitespace
 src/panda_manipulation_cpp/third_party/franka_analytical_ik/LICENSE -text
+
+*.srv text eol=lf
+*.msg text eol=lf
+*.action text eol=lf
+*.gz binary
+
+# These two CSVs are checked against their exact original evidence hashes.
+/artifacts/baselines/v1.1.0/planning/measurements.csv -text
+/artifacts/baselines/v1.1.0/strata.csv -text

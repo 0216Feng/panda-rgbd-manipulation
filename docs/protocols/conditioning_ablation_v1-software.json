@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-01",
+  "source_binding": "The study_manifest.json records the committed protocol/runtime source used for each native study.",
+  "build_packages": ["panda_manipulation", "panda_manipulation_cpp"],
+  "build_succeeded": true,
+  "pytest_cases": 877,
+  "pytest_failed": 0,
+  "gtest_cases": 45,
+  "gtest_failed": 0,
+  "gtest_skipped": 0,
+  "ctest_wrappers": 6,
+  "ctest_wrappers_failed": 0,
+  "distinct_test_cases": 922,
+  "checks_including_wrappers": 928,
+  "prior_development_capture_pytest_cases": 869,
+  "prior_development_capture_source_commit": "5c578e8ee89340f110a7c3637321f75a9db101fe",
+  "commands": [
+    "source /opt/ros/jazzy/setup.bash && source install/setup.bash",
+    "python3 -m pytest src/panda_manipulation/test -q",
+    "colcon build --symlink-install --packages-select panda_manipulation panda_manipulation_cpp",
+    "colcon test --packages-select panda_manipulation_cpp --event-handlers console_direct+",
+    "colcon test-result --test-result-base build/panda_manipulation_cpp/test_results"
+  ],
+  "known_unit_fixture_warnings": "Synthetic model tests log missing ROS logger context/no geometry; all test results pass. This is not a native cohort health result.",
+  "scope": "Existing Ubuntu/WSL Jazzy workspace, not clean-environment reproduction or evidence that the native 90-trial matrix ran."
+}

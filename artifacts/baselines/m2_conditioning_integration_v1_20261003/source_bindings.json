@@ -1,0 +1,2144 @@
+[
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "docs/protocols/conditioning_integration_v1.json",
+    "sha256": "99204aec988bf7b878e0b0d6df8e0c796054e84dad9beee27791a572e148ebf6"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_conditioned_ompl_smoke.py",
+    "sha256": "ad90ffe1133442cc54d79f0dd5651da35c9df301d6e7589189581897907c83b6"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_conditioning_ablation.py",
+    "sha256": "f77b26b7d1ab843cb8c2e6ac8995df4f789dba218857c8093c75396b7c8034e4"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_conditioning_barrier_range.py",
+    "sha256": "e9c6760cf759610106522ddb0864701b852c75e4b0a43e60f977569f52b394ef"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_conditioning_integration.py",
+    "sha256": "4e836ff5a6eda1a659c41b919029ce4b035de29a94950626ff9d7ecb9fda80bb"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_conditioning_profile.py",
+    "sha256": "e1b58110ccb1958f382d728be7e23f6c2d9b458b8bcf3bdd6f2f48b9e9a2bd16"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_conditioning_single_copy.py",
+    "sha256": "1704d0567a8c99d5aaaed4a55831de9d7b323015bace983355d700b61af88577"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_mtc_plan_smoke.py",
+    "sha256": "0208680feeb68d7c4922d680c092e65968b3d00c89daf53abb26d8b825f15f7c"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/launch/mtc_plan_smoke.launch.py",
+    "sha256": "05fdf546c781ec111df2f62bb2463a02eef5414b71a36bc79d823356d2a9d067"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/package.xml",
+    "sha256": "60d3df7e64722cca1947fe7092994b67164b3e972583cf0415c43eb7440232b3"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/conditioning_fixtures.py",
+    "sha256": "dd95cbf8a6619fabc8c058fd152ace681adc746015603dc3829f09320e641f53"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/physics_benchmark.py",
+    "sha256": "b1adf5a60ea38465b0333473429e67fa8af80c29e5865397e8f36d2e2fb77a41"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/planning_world.py",
+    "sha256": "af27f5d8ae196fe19a18e2985698e414a6f88b8d7711609a331af0d7315112ba"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/scene_manager.py",
+    "sha256": "2e329af37fbe79325ccb5ac4de304de8534e2f3f3d85b0801dda3ada8ba79ded"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/urdf/panda_balanced.urdf.xacro",
+    "sha256": "dce4a12d6f315af925f3075c7ce58d93b48856ed9b309358caa75a40ba53b93a"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/urdf/panda_gz.urdf.xacro",
+    "sha256": "94fea703501fed9ef4438262b671f6f9b554241b97236f8b99503dad382efec7"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/worlds/panda_table.sdf",
+    "sha256": "4ec0d0655175adbd74f6203c230cc47f0ae76a474d40a4589f745496606b3edd"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/CMakeLists.txt",
+    "sha256": "43a75e0b6665d1fbd08321dd3f9ae14466b2e9c3e1474b9f6770f01c1714d187"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/conditioned_ompl_plugin.xml",
+    "sha256": "d9ee20db7427a23d2ba5237752833a28c5b8aa0a92eb9bfba6c57780ccf85e4d"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_cache.hpp",
+    "sha256": "d5c36fb13771d6656614bd80ba34f4b775cd063393fe34322c13a114995ac53a"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_policy.hpp",
+    "sha256": "620116903b86bb1f029803819be6ab4bc168402f8eae5c7a9b292f70d6248383"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_quadrature.hpp",
+    "sha256": "623fe7a2e6fa46e135cf852e3177eff68a594ef89af42e36cdb0f53d189e2a2f"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_robot_state.hpp",
+    "sha256": "01a5a19220a9b8ef7a7f64848bb383375079169a0a8bb7c26ec123791a5f05fb"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_trajectory_metrics.hpp",
+    "sha256": "bf2cc35648f314afafea971f81ffd91f3821fc324bfb5d7f177ca4a2dc75f5af"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/measured_start_state.hpp",
+    "sha256": "273cfc911f8cce1229537b3a3b65c9ed73397403020411e5a3bf0cb7defa89ed"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/mtc_execution_contract.hpp",
+    "sha256": "bc6bb95775d5477245ea63a7b8bd016171b2eb244513c82ba3307c924212267c"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/trajectory_quality.hpp",
+    "sha256": "38ec0cea42489b058659701035c0bd19e239ed159c6122817c403d36ee734b08"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/msg/ConditionedPlanReport.msg",
+    "sha256": "2ad7c67b4ee230ec5dbcf32fc24d1d8fd490decd5feffd04b19a821b34ee1fac"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/package.xml",
+    "sha256": "29da1559224ca4b6adf3fdb512a261176030a4a9580fbab29a279f1b14030419"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/conditioned_ompl_planner.cpp",
+    "sha256": "939389f004f7767ba78ea659cfa191e6b8d73fbc32b02d476dff6b1a0fbd4f36"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/mtc_manipulation_smoke.cpp",
+    "sha256": "69430a1b7da5091e3e76e73f89e260ef414632fa542b2e17688a9de6bf33d01d"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/mtc_plan_smoke.cpp",
+    "sha256": "a17c36c78d7bea5f997fe5599ce7ef83e44b8465a7f640044c35ae85071f2213"
+  },
+  {
+    "attempt": "study_manifest",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/trajectory_quality.cpp",
+    "sha256": "a68557c0a4891939bac1fc588cc72990299ebcf3979275e55b40c1ca18d987da"
+  },
+  {
+    "attempt": "trial_001",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_conditioned_ompl_smoke.py",
+    "sha256": "ad90ffe1133442cc54d79f0dd5651da35c9df301d6e7589189581897907c83b6"
+  },
+  {
+    "attempt": "trial_001",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_mtc_plan_smoke.py",
+    "sha256": "0208680feeb68d7c4922d680c092e65968b3d00c89daf53abb26d8b825f15f7c"
+  },
+  {
+    "attempt": "trial_001",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/launch/mtc_plan_smoke.launch.py",
+    "sha256": "05fdf546c781ec111df2f62bb2463a02eef5414b71a36bc79d823356d2a9d067"
+  },
+  {
+    "attempt": "trial_001",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/package.xml",
+    "sha256": "60d3df7e64722cca1947fe7092994b67164b3e972583cf0415c43eb7440232b3"
+  },
+  {
+    "attempt": "trial_001",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/conditioning_fixtures.py",
+    "sha256": "dd95cbf8a6619fabc8c058fd152ace681adc746015603dc3829f09320e641f53"
+  },
+  {
+    "attempt": "trial_001",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/physics_benchmark.py",
+    "sha256": "b1adf5a60ea38465b0333473429e67fa8af80c29e5865397e8f36d2e2fb77a41"
+  },
+  {
+    "attempt": "trial_001",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/planning_world.py",
+    "sha256": "af27f5d8ae196fe19a18e2985698e414a6f88b8d7711609a331af0d7315112ba"
+  },
+  {
+    "attempt": "trial_001",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/scene_manager.py",
+    "sha256": "2e329af37fbe79325ccb5ac4de304de8534e2f3f3d85b0801dda3ada8ba79ded"
+  },
+  {
+    "attempt": "trial_001",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/urdf/panda_balanced.urdf.xacro",
+    "sha256": "dce4a12d6f315af925f3075c7ce58d93b48856ed9b309358caa75a40ba53b93a"
+  },
+  {
+    "attempt": "trial_001",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/urdf/panda_gz.urdf.xacro",
+    "sha256": "94fea703501fed9ef4438262b671f6f9b554241b97236f8b99503dad382efec7"
+  },
+  {
+    "attempt": "trial_001",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/worlds/panda_table.sdf",
+    "sha256": "4ec0d0655175adbd74f6203c230cc47f0ae76a474d40a4589f745496606b3edd"
+  },
+  {
+    "attempt": "trial_001",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/CMakeLists.txt",
+    "sha256": "43a75e0b6665d1fbd08321dd3f9ae14466b2e9c3e1474b9f6770f01c1714d187"
+  },
+  {
+    "attempt": "trial_001",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/conditioned_ompl_plugin.xml",
+    "sha256": "d9ee20db7427a23d2ba5237752833a28c5b8aa0a92eb9bfba6c57780ccf85e4d"
+  },
+  {
+    "attempt": "trial_001",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_cache.hpp",
+    "sha256": "d5c36fb13771d6656614bd80ba34f4b775cd063393fe34322c13a114995ac53a"
+  },
+  {
+    "attempt": "trial_001",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_policy.hpp",
+    "sha256": "620116903b86bb1f029803819be6ab4bc168402f8eae5c7a9b292f70d6248383"
+  },
+  {
+    "attempt": "trial_001",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_quadrature.hpp",
+    "sha256": "623fe7a2e6fa46e135cf852e3177eff68a594ef89af42e36cdb0f53d189e2a2f"
+  },
+  {
+    "attempt": "trial_001",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_robot_state.hpp",
+    "sha256": "01a5a19220a9b8ef7a7f64848bb383375079169a0a8bb7c26ec123791a5f05fb"
+  },
+  {
+    "attempt": "trial_001",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_trajectory_metrics.hpp",
+    "sha256": "bf2cc35648f314afafea971f81ffd91f3821fc324bfb5d7f177ca4a2dc75f5af"
+  },
+  {
+    "attempt": "trial_001",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/measured_start_state.hpp",
+    "sha256": "273cfc911f8cce1229537b3a3b65c9ed73397403020411e5a3bf0cb7defa89ed"
+  },
+  {
+    "attempt": "trial_001",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/mtc_execution_contract.hpp",
+    "sha256": "bc6bb95775d5477245ea63a7b8bd016171b2eb244513c82ba3307c924212267c"
+  },
+  {
+    "attempt": "trial_001",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/trajectory_quality.hpp",
+    "sha256": "38ec0cea42489b058659701035c0bd19e239ed159c6122817c403d36ee734b08"
+  },
+  {
+    "attempt": "trial_001",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/msg/ConditionedPlanReport.msg",
+    "sha256": "2ad7c67b4ee230ec5dbcf32fc24d1d8fd490decd5feffd04b19a821b34ee1fac"
+  },
+  {
+    "attempt": "trial_001",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/package.xml",
+    "sha256": "29da1559224ca4b6adf3fdb512a261176030a4a9580fbab29a279f1b14030419"
+  },
+  {
+    "attempt": "trial_001",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/conditioned_ompl_planner.cpp",
+    "sha256": "939389f004f7767ba78ea659cfa191e6b8d73fbc32b02d476dff6b1a0fbd4f36"
+  },
+  {
+    "attempt": "trial_001",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/mtc_manipulation_smoke.cpp",
+    "sha256": "69430a1b7da5091e3e76e73f89e260ef414632fa542b2e17688a9de6bf33d01d"
+  },
+  {
+    "attempt": "trial_001",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/mtc_plan_smoke.cpp",
+    "sha256": "a17c36c78d7bea5f997fe5599ce7ef83e44b8465a7f640044c35ae85071f2213"
+  },
+  {
+    "attempt": "trial_001",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/trajectory_quality.cpp",
+    "sha256": "a68557c0a4891939bac1fc588cc72990299ebcf3979275e55b40c1ca18d987da"
+  },
+  {
+    "attempt": "trial_002",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_conditioned_ompl_smoke.py",
+    "sha256": "ad90ffe1133442cc54d79f0dd5651da35c9df301d6e7589189581897907c83b6"
+  },
+  {
+    "attempt": "trial_002",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_mtc_plan_smoke.py",
+    "sha256": "0208680feeb68d7c4922d680c092e65968b3d00c89daf53abb26d8b825f15f7c"
+  },
+  {
+    "attempt": "trial_002",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/launch/mtc_plan_smoke.launch.py",
+    "sha256": "05fdf546c781ec111df2f62bb2463a02eef5414b71a36bc79d823356d2a9d067"
+  },
+  {
+    "attempt": "trial_002",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/package.xml",
+    "sha256": "60d3df7e64722cca1947fe7092994b67164b3e972583cf0415c43eb7440232b3"
+  },
+  {
+    "attempt": "trial_002",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/conditioning_fixtures.py",
+    "sha256": "dd95cbf8a6619fabc8c058fd152ace681adc746015603dc3829f09320e641f53"
+  },
+  {
+    "attempt": "trial_002",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/physics_benchmark.py",
+    "sha256": "b1adf5a60ea38465b0333473429e67fa8af80c29e5865397e8f36d2e2fb77a41"
+  },
+  {
+    "attempt": "trial_002",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/planning_world.py",
+    "sha256": "af27f5d8ae196fe19a18e2985698e414a6f88b8d7711609a331af0d7315112ba"
+  },
+  {
+    "attempt": "trial_002",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/scene_manager.py",
+    "sha256": "2e329af37fbe79325ccb5ac4de304de8534e2f3f3d85b0801dda3ada8ba79ded"
+  },
+  {
+    "attempt": "trial_002",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/urdf/panda_balanced.urdf.xacro",
+    "sha256": "dce4a12d6f315af925f3075c7ce58d93b48856ed9b309358caa75a40ba53b93a"
+  },
+  {
+    "attempt": "trial_002",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/urdf/panda_gz.urdf.xacro",
+    "sha256": "94fea703501fed9ef4438262b671f6f9b554241b97236f8b99503dad382efec7"
+  },
+  {
+    "attempt": "trial_002",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/worlds/panda_table.sdf",
+    "sha256": "4ec0d0655175adbd74f6203c230cc47f0ae76a474d40a4589f745496606b3edd"
+  },
+  {
+    "attempt": "trial_002",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/CMakeLists.txt",
+    "sha256": "43a75e0b6665d1fbd08321dd3f9ae14466b2e9c3e1474b9f6770f01c1714d187"
+  },
+  {
+    "attempt": "trial_002",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/conditioned_ompl_plugin.xml",
+    "sha256": "d9ee20db7427a23d2ba5237752833a28c5b8aa0a92eb9bfba6c57780ccf85e4d"
+  },
+  {
+    "attempt": "trial_002",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_cache.hpp",
+    "sha256": "d5c36fb13771d6656614bd80ba34f4b775cd063393fe34322c13a114995ac53a"
+  },
+  {
+    "attempt": "trial_002",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_policy.hpp",
+    "sha256": "620116903b86bb1f029803819be6ab4bc168402f8eae5c7a9b292f70d6248383"
+  },
+  {
+    "attempt": "trial_002",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_quadrature.hpp",
+    "sha256": "623fe7a2e6fa46e135cf852e3177eff68a594ef89af42e36cdb0f53d189e2a2f"
+  },
+  {
+    "attempt": "trial_002",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_robot_state.hpp",
+    "sha256": "01a5a19220a9b8ef7a7f64848bb383375079169a0a8bb7c26ec123791a5f05fb"
+  },
+  {
+    "attempt": "trial_002",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_trajectory_metrics.hpp",
+    "sha256": "bf2cc35648f314afafea971f81ffd91f3821fc324bfb5d7f177ca4a2dc75f5af"
+  },
+  {
+    "attempt": "trial_002",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/measured_start_state.hpp",
+    "sha256": "273cfc911f8cce1229537b3a3b65c9ed73397403020411e5a3bf0cb7defa89ed"
+  },
+  {
+    "attempt": "trial_002",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/mtc_execution_contract.hpp",
+    "sha256": "bc6bb95775d5477245ea63a7b8bd016171b2eb244513c82ba3307c924212267c"
+  },
+  {
+    "attempt": "trial_002",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/trajectory_quality.hpp",
+    "sha256": "38ec0cea42489b058659701035c0bd19e239ed159c6122817c403d36ee734b08"
+  },
+  {
+    "attempt": "trial_002",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/msg/ConditionedPlanReport.msg",
+    "sha256": "2ad7c67b4ee230ec5dbcf32fc24d1d8fd490decd5feffd04b19a821b34ee1fac"
+  },
+  {
+    "attempt": "trial_002",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/package.xml",
+    "sha256": "29da1559224ca4b6adf3fdb512a261176030a4a9580fbab29a279f1b14030419"
+  },
+  {
+    "attempt": "trial_002",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/conditioned_ompl_planner.cpp",
+    "sha256": "939389f004f7767ba78ea659cfa191e6b8d73fbc32b02d476dff6b1a0fbd4f36"
+  },
+  {
+    "attempt": "trial_002",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/mtc_manipulation_smoke.cpp",
+    "sha256": "69430a1b7da5091e3e76e73f89e260ef414632fa542b2e17688a9de6bf33d01d"
+  },
+  {
+    "attempt": "trial_002",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/mtc_plan_smoke.cpp",
+    "sha256": "a17c36c78d7bea5f997fe5599ce7ef83e44b8465a7f640044c35ae85071f2213"
+  },
+  {
+    "attempt": "trial_002",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/trajectory_quality.cpp",
+    "sha256": "a68557c0a4891939bac1fc588cc72990299ebcf3979275e55b40c1ca18d987da"
+  },
+  {
+    "attempt": "trial_003",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_conditioned_ompl_smoke.py",
+    "sha256": "ad90ffe1133442cc54d79f0dd5651da35c9df301d6e7589189581897907c83b6"
+  },
+  {
+    "attempt": "trial_003",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_mtc_plan_smoke.py",
+    "sha256": "0208680feeb68d7c4922d680c092e65968b3d00c89daf53abb26d8b825f15f7c"
+  },
+  {
+    "attempt": "trial_003",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/launch/mtc_plan_smoke.launch.py",
+    "sha256": "05fdf546c781ec111df2f62bb2463a02eef5414b71a36bc79d823356d2a9d067"
+  },
+  {
+    "attempt": "trial_003",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/package.xml",
+    "sha256": "60d3df7e64722cca1947fe7092994b67164b3e972583cf0415c43eb7440232b3"
+  },
+  {
+    "attempt": "trial_003",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/conditioning_fixtures.py",
+    "sha256": "dd95cbf8a6619fabc8c058fd152ace681adc746015603dc3829f09320e641f53"
+  },
+  {
+    "attempt": "trial_003",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/physics_benchmark.py",
+    "sha256": "b1adf5a60ea38465b0333473429e67fa8af80c29e5865397e8f36d2e2fb77a41"
+  },
+  {
+    "attempt": "trial_003",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/planning_world.py",
+    "sha256": "af27f5d8ae196fe19a18e2985698e414a6f88b8d7711609a331af0d7315112ba"
+  },
+  {
+    "attempt": "trial_003",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/scene_manager.py",
+    "sha256": "2e329af37fbe79325ccb5ac4de304de8534e2f3f3d85b0801dda3ada8ba79ded"
+  },
+  {
+    "attempt": "trial_003",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/urdf/panda_balanced.urdf.xacro",
+    "sha256": "dce4a12d6f315af925f3075c7ce58d93b48856ed9b309358caa75a40ba53b93a"
+  },
+  {
+    "attempt": "trial_003",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/urdf/panda_gz.urdf.xacro",
+    "sha256": "94fea703501fed9ef4438262b671f6f9b554241b97236f8b99503dad382efec7"
+  },
+  {
+    "attempt": "trial_003",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/worlds/panda_table.sdf",
+    "sha256": "4ec0d0655175adbd74f6203c230cc47f0ae76a474d40a4589f745496606b3edd"
+  },
+  {
+    "attempt": "trial_003",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/CMakeLists.txt",
+    "sha256": "43a75e0b6665d1fbd08321dd3f9ae14466b2e9c3e1474b9f6770f01c1714d187"
+  },
+  {
+    "attempt": "trial_003",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/conditioned_ompl_plugin.xml",
+    "sha256": "d9ee20db7427a23d2ba5237752833a28c5b8aa0a92eb9bfba6c57780ccf85e4d"
+  },
+  {
+    "attempt": "trial_003",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_cache.hpp",
+    "sha256": "d5c36fb13771d6656614bd80ba34f4b775cd063393fe34322c13a114995ac53a"
+  },
+  {
+    "attempt": "trial_003",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_policy.hpp",
+    "sha256": "620116903b86bb1f029803819be6ab4bc168402f8eae5c7a9b292f70d6248383"
+  },
+  {
+    "attempt": "trial_003",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_quadrature.hpp",
+    "sha256": "623fe7a2e6fa46e135cf852e3177eff68a594ef89af42e36cdb0f53d189e2a2f"
+  },
+  {
+    "attempt": "trial_003",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_robot_state.hpp",
+    "sha256": "01a5a19220a9b8ef7a7f64848bb383375079169a0a8bb7c26ec123791a5f05fb"
+  },
+  {
+    "attempt": "trial_003",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_trajectory_metrics.hpp",
+    "sha256": "bf2cc35648f314afafea971f81ffd91f3821fc324bfb5d7f177ca4a2dc75f5af"
+  },
+  {
+    "attempt": "trial_003",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/measured_start_state.hpp",
+    "sha256": "273cfc911f8cce1229537b3a3b65c9ed73397403020411e5a3bf0cb7defa89ed"
+  },
+  {
+    "attempt": "trial_003",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/mtc_execution_contract.hpp",
+    "sha256": "bc6bb95775d5477245ea63a7b8bd016171b2eb244513c82ba3307c924212267c"
+  },
+  {
+    "attempt": "trial_003",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/trajectory_quality.hpp",
+    "sha256": "38ec0cea42489b058659701035c0bd19e239ed159c6122817c403d36ee734b08"
+  },
+  {
+    "attempt": "trial_003",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/msg/ConditionedPlanReport.msg",
+    "sha256": "2ad7c67b4ee230ec5dbcf32fc24d1d8fd490decd5feffd04b19a821b34ee1fac"
+  },
+  {
+    "attempt": "trial_003",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/package.xml",
+    "sha256": "29da1559224ca4b6adf3fdb512a261176030a4a9580fbab29a279f1b14030419"
+  },
+  {
+    "attempt": "trial_003",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/conditioned_ompl_planner.cpp",
+    "sha256": "939389f004f7767ba78ea659cfa191e6b8d73fbc32b02d476dff6b1a0fbd4f36"
+  },
+  {
+    "attempt": "trial_003",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/mtc_manipulation_smoke.cpp",
+    "sha256": "69430a1b7da5091e3e76e73f89e260ef414632fa542b2e17688a9de6bf33d01d"
+  },
+  {
+    "attempt": "trial_003",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/mtc_plan_smoke.cpp",
+    "sha256": "a17c36c78d7bea5f997fe5599ce7ef83e44b8465a7f640044c35ae85071f2213"
+  },
+  {
+    "attempt": "trial_003",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/trajectory_quality.cpp",
+    "sha256": "a68557c0a4891939bac1fc588cc72990299ebcf3979275e55b40c1ca18d987da"
+  },
+  {
+    "attempt": "trial_004",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_conditioned_ompl_smoke.py",
+    "sha256": "ad90ffe1133442cc54d79f0dd5651da35c9df301d6e7589189581897907c83b6"
+  },
+  {
+    "attempt": "trial_004",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_mtc_plan_smoke.py",
+    "sha256": "0208680feeb68d7c4922d680c092e65968b3d00c89daf53abb26d8b825f15f7c"
+  },
+  {
+    "attempt": "trial_004",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/launch/mtc_plan_smoke.launch.py",
+    "sha256": "05fdf546c781ec111df2f62bb2463a02eef5414b71a36bc79d823356d2a9d067"
+  },
+  {
+    "attempt": "trial_004",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/package.xml",
+    "sha256": "60d3df7e64722cca1947fe7092994b67164b3e972583cf0415c43eb7440232b3"
+  },
+  {
+    "attempt": "trial_004",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/conditioning_fixtures.py",
+    "sha256": "dd95cbf8a6619fabc8c058fd152ace681adc746015603dc3829f09320e641f53"
+  },
+  {
+    "attempt": "trial_004",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/physics_benchmark.py",
+    "sha256": "b1adf5a60ea38465b0333473429e67fa8af80c29e5865397e8f36d2e2fb77a41"
+  },
+  {
+    "attempt": "trial_004",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/planning_world.py",
+    "sha256": "af27f5d8ae196fe19a18e2985698e414a6f88b8d7711609a331af0d7315112ba"
+  },
+  {
+    "attempt": "trial_004",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/scene_manager.py",
+    "sha256": "2e329af37fbe79325ccb5ac4de304de8534e2f3f3d85b0801dda3ada8ba79ded"
+  },
+  {
+    "attempt": "trial_004",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/urdf/panda_balanced.urdf.xacro",
+    "sha256": "dce4a12d6f315af925f3075c7ce58d93b48856ed9b309358caa75a40ba53b93a"
+  },
+  {
+    "attempt": "trial_004",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/urdf/panda_gz.urdf.xacro",
+    "sha256": "94fea703501fed9ef4438262b671f6f9b554241b97236f8b99503dad382efec7"
+  },
+  {
+    "attempt": "trial_004",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/worlds/panda_table.sdf",
+    "sha256": "4ec0d0655175adbd74f6203c230cc47f0ae76a474d40a4589f745496606b3edd"
+  },
+  {
+    "attempt": "trial_004",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/CMakeLists.txt",
+    "sha256": "43a75e0b6665d1fbd08321dd3f9ae14466b2e9c3e1474b9f6770f01c1714d187"
+  },
+  {
+    "attempt": "trial_004",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/conditioned_ompl_plugin.xml",
+    "sha256": "d9ee20db7427a23d2ba5237752833a28c5b8aa0a92eb9bfba6c57780ccf85e4d"
+  },
+  {
+    "attempt": "trial_004",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_cache.hpp",
+    "sha256": "d5c36fb13771d6656614bd80ba34f4b775cd063393fe34322c13a114995ac53a"
+  },
+  {
+    "attempt": "trial_004",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_policy.hpp",
+    "sha256": "620116903b86bb1f029803819be6ab4bc168402f8eae5c7a9b292f70d6248383"
+  },
+  {
+    "attempt": "trial_004",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_quadrature.hpp",
+    "sha256": "623fe7a2e6fa46e135cf852e3177eff68a594ef89af42e36cdb0f53d189e2a2f"
+  },
+  {
+    "attempt": "trial_004",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_robot_state.hpp",
+    "sha256": "01a5a19220a9b8ef7a7f64848bb383375079169a0a8bb7c26ec123791a5f05fb"
+  },
+  {
+    "attempt": "trial_004",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_trajectory_metrics.hpp",
+    "sha256": "bf2cc35648f314afafea971f81ffd91f3821fc324bfb5d7f177ca4a2dc75f5af"
+  },
+  {
+    "attempt": "trial_004",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/measured_start_state.hpp",
+    "sha256": "273cfc911f8cce1229537b3a3b65c9ed73397403020411e5a3bf0cb7defa89ed"
+  },
+  {
+    "attempt": "trial_004",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/mtc_execution_contract.hpp",
+    "sha256": "bc6bb95775d5477245ea63a7b8bd016171b2eb244513c82ba3307c924212267c"
+  },
+  {
+    "attempt": "trial_004",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/trajectory_quality.hpp",
+    "sha256": "38ec0cea42489b058659701035c0bd19e239ed159c6122817c403d36ee734b08"
+  },
+  {
+    "attempt": "trial_004",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/msg/ConditionedPlanReport.msg",
+    "sha256": "2ad7c67b4ee230ec5dbcf32fc24d1d8fd490decd5feffd04b19a821b34ee1fac"
+  },
+  {
+    "attempt": "trial_004",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/package.xml",
+    "sha256": "29da1559224ca4b6adf3fdb512a261176030a4a9580fbab29a279f1b14030419"
+  },
+  {
+    "attempt": "trial_004",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/conditioned_ompl_planner.cpp",
+    "sha256": "939389f004f7767ba78ea659cfa191e6b8d73fbc32b02d476dff6b1a0fbd4f36"
+  },
+  {
+    "attempt": "trial_004",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/mtc_manipulation_smoke.cpp",
+    "sha256": "69430a1b7da5091e3e76e73f89e260ef414632fa542b2e17688a9de6bf33d01d"
+  },
+  {
+    "attempt": "trial_004",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/mtc_plan_smoke.cpp",
+    "sha256": "a17c36c78d7bea5f997fe5599ce7ef83e44b8465a7f640044c35ae85071f2213"
+  },
+  {
+    "attempt": "trial_004",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/trajectory_quality.cpp",
+    "sha256": "a68557c0a4891939bac1fc588cc72990299ebcf3979275e55b40c1ca18d987da"
+  },
+  {
+    "attempt": "trial_005",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_conditioned_ompl_smoke.py",
+    "sha256": "ad90ffe1133442cc54d79f0dd5651da35c9df301d6e7589189581897907c83b6"
+  },
+  {
+    "attempt": "trial_005",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_mtc_plan_smoke.py",
+    "sha256": "0208680feeb68d7c4922d680c092e65968b3d00c89daf53abb26d8b825f15f7c"
+  },
+  {
+    "attempt": "trial_005",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/launch/mtc_plan_smoke.launch.py",
+    "sha256": "05fdf546c781ec111df2f62bb2463a02eef5414b71a36bc79d823356d2a9d067"
+  },
+  {
+    "attempt": "trial_005",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/package.xml",
+    "sha256": "60d3df7e64722cca1947fe7092994b67164b3e972583cf0415c43eb7440232b3"
+  },
+  {
+    "attempt": "trial_005",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/conditioning_fixtures.py",
+    "sha256": "dd95cbf8a6619fabc8c058fd152ace681adc746015603dc3829f09320e641f53"
+  },
+  {
+    "attempt": "trial_005",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/physics_benchmark.py",
+    "sha256": "b1adf5a60ea38465b0333473429e67fa8af80c29e5865397e8f36d2e2fb77a41"
+  },
+  {
+    "attempt": "trial_005",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/planning_world.py",
+    "sha256": "af27f5d8ae196fe19a18e2985698e414a6f88b8d7711609a331af0d7315112ba"
+  },
+  {
+    "attempt": "trial_005",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/scene_manager.py",
+    "sha256": "2e329af37fbe79325ccb5ac4de304de8534e2f3f3d85b0801dda3ada8ba79ded"
+  },
+  {
+    "attempt": "trial_005",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/urdf/panda_balanced.urdf.xacro",
+    "sha256": "dce4a12d6f315af925f3075c7ce58d93b48856ed9b309358caa75a40ba53b93a"
+  },
+  {
+    "attempt": "trial_005",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/urdf/panda_gz.urdf.xacro",
+    "sha256": "94fea703501fed9ef4438262b671f6f9b554241b97236f8b99503dad382efec7"
+  },
+  {
+    "attempt": "trial_005",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/worlds/panda_table.sdf",
+    "sha256": "4ec0d0655175adbd74f6203c230cc47f0ae76a474d40a4589f745496606b3edd"
+  },
+  {
+    "attempt": "trial_005",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/CMakeLists.txt",
+    "sha256": "43a75e0b6665d1fbd08321dd3f9ae14466b2e9c3e1474b9f6770f01c1714d187"
+  },
+  {
+    "attempt": "trial_005",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/conditioned_ompl_plugin.xml",
+    "sha256": "d9ee20db7427a23d2ba5237752833a28c5b8aa0a92eb9bfba6c57780ccf85e4d"
+  },
+  {
+    "attempt": "trial_005",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_cache.hpp",
+    "sha256": "d5c36fb13771d6656614bd80ba34f4b775cd063393fe34322c13a114995ac53a"
+  },
+  {
+    "attempt": "trial_005",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_policy.hpp",
+    "sha256": "620116903b86bb1f029803819be6ab4bc168402f8eae5c7a9b292f70d6248383"
+  },
+  {
+    "attempt": "trial_005",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_quadrature.hpp",
+    "sha256": "623fe7a2e6fa46e135cf852e3177eff68a594ef89af42e36cdb0f53d189e2a2f"
+  },
+  {
+    "attempt": "trial_005",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_robot_state.hpp",
+    "sha256": "01a5a19220a9b8ef7a7f64848bb383375079169a0a8bb7c26ec123791a5f05fb"
+  },
+  {
+    "attempt": "trial_005",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_trajectory_metrics.hpp",
+    "sha256": "bf2cc35648f314afafea971f81ffd91f3821fc324bfb5d7f177ca4a2dc75f5af"
+  },
+  {
+    "attempt": "trial_005",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/measured_start_state.hpp",
+    "sha256": "273cfc911f8cce1229537b3a3b65c9ed73397403020411e5a3bf0cb7defa89ed"
+  },
+  {
+    "attempt": "trial_005",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/mtc_execution_contract.hpp",
+    "sha256": "bc6bb95775d5477245ea63a7b8bd016171b2eb244513c82ba3307c924212267c"
+  },
+  {
+    "attempt": "trial_005",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/trajectory_quality.hpp",
+    "sha256": "38ec0cea42489b058659701035c0bd19e239ed159c6122817c403d36ee734b08"
+  },
+  {
+    "attempt": "trial_005",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/msg/ConditionedPlanReport.msg",
+    "sha256": "2ad7c67b4ee230ec5dbcf32fc24d1d8fd490decd5feffd04b19a821b34ee1fac"
+  },
+  {
+    "attempt": "trial_005",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/package.xml",
+    "sha256": "29da1559224ca4b6adf3fdb512a261176030a4a9580fbab29a279f1b14030419"
+  },
+  {
+    "attempt": "trial_005",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/conditioned_ompl_planner.cpp",
+    "sha256": "939389f004f7767ba78ea659cfa191e6b8d73fbc32b02d476dff6b1a0fbd4f36"
+  },
+  {
+    "attempt": "trial_005",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/mtc_manipulation_smoke.cpp",
+    "sha256": "69430a1b7da5091e3e76e73f89e260ef414632fa542b2e17688a9de6bf33d01d"
+  },
+  {
+    "attempt": "trial_005",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/mtc_plan_smoke.cpp",
+    "sha256": "a17c36c78d7bea5f997fe5599ce7ef83e44b8465a7f640044c35ae85071f2213"
+  },
+  {
+    "attempt": "trial_005",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/trajectory_quality.cpp",
+    "sha256": "a68557c0a4891939bac1fc588cc72990299ebcf3979275e55b40c1ca18d987da"
+  },
+  {
+    "attempt": "trial_006",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_conditioned_ompl_smoke.py",
+    "sha256": "ad90ffe1133442cc54d79f0dd5651da35c9df301d6e7589189581897907c83b6"
+  },
+  {
+    "attempt": "trial_006",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_mtc_plan_smoke.py",
+    "sha256": "0208680feeb68d7c4922d680c092e65968b3d00c89daf53abb26d8b825f15f7c"
+  },
+  {
+    "attempt": "trial_006",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/launch/mtc_plan_smoke.launch.py",
+    "sha256": "05fdf546c781ec111df2f62bb2463a02eef5414b71a36bc79d823356d2a9d067"
+  },
+  {
+    "attempt": "trial_006",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/package.xml",
+    "sha256": "60d3df7e64722cca1947fe7092994b67164b3e972583cf0415c43eb7440232b3"
+  },
+  {
+    "attempt": "trial_006",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/conditioning_fixtures.py",
+    "sha256": "dd95cbf8a6619fabc8c058fd152ace681adc746015603dc3829f09320e641f53"
+  },
+  {
+    "attempt": "trial_006",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/physics_benchmark.py",
+    "sha256": "b1adf5a60ea38465b0333473429e67fa8af80c29e5865397e8f36d2e2fb77a41"
+  },
+  {
+    "attempt": "trial_006",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/planning_world.py",
+    "sha256": "af27f5d8ae196fe19a18e2985698e414a6f88b8d7711609a331af0d7315112ba"
+  },
+  {
+    "attempt": "trial_006",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/scene_manager.py",
+    "sha256": "2e329af37fbe79325ccb5ac4de304de8534e2f3f3d85b0801dda3ada8ba79ded"
+  },
+  {
+    "attempt": "trial_006",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/urdf/panda_balanced.urdf.xacro",
+    "sha256": "dce4a12d6f315af925f3075c7ce58d93b48856ed9b309358caa75a40ba53b93a"
+  },
+  {
+    "attempt": "trial_006",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/urdf/panda_gz.urdf.xacro",
+    "sha256": "94fea703501fed9ef4438262b671f6f9b554241b97236f8b99503dad382efec7"
+  },
+  {
+    "attempt": "trial_006",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/worlds/panda_table.sdf",
+    "sha256": "4ec0d0655175adbd74f6203c230cc47f0ae76a474d40a4589f745496606b3edd"
+  },
+  {
+    "attempt": "trial_006",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/CMakeLists.txt",
+    "sha256": "43a75e0b6665d1fbd08321dd3f9ae14466b2e9c3e1474b9f6770f01c1714d187"
+  },
+  {
+    "attempt": "trial_006",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/conditioned_ompl_plugin.xml",
+    "sha256": "d9ee20db7427a23d2ba5237752833a28c5b8aa0a92eb9bfba6c57780ccf85e4d"
+  },
+  {
+    "attempt": "trial_006",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_cache.hpp",
+    "sha256": "d5c36fb13771d6656614bd80ba34f4b775cd063393fe34322c13a114995ac53a"
+  },
+  {
+    "attempt": "trial_006",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_policy.hpp",
+    "sha256": "620116903b86bb1f029803819be6ab4bc168402f8eae5c7a9b292f70d6248383"
+  },
+  {
+    "attempt": "trial_006",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_quadrature.hpp",
+    "sha256": "623fe7a2e6fa46e135cf852e3177eff68a594ef89af42e36cdb0f53d189e2a2f"
+  },
+  {
+    "attempt": "trial_006",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_robot_state.hpp",
+    "sha256": "01a5a19220a9b8ef7a7f64848bb383375079169a0a8bb7c26ec123791a5f05fb"
+  },
+  {
+    "attempt": "trial_006",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_trajectory_metrics.hpp",
+    "sha256": "bf2cc35648f314afafea971f81ffd91f3821fc324bfb5d7f177ca4a2dc75f5af"
+  },
+  {
+    "attempt": "trial_006",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/measured_start_state.hpp",
+    "sha256": "273cfc911f8cce1229537b3a3b65c9ed73397403020411e5a3bf0cb7defa89ed"
+  },
+  {
+    "attempt": "trial_006",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/mtc_execution_contract.hpp",
+    "sha256": "bc6bb95775d5477245ea63a7b8bd016171b2eb244513c82ba3307c924212267c"
+  },
+  {
+    "attempt": "trial_006",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/trajectory_quality.hpp",
+    "sha256": "38ec0cea42489b058659701035c0bd19e239ed159c6122817c403d36ee734b08"
+  },
+  {
+    "attempt": "trial_006",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/msg/ConditionedPlanReport.msg",
+    "sha256": "2ad7c67b4ee230ec5dbcf32fc24d1d8fd490decd5feffd04b19a821b34ee1fac"
+  },
+  {
+    "attempt": "trial_006",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/package.xml",
+    "sha256": "29da1559224ca4b6adf3fdb512a261176030a4a9580fbab29a279f1b14030419"
+  },
+  {
+    "attempt": "trial_006",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/conditioned_ompl_planner.cpp",
+    "sha256": "939389f004f7767ba78ea659cfa191e6b8d73fbc32b02d476dff6b1a0fbd4f36"
+  },
+  {
+    "attempt": "trial_006",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/mtc_manipulation_smoke.cpp",
+    "sha256": "69430a1b7da5091e3e76e73f89e260ef414632fa542b2e17688a9de6bf33d01d"
+  },
+  {
+    "attempt": "trial_006",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/mtc_plan_smoke.cpp",
+    "sha256": "a17c36c78d7bea5f997fe5599ce7ef83e44b8465a7f640044c35ae85071f2213"
+  },
+  {
+    "attempt": "trial_006",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/trajectory_quality.cpp",
+    "sha256": "a68557c0a4891939bac1fc588cc72990299ebcf3979275e55b40c1ca18d987da"
+  },
+  {
+    "attempt": "trial_007",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_conditioned_ompl_smoke.py",
+    "sha256": "ad90ffe1133442cc54d79f0dd5651da35c9df301d6e7589189581897907c83b6"
+  },
+  {
+    "attempt": "trial_007",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_mtc_plan_smoke.py",
+    "sha256": "0208680feeb68d7c4922d680c092e65968b3d00c89daf53abb26d8b825f15f7c"
+  },
+  {
+    "attempt": "trial_007",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/launch/mtc_plan_smoke.launch.py",
+    "sha256": "05fdf546c781ec111df2f62bb2463a02eef5414b71a36bc79d823356d2a9d067"
+  },
+  {
+    "attempt": "trial_007",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/package.xml",
+    "sha256": "60d3df7e64722cca1947fe7092994b67164b3e972583cf0415c43eb7440232b3"
+  },
+  {
+    "attempt": "trial_007",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/conditioning_fixtures.py",
+    "sha256": "dd95cbf8a6619fabc8c058fd152ace681adc746015603dc3829f09320e641f53"
+  },
+  {
+    "attempt": "trial_007",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/physics_benchmark.py",
+    "sha256": "b1adf5a60ea38465b0333473429e67fa8af80c29e5865397e8f36d2e2fb77a41"
+  },
+  {
+    "attempt": "trial_007",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/planning_world.py",
+    "sha256": "af27f5d8ae196fe19a18e2985698e414a6f88b8d7711609a331af0d7315112ba"
+  },
+  {
+    "attempt": "trial_007",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/scene_manager.py",
+    "sha256": "2e329af37fbe79325ccb5ac4de304de8534e2f3f3d85b0801dda3ada8ba79ded"
+  },
+  {
+    "attempt": "trial_007",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/urdf/panda_balanced.urdf.xacro",
+    "sha256": "dce4a12d6f315af925f3075c7ce58d93b48856ed9b309358caa75a40ba53b93a"
+  },
+  {
+    "attempt": "trial_007",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/urdf/panda_gz.urdf.xacro",
+    "sha256": "94fea703501fed9ef4438262b671f6f9b554241b97236f8b99503dad382efec7"
+  },
+  {
+    "attempt": "trial_007",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/worlds/panda_table.sdf",
+    "sha256": "4ec0d0655175adbd74f6203c230cc47f0ae76a474d40a4589f745496606b3edd"
+  },
+  {
+    "attempt": "trial_007",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/CMakeLists.txt",
+    "sha256": "43a75e0b6665d1fbd08321dd3f9ae14466b2e9c3e1474b9f6770f01c1714d187"
+  },
+  {
+    "attempt": "trial_007",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/conditioned_ompl_plugin.xml",
+    "sha256": "d9ee20db7427a23d2ba5237752833a28c5b8aa0a92eb9bfba6c57780ccf85e4d"
+  },
+  {
+    "attempt": "trial_007",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_cache.hpp",
+    "sha256": "d5c36fb13771d6656614bd80ba34f4b775cd063393fe34322c13a114995ac53a"
+  },
+  {
+    "attempt": "trial_007",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_policy.hpp",
+    "sha256": "620116903b86bb1f029803819be6ab4bc168402f8eae5c7a9b292f70d6248383"
+  },
+  {
+    "attempt": "trial_007",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_quadrature.hpp",
+    "sha256": "623fe7a2e6fa46e135cf852e3177eff68a594ef89af42e36cdb0f53d189e2a2f"
+  },
+  {
+    "attempt": "trial_007",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_robot_state.hpp",
+    "sha256": "01a5a19220a9b8ef7a7f64848bb383375079169a0a8bb7c26ec123791a5f05fb"
+  },
+  {
+    "attempt": "trial_007",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_trajectory_metrics.hpp",
+    "sha256": "bf2cc35648f314afafea971f81ffd91f3821fc324bfb5d7f177ca4a2dc75f5af"
+  },
+  {
+    "attempt": "trial_007",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/measured_start_state.hpp",
+    "sha256": "273cfc911f8cce1229537b3a3b65c9ed73397403020411e5a3bf0cb7defa89ed"
+  },
+  {
+    "attempt": "trial_007",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/mtc_execution_contract.hpp",
+    "sha256": "bc6bb95775d5477245ea63a7b8bd016171b2eb244513c82ba3307c924212267c"
+  },
+  {
+    "attempt": "trial_007",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/trajectory_quality.hpp",
+    "sha256": "38ec0cea42489b058659701035c0bd19e239ed159c6122817c403d36ee734b08"
+  },
+  {
+    "attempt": "trial_007",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/msg/ConditionedPlanReport.msg",
+    "sha256": "2ad7c67b4ee230ec5dbcf32fc24d1d8fd490decd5feffd04b19a821b34ee1fac"
+  },
+  {
+    "attempt": "trial_007",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/package.xml",
+    "sha256": "29da1559224ca4b6adf3fdb512a261176030a4a9580fbab29a279f1b14030419"
+  },
+  {
+    "attempt": "trial_007",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/conditioned_ompl_planner.cpp",
+    "sha256": "939389f004f7767ba78ea659cfa191e6b8d73fbc32b02d476dff6b1a0fbd4f36"
+  },
+  {
+    "attempt": "trial_007",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/mtc_manipulation_smoke.cpp",
+    "sha256": "69430a1b7da5091e3e76e73f89e260ef414632fa542b2e17688a9de6bf33d01d"
+  },
+  {
+    "attempt": "trial_007",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/mtc_plan_smoke.cpp",
+    "sha256": "a17c36c78d7bea5f997fe5599ce7ef83e44b8465a7f640044c35ae85071f2213"
+  },
+  {
+    "attempt": "trial_007",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/trajectory_quality.cpp",
+    "sha256": "a68557c0a4891939bac1fc588cc72990299ebcf3979275e55b40c1ca18d987da"
+  },
+  {
+    "attempt": "trial_008",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_conditioned_ompl_smoke.py",
+    "sha256": "ad90ffe1133442cc54d79f0dd5651da35c9df301d6e7589189581897907c83b6"
+  },
+  {
+    "attempt": "trial_008",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_mtc_plan_smoke.py",
+    "sha256": "0208680feeb68d7c4922d680c092e65968b3d00c89daf53abb26d8b825f15f7c"
+  },
+  {
+    "attempt": "trial_008",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/launch/mtc_plan_smoke.launch.py",
+    "sha256": "05fdf546c781ec111df2f62bb2463a02eef5414b71a36bc79d823356d2a9d067"
+  },
+  {
+    "attempt": "trial_008",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/package.xml",
+    "sha256": "60d3df7e64722cca1947fe7092994b67164b3e972583cf0415c43eb7440232b3"
+  },
+  {
+    "attempt": "trial_008",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/conditioning_fixtures.py",
+    "sha256": "dd95cbf8a6619fabc8c058fd152ace681adc746015603dc3829f09320e641f53"
+  },
+  {
+    "attempt": "trial_008",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/physics_benchmark.py",
+    "sha256": "b1adf5a60ea38465b0333473429e67fa8af80c29e5865397e8f36d2e2fb77a41"
+  },
+  {
+    "attempt": "trial_008",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/planning_world.py",
+    "sha256": "af27f5d8ae196fe19a18e2985698e414a6f88b8d7711609a331af0d7315112ba"
+  },
+  {
+    "attempt": "trial_008",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/scene_manager.py",
+    "sha256": "2e329af37fbe79325ccb5ac4de304de8534e2f3f3d85b0801dda3ada8ba79ded"
+  },
+  {
+    "attempt": "trial_008",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/urdf/panda_balanced.urdf.xacro",
+    "sha256": "dce4a12d6f315af925f3075c7ce58d93b48856ed9b309358caa75a40ba53b93a"
+  },
+  {
+    "attempt": "trial_008",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/urdf/panda_gz.urdf.xacro",
+    "sha256": "94fea703501fed9ef4438262b671f6f9b554241b97236f8b99503dad382efec7"
+  },
+  {
+    "attempt": "trial_008",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/worlds/panda_table.sdf",
+    "sha256": "4ec0d0655175adbd74f6203c230cc47f0ae76a474d40a4589f745496606b3edd"
+  },
+  {
+    "attempt": "trial_008",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/CMakeLists.txt",
+    "sha256": "43a75e0b6665d1fbd08321dd3f9ae14466b2e9c3e1474b9f6770f01c1714d187"
+  },
+  {
+    "attempt": "trial_008",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/conditioned_ompl_plugin.xml",
+    "sha256": "d9ee20db7427a23d2ba5237752833a28c5b8aa0a92eb9bfba6c57780ccf85e4d"
+  },
+  {
+    "attempt": "trial_008",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_cache.hpp",
+    "sha256": "d5c36fb13771d6656614bd80ba34f4b775cd063393fe34322c13a114995ac53a"
+  },
+  {
+    "attempt": "trial_008",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_policy.hpp",
+    "sha256": "620116903b86bb1f029803819be6ab4bc168402f8eae5c7a9b292f70d6248383"
+  },
+  {
+    "attempt": "trial_008",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_quadrature.hpp",
+    "sha256": "623fe7a2e6fa46e135cf852e3177eff68a594ef89af42e36cdb0f53d189e2a2f"
+  },
+  {
+    "attempt": "trial_008",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_robot_state.hpp",
+    "sha256": "01a5a19220a9b8ef7a7f64848bb383375079169a0a8bb7c26ec123791a5f05fb"
+  },
+  {
+    "attempt": "trial_008",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_trajectory_metrics.hpp",
+    "sha256": "bf2cc35648f314afafea971f81ffd91f3821fc324bfb5d7f177ca4a2dc75f5af"
+  },
+  {
+    "attempt": "trial_008",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/measured_start_state.hpp",
+    "sha256": "273cfc911f8cce1229537b3a3b65c9ed73397403020411e5a3bf0cb7defa89ed"
+  },
+  {
+    "attempt": "trial_008",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/mtc_execution_contract.hpp",
+    "sha256": "bc6bb95775d5477245ea63a7b8bd016171b2eb244513c82ba3307c924212267c"
+  },
+  {
+    "attempt": "trial_008",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/trajectory_quality.hpp",
+    "sha256": "38ec0cea42489b058659701035c0bd19e239ed159c6122817c403d36ee734b08"
+  },
+  {
+    "attempt": "trial_008",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/msg/ConditionedPlanReport.msg",
+    "sha256": "2ad7c67b4ee230ec5dbcf32fc24d1d8fd490decd5feffd04b19a821b34ee1fac"
+  },
+  {
+    "attempt": "trial_008",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/package.xml",
+    "sha256": "29da1559224ca4b6adf3fdb512a261176030a4a9580fbab29a279f1b14030419"
+  },
+  {
+    "attempt": "trial_008",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/conditioned_ompl_planner.cpp",
+    "sha256": "939389f004f7767ba78ea659cfa191e6b8d73fbc32b02d476dff6b1a0fbd4f36"
+  },
+  {
+    "attempt": "trial_008",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/mtc_manipulation_smoke.cpp",
+    "sha256": "69430a1b7da5091e3e76e73f89e260ef414632fa542b2e17688a9de6bf33d01d"
+  },
+  {
+    "attempt": "trial_008",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/mtc_plan_smoke.cpp",
+    "sha256": "a17c36c78d7bea5f997fe5599ce7ef83e44b8465a7f640044c35ae85071f2213"
+  },
+  {
+    "attempt": "trial_008",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/trajectory_quality.cpp",
+    "sha256": "a68557c0a4891939bac1fc588cc72990299ebcf3979275e55b40c1ca18d987da"
+  },
+  {
+    "attempt": "trial_009",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_conditioned_ompl_smoke.py",
+    "sha256": "ad90ffe1133442cc54d79f0dd5651da35c9df301d6e7589189581897907c83b6"
+  },
+  {
+    "attempt": "trial_009",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_mtc_plan_smoke.py",
+    "sha256": "0208680feeb68d7c4922d680c092e65968b3d00c89daf53abb26d8b825f15f7c"
+  },
+  {
+    "attempt": "trial_009",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/launch/mtc_plan_smoke.launch.py",
+    "sha256": "05fdf546c781ec111df2f62bb2463a02eef5414b71a36bc79d823356d2a9d067"
+  },
+  {
+    "attempt": "trial_009",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/package.xml",
+    "sha256": "60d3df7e64722cca1947fe7092994b67164b3e972583cf0415c43eb7440232b3"
+  },
+  {
+    "attempt": "trial_009",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/conditioning_fixtures.py",
+    "sha256": "dd95cbf8a6619fabc8c058fd152ace681adc746015603dc3829f09320e641f53"
+  },
+  {
+    "attempt": "trial_009",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/physics_benchmark.py",
+    "sha256": "b1adf5a60ea38465b0333473429e67fa8af80c29e5865397e8f36d2e2fb77a41"
+  },
+  {
+    "attempt": "trial_009",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/planning_world.py",
+    "sha256": "af27f5d8ae196fe19a18e2985698e414a6f88b8d7711609a331af0d7315112ba"
+  },
+  {
+    "attempt": "trial_009",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/scene_manager.py",
+    "sha256": "2e329af37fbe79325ccb5ac4de304de8534e2f3f3d85b0801dda3ada8ba79ded"
+  },
+  {
+    "attempt": "trial_009",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/urdf/panda_balanced.urdf.xacro",
+    "sha256": "dce4a12d6f315af925f3075c7ce58d93b48856ed9b309358caa75a40ba53b93a"
+  },
+  {
+    "attempt": "trial_009",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/urdf/panda_gz.urdf.xacro",
+    "sha256": "94fea703501fed9ef4438262b671f6f9b554241b97236f8b99503dad382efec7"
+  },
+  {
+    "attempt": "trial_009",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/worlds/panda_table.sdf",
+    "sha256": "4ec0d0655175adbd74f6203c230cc47f0ae76a474d40a4589f745496606b3edd"
+  },
+  {
+    "attempt": "trial_009",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/CMakeLists.txt",
+    "sha256": "43a75e0b6665d1fbd08321dd3f9ae14466b2e9c3e1474b9f6770f01c1714d187"
+  },
+  {
+    "attempt": "trial_009",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/conditioned_ompl_plugin.xml",
+    "sha256": "d9ee20db7427a23d2ba5237752833a28c5b8aa0a92eb9bfba6c57780ccf85e4d"
+  },
+  {
+    "attempt": "trial_009",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_cache.hpp",
+    "sha256": "d5c36fb13771d6656614bd80ba34f4b775cd063393fe34322c13a114995ac53a"
+  },
+  {
+    "attempt": "trial_009",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_policy.hpp",
+    "sha256": "620116903b86bb1f029803819be6ab4bc168402f8eae5c7a9b292f70d6248383"
+  },
+  {
+    "attempt": "trial_009",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_quadrature.hpp",
+    "sha256": "623fe7a2e6fa46e135cf852e3177eff68a594ef89af42e36cdb0f53d189e2a2f"
+  },
+  {
+    "attempt": "trial_009",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_robot_state.hpp",
+    "sha256": "01a5a19220a9b8ef7a7f64848bb383375079169a0a8bb7c26ec123791a5f05fb"
+  },
+  {
+    "attempt": "trial_009",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_trajectory_metrics.hpp",
+    "sha256": "bf2cc35648f314afafea971f81ffd91f3821fc324bfb5d7f177ca4a2dc75f5af"
+  },
+  {
+    "attempt": "trial_009",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/measured_start_state.hpp",
+    "sha256": "273cfc911f8cce1229537b3a3b65c9ed73397403020411e5a3bf0cb7defa89ed"
+  },
+  {
+    "attempt": "trial_009",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/mtc_execution_contract.hpp",
+    "sha256": "bc6bb95775d5477245ea63a7b8bd016171b2eb244513c82ba3307c924212267c"
+  },
+  {
+    "attempt": "trial_009",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/trajectory_quality.hpp",
+    "sha256": "38ec0cea42489b058659701035c0bd19e239ed159c6122817c403d36ee734b08"
+  },
+  {
+    "attempt": "trial_009",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/msg/ConditionedPlanReport.msg",
+    "sha256": "2ad7c67b4ee230ec5dbcf32fc24d1d8fd490decd5feffd04b19a821b34ee1fac"
+  },
+  {
+    "attempt": "trial_009",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/package.xml",
+    "sha256": "29da1559224ca4b6adf3fdb512a261176030a4a9580fbab29a279f1b14030419"
+  },
+  {
+    "attempt": "trial_009",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/conditioned_ompl_planner.cpp",
+    "sha256": "939389f004f7767ba78ea659cfa191e6b8d73fbc32b02d476dff6b1a0fbd4f36"
+  },
+  {
+    "attempt": "trial_009",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/mtc_manipulation_smoke.cpp",
+    "sha256": "69430a1b7da5091e3e76e73f89e260ef414632fa542b2e17688a9de6bf33d01d"
+  },
+  {
+    "attempt": "trial_009",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/mtc_plan_smoke.cpp",
+    "sha256": "a17c36c78d7bea5f997fe5599ce7ef83e44b8465a7f640044c35ae85071f2213"
+  },
+  {
+    "attempt": "trial_009",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/trajectory_quality.cpp",
+    "sha256": "a68557c0a4891939bac1fc588cc72990299ebcf3979275e55b40c1ca18d987da"
+  },
+  {
+    "attempt": "trial_010",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_conditioned_ompl_smoke.py",
+    "sha256": "ad90ffe1133442cc54d79f0dd5651da35c9df301d6e7589189581897907c83b6"
+  },
+  {
+    "attempt": "trial_010",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_mtc_plan_smoke.py",
+    "sha256": "0208680feeb68d7c4922d680c092e65968b3d00c89daf53abb26d8b825f15f7c"
+  },
+  {
+    "attempt": "trial_010",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/launch/mtc_plan_smoke.launch.py",
+    "sha256": "05fdf546c781ec111df2f62bb2463a02eef5414b71a36bc79d823356d2a9d067"
+  },
+  {
+    "attempt": "trial_010",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/package.xml",
+    "sha256": "60d3df7e64722cca1947fe7092994b67164b3e972583cf0415c43eb7440232b3"
+  },
+  {
+    "attempt": "trial_010",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/conditioning_fixtures.py",
+    "sha256": "dd95cbf8a6619fabc8c058fd152ace681adc746015603dc3829f09320e641f53"
+  },
+  {
+    "attempt": "trial_010",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/physics_benchmark.py",
+    "sha256": "b1adf5a60ea38465b0333473429e67fa8af80c29e5865397e8f36d2e2fb77a41"
+  },
+  {
+    "attempt": "trial_010",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/planning_world.py",
+    "sha256": "af27f5d8ae196fe19a18e2985698e414a6f88b8d7711609a331af0d7315112ba"
+  },
+  {
+    "attempt": "trial_010",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/scene_manager.py",
+    "sha256": "2e329af37fbe79325ccb5ac4de304de8534e2f3f3d85b0801dda3ada8ba79ded"
+  },
+  {
+    "attempt": "trial_010",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/urdf/panda_balanced.urdf.xacro",
+    "sha256": "dce4a12d6f315af925f3075c7ce58d93b48856ed9b309358caa75a40ba53b93a"
+  },
+  {
+    "attempt": "trial_010",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/urdf/panda_gz.urdf.xacro",
+    "sha256": "94fea703501fed9ef4438262b671f6f9b554241b97236f8b99503dad382efec7"
+  },
+  {
+    "attempt": "trial_010",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/worlds/panda_table.sdf",
+    "sha256": "4ec0d0655175adbd74f6203c230cc47f0ae76a474d40a4589f745496606b3edd"
+  },
+  {
+    "attempt": "trial_010",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/CMakeLists.txt",
+    "sha256": "43a75e0b6665d1fbd08321dd3f9ae14466b2e9c3e1474b9f6770f01c1714d187"
+  },
+  {
+    "attempt": "trial_010",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/conditioned_ompl_plugin.xml",
+    "sha256": "d9ee20db7427a23d2ba5237752833a28c5b8aa0a92eb9bfba6c57780ccf85e4d"
+  },
+  {
+    "attempt": "trial_010",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_cache.hpp",
+    "sha256": "d5c36fb13771d6656614bd80ba34f4b775cd063393fe34322c13a114995ac53a"
+  },
+  {
+    "attempt": "trial_010",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_policy.hpp",
+    "sha256": "620116903b86bb1f029803819be6ab4bc168402f8eae5c7a9b292f70d6248383"
+  },
+  {
+    "attempt": "trial_010",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_quadrature.hpp",
+    "sha256": "623fe7a2e6fa46e135cf852e3177eff68a594ef89af42e36cdb0f53d189e2a2f"
+  },
+  {
+    "attempt": "trial_010",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_robot_state.hpp",
+    "sha256": "01a5a19220a9b8ef7a7f64848bb383375079169a0a8bb7c26ec123791a5f05fb"
+  },
+  {
+    "attempt": "trial_010",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_trajectory_metrics.hpp",
+    "sha256": "bf2cc35648f314afafea971f81ffd91f3821fc324bfb5d7f177ca4a2dc75f5af"
+  },
+  {
+    "attempt": "trial_010",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/measured_start_state.hpp",
+    "sha256": "273cfc911f8cce1229537b3a3b65c9ed73397403020411e5a3bf0cb7defa89ed"
+  },
+  {
+    "attempt": "trial_010",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/mtc_execution_contract.hpp",
+    "sha256": "bc6bb95775d5477245ea63a7b8bd016171b2eb244513c82ba3307c924212267c"
+  },
+  {
+    "attempt": "trial_010",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/trajectory_quality.hpp",
+    "sha256": "38ec0cea42489b058659701035c0bd19e239ed159c6122817c403d36ee734b08"
+  },
+  {
+    "attempt": "trial_010",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/msg/ConditionedPlanReport.msg",
+    "sha256": "2ad7c67b4ee230ec5dbcf32fc24d1d8fd490decd5feffd04b19a821b34ee1fac"
+  },
+  {
+    "attempt": "trial_010",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/package.xml",
+    "sha256": "29da1559224ca4b6adf3fdb512a261176030a4a9580fbab29a279f1b14030419"
+  },
+  {
+    "attempt": "trial_010",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/conditioned_ompl_planner.cpp",
+    "sha256": "939389f004f7767ba78ea659cfa191e6b8d73fbc32b02d476dff6b1a0fbd4f36"
+  },
+  {
+    "attempt": "trial_010",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/mtc_manipulation_smoke.cpp",
+    "sha256": "69430a1b7da5091e3e76e73f89e260ef414632fa542b2e17688a9de6bf33d01d"
+  },
+  {
+    "attempt": "trial_010",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/mtc_plan_smoke.cpp",
+    "sha256": "a17c36c78d7bea5f997fe5599ce7ef83e44b8465a7f640044c35ae85071f2213"
+  },
+  {
+    "attempt": "trial_010",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/trajectory_quality.cpp",
+    "sha256": "a68557c0a4891939bac1fc588cc72990299ebcf3979275e55b40c1ca18d987da"
+  },
+  {
+    "attempt": "trial_011",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_conditioned_ompl_smoke.py",
+    "sha256": "ad90ffe1133442cc54d79f0dd5651da35c9df301d6e7589189581897907c83b6"
+  },
+  {
+    "attempt": "trial_011",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_mtc_plan_smoke.py",
+    "sha256": "0208680feeb68d7c4922d680c092e65968b3d00c89daf53abb26d8b825f15f7c"
+  },
+  {
+    "attempt": "trial_011",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/launch/mtc_plan_smoke.launch.py",
+    "sha256": "05fdf546c781ec111df2f62bb2463a02eef5414b71a36bc79d823356d2a9d067"
+  },
+  {
+    "attempt": "trial_011",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/package.xml",
+    "sha256": "60d3df7e64722cca1947fe7092994b67164b3e972583cf0415c43eb7440232b3"
+  },
+  {
+    "attempt": "trial_011",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/conditioning_fixtures.py",
+    "sha256": "dd95cbf8a6619fabc8c058fd152ace681adc746015603dc3829f09320e641f53"
+  },
+  {
+    "attempt": "trial_011",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/physics_benchmark.py",
+    "sha256": "b1adf5a60ea38465b0333473429e67fa8af80c29e5865397e8f36d2e2fb77a41"
+  },
+  {
+    "attempt": "trial_011",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/planning_world.py",
+    "sha256": "af27f5d8ae196fe19a18e2985698e414a6f88b8d7711609a331af0d7315112ba"
+  },
+  {
+    "attempt": "trial_011",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/scene_manager.py",
+    "sha256": "2e329af37fbe79325ccb5ac4de304de8534e2f3f3d85b0801dda3ada8ba79ded"
+  },
+  {
+    "attempt": "trial_011",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/urdf/panda_balanced.urdf.xacro",
+    "sha256": "dce4a12d6f315af925f3075c7ce58d93b48856ed9b309358caa75a40ba53b93a"
+  },
+  {
+    "attempt": "trial_011",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/urdf/panda_gz.urdf.xacro",
+    "sha256": "94fea703501fed9ef4438262b671f6f9b554241b97236f8b99503dad382efec7"
+  },
+  {
+    "attempt": "trial_011",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/worlds/panda_table.sdf",
+    "sha256": "4ec0d0655175adbd74f6203c230cc47f0ae76a474d40a4589f745496606b3edd"
+  },
+  {
+    "attempt": "trial_011",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/CMakeLists.txt",
+    "sha256": "43a75e0b6665d1fbd08321dd3f9ae14466b2e9c3e1474b9f6770f01c1714d187"
+  },
+  {
+    "attempt": "trial_011",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/conditioned_ompl_plugin.xml",
+    "sha256": "d9ee20db7427a23d2ba5237752833a28c5b8aa0a92eb9bfba6c57780ccf85e4d"
+  },
+  {
+    "attempt": "trial_011",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_cache.hpp",
+    "sha256": "d5c36fb13771d6656614bd80ba34f4b775cd063393fe34322c13a114995ac53a"
+  },
+  {
+    "attempt": "trial_011",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_policy.hpp",
+    "sha256": "620116903b86bb1f029803819be6ab4bc168402f8eae5c7a9b292f70d6248383"
+  },
+  {
+    "attempt": "trial_011",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_quadrature.hpp",
+    "sha256": "623fe7a2e6fa46e135cf852e3177eff68a594ef89af42e36cdb0f53d189e2a2f"
+  },
+  {
+    "attempt": "trial_011",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_robot_state.hpp",
+    "sha256": "01a5a19220a9b8ef7a7f64848bb383375079169a0a8bb7c26ec123791a5f05fb"
+  },
+  {
+    "attempt": "trial_011",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_trajectory_metrics.hpp",
+    "sha256": "bf2cc35648f314afafea971f81ffd91f3821fc324bfb5d7f177ca4a2dc75f5af"
+  },
+  {
+    "attempt": "trial_011",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/measured_start_state.hpp",
+    "sha256": "273cfc911f8cce1229537b3a3b65c9ed73397403020411e5a3bf0cb7defa89ed"
+  },
+  {
+    "attempt": "trial_011",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/mtc_execution_contract.hpp",
+    "sha256": "bc6bb95775d5477245ea63a7b8bd016171b2eb244513c82ba3307c924212267c"
+  },
+  {
+    "attempt": "trial_011",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/trajectory_quality.hpp",
+    "sha256": "38ec0cea42489b058659701035c0bd19e239ed159c6122817c403d36ee734b08"
+  },
+  {
+    "attempt": "trial_011",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/msg/ConditionedPlanReport.msg",
+    "sha256": "2ad7c67b4ee230ec5dbcf32fc24d1d8fd490decd5feffd04b19a821b34ee1fac"
+  },
+  {
+    "attempt": "trial_011",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/package.xml",
+    "sha256": "29da1559224ca4b6adf3fdb512a261176030a4a9580fbab29a279f1b14030419"
+  },
+  {
+    "attempt": "trial_011",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/conditioned_ompl_planner.cpp",
+    "sha256": "939389f004f7767ba78ea659cfa191e6b8d73fbc32b02d476dff6b1a0fbd4f36"
+  },
+  {
+    "attempt": "trial_011",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/mtc_manipulation_smoke.cpp",
+    "sha256": "69430a1b7da5091e3e76e73f89e260ef414632fa542b2e17688a9de6bf33d01d"
+  },
+  {
+    "attempt": "trial_011",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/mtc_plan_smoke.cpp",
+    "sha256": "a17c36c78d7bea5f997fe5599ce7ef83e44b8465a7f640044c35ae85071f2213"
+  },
+  {
+    "attempt": "trial_011",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/trajectory_quality.cpp",
+    "sha256": "a68557c0a4891939bac1fc588cc72990299ebcf3979275e55b40c1ca18d987da"
+  },
+  {
+    "attempt": "trial_012",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_conditioned_ompl_smoke.py",
+    "sha256": "ad90ffe1133442cc54d79f0dd5651da35c9df301d6e7589189581897907c83b6"
+  },
+  {
+    "attempt": "trial_012",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "scripts/run_mtc_plan_smoke.py",
+    "sha256": "0208680feeb68d7c4922d680c092e65968b3d00c89daf53abb26d8b825f15f7c"
+  },
+  {
+    "attempt": "trial_012",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/launch/mtc_plan_smoke.launch.py",
+    "sha256": "05fdf546c781ec111df2f62bb2463a02eef5414b71a36bc79d823356d2a9d067"
+  },
+  {
+    "attempt": "trial_012",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/package.xml",
+    "sha256": "60d3df7e64722cca1947fe7092994b67164b3e972583cf0415c43eb7440232b3"
+  },
+  {
+    "attempt": "trial_012",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/conditioning_fixtures.py",
+    "sha256": "dd95cbf8a6619fabc8c058fd152ace681adc746015603dc3829f09320e641f53"
+  },
+  {
+    "attempt": "trial_012",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/physics_benchmark.py",
+    "sha256": "b1adf5a60ea38465b0333473429e67fa8af80c29e5865397e8f36d2e2fb77a41"
+  },
+  {
+    "attempt": "trial_012",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/planning_world.py",
+    "sha256": "af27f5d8ae196fe19a18e2985698e414a6f88b8d7711609a331af0d7315112ba"
+  },
+  {
+    "attempt": "trial_012",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/panda_manipulation/scene_manager.py",
+    "sha256": "2e329af37fbe79325ccb5ac4de304de8534e2f3f3d85b0801dda3ada8ba79ded"
+  },
+  {
+    "attempt": "trial_012",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/urdf/panda_balanced.urdf.xacro",
+    "sha256": "dce4a12d6f315af925f3075c7ce58d93b48856ed9b309358caa75a40ba53b93a"
+  },
+  {
+    "attempt": "trial_012",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/urdf/panda_gz.urdf.xacro",
+    "sha256": "94fea703501fed9ef4438262b671f6f9b554241b97236f8b99503dad382efec7"
+  },
+  {
+    "attempt": "trial_012",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation/worlds/panda_table.sdf",
+    "sha256": "4ec0d0655175adbd74f6203c230cc47f0ae76a474d40a4589f745496606b3edd"
+  },
+  {
+    "attempt": "trial_012",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/CMakeLists.txt",
+    "sha256": "43a75e0b6665d1fbd08321dd3f9ae14466b2e9c3e1474b9f6770f01c1714d187"
+  },
+  {
+    "attempt": "trial_012",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/conditioned_ompl_plugin.xml",
+    "sha256": "d9ee20db7427a23d2ba5237752833a28c5b8aa0a92eb9bfba6c57780ccf85e4d"
+  },
+  {
+    "attempt": "trial_012",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_cache.hpp",
+    "sha256": "d5c36fb13771d6656614bd80ba34f4b775cd063393fe34322c13a114995ac53a"
+  },
+  {
+    "attempt": "trial_012",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_policy.hpp",
+    "sha256": "620116903b86bb1f029803819be6ab4bc168402f8eae5c7a9b292f70d6248383"
+  },
+  {
+    "attempt": "trial_012",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_quadrature.hpp",
+    "sha256": "623fe7a2e6fa46e135cf852e3177eff68a594ef89af42e36cdb0f53d189e2a2f"
+  },
+  {
+    "attempt": "trial_012",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_robot_state.hpp",
+    "sha256": "01a5a19220a9b8ef7a7f64848bb383375079169a0a8bb7c26ec123791a5f05fb"
+  },
+  {
+    "attempt": "trial_012",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_trajectory_metrics.hpp",
+    "sha256": "bf2cc35648f314afafea971f81ffd91f3821fc324bfb5d7f177ca4a2dc75f5af"
+  },
+  {
+    "attempt": "trial_012",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/measured_start_state.hpp",
+    "sha256": "273cfc911f8cce1229537b3a3b65c9ed73397403020411e5a3bf0cb7defa89ed"
+  },
+  {
+    "attempt": "trial_012",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/mtc_execution_contract.hpp",
+    "sha256": "bc6bb95775d5477245ea63a7b8bd016171b2eb244513c82ba3307c924212267c"
+  },
+  {
+    "attempt": "trial_012",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/include/panda_manipulation_cpp/trajectory_quality.hpp",
+    "sha256": "38ec0cea42489b058659701035c0bd19e239ed159c6122817c403d36ee734b08"
+  },
+  {
+    "attempt": "trial_012",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/msg/ConditionedPlanReport.msg",
+    "sha256": "2ad7c67b4ee230ec5dbcf32fc24d1d8fd490decd5feffd04b19a821b34ee1fac"
+  },
+  {
+    "attempt": "trial_012",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/package.xml",
+    "sha256": "29da1559224ca4b6adf3fdb512a261176030a4a9580fbab29a279f1b14030419"
+  },
+  {
+    "attempt": "trial_012",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/conditioned_ompl_planner.cpp",
+    "sha256": "939389f004f7767ba78ea659cfa191e6b8d73fbc32b02d476dff6b1a0fbd4f36"
+  },
+  {
+    "attempt": "trial_012",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/mtc_manipulation_smoke.cpp",
+    "sha256": "69430a1b7da5091e3e76e73f89e260ef414632fa542b2e17688a9de6bf33d01d"
+  },
+  {
+    "attempt": "trial_012",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/mtc_plan_smoke.cpp",
+    "sha256": "a17c36c78d7bea5f997fe5599ce7ef83e44b8465a7f640044c35ae85071f2213"
+  },
+  {
+    "attempt": "trial_012",
+    "commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+    "path": "src/panda_manipulation_cpp/src/trajectory_quality.cpp",
+    "sha256": "a68557c0a4891939bac1fc588cc72990299ebcf3979275e55b40c1ca18d987da"
+  }
+]

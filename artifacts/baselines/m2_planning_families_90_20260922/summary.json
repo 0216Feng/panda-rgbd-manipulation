@@ -1,0 +1,328 @@
+{
+  "bounded_recovery_required": 46,
+  "by_planner": [
+    {
+      "bounded_recovery_required": 12,
+      "elapsed_s": {
+        "count": 30,
+        "mean": 17.25837162466667,
+        "stddev": 4.857146514435708
+      },
+      "failure_reasons": {
+        "grasp candidate prevalidation requires bounded recovery; no strict-feasible candidate was found": 12,
+        "grasp_candidate_prevalidation: all planned candidates violate the minimum joint-limit margin after 2 round(s); yaw=0.0:0.0000, yaw=90.0:0.0000, yaw=180.0:0.0000": 1,
+        "grasp_candidate_prevalidation: all planned candidates violate the minimum joint-limit margin after 2 round(s); yaw=180.0:0.0024": 1
+      },
+      "failures": 14,
+      "hard_failures": 2,
+      "planner_id": "RRTConnectkConfigDefault",
+      "planning_pipeline_id": "ompl",
+      "selected_joint_limit_margin": {
+        "count": 16,
+        "mean": 0.33692436201564285,
+        "stddev": 0.22081517525691377
+      },
+      "selected_joint_path_length_rad": {
+        "count": 16,
+        "mean": 2.77314296329408,
+        "stddev": 0.8870014042791843
+      },
+      "selected_joint_path_tortuosity": {
+        "count": 16,
+        "mean": 1.0455089174067682,
+        "stddev": 0.07793085444408948
+      },
+      "selected_max_joint_step_rad": {
+        "count": 16,
+        "mean": 0.023916169088476356,
+        "stddev": 0.0021664210832200493
+      },
+      "selected_minimum_obstacle_clearance_m": {
+        "count": 16,
+        "mean": 0.013035104846852958,
+        "stddev": 0.013622005442070453
+      },
+      "selected_planning_time_s": {
+        "count": 16,
+        "mean": 0.0392985144375,
+        "stddev": 0.053790832398051526
+      },
+      "selected_translational_isotropy": {
+        "count": 16,
+        "mean": 0.2916631585162294,
+        "stddev": 0.015716084415495702
+      },
+      "success_rate": 0.5333333333333333,
+      "success_rate_ci": [
+        0.36142299619873297,
+        0.6976761109230025
+      ],
+      "successes": 16,
+      "trials": 30
+    },
+    {
+      "bounded_recovery_required": 20,
+      "elapsed_s": {
+        "count": 30,
+        "mean": 15.722980647933328,
+        "stddev": 3.496767987072331
+      },
+      "failure_reasons": {
+        "grasp candidate prevalidation requires bounded recovery; no strict-feasible candidate was found": 20
+      },
+      "failures": 20,
+      "hard_failures": 0,
+      "planner_id": "PTP",
+      "planning_pipeline_id": "pilz_industrial_motion_planner",
+      "selected_joint_limit_margin": {
+        "count": 10,
+        "mean": 0.544147197552534,
+        "stddev": 0.01132510050305093
+      },
+      "selected_joint_path_length_rad": {
+        "count": 10,
+        "mean": 2.117186803932613,
+        "stddev": 0.0855922561157749
+      },
+      "selected_joint_path_tortuosity": {
+        "count": 10,
+        "mean": 1.0,
+        "stddev": 1.1957467920563633e-16
+      },
+      "selected_max_joint_step_rad": {
+        "count": 10,
+        "mean": 0.021750000000000158,
+        "stddev": 0.0
+      },
+      "selected_minimum_obstacle_clearance_m": {
+        "count": 10,
+        "mean": 0.014138729517478984,
+        "stddev": 0.004279641381613215
+      },
+      "selected_planning_time_s": {
+        "count": 10,
+        "mean": 0.0003930689,
+        "stddev": 0.00012435632452629822
+      },
+      "selected_translational_isotropy": {
+        "count": 10,
+        "mean": 0.28906505550793116,
+        "stddev": 0.006303915003990748
+      },
+      "success_rate": 0.3333333333333333,
+      "success_rate_ci": [
+        0.19230498083676134,
+        0.5121994835545616
+      ],
+      "successes": 10,
+      "trials": 30
+    },
+    {
+      "bounded_recovery_required": 14,
+      "elapsed_s": {
+        "count": 30,
+        "mean": 27.417593147800016,
+        "stddev": 9.919494542386598
+      },
+      "failure_reasons": {
+        "grasp candidate prevalidation requires bounded recovery; no strict-feasible candidate was found": 14,
+        "grasp_candidate_prevalidation: no eligible reachable candidate; yaw=0.0: planning failed: action_status=6, moveit_error_code=99999; yaw=90.0: planning failed: action_status=6, moveit_error_code=99999; yaw=-90.0: planning failed: action_status=6, moveit_error_code=99999; yaw=180.0: planning failed: action_status=6, moveit_error_code=99999": 5
+      },
+      "failures": 19,
+      "hard_failures": 5,
+      "planner_id": "STOMP",
+      "planning_pipeline_id": "stomp",
+      "selected_joint_limit_margin": {
+        "count": 11,
+        "mean": 0.5363020062557966,
+        "stddev": 0.023419460181829554
+      },
+      "selected_joint_path_length_rad": {
+        "count": 11,
+        "mean": 1.8641566595868944,
+        "stddev": 0.2824622549909315
+      },
+      "selected_joint_path_tortuosity": {
+        "count": 11,
+        "mean": 1.0008755031297027,
+        "stddev": 0.0014696234388926626
+      },
+      "selected_max_joint_step_rad": {
+        "count": 11,
+        "mean": 0.02400103856745016,
+        "stddev": 0.0019778698173658505
+      },
+      "selected_minimum_obstacle_clearance_m": {
+        "count": 10,
+        "mean": 0.01220895336148016,
+        "stddev": 0.006898542032110334
+      },
+      "selected_planning_time_s": {
+        "count": 11,
+        "mean": 0.027790348363636364,
+        "stddev": 0.0007067115475108221
+      },
+      "selected_translational_isotropy": {
+        "count": 11,
+        "mean": 0.2899754454706927,
+        "stddev": 0.006370699666272769
+      },
+      "success_rate": 0.36666666666666664,
+      "success_rate_ci": [
+        0.21873920806100708,
+        0.5448643634520511
+      ],
+      "successes": 11,
+      "trials": 30
+    }
+  ],
+  "by_scenario_family": [
+    {
+      "bounded_recovery_required": 2,
+      "failures": 4,
+      "hard_failures": 2,
+      "planner_id": "RRTConnectkConfigDefault",
+      "planning_pipeline_id": "ompl",
+      "scenario_family": "center_tall_barrier",
+      "success_rate": 0.6,
+      "success_rate_ci": [
+        0.31267376973365824,
+        0.8318196702937638
+      ],
+      "successes": 6,
+      "trials": 10
+    },
+    {
+      "bounded_recovery_required": 10,
+      "failures": 10,
+      "hard_failures": 0,
+      "planner_id": "PTP",
+      "planning_pipeline_id": "pilz_industrial_motion_planner",
+      "scenario_family": "center_tall_barrier",
+      "success_rate": 0.0,
+      "success_rate_ci": [
+        0.0,
+        0.2775327998628892
+      ],
+      "successes": 0,
+      "trials": 10
+    },
+    {
+      "bounded_recovery_required": 5,
+      "failures": 9,
+      "hard_failures": 4,
+      "planner_id": "STOMP",
+      "planning_pipeline_id": "stomp",
+      "scenario_family": "center_tall_barrier",
+      "success_rate": 0.1,
+      "success_rate_ci": [
+        0.017876213095072896,
+        0.4041500267952385
+      ],
+      "successes": 1,
+      "trials": 10
+    },
+    {
+      "bounded_recovery_required": 0,
+      "failures": 0,
+      "hard_failures": 0,
+      "planner_id": "RRTConnectkConfigDefault",
+      "planning_pipeline_id": "ompl",
+      "scenario_family": "negative_y_barrier",
+      "success_rate": 1.0,
+      "success_rate_ci": [
+        0.7224672001371107,
+        0.9999999999999999
+      ],
+      "successes": 10,
+      "trials": 10
+    },
+    {
+      "bounded_recovery_required": 0,
+      "failures": 0,
+      "hard_failures": 0,
+      "planner_id": "PTP",
+      "planning_pipeline_id": "pilz_industrial_motion_planner",
+      "scenario_family": "negative_y_barrier",
+      "success_rate": 1.0,
+      "success_rate_ci": [
+        0.7224672001371107,
+        0.9999999999999999
+      ],
+      "successes": 10,
+      "trials": 10
+    },
+    {
+      "bounded_recovery_required": 0,
+      "failures": 0,
+      "hard_failures": 0,
+      "planner_id": "STOMP",
+      "planning_pipeline_id": "stomp",
+      "scenario_family": "negative_y_barrier",
+      "success_rate": 1.0,
+      "success_rate_ci": [
+        0.7224672001371107,
+        0.9999999999999999
+      ],
+      "successes": 10,
+      "trials": 10
+    },
+    {
+      "bounded_recovery_required": 10,
+      "failures": 10,
+      "hard_failures": 0,
+      "planner_id": "RRTConnectkConfigDefault",
+      "planning_pipeline_id": "ompl",
+      "scenario_family": "positive_y_barrier",
+      "success_rate": 0.0,
+      "success_rate_ci": [
+        0.0,
+        0.2775327998628892
+      ],
+      "successes": 0,
+      "trials": 10
+    },
+    {
+      "bounded_recovery_required": 10,
+      "failures": 10,
+      "hard_failures": 0,
+      "planner_id": "PTP",
+      "planning_pipeline_id": "pilz_industrial_motion_planner",
+      "scenario_family": "positive_y_barrier",
+      "success_rate": 0.0,
+      "success_rate_ci": [
+        0.0,
+        0.2775327998628892
+      ],
+      "successes": 0,
+      "trials": 10
+    },
+    {
+      "bounded_recovery_required": 9,
+      "failures": 10,
+      "hard_failures": 1,
+      "planner_id": "STOMP",
+      "planning_pipeline_id": "stomp",
+      "scenario_family": "positive_y_barrier",
+      "success_rate": 0.0,
+      "success_rate_ci": [
+        0.0,
+        0.2775327998628892
+      ],
+      "successes": 0,
+      "trials": 10
+    }
+  ],
+  "candidate_sets": 37,
+  "hard_failures": 7,
+  "physical_execution_verified": false,
+  "prevalidation_failures": 53,
+  "prevalidation_success_rate": 0.4111111111111111,
+  "prevalidation_success_rate_ci": [
+    0.31513204023844693,
+    0.5143676265285444
+  ],
+  "prevalidation_successes": 37,
+  "schema_version": 2,
+  "trials": 90
+}

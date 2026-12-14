@@ -6,7 +6,7 @@ RGBD_TRIALS="${RGBD_TRIALS:-1}"
 OBSTACLE_TRIALS="${OBSTACLE_TRIALS:-1}"
 RUN_ID="${RELEASE_RUN_ID:-$(date -u +%Y%m%dT%H%M%SZ)}"
 OUTPUT_DIR="${RELEASE_OUTPUT_DIR:-${ROOT_DIR}/artifacts/runs/release_candidate_${RUN_ID}}"
-PACKAGES=(panda_manipulation panda_manipulation_cpp panda_gazebo_sensors)
+PACKAGES=(panda_manipulation panda_manipulation_cpp panda_gazebo_sensors panda_gazebo_lifecycle)
 
 source /opt/ros/jazzy/setup.bash
 cd "${ROOT_DIR}"

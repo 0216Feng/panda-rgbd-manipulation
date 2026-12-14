@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import pytest
+from archived_inputs import original as private_fixture
 import yaml
 
 import panda_manipulation.native_recovery as recovery
@@ -31,7 +32,7 @@ def test_source_rpc_transport_is_the_runtime_readonly_rollback_boundary():
 
 @pytest.mark.parametrize('case', ['force8', 'force16'])
 def test_received_partial_contexts_verify_without_promoting_failed_capture(case):
-    root = ROOT/'artifacts/baselines/native_recovery_continuation_20261005/captures'/case
+    root = private_fixture('native_recovery_continuation_20261005/captures')/case
     capture = json.loads((root/'result.json').read_text())
     checkpoint = json.loads((root/'recovery_checkpoint.json').read_text())
     stationary = json.loads((root/'recovery_stationarity.json').read_text())
@@ -72,8 +73,7 @@ def ledger(monkeypatch):
                     native_recovery_rollback=dict(admission=original_admission),
                     execution_events=[dict(event='controller_command', stage='fixture', native_recovery_attempt=0,
                                            commanded_monotonic_s=100.1)])
-    ready = yaml.safe_load(json.loads((ROOT/'artifacts/baselines/native_probe_repair_20261005/force8/result.json').read_text())[
-        'native_result']['native_recovery_rollback']['expected_yaml'])
+    ready = yaml.safe_load((Path(__file__).parent/'fixtures/rollback_expected_yaml.yaml').read_text())
     ready['world']['collision_objects'][0]['pose'] = {k: canonical[k] for k in ('position', 'orientation')}
     raw = yaml.safe_dump(ready)
     guard = dict(event='execution_scene_readback', stage=recovery.RETREAT, checkpoint='before_command',
@@ -132,7 +132,7 @@ def test_recovery_requires_a_bounded_fresh_source_bound_attempt_ledger(monkeypat
 
 
 def test_normal_opt_in_does_not_fabricate_recovery():
-    native = json.loads((ROOT/'artifacts/baselines/native_probe_repair_20261005/normal/result.json').read_text())['native_result']
+    native = json.loads((private_fixture('native_probe_repair_20261005/normal/result.json')).read_text())['native_result']
     native.update(native_recovery_policy=recovery.POLICY, native_recovery_maximum_attempts=1,
                   native_recovery_attempt=0, native_recovery_original=None, native_recovery_retreat=None,
                   native_runtime_recovery_completed=False)
@@ -142,7 +142,7 @@ def test_normal_opt_in_does_not_fabricate_recovery():
 
 
 def test_pending_checkpoint_never_regrades_the_old_failed_trial():
-    native = json.loads((ROOT/'artifacts/baselines/native_probe_repair_20261005/force8/result.json').read_text())['native_result']
+    native = json.loads((private_fixture('native_probe_repair_20261005/force8/result.json')).read_text())['native_result']
     assert probe_errors(native, failed=True) == []
     native.update(native_recovery_policy=recovery.POLICY, native_recovery_attempt=0, failure_reason=recovery.PENDING)
     assert probe_errors(native, failed=True)

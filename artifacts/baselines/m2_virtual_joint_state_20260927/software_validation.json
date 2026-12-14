@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-27",
+  "scope": "software_and_installed_synthetic_ros_graph",
+  "runtime_evidence_commit": "2240ffa61e6e8c21d70a7b6bfc645313aef53536",
+  "runtime_pytest_cases": 539, "gtest_cases": 5, "ctest_report_tests": 1,
+  "runtime_colcon_reported_tests": 545,
+  "runtime_result_log": "runtime_test_result.log",
+  "packaging_pytest_cases": 541, "packaging_colcon_reported_tests": 547,
+  "packaging_result_log": "packaging_test_result.log",
+  "errors": 0, "failures": 0, "skipped": 0,
+  "installed_graph_result": "installed_graph/result.json",
+  "physical_execution_verified": false
+}

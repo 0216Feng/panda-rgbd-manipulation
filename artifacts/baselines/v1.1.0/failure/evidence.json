@@ -1,0 +1,172 @@
+{
+  "simulation_only": true,
+  "source_commit": "6fcb6727a022cf3a73c32d94b2c10aa90c744ba0",
+  "matrix_sha256": "00d30abbcb1de35411c63995c8b7f04664dec7dd86a689fc6cea26b180a4586b",
+  "terminal_sha256": "41a2a9b623d156f54ea39b28d1ba296bce124cb9ef1536c2673611c8bbf33531",
+  "formal": {
+    "denominator": 160,
+    "recorded": 8,
+    "passed": 6,
+    "failures": [
+      {
+        "case": "fixed.nominal.01.python",
+        "digest": "2a0fd546c70a1e197f87961f4b1874e7990bd4d438a022e6d2b4993106d80651",
+        "integrity_verified": true,
+        "controller_failure": false,
+        "reason": "late held dispatch refused: 150 ms deadline: held-state response",
+        "attempt": 1
+      },
+      {
+        "case": "fixed.nominal.04.native",
+        "digest": "8fa6f6000be5314b247d383a5972e887362f7c9e0648e1b15969584fdbc7cd57",
+        "integrity_verified": false,
+        "controller_failure": false,
+        "reason": "guarded initial admission not ready before the discovery deadline",
+        "attempt": 1
+      }
+    ],
+    "unrun": 152,
+    "verified_process_scopes": 18,
+    "state": "HALTED",
+    "exit_code": 2
+  },
+  "first_transfer": {
+    "aligned_revision": null,
+    "attempted": 15,
+    "case": "fixed.nominal.01.python",
+    "commanded": false,
+    "decoded": 14,
+    "elapsed_ms": 153.196617,
+    "passed": false,
+    "pending_revision": 0,
+    "reason": "late held dispatch refused: 150 ms deadline: held-state response",
+    "requests": [
+      {
+        "ack_ms": 27.897703,
+        "acknowledged": true,
+        "missing": [
+          "acm",
+          "attached",
+          "world"
+        ],
+        "prior_revision": 0,
+        "sent_ms": 25.52154
+      },
+      {
+        "ack_ms": 82.867422,
+        "acknowledged": true,
+        "missing": [
+          "acm",
+          "attached",
+          "world"
+        ],
+        "prior_revision": 0,
+        "sent_ms": 79.543496
+      }
+    ],
+    "result_sha256": "2a0fd546c70a1e197f87961f4b1874e7990bd4d438a022e6d2b4993106d80651",
+    "scene_reads": 0,
+    "shutdown_verified": true,
+    "status": "REFUSED",
+    "task_state": "FAILED"
+  },
+  "underlying_delivery_cause_confirmed": false,
+  "clock": {
+    "exception": "rclcpp::exceptions::InvalidParameterValueException qos_overrides./clock.subscription.durability",
+    "process_exit": -6,
+    "requests": 0,
+    "previous_startup_attempt": {
+      "total": 1,
+      "passed": 0,
+      "crashed": 1,
+      "manager_time_events": [
+        [
+          false,
+          true
+        ]
+      ],
+      "manager_clock_readers": 0,
+      "terminal_sha": "95978397fbf3a494140e19173e4fd0eb16e43d114ae35b907342c9127e3deb7b"
+    },
+    "fix_commit": "1b4ee65e5c0c63ad197e469e2ea5906a8856befa",
+    "fixed_startups": {
+      "total": 12,
+      "passed": 12,
+      "crashed": 0,
+      "manager_time_events": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "manager_clock_readers": 11,
+      "terminal_sha": "7a6472a7cf817e49fc7a0f4a7bb8f0b081ae3e24827e3abc332354da8f9190d9"
+    },
+    "direct_readback": {
+      "launch_sha256": "2e2dc97030c6b55e1890c2beb6f1c370b25203d3744705ecbb50df263e0a2e31",
+      "successful_direct_manager_readbacks": 6,
+      "required_settings": {
+        "use_sim_time": true,
+        "durability": "volatile",
+        "manager_servers": 1
+      },
+      "original_executable": true,
+      "terminal_sha256": "9fd2953a609dbd02dce097afcc7444519bcdc8162247bc6eac32530a4599e13c",
+      "test_before_fix": {
+        "failed": 1,
+        "passed": 4
+      },
+      "test_after_fix": {
+        "failed": 0,
+        "passed": 5
+      }
+    }
+  },
+  "monitor_controls": {
+    "source": "581ee26e151f9230a63137922279b957eacbb19e",
+    "tree": "b9ebd27a2c9fbdac9060f5d311ab8e88c3f086e7",
+    "seal": "cea27af40a759639ee2774061109d93591a02c5390bc617890832ce1f63553b3",
+    "plan": "30dde73f917a402cbb23a496305a2d0d8eb1f3b2db1c6b4d0170f80c991467ec",
+    "preplan_deadline_s": 5,
+    "first_transfer_deadline_ms": 150,
+    "clock_readback": true,
+    "command_count": 0,
+    "intervention": "Drop scene callbacks in the consumer for zero, one or two subscription generations.",
+    "results": [
+      {
+        "callbacks": 1,
+        "case": 0,
+        "elapsed_ms": 60.140918,
+        "messages": 1,
+        "sha256": "6ec98b6ffbcdbd88b55c78cf86e6843dede9229936e06d30f6821788e5e1301b",
+        "state": "READY"
+      },
+      {
+        "callbacks": 2,
+        "case": 1,
+        "elapsed_ms": 440.180892,
+        "messages": 2,
+        "sha256": "2e708746d759a40b22e87f795dfdd9631f339dca6ceb6dd84f346edf3bbeaf71",
+        "state": "READY"
+      },
+      {
+        "callbacks": 2,
+        "case": 2,
+        "elapsed_ms": 5000.15019,
+        "messages": 2,
+        "sha256": "002b74e23c099c5589b6709b6c97585152d53ad47bab66b3bfd15371f39e695e",
+        "state": "REFUSED"
+      }
+    ]
+  },
+  "formal_credit": 0,
+  "published": false
+}

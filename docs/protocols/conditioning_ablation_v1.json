@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "protocol_id": "m2-conditioning-ablation-v1",
+  "date": "2026-10-01",
+  "scope": "joint-space algorithm ablation, not full manipulation or physical acceptance",
+  "tasks": [
+    {"id": "baseline_free", "joint_fixture": "baseline", "scene_profile": "none"},
+    {"id": "baseline_barrier", "joint_fixture": "baseline", "scene_profile": "barrier"},
+    {"id": "mirrored_barrier", "joint_fixture": "mirrored", "scene_profile": "barrier"},
+    {"id": "wide_free", "joint_fixture": "wide", "scene_profile": "none"},
+    {"id": "wide_barrier", "joint_fixture": "wide", "scene_profile": "barrier"}
+  ],
+  "planners": ["PRMkConfigDefault", "RRTstarkConfigDefault"],
+  "modes": ["upstream", "control", "objective"],
+  "seeds": [42, 71, 103],
+  "task_profile": "multistage",
+  "planning_budget_s": 3.0,
+  "trial_timeout_s": 40.0,
+  "worker_timeout_s": 100.0,
+  "planner_objective": "path_length",
+  "planner_range": 0.0,
+  "planner_goal_bias": -1.0,
+  "planner_log_level": "info",
+  "hard_constraints": false,
+  "minimum_quality_clearance_m": 0.005,
+  "descriptive_targets": {
+    "minimum_successful_pairs_per_reference": 12,
+    "minimum_paired_task_families": 3,
+    "minimum_paired_planners": 2,
+    "minimum_median_diagnostic_cost_reduction": 0.05,
+    "maximum_success_rate_loss": 0.10
+  },
+  "exclusions": [
+    "No statistical or general performance claim from the descriptive targets alone.",
+    "No physics, perception or full-task candidate ablation in these fixed joint tasks.",
+    "Retain RRTstar barrier failures, all timeouts, missing evidence and native faults.",
+    "No retries, hidden planner fallback, obstacle removal or collision relaxation."
+  ]
+}

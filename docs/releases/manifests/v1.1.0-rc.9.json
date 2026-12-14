@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "version": "1.1.0-rc.9",
+  "tag": "v1.1.0-rc.9",
+  "status": "release_candidate",
+  "date": "2026-09-27",
+  "base_tag": "v1.1.0-rc.8",
+  "source_boundary_commit": "ab372490425894854f01b469e7fcdc02c7cbb171",
+  "runtime_evidence_commit": "ab372490425894854f01b469e7fcdc02c7cbb171",
+  "tagged_commit": "resolved_by_annotated_tag",
+  "manifest_in_tag": true,
+  "validation": {
+    "scope": "native_plane_clearance_and_scoring_failure_contract",
+    "tests_total": 575,
+    "tests_failed": 0,
+    "tests_skipped": 0,
+    "runtime_boundary_tests_total": 573,
+    "packaging_pytest_cases": 560,
+    "installed_graph_smoke_passed": true,
+    "native_plane_distance_controls": 4,
+    "native_plane_distance_controls_passed": 4,
+    "plane_world_acm_and_attachments_preserved": true,
+    "live_finger_negative_control_passed": true,
+    "python_exact_scene_full_chain_trials": 3,
+    "python_exact_scene_full_chain_successes": 2,
+    "python_clearance_server_crash_log_trials": 0,
+    "python_valid_scoring_response_candidates": [
+      10,
+      11,
+      11
+    ],
+    "positive_y_recovery_failure_retained": true,
+    "prior_source_cache_failure_trials": 3,
+    "prior_source_cache_failure_successes": 0,
+    "separate_scored_python_physical_trials": 1,
+    "separate_scored_python_physical_successes": 1,
+    "physical_timeout_s": 180.0,
+    "source_file_bindings_verified_against_git": 504,
+    "mtc_physical_execution_verified": false,
+    "exact_scene_physical_execution_verified": false,
+    "controlled_framework_comparison_completed": false,
+    "stable_m2_acceptance_completed": false
+  },
+  "evidence": [
+    "artifacts/baselines/m2_plane_clearance_20260927/README.md",
+    "artifacts/baselines/m2_plane_clearance_20260927/cohort_summary.json",
+    "artifacts/baselines/m2_plane_clearance_20260927/software_validation.json",
+    "artifacts/baselines/m2_plane_clearance_20260927/crash_reproducer/launch.events.txt",
+    "artifacts/baselines/m2_plane_clearance_20260927/plane_controls/result.json",
+    "artifacts/baselines/m2_plane_clearance_20260927/plane_controls/source_manifest.json",
+    "artifacts/baselines/m2_plane_clearance_20260927/three_scenarios/results.jsonl",
+    "artifacts/baselines/m2_plane_clearance_20260927/three_scenarios/source_manifest.json",
+    "artifacts/baselines/m2_plane_clearance_20260927/retained_cache_failure/results.jsonl",
+    "artifacts/baselines/m2_plane_clearance_20260927/scored_physical_regression/scored_physical.csv",
+    "artifacts/baselines/m2_plane_clearance_20260927/installed_graph/result.json"
+  ],
+  "release_notes": [
+    "docs/releases/v1.1.0-rc.9.md",
+    "docs/releases/v1.1.0-rc.9.zh-CN.md"
+  ],
+  "publication": {
+    "state": "queued_local",
+    "remote": "origin",
+    "target_branch": "main",
+    "requires_explicit_authorization": true
+  },
+  "publication_view": "Historical reference. Private logs and raw captures remain outside the public repository."
+}

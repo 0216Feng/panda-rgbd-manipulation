@@ -1,0 +1,123 @@
+{
+  "bounded_recovery_required": 0,
+  "by_planner": [
+    {
+      "bounded_recovery_required": 0,
+      "downstream_failures": 0,
+      "elapsed_s": {
+        "count": 3,
+        "mean": 40.507261776666645,
+        "stddev": 2.420126737258581
+      },
+      "failure_reasons": {},
+      "failures": 0,
+      "hard_failures": 0,
+      "planner_id": "RRTConnectkConfigDefault",
+      "planning_pipeline_id": "ompl",
+      "recovery_downstream_failures": 0,
+      "selected_joint_limit_margin": {
+        "count": 3,
+        "mean": 0.26868232121261676,
+        "stddev": 0.06372653160559696
+      },
+      "selected_joint_path_length_rad": {
+        "count": 3,
+        "mean": 3.7647206261535673,
+        "stddev": 0.5118668407800545
+      },
+      "selected_joint_path_tortuosity": {
+        "count": 3,
+        "mean": 1.058745978631946,
+        "stddev": 0.05817199551601967
+      },
+      "selected_max_joint_step_rad": {
+        "count": 3,
+        "mean": 0.024650000000009675,
+        "stddev": 0.0020506096654340565
+      },
+      "selected_minimum_obstacle_clearance_m": {
+        "count": 3,
+        "mean": 0.0016325473791783767,
+        "stddev": 0.001250153558914913
+      },
+      "selected_planning_time_s": {
+        "count": 3,
+        "mean": 0.06932572133333333,
+        "stddev": 0.039934090416272126
+      },
+      "selected_translational_isotropy": {
+        "count": 3,
+        "mean": 0.29421235544915203,
+        "stddev": 0.00962743324187392
+      },
+      "strict_downstream_failures": 0,
+      "strict_feasible": 3,
+      "strict_prevalidation_successes": 3,
+      "strict_success_rate": 1.0,
+      "strict_success_rate_ci": [
+        0.4385029682449546,
+        1.0
+      ],
+      "success_rate": 1.0,
+      "success_rate_ci": [
+        0.4385029682449546,
+        1.0
+      ],
+      "successes": 3,
+      "trials": 3,
+      "validated_recovery_successes": 0
+    }
+  ],
+  "by_scenario_family": [
+    {
+      "bounded_recovery_required": 0,
+      "downstream_failures": 0,
+      "failures": 0,
+      "hard_failures": 0,
+      "planner_id": "RRTConnectkConfigDefault",
+      "planning_pipeline_id": "ompl",
+      "recovery_downstream_failures": 0,
+      "scenario_family": "center_tall_barrier",
+      "strict_downstream_failures": 0,
+      "strict_feasible": 3,
+      "strict_prevalidation_successes": 3,
+      "strict_success_rate": 1.0,
+      "strict_success_rate_ci": [
+        0.4385029682449546,
+        1.0
+      ],
+      "success_rate": 1.0,
+      "success_rate_ci": [
+        0.4385029682449546,
+        1.0
+      ],
+      "successes": 3,
+      "trials": 3,
+      "validated_recovery_successes": 0
+    }
+  ],
+  "candidate_sets": 3,
+  "downstream_failures": 0,
+  "hard_failures": 0,
+  "physical_execution_verified": false,
+  "planning_failures": 0,
+  "planning_success_rate": 1.0,
+  "planning_success_rate_ci": [
+    0.4385029682449546,
+    1.0
+  ],
+  "planning_successes": 3,
+  "prevalidation_failures": 0,
+  "prevalidation_success_rate": 1.0,
+  "prevalidation_success_rate_ci": [
+    0.4385029682449546,
+    1.0
+  ],
+  "prevalidation_successes": 3,
+  "recovery_downstream_failures": 0,
+  "schema_version": 4,
+  "strict_downstream_failures": 0,
+  "strict_full_pipeline_successes": 3,
+  "trials": 3,
+  "validated_recovery_successes": 0
+}

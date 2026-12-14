@@ -1,0 +1,339 @@
+{
+  "native": {
+    "source_commit": "4f52a6bd8ef67261eaf871a0699725862ecce45e",
+    "snapshot_id": "760656bdde21dfb86a00912ce3b9504aa09a282f3eca9313108878dfbd73cb6f",
+    "world_sha256": "81c3f40bdc416c309559e45cd5619b48c2e79b3b15cb69f6e9af075dbe426d24",
+    "raw_sha256": {
+      "result.json": "65dfc17c70c41963955f4403c10ea89b0ba6ac7f4464ea9c94e80bdbce6747df",
+      "experiment_config.json": "af2a3a245723b7c9c71d064c3ae4b971be5c2704b1143120a7cf4a8531eca9d8",
+      "shutdown_health.json": "d17768cd46f2d70c0a1087df48724008d871b114698412b5f85d52b46fafae5e"
+    },
+    "model_sha256": "5d966496cec80a9d2218be97919838b828bdf60b737e1c0965d331e05731ff09",
+    "initial_fk_error_m": 5.91920373625687e-17,
+    "task": "SUCCESS",
+    "verdict": "SUCCESS",
+    "stage": "return home",
+    "reason": "MTC stages executed through MoveIt arm and physical dual-finger controllers; independent physics validation required",
+    "counts": {
+      "pick": {
+        "rows": 4,
+        "clear": 4,
+        "viable_ids": [
+          "outside_stock_axis_center_v1_w5_b2",
+          "outside_stock_axis_center_v1_w5_b3",
+          "outside_stock_axis_center_v1_w6_b2",
+          "outside_stock_axis_center_v1_w6_b3"
+        ]
+      },
+      "place": {
+        "rows": 15,
+        "clear": 10,
+        "viable_ids": [
+          "outside_stock_axis_center_v1_w5_b2",
+          "outside_stock_axis_center_v1_w5_b3"
+        ]
+      }
+    },
+    "planned_solution_count": 1,
+    "planned_motion_names": null,
+    "selected_pick": "outside_stock_axis_center_v1_w6_b2",
+    "selected_release": "outside_stock_axis_center_v1_w5_b2",
+    "controller_commands": [
+      "open gripper",
+      "move to pick",
+      "approach object",
+      "close gripper",
+      "cartesian_grasp_probe",
+      "lift object",
+      "move to place",
+      "lower object",
+      "release gripper",
+      "retreat",
+      "return home"
+    ],
+    "completed": [
+      "open gripper",
+      "move to pick",
+      "approach object",
+      "close gripper",
+      "cartesian_grasp_probe",
+      "lift object",
+      "move to place",
+      "lower object",
+      "release gripper",
+      "retreat",
+      "return home"
+    ],
+    "physical_validation": {
+      "final_state": "SUCCESS",
+      "pipeline_state": "SUCCESS",
+      "initial_pose": [
+        0.54,
+        0.1,
+        0.7599922905891091
+      ],
+      "max_z": 0.8799453409440589,
+      "final_pose": [
+        0.5004306851269577,
+        -0.29711192467810543,
+        0.759999910683858
+      ],
+      "lift_delta_m": 0.11995305035494974,
+      "place_error_m": 0.0029200117724927496,
+      "final_tilt_deg": 7.944224998799535e-05,
+      "reason": "physical lift and upright placement verified",
+      "direct_path_fraction": null,
+      "direct_path_unchecked_fraction": null,
+      "direct_path_blocked": null,
+      "ompl_planning_time_s": null,
+      "ompl_joint_path_length_rad": null,
+      "ompl_metrics": null,
+      "cpp_trajectory_metrics_summary": null,
+      "active_grasp_yaw_offset_deg": null,
+      "selected_grasp_candidate_metrics": null
+    },
+    "calibrated": true,
+    "native_upright_checks": [
+      {
+        "stage": "move to place",
+        "tilt_deg": 0.8088096113538565,
+        "received": 822.305965441,
+        "checked": 822.366563247,
+        "quaternion": [
+          -0.005727808702614607,
+          0.004124257759932032,
+          0.0005422422658359974,
+          0.9999749440254596
+        ]
+      },
+      {
+        "stage": "lower object",
+        "tilt_deg": 7.944224998799535e-05,
+        "received": 838.549232438,
+        "checked": 838.566429559,
+        "quaternion": [
+          6.911483281479717e-07,
+          5.397684931010748e-08,
+          -0.00033740738459412317,
+          0.999999943077893
+        ]
+      },
+      {
+        "stage": "release gripper",
+        "tilt_deg": 7.944224998799535e-05,
+        "received": 838.549232438,
+        "checked": 838.580157851,
+        "quaternion": [
+          6.911483281479717e-07,
+          5.397684931010748e-08,
+          -0.00033740738459412317,
+          0.999999943077893
+        ]
+      }
+    ],
+    "computation_s": 8.384983886999748,
+    "wall_s": 119.72835277700005,
+    "strict_shutdown": true,
+    "no_residual_owned_group": true,
+    "physical_success_awarded": true,
+    "qualification": false
+  },
+  "python": {
+    "source_commit": "4f52a6bd8ef67261eaf871a0699725862ecce45e",
+    "snapshot_id": "760656bdde21dfb86a00912ce3b9504aa09a282f3eca9313108878dfbd73cb6f",
+    "source_sha256": "b20ec7d569415fc0636a5b63324320bc6dfd442da4c2aa1ed243e78a9989cb74",
+    "physical_state": "SUCCESS",
+    "branch": "outside_stock_axis_center_v1_w6_b2",
+    "lift_delta_m": 0.12301953061583404,
+    "place_error_m": 0.0029758503583827384,
+    "final_tilt_deg": 2.325651830698318e-05,
+    "home_max_error_rad": 0.0096988325673113,
+    "released_finger_max_error_m": 8.061966031494561e-07,
+    "post_terminal_samples": 11,
+    "computation_s": 18.674276948999932,
+    "wall_s": 145.57256317899999,
+    "clean_exit": true,
+    "qualification": false,
+    "checkpoint_receipts": [
+      {
+        "stage": "pre_place_transfer_stage_1_pose",
+        "accepted": true,
+        "tilt_deg": 0.14593601732624817,
+        "limit_deg": 20.0,
+        "receipt_monotonic_s": 1011.411136392,
+        "checked_monotonic_s": 1011.42549712,
+        "quaternion_xyzw": [
+          0.00014365541766182789,
+          -0.0012654034924190363,
+          0.0002003829225746666,
+          0.999999168981558
+        ],
+        "source": "headerless Gazebo pose receipt; simulation veto only"
+      },
+      {
+        "stage": "pre_place_transfer_stage_2_pose",
+        "accepted": true,
+        "tilt_deg": 0.7368283699484743,
+        "limit_deg": 20.0,
+        "receipt_monotonic_s": 1016.722705478,
+        "checked_monotonic_s": 1016.746884075,
+        "quaternion_xyzw": [
+          0.0004854036758682378,
+          -0.0064116483677156885,
+          0.0006272672004544711,
+          0.9999791306244042
+        ],
+        "source": "headerless Gazebo pose receipt; simulation veto only"
+      },
+      {
+        "stage": "pre_place_transfer_stage_3_pose",
+        "accepted": true,
+        "tilt_deg": 1.282703399138312,
+        "limit_deg": 20.0,
+        "receipt_monotonic_s": 1022.084902165,
+        "checked_monotonic_s": 1022.094472748,
+        "quaternion_xyzw": [
+          0.0008046701078847197,
+          -0.011164504741523695,
+          0.0010220769728880336,
+          0.9999368288539808
+        ],
+        "source": "headerless Gazebo pose receipt; simulation veto only"
+      },
+      {
+        "stage": "pre_place_transfer_stage_4_pose",
+        "accepted": true,
+        "tilt_deg": 1.6365323919615424,
+        "limit_deg": 20.0,
+        "receipt_monotonic_s": 1027.255247843,
+        "checked_monotonic_s": 1027.274801191,
+        "quaternion_xyzw": [
+          0.0010384390415999205,
+          -0.014243148741801916,
+          0.0013247751373736904,
+          0.9998971443749158
+        ],
+        "source": "headerless Gazebo pose receipt; simulation veto only"
+      },
+      {
+        "stage": "place_descent_stage_1_pose",
+        "accepted": true,
+        "tilt_deg": 1.848758016713246,
+        "limit_deg": 20.0,
+        "receipt_monotonic_s": 1031.138470896,
+        "checked_monotonic_s": 1031.162964949,
+        "quaternion_xyzw": [
+          0.0012282722580038406,
+          -0.01608593195769643,
+          0.0015478063186850175,
+          0.9998686605929362
+        ],
+        "source": "headerless Gazebo pose receipt; simulation veto only"
+      },
+      {
+        "stage": "place_descent_stage_2_pose",
+        "accepted": true,
+        "tilt_deg": 2.1459032023357887,
+        "limit_deg": 20.0,
+        "receipt_monotonic_s": 1035.02334183,
+        "checked_monotonic_s": 1035.036994817,
+        "quaternion_xyzw": [
+          0.0014612950610945834,
+          -0.01866833835721316,
+          0.0018091289328998332,
+          0.9998230267463484
+        ],
+        "source": "headerless Gazebo pose receipt; simulation veto only"
+      },
+      {
+        "stage": "place_descent_stage_3_pose",
+        "accepted": true,
+        "tilt_deg": 2.3947386917602067,
+        "limit_deg": 20.0,
+        "receipt_monotonic_s": 1039.187196502,
+        "checked_monotonic_s": 1039.224406505,
+        "quaternion_xyzw": [
+          0.001690311465025385,
+          -0.020828039824412035,
+          0.0019995062025836507,
+          0.9997796445113142
+        ],
+        "source": "headerless Gazebo pose receipt; simulation veto only"
+      },
+      {
+        "stage": "place_descent_stage_4_pose",
+        "accepted": true,
+        "tilt_deg": 2.6379806096744196,
+        "limit_deg": 20.0,
+        "receipt_monotonic_s": 1043.46545406,
+        "checked_monotonic_s": 1043.534809473,
+        "quaternion_xyzw": [
+          0.0019160108814755322,
+          -0.022938810082138637,
+          0.0021968119568038075,
+          0.9997326212100633
+        ],
+        "source": "headerless Gazebo pose receipt; simulation veto only"
+      },
+      {
+        "stage": "place_descent_stage_5_pose",
+        "accepted": true,
+        "tilt_deg": 2.868380862675602,
+        "limit_deg": 20.0,
+        "receipt_monotonic_s": 1048.020564226,
+        "checked_monotonic_s": 1048.033784626,
+        "quaternion_xyzw": [
+          0.002141174714488823,
+          -0.024936975720348503,
+          0.00238714075867987,
+          0.9996838821206246
+        ],
+        "source": "headerless Gazebo pose receipt; simulation veto only"
+      },
+      {
+        "stage": "place_descent_stage_6_pose",
+        "accepted": true,
+        "tilt_deg": 0.27778685889204024,
+        "limit_deg": 20.0,
+        "receipt_monotonic_s": 1052.591448584,
+        "checked_monotonic_s": 1052.626451969,
+        "quaternion_xyzw": [
+          -0.0008529792961209417,
+          -0.002269120237882043,
+          -0.004623564117721931,
+          0.9999863729944103
+        ],
+        "source": "headerless Gazebo pose receipt; simulation veto only"
+      },
+      {
+        "stage": "place_feedback",
+        "accepted": true,
+        "tilt_deg": 0.2767078553921015,
+        "limit_deg": 20.0,
+        "receipt_monotonic_s": 1053.349034601,
+        "checked_monotonic_s": 1053.400381425,
+        "quaternion_xyzw": [
+          -0.0008552411302136638,
+          -0.002258202789315159,
+          -0.004620603288977146,
+          0.9999864094616574
+        ],
+        "source": "headerless Gazebo pose receipt; simulation veto only"
+      }
+    ],
+    "arm_commands": 17,
+    "hand_commands": 3
+  },
+  "pick_inventory": [
+    "outside_stock_axis_center_v1_w5_b2",
+    "outside_stock_axis_center_v1_w5_b3",
+    "outside_stock_axis_center_v1_w6_b2",
+    "outside_stock_axis_center_v1_w6_b3"
+  ],
+  "nine_joint_feedback": {
+    "samples": 10,
+    "arm_max_rad": 7.6538814478333e-05,
+    "finger_max_m": 2.7775796579421197e-08
+  },
+  "qualification": false
+}

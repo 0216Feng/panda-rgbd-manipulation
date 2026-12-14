@@ -1,0 +1,163 @@
+{
+  "complete": true,
+  "completed_trials": 12,
+  "dataset_valid": true,
+  "descriptive_diagnostic_target_met": true,
+  "evidence_faults": 0,
+  "general_performance_improvement_demonstrated": false,
+  "groups": [
+    {
+      "attempts": 6,
+      "barrier_attempts": 3,
+      "metric_elapsed_s": 40.932983374,
+      "metric_invocations": 25929317,
+      "parity_checks": 0,
+      "parity_failures": 0,
+      "pipeline_reports": 15,
+      "plans_passed": 3,
+      "quality_clearance_passes": 0,
+      "single_copy": false,
+      "solve_wall_s": 45.329792215
+    },
+    {
+      "attempts": 6,
+      "barrier_attempts": 3,
+      "metric_elapsed_s": 40.7350487,
+      "metric_invocations": 27278683,
+      "parity_checks": 106550,
+      "parity_failures": 0,
+      "pipeline_reports": 15,
+      "plans_passed": 3,
+      "quality_clearance_passes": 0,
+      "single_copy": true,
+      "solve_wall_s": 45.486155442
+    }
+  ],
+  "matched_call_durations": [
+    {
+      "call": 1,
+      "double_copy_mean_us": 1.5154037463891838,
+      "relative_reduction": 0.010467274640724056,
+      "seed": 42,
+      "single_copy_mean_us": 1.499541599184146,
+      "task_id": "baseline_free"
+    },
+    {
+      "call": 2,
+      "double_copy_mean_us": 1.5574154025970763,
+      "relative_reduction": 0.023107911232809752,
+      "seed": 42,
+      "single_copy_mean_us": 1.5214267857212525,
+      "task_id": "baseline_free"
+    },
+    {
+      "call": 3,
+      "double_copy_mean_us": 1.563422043203089,
+      "relative_reduction": 0.10173587263128037,
+      "seed": 42,
+      "single_copy_mean_us": 1.4043659373468433,
+      "task_id": "baseline_free"
+    },
+    {
+      "call": 1,
+      "double_copy_mean_us": 1.5856205319483754,
+      "relative_reduction": 0.07184306355011583,
+      "seed": 71,
+      "single_copy_mean_us": 1.4717046953052397,
+      "task_id": "baseline_free"
+    },
+    {
+      "call": 2,
+      "double_copy_mean_us": 1.624366285681945,
+      "relative_reduction": 0.06905893386587603,
+      "seed": 71,
+      "single_copy_mean_us": 1.5121892817850768,
+      "task_id": "baseline_free"
+    },
+    {
+      "call": 3,
+      "double_copy_mean_us": 1.6609157947320783,
+      "relative_reduction": 0.07583405311596791,
+      "seed": 71,
+      "single_copy_mean_us": 1.5349618181332159,
+      "task_id": "baseline_free"
+    },
+    {
+      "call": 1,
+      "double_copy_mean_us": 1.5079947705486658,
+      "relative_reduction": 0.0007780997083616237,
+      "seed": 103,
+      "single_copy_mean_us": 1.5068214002574911,
+      "task_id": "baseline_free"
+    },
+    {
+      "call": 2,
+      "double_copy_mean_us": 1.5675260244113836,
+      "relative_reduction": 0.01831961031578233,
+      "seed": 103,
+      "single_copy_mean_us": 1.5388095584843196,
+      "task_id": "baseline_free"
+    },
+    {
+      "call": 3,
+      "double_copy_mean_us": 1.5589138250367673,
+      "relative_reduction": 0.008578540113612587,
+      "seed": 103,
+      "single_copy_mean_us": 1.5455406202550241,
+      "task_id": "baseline_free"
+    },
+    {
+      "call": 1,
+      "double_copy_mean_us": 1.6172281053999853,
+      "relative_reduction": 0.07073830830162475,
+      "seed": 42,
+      "single_copy_mean_us": 1.5028281250861486,
+      "task_id": "baseline_barrier"
+    },
+    {
+      "call": 2,
+      "double_copy_mean_us": 1.6789403591952332,
+      "relative_reduction": 0.0917383707534849,
+      "seed": 42,
+      "single_copy_mean_us": 1.5249171060503919,
+      "task_id": "baseline_barrier"
+    },
+    {
+      "call": 1,
+      "double_copy_mean_us": 1.6038430628496207,
+      "relative_reduction": 0.14736665160141071,
+      "seed": 71,
+      "single_copy_mean_us": 1.3674900809833213,
+      "task_id": "baseline_barrier"
+    },
+    {
+      "call": 2,
+      "double_copy_mean_us": 1.6552406983592092,
+      "relative_reduction": 0.1453046367061419,
+      "seed": 71,
+      "single_copy_mean_us": 1.4147265500229036,
+      "task_id": "baseline_barrier"
+    },
+    {
+      "call": 1,
+      "double_copy_mean_us": 1.4854632839411968,
+      "relative_reduction": -0.0665447476948946,
+      "seed": 103,
+      "single_copy_mean_us": 1.5843130633810931,
+      "task_id": "baseline_barrier"
+    },
+    {
+      "call": 2,
+      "double_copy_mean_us": 1.531189315270013,
+      "relative_reduction": 0.017000377448164627,
+      "seed": 103,
+      "single_copy_mean_us": 1.5051585189658259,
+      "task_id": "baseline_barrier"
+    }
+  ],
+  "median_metric_duration_reduction": 0.06905893386587603,
+  "physical_execution_verified": false,
+  "plan_success_loss": 0.0,
+  "schema_version": 1,
+  "stable_acceptance_completed": false
+}

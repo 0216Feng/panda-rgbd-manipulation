@@ -1,0 +1,387 @@
+{
+  "policy": "separate_noble_userland_preflight_v1",
+  "ubuntu": "24.04",
+  "description": "Ubuntu 24.04.5 LTS",
+  "initial_package_records": 523,
+  "initial_jazzy_packages": 0,
+  "package_inventory_sha256": "480edc79d5bae33401a06d7ea6ec8280222643ef6aa5bd06567e10e249d75359",
+  "stages": {
+    "inventory": {
+      "passed": true,
+      "attempt_exit_codes": [
+        0
+      ]
+    },
+    "repository": {
+      "passed": true,
+      "attempt_exit_codes": [
+        0
+      ]
+    },
+    "resolve": {
+      "passed": true,
+      "attempt_exit_codes": [
+        0
+      ]
+    },
+    "sdk": {
+      "passed": false,
+      "attempt_exit_codes": [
+        1
+      ]
+    },
+    "snapshot-resolve": {
+      "passed": true,
+      "package_installs": 1358,
+      "resolution_sha256": "95068146aad1191f59fbeb8ade866dc16bb254b14b4f838e19af367495c15f63"
+    },
+    "snapshot-install": {
+      "passed": true,
+      "package_installs": 925,
+      "resolution_sha256": "14a1e509e06b91789edfd0d6df8a1d26405f43cf85e1a29ee4d8e43cd0b51fd7",
+      "installed_packages_sha256": "c8c9b46966b928dc37a9267580782557e8c3dba51a5c497138171344b66c854b",
+      "resumed_from_same_plan": true,
+      "original_plan_versions_verified": 1358,
+      "original_install_completed": false
+    }
+  },
+  "clean_build_verified": true,
+  "tests_verified": true,
+  "installed_graph_verified": true,
+  "stable_gate_awarded": false,
+  "repository_bootstrap": "ros2-apt-source_1.3.0.noble_all.deb",
+  "bootstrap_sha256": "f31d84adf5054c7d60ded0e82c0f776a77ea33af53d08f40b9ad7c94cca55296",
+  "simulated_package_installs": 1263,
+  "candidates_sha256": "93b592f888770e234c416b672e222e5f15ce5e66e27f3a2f851685097fd07ff4",
+  "resolution_sha256": "22a08fe27068cb43ac67cede5f1136e1d59b7f85e35bc01fa6f1e3d4b0f3e1c2",
+  "sdk_verdicts": [
+    {
+      "deb_version": "0.0.13-1noble.20261031.125555",
+      "deb_sha256": "bfc0379dc5a185c67891eefdc25724fb422f8b57088726b0ee0c0dd8589745a8",
+      "sdk_version": "8.15.0",
+      "required": "8.11.0"
+    }
+  ],
+  "snapshots": [
+    {
+      "snapshot": "2026-04-13",
+      "suite": "noble",
+      "architecture": "amd64",
+      "key_fingerprint": "4B63CF8FDE49746E98FA01DDAD19BAB3CBF125EA",
+      "signed_index_sha256": "a36ea9b75877c702437a9229618d242018ea946f5aa3282c552bf0f3e624f6fe",
+      "packages": {
+        "ros-jazzy-gz-sim-vendor": {
+          "Version": "0.0.10-1noble.20260318.175144",
+          "SHA256": "b0faf414b0e3180f1fa3e219deeb6180477cba6b98c8f3bc984cf0268303fd31",
+          "Filename": "pool/main/r/ros-jazzy-gz-sim-vendor/ros-jazzy-gz-sim-vendor_0.0.10-1noble.20260318.175144_amd64.deb",
+          "Size": "10684764"
+        },
+        "ros-jazzy-moveit-core": {
+          "Version": "2.12.4-1noble.20260412.053952",
+          "SHA256": "d9ff4bb59b2d9e458a97e69454f409817ea6e27c288daaa428d9b04f46b1254c",
+          "Filename": "pool/main/r/ros-jazzy-moveit-core/ros-jazzy-moveit-core_2.12.4-1noble.20260412.053952_amd64.deb",
+          "Size": "1385218"
+        }
+      },
+      "sdk": "8.11.0",
+      "sdk_exact": true,
+      "reference_versions_match": {
+        "ros-jazzy-gz-sim-vendor": true,
+        "ros-jazzy-moveit-core": true
+      },
+      "installed": false,
+      "clean_build_verified": false,
+      "gate_closed": false
+    }
+  ],
+  "software": {
+    "commit": "985295aaa3da9275663352c11ca26d973a64c41f",
+    "plan_id": "feb4586c79f83579a09b0cfa65823ba51fc90e6a9dd7c65d3ed5821efcd121d1",
+    "package_inventory_sha256": "ae2022956f10ab446203482d7e8a5960416f3adc12b0dd24241c6f0b8281161e",
+    "packages": [
+      "panda_manipulation",
+      "panda_manipulation_cpp",
+      "panda_gazebo_sensors"
+    ],
+    "build_passed": true,
+    "tests_passed": true,
+    "installed_graph_passed": true,
+    "graph_sha256": "060f8518d7be4b0499a71e37ba13e687ebbc5ea750297ea97a26db0fc28c2e60",
+    "stage_return_codes": {
+      "build": 0,
+      "prefixes": 0,
+      "test": 0,
+      "test_result": 0,
+      "graph": 0
+    },
+    "source_bytes_result_sha256": "72e46ad0574ed3956eb802b80c0dd96dd8f19f8fbdfa39e866ee06c6be7cf73c",
+    "sensor_binary_sha256": "afc6279fcefb010b059aa37371d10bcf312449f39aa75d5143bc27c6a8bcddcc",
+    "test_xml": {
+      "build/panda_manipulation/pytest.xml": {
+        "tests": 7064,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "ce2396e1655043272dc0223491d94ec931a51ae1b596b3209e6d7eb80f5ff0c4"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_admission_fk.gtest.xml": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "65f4c470bb36d712a44d8e215757b1e99718a2c187431840398f4e8d57cf5b3b"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_analytical_ik.gtest.xml": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "02b48c38861a64d5d5b915d9329c3dc2859376b0da1d618ec31182822f45445b"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_command_world_clearance.gtest.xml": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "b7dc0e0c2ec8f9620a1bc7791c6ecbf202b6c18df3c0ab751a2013e620568528"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_computation_budget.gtest.xml": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "21c4c7c6bc8ffca12328a706d773b661c6a62c1af5a6cf15eea6bb2e4b6de4cd"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_conditioning_policy.gtest.xml": {
+        "tests": 23,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "26d40cabeff1ec8d80005c5fb5514a8a9cc30ff16b1d85e8927d789fb0a446ca"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_conditioning_quadrature.gtest.xml": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "161c4210f5e73ba9a07e2f5155e53f32205568a5d02bf2435aab2220fdc6b33d"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_conditioning_reference.gtest.xml": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "6e5864c986cd6786033efef774b310b2aa64baa60cd646d6bcdcc87cb6a53928"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_conditioning_trajectory_metrics.gtest.xml": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "09d37d41e6fdc6d66393550826c65fb5ec5eaa2365914c430a24876a54a468ee"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_controller_readiness.gtest.xml": {
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "347088367cf0801fcbabad01b058faaea770ef5f3d56ca97148064e43121535c"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_execution_scene_readback.gtest.xml": {
+        "tests": 24,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "7baba86645cb9f0e321ef4b8eeb4d77fad299cfe2cc880a8b1806c2799b097b2"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_ik_consistency.gtest.xml": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "a64fadd65989315fa4fbdd0e46579b47b719cc22da7ef5a8e3f27d8bc167bba9"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_measured_start_state.gtest.xml": {
+        "tests": 32,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "ecad3cf22adaafdf201de1823472c56655f182169423f73e5977bb9e63f8da2c"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_mtc_execution_contract.gtest.xml": {
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "872bd47ad3c315a28155654c25ba1612b762b9978e3b200b984aaef6bbc2c8fe"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_native_arm_cancel_probe.gtest.xml": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "df0470c96dbddf080e4a91be50382af9a0d4ff9a1af0c3f0a604daa6376dd0a9"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_node_owned_action_client.gtest.xml": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "cbe6b0cec2d86a6d21f2fb05b16462b63de719b958d879c20057802fc4699d69"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_numeric_pipeline_planner.gtest.xml": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "d4da78dc1302d90e1668740d5dcfb115c8be7fb4d641d06bd10746f3daeee6fc"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_ompl_response_timing.gtest.xml": {
+        "tests": 23,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "cebb2101d20194432bcf90de6ecdd65d3b0c3c61272f93fa1778db0c6545b61c"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_outside_branch_stage.gtest.xml": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "0bab5d63cf922b3733d456025fe2ec7549053b9fab519cc5523c486e45031049"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_owned_controller_cancellation.gtest.xml": {
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "f0fee9e4e0ece4bb3c5f7179a7bd1604543cc9d8fcc5497a0afd05381a3d0ec4"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_owned_execute_server.gtest.xml": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "47af235079c120b47dbf9811721c58099ebdd3218925f664c0ec51e85ac84e0c"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_payload_calibration.gtest.xml": {
+        "tests": 42,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "f9be6187c7d89ef1515c18e19213cb2c0605859be15a4339b70b70b859e20d33"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_payload_prediction_scene.gtest.xml": {
+        "tests": 33,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "dd89a8bbcc0ae5d49c366e2b452cd6daf492ca4feb5617797a144315e9740870"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_payload_recovery_admission.gtest.xml": {
+        "tests": 50,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "1369eb2b590f2feedc6eec0dd93209ce8a786942a95642d40abfe534df89d1a9"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_plane_clearance.gtest.xml": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "5fb551f7e234be046267dfab4147e90713a229b68c0367c8fd954126cf664cda"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_planned_open_approach.gtest.xml": {
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "07c30a5df5e1e8d6af897027d22dd75108e2e15220ba974f6fc3fdfd3ff80666"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_prediction_validity_audit.gtest.xml": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "f2ed60e846562e315acec327fc197fd4d81763796a7db252d9561f803c5d9476"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_scene_origin_count.gtest.xml": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "c0b42b969b68f823f4fa010af653152ccfac3a0760ca4f7607da60a3fd6ba6b2"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_shared_grasp_candidates.gtest.xml": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "4ec4403423863bc55a32b366edefe924b77d713e50a2bc67c4594669a4745c9d"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_shared_payload_contact.gtest.xml": {
+        "tests": 29,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "de69c7aa5a84fb32de6282a83508ce2b71a17c5b5341082f9a75bce308718133"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_trajectory_quality.gtest.xml": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "67795dc57c26810d475737f5682c962d1b8a6c373d99163919eb9fe902a893dc"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_transfer_spline_guard.gtest.xml": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "6937b6fd72c4e31522f7b25c5dced76c0ad1ce9465249f12e50526a27b7ba878"
+      },
+      "build/panda_manipulation_cpp/test_results/panda_manipulation_cpp/test_velocity_limited_descent.gtest.xml": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "sha256": "0ce16f05cefc4bc9466c4d7af721ea230ac0dbecb224df1be8954cc3a24d6d46"
+      }
+    },
+    "physical_execution_verified": false,
+    "scope": "Independent Ubuntu 24.04 WSL2 userland; shared WSL kernel; synthetic installed ROS graph, no physics.",
+    "installed_verifier": {
+      "checker_sha256": "af4e04277d7b7f09604a311b4364b3538f8b2b466d94327bc21e4d8bcb48ac3f",
+      "result_sha256": "fceb80af05db2a50edefff5622fd98b4b07ed5de045721c61f9ef7479308127b",
+      "cases": [
+        "clear",
+        "collision_detected",
+        "clear"
+      ],
+      "commands_sent": 0,
+      "physical_test": false
+    }
+  },
+  "failed_software": {
+    "commit": "58d7ac52baa62df3f4351981e5babdffc3c48810",
+    "build_passed": true,
+    "installed_prefixes_passed": true,
+    "failed_stage": "test",
+    "python_total": 7064,
+    "python_passed": 7039,
+    "python_failed": 25,
+    "python_skipped": 0,
+    "failing_modules": {
+      "test_hand_effort_pipeline_hook": 4,
+      "test_mtc_plan_smoke": 1,
+      "test_owned_gazebo_attach": 1,
+      "test_shared_hand_execution": 19
+    },
+    "test_xml_sha256": "0beb35335e3f53c213f1125dcfe817230deff4a0f8f5cbeeb39ab729d1db8144",
+    "result_sha256": "b507e373e3abcc4e83f4c485013d55b5654389ef55debafa1d3a8cc43f3d3451",
+    "test_log_sha256": "361e1ba1e5c441672bc180a3d66dc219c4847615c9555df7491647547909f719",
+    "installed_graph_run": false,
+    "gate_closed": false
+  }
+}

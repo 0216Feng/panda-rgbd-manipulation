@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "version": "1.1.0-rc.8",
+  "tag": "v1.1.0-rc.8",
+  "status": "release_candidate",
+  "date": "2026-09-27",
+  "base_tag": "v1.1.0-rc.7",
+  "source_boundary_commit": "2240ffa61e6e8c21d70a7b6bfc645313aef53536",
+  "runtime_evidence_commit": "2240ffa61e6e8c21d70a7b6bfc645313aef53536",
+  "tagged_commit": "resolved_by_annotated_tag",
+  "manifest_in_tag": true,
+  "validation": {
+    "scope": "software_virtual_joint_state_collision_audit_and_separate_default_physics",
+    "tests_total": 547,
+    "tests_failed": 0,
+    "tests_skipped": 0,
+    "runtime_boundary_tests_total": 545,
+    "packaging_pytest_cases": 541,
+    "installed_graph_smoke_passed": true,
+    "python_exact_scene_full_chain_trials": 3,
+    "python_exact_scene_full_chain_successes": 2,
+    "python_clearance_server_crash_trials": 3,
+    "python_healthy_service_trials": 0,
+    "retained_positive_y_timeout_s": 180.0,
+    "separate_center_regression_successes": 1,
+    "mtc_planning_regressions": 3,
+    "mtc_planning_successes": 3,
+    "mtc_validated_states": 1995,
+    "live_finger_negative_control_passed": true,
+    "default_python_physical_trials": 1,
+    "default_python_physical_successes": 1,
+    "default_python_physical_timeout_s": 180.0,
+    "source_file_bindings_verified_against_git": 531,
+    "mtc_physical_execution_verified": false,
+    "exact_scene_physical_execution_verified": false,
+    "controlled_framework_comparison_completed": false
+  },
+  "evidence": [
+    "artifacts/baselines/m2_virtual_joint_state_20260927/README.md",
+    "artifacts/baselines/m2_virtual_joint_state_20260927/cohort_summary.json",
+    "artifacts/baselines/m2_virtual_joint_state_20260927/software_validation.json",
+    "artifacts/baselines/m2_virtual_joint_state_20260927/installed_graph/result.json",
+    "artifacts/baselines/m2_virtual_joint_state_20260927/three_scenarios/results.jsonl",
+    "artifacts/baselines/m2_virtual_joint_state_20260927/three_scenarios/source_manifest.json",
+    "artifacts/baselines/m2_virtual_joint_state_20260927/three_scenarios/logs/trial_002.events.txt",
+    "artifacts/baselines/m2_virtual_joint_state_20260927/mtc_center/model_inputs.json",
+    "artifacts/baselines/m2_virtual_joint_state_20260927/negative_control/result.json",
+    "artifacts/baselines/m2_virtual_joint_state_20260927/physical_regression/physical_regression.csv"
+  ],
+  "release_notes": [
+    "docs/releases/v1.1.0-rc.8.md",
+    "docs/releases/v1.1.0-rc.8.zh-CN.md"
+  ],
+  "publication": {
+    "state": "queued_local",
+    "remote": "origin",
+    "target_branch": "main",
+    "requires_explicit_authorization": true
+  },
+  "publication_view": "Historical reference. Private logs and raw captures remain outside the public repository."
+}

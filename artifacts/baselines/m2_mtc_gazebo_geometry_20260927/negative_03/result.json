@@ -1,0 +1,201 @@
+{
+  "attached_payload_motion_stage_count": 4,
+  "cartesian_motion_stage_count": 4,
+  "collision_model_input_sha256": "6bfc3821c9d2ab4c7d927ee5cb9144969043bed58639dd209b86fad6f26f5021",
+  "direct_transfer_blocked": false,
+  "direct_transfer_collision_pairs": [],
+  "direct_transfer_sample_count": 58,
+  "elapsed_s": 0.787663,
+  "execution_performed": false,
+  "final_state": "SUCCESS",
+  "geometry_validation_passed": true,
+  "gripper_motion_stage_count": 3,
+  "gripper_open_position_m": 0.035,
+  "motion_stage_count": 10,
+  "payload_scene_events": [
+    "attach payload",
+    "detach payload"
+  ],
+  "physical_execution_verified": false,
+  "plane_probe_count": 4,
+  "planned_final_payload_tilt_rad": 0.0,
+  "planned_home_error_rad": 7.7e-05,
+  "planned_payload_lift_m": 0.1,
+  "planned_placement_error_m": 2e-06,
+  "planner_id": "RRTConnectkConfigDefault",
+  "planning_framework": "moveit_task_constructor",
+  "reason": "complete MTC manipulation task planned and audited; execution disabled",
+  "robot_model_frame": "world",
+  "scene_geometry": {
+    "base_translation_world": [
+      0.0,
+      0.0,
+      0.72
+    ],
+    "boxes": [
+      {
+        "id": "robot_pedestal",
+        "pose_xyz": [
+          0.0,
+          0.0,
+          -0.36
+        ],
+        "size": [
+          0.24,
+          0.24,
+          0.72
+        ]
+      },
+      {
+        "id": "table",
+        "pose_xyz": [
+          0.65,
+          0.0,
+          -0.03
+        ],
+        "size": [
+          0.9,
+          1.1,
+          0.06
+        ]
+      },
+      {
+        "id": "work_table/front_left_leg/collision",
+        "pose_xyz": [
+          0.3,
+          0.45,
+          -0.39
+        ],
+        "size": [
+          0.08,
+          0.08,
+          0.66
+        ]
+      },
+      {
+        "id": "work_table/front_right_leg/collision",
+        "pose_xyz": [
+          0.3,
+          -0.45,
+          -0.39
+        ],
+        "size": [
+          0.08,
+          0.08,
+          0.66
+        ]
+      },
+      {
+        "id": "work_table/rear_left_leg/collision",
+        "pose_xyz": [
+          1.0,
+          0.45,
+          -0.39
+        ],
+        "size": [
+          0.08,
+          0.08,
+          0.66
+        ]
+      },
+      {
+        "id": "work_table/rear_right_leg/collision",
+        "pose_xyz": [
+          1.0,
+          -0.45,
+          -0.39
+        ],
+        "size": [
+          0.08,
+          0.08,
+          0.66
+        ]
+      },
+      {
+        "id": "target_cube",
+        "pose_xyz": [
+          0.54,
+          0.1,
+          0.04
+        ],
+        "size": [
+          0.05,
+          0.05,
+          0.08
+        ]
+      },
+      {
+        "id": "obstacle_block",
+        "pose_xyz": [
+          0.37,
+          -0.08,
+          0.17
+        ],
+        "size": [
+          0.12,
+          0.2,
+          0.34
+        ]
+      },
+      {
+        "id": "static_auxiliary_obstacle",
+        "pose_xyz": [
+          0.37,
+          -0.24,
+          0.15
+        ],
+        "size": [
+          0.12,
+          0.12,
+          0.3
+        ]
+      }
+    ],
+    "frame_id": "panda_link0",
+    "mounting_contacts": [
+      {
+        "link": "panda_link0",
+        "object": "robot_pedestal"
+      }
+    ],
+    "planes": [
+      {
+        "coefficients": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "id": "ground_plane",
+        "pose_xyz": [
+          0.0,
+          0.0,
+          -0.72
+        ]
+      }
+    ]
+  },
+  "scene_object_count": 10,
+  "scene_profile": "gazebo_world",
+  "solution_count": 1,
+  "stage_names": [
+    "open gripper",
+    "move to pick",
+    "approach object",
+    "close gripper",
+    "lift object",
+    "move to place",
+    "lower object",
+    "release gripper",
+    "retreat",
+    "return home"
+  ],
+  "start_state_source": "fixed_joint_positions",
+  "task_profile": "manipulation",
+  "trajectory_validation_passed": true,
+  "validated_motion_stage_count": 10,
+  "validated_sample_count": 682,
+  "validated_waypoint_count": 118,
+  "validation_max_finger_step_m": 0.001,
+  "validation_max_joint_step_rad": 0.01
+}

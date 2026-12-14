@@ -1,0 +1,19 @@
+{
+  "files": {
+    "scripts/run_mtc_plan_smoke.py": "06ce9913dc29724c556c81e0a66e462e5a42ff62e57fab7cd0a603af31414afb",
+    "src/panda_manipulation/launch/mtc_plan_smoke.launch.py": "162eae5d662ad15a62028fffd29dd7e19f8fd269114857a42c75f6557aaeade7",
+    "src/panda_manipulation/package.xml": "60d3df7e64722cca1947fe7092994b67164b3e972583cf0415c43eb7440232b3",
+    "src/panda_manipulation/panda_manipulation/physics_benchmark.py": "b1adf5a60ea38465b0333473429e67fa8af80c29e5865397e8f36d2e2fb77a41",
+    "src/panda_manipulation/panda_manipulation/planning_world.py": "1253c71001c82fcbe290facc6b4d8e03f0dd44c0e86348eb6b58dcd342cb104e",
+    "src/panda_manipulation/panda_manipulation/scene_manager.py": "9f94f2c5188c5f8bc36ddab0e6bb4b036e285e1825e93a67dbfbacce5c1849c6",
+    "src/panda_manipulation/urdf/panda_balanced.urdf.xacro": "dce4a12d6f315af925f3075c7ce58d93b48856ed9b309358caa75a40ba53b93a",
+    "src/panda_manipulation/urdf/panda_gz.urdf.xacro": "94fea703501fed9ef4438262b671f6f9b554241b97236f8b99503dad382efec7",
+    "src/panda_manipulation/worlds/panda_table.sdf": "4ec0d0655175adbd74f6203c230cc47f0ae76a474d40a4589f745496606b3edd",
+    "src/panda_manipulation_cpp/CMakeLists.txt": "f063df88cca218ec2c2f7b8171f02c7afe80372b5e4d7cc53dbcc5e82f9fc10a",
+    "src/panda_manipulation_cpp/package.xml": "51c7226049ea509673ada49ee015b6f9b32c20b8df38d40cc09eae4582afe538",
+    "src/panda_manipulation_cpp/src/mtc_manipulation_smoke.cpp": "a891fac20741e4d102fce99752fa98669d593be17e42482cc108e552b55f4d3f",
+    "src/panda_manipulation_cpp/src/mtc_plan_smoke.cpp": "15c83fae8f5eccfa675a6bc99a23b1866574a425476c3668879a4ee2cb76653c"
+  },
+  "schema_version": 1,
+  "sha256": "c501e7551286b153a0fd5ea76c661945b3408eac29378680a89dea106ced46e7"
+}

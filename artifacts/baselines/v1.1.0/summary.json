@@ -1,0 +1,447 @@
+{
+  "scope": "v1.1.0_public_aggregates_simulation_only",
+  "source_commit": "581ee26e151f9230a63137922279b957eacbb19e",
+  "admission_id": "f80162dfb36af5763122cf4c3697f844ce11a0a21b6f194fd39ce25bdfb48ddb",
+  "formal_audit_sha256": "998ea04065e63a62f43e671240d684f528b75425821ee27b77e0b8705268bf58",
+  "formal_slots": 160,
+  "stable_acceptance_completed": true,
+  "publication_authorized": true,
+  "health_counts": {
+    "controller_failure": {
+      "yes": 0,
+      "no": 160,
+      "unreported": 0
+    },
+    "shutdown_verified": {
+      "yes": 160,
+      "no": 0,
+      "unreported": 0
+    }
+  },
+  "motion_comparison_pairs": 70,
+  "control_observations": {
+    "initial_conditions_aligned": {
+      "match": 70,
+      "different": 0,
+      "unavailable": 0
+    },
+    "configured_placement_goal_matches": {
+      "match": 70,
+      "different": 0,
+      "unavailable": 0
+    },
+    "observed_planning_call_settings_match": {
+      "match": 8,
+      "different": 62,
+      "unavailable": 0
+    },
+    "reported_ordered_grasp_trace_matches": {
+      "match": 0,
+      "different": 0,
+      "unavailable": 70
+    },
+    "grasp_selection_policy_matches": {
+      "match": 0,
+      "different": 70,
+      "unavailable": 0
+    }
+  },
+  "obstacle_evidence": {
+    "python": {
+      "total": 30,
+      "direct_transfer_probe_counts": {
+        "blocked_by_named_barrier": 0,
+        "blocked_other_or_unidentified": 0,
+        "not_blocked_at_samples": 0,
+        "invalid": 0,
+        "unreported": 30
+      },
+      "guarded_transfer_rows": 30,
+      "guarded_descent_rows": 30
+    },
+    "native": {
+      "total": 30,
+      "direct_transfer_probe_counts": {
+        "blocked_by_named_barrier": 0,
+        "blocked_other_or_unidentified": 0,
+        "not_blocked_at_samples": 30,
+        "invalid": 0,
+        "unreported": 0
+      },
+      "guarded_transfer_rows": 30,
+      "guarded_descent_rows": 30
+    }
+  },
+  "static_scene_apply_dispositions": {
+    "native": {
+      "acknowledged": 70,
+      "readback_after_ack_timeout": 0,
+      "unreported": 0
+    },
+    "python": {
+      "acknowledged": 70,
+      "readback_after_ack_timeout": 0,
+      "unreported": 0
+    }
+  },
+  "python_transfer_scene_refresh": {
+    "requested_matched": 0,
+    "requested_unmatched": 0,
+    "no_request_reported": 70,
+    "not_reached": 0,
+    "unreported": 0,
+    "invalid": 0
+  },
+  "strata": [
+    {
+      "family": "fixed",
+      "backend": "native",
+      "stratum": "nominal",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "placement_error_samples": 10,
+      "guarded_descent_samples": 10,
+      "max_recorded_placement_error_m": 3.132085816822551e-05,
+      "min_recorded_descent_guard_m": 0.04499999903669916
+    },
+    {
+      "family": "fixed",
+      "backend": "python",
+      "stratum": "nominal",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "placement_error_samples": 10,
+      "guarded_descent_samples": 10,
+      "max_recorded_placement_error_m": 3.135183354249848e-05,
+      "min_recorded_descent_guard_m": 0.037027334403797345
+    },
+    {
+      "family": "obstacle",
+      "backend": "native",
+      "stratum": "center_tall_barrier",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "placement_error_samples": 10,
+      "guarded_descent_samples": 10,
+      "max_recorded_placement_error_m": 0.0009975772102470708,
+      "min_recorded_descent_guard_m": 0.02227804679013328
+    },
+    {
+      "family": "obstacle",
+      "backend": "native",
+      "stratum": "negative_y_barrier",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "placement_error_samples": 10,
+      "guarded_descent_samples": 10,
+      "max_recorded_placement_error_m": 0.0030342221981840014,
+      "min_recorded_descent_guard_m": 0.00938970500005646
+    },
+    {
+      "family": "obstacle",
+      "backend": "native",
+      "stratum": "positive_y_barrier",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "placement_error_samples": 10,
+      "guarded_descent_samples": 10,
+      "max_recorded_placement_error_m": 0.003217158937311962,
+      "min_recorded_descent_guard_m": 0.02147596902047121
+    },
+    {
+      "family": "obstacle",
+      "backend": "python",
+      "stratum": "center_tall_barrier",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "placement_error_samples": 10,
+      "guarded_descent_samples": 10,
+      "max_recorded_placement_error_m": 0.0010018619130660758,
+      "min_recorded_descent_guard_m": 0.018262685180042197
+    },
+    {
+      "family": "obstacle",
+      "backend": "python",
+      "stratum": "negative_y_barrier",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "placement_error_samples": 10,
+      "guarded_descent_samples": 10,
+      "max_recorded_placement_error_m": 0.0030343903332158855,
+      "min_recorded_descent_guard_m": 0.009389764215446326
+    },
+    {
+      "family": "obstacle",
+      "backend": "python",
+      "stratum": "positive_y_barrier",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "placement_error_samples": 10,
+      "guarded_descent_samples": 10,
+      "max_recorded_placement_error_m": 0.0032181618530111858,
+      "min_recorded_descent_guard_m": 0.03670080404256868
+    },
+    {
+      "family": "random",
+      "backend": "native",
+      "stratum": "center_y",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "placement_error_samples": 10,
+      "guarded_descent_samples": 10,
+      "max_recorded_placement_error_m": 0.0015505056565299183,
+      "min_recorded_descent_guard_m": 0.04499999903601731
+    },
+    {
+      "family": "random",
+      "backend": "native",
+      "stratum": "negative_y",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "placement_error_samples": 10,
+      "guarded_descent_samples": 10,
+      "max_recorded_placement_error_m": 0.0018907631950992306,
+      "min_recorded_descent_guard_m": 0.04499999903274331
+    },
+    {
+      "family": "random",
+      "backend": "native",
+      "stratum": "positive_y",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "placement_error_samples": 10,
+      "guarded_descent_samples": 10,
+      "max_recorded_placement_error_m": 0.002133480500980829,
+      "min_recorded_descent_guard_m": 0.04499999903734406
+    },
+    {
+      "family": "random",
+      "backend": "python",
+      "stratum": "center_y",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "placement_error_samples": 10,
+      "guarded_descent_samples": 10,
+      "max_recorded_placement_error_m": 0.0015477987114789207,
+      "min_recorded_descent_guard_m": 0.037002497181162365
+    },
+    {
+      "family": "random",
+      "backend": "python",
+      "stratum": "negative_y",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "placement_error_samples": 10,
+      "guarded_descent_samples": 10,
+      "max_recorded_placement_error_m": 0.0018864116706965024,
+      "min_recorded_descent_guard_m": 0.036881655970548086
+    },
+    {
+      "family": "random",
+      "backend": "python",
+      "stratum": "positive_y",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "placement_error_samples": 10,
+      "guarded_descent_samples": 10,
+      "max_recorded_placement_error_m": 0.002134507753484084,
+      "min_recorded_descent_guard_m": 0.0370508842061164
+    },
+    {
+      "family": "stop",
+      "backend": "native",
+      "stratum": "nominal",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "placement_error_samples": 0,
+      "guarded_descent_samples": 0,
+      "max_recorded_placement_error_m": null,
+      "min_recorded_descent_guard_m": null
+    },
+    {
+      "family": "stop",
+      "backend": "python",
+      "stratum": "nominal",
+      "planned": 10,
+      "recorded": 10,
+      "passed": 10,
+      "failed": 0,
+      "placement_error_samples": 0,
+      "guarded_descent_samples": 0,
+      "max_recorded_placement_error_m": null,
+      "min_recorded_descent_guard_m": null
+    }
+  ],
+  "budget_comparison": {
+    "pairs": 70,
+    "motion_pairs": 70,
+    "median_s": {
+      "python": {
+        "charged_s": 27.143420893498842,
+        "controller_wait_s": 145.60274960700372,
+        "computation_window_s": 170.89187404350014
+      },
+      "native": {
+        "charged_s": 10.674473586496788,
+        "controller_wait_s": 103.99266754349901,
+        "computation_window_s": 115.5365775094997
+      }
+    }
+  },
+  "guarded_controller_startup": {
+    "python": {
+      "slots": 80,
+      "verified_tasks": 70,
+      "loads": 210,
+      "reconciliations": 0,
+      "states": {
+        "verified": 70,
+        "unreported": 0,
+        "not_requested": 10,
+        "not_sealed": 0,
+        "invalid": 0
+      }
+    },
+    "native": {
+      "slots": 80,
+      "verified_tasks": 70,
+      "loads": 210,
+      "reconciliations": 0,
+      "states": {
+        "verified": 70,
+        "unreported": 0,
+        "not_requested": 10,
+        "not_sealed": 0,
+        "invalid": 0
+      }
+    }
+  },
+  "recorded_failure_categories": {
+    "python": {
+      "held_joint_timestamp_ahead": 0,
+      "computation_budget_exhausted": 0,
+      "controller_reported_failure": 0,
+      "unverified_outcome": 0,
+      "other_unclassified": 0
+    },
+    "native": {
+      "held_joint_timestamp_ahead": 0,
+      "computation_budget_exhausted": 0,
+      "controller_reported_failure": 0,
+      "unverified_outcome": 0,
+      "other_unclassified": 0
+    }
+  },
+  "measured_stop_summary": {
+    "python": {
+      "slots": 10,
+      "measured": 10,
+      "median_action_terminal_ms": 35.829920998367015,
+      "min_stationary_tail_ms": 203.34462900063954
+    },
+    "native": {
+      "slots": 10,
+      "measured": 10,
+      "median_action_terminal_ms": 40.32776249732706,
+      "min_stationary_tail_ms": 203.40354499785462
+    }
+  },
+  "measured_home_summary": {
+    "python": {
+      "slots": 70,
+      "observed": 70,
+      "max_arm_error_mrad": 9.998884540840953,
+      "shortest_tail_ms": 203.07098999910522
+    },
+    "native": {
+      "slots": 70,
+      "observed": 70,
+      "max_arm_error_mrad": 0.09979339352788874,
+      "shortest_tail_ms": 203.36497699827305
+    }
+  },
+  "measured_pick_quality": {
+    "python": {
+      "slots": 70,
+      "passed": 70,
+      "measured": 70,
+      "minimum_lift_mm": 120.44945856687794,
+      "maximum_final_tilt_deg": 9.679323364731086e-05
+    },
+    "native": {
+      "slots": 70,
+      "passed": 70,
+      "measured": 70,
+      "minimum_lift_mm": 120.44579530921051,
+      "maximum_final_tilt_deg": 0.0001067592652126029
+    }
+  },
+  "motion_pair_outcomes_by_family": {
+    "fixed": {
+      "pairs": 10,
+      "both": 10,
+      "python_only": 0,
+      "native_only": 0,
+      "neither": 0
+    },
+    "random": {
+      "pairs": 30,
+      "both": 30,
+      "python_only": 0,
+      "native_only": 0,
+      "neither": 0
+    },
+    "obstacle": {
+      "pairs": 30,
+      "both": 30,
+      "python_only": 0,
+      "native_only": 0,
+      "neither": 0
+    }
+  },
+  "initial_visual_input_summary": {
+    "python": {
+      "slots": 70,
+      "verified": 70,
+      "max_snapshot_offset_mm": 7.549516567451064e-11,
+      "max_guard_header_age_ms": 130.0000000000008
+    },
+    "native": {
+      "slots": 70,
+      "verified": 70,
+      "max_snapshot_offset_mm": 7.548822678060674e-11,
+      "max_guard_header_age_ms": 129.9999999999999
+    }
+  },
+  "derived_from_sha256": "4d2fee419800d1d7e6baae842bca2d59d6393a9a55556d98131664f446994a8f"
+}

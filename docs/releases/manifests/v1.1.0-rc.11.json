@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "version": "1.1.0-rc.11",
+  "tag": "v1.1.0-rc.11",
+  "status": "release_candidate",
+  "date": "2026-10-01",
+  "base_tag": "v1.1.0-rc.10",
+  "source_boundary_commit": "05f8b81d1c327dfbe53139cccc6db53749e1028f",
+  "runtime_evidence_commit": "05f8b81d1c327dfbe53139cccc6db53749e1028f",
+  "tagged_commit": "resolved_by_annotated_tag",
+  "manifest_in_tag": true,
+  "validation": {
+    "scope": "measured_state_mtc_controller_adapter_and_opt_in_headless_native_lifecycle_development",
+    "tests_total": 761,
+    "pytest_cases": 724,
+    "gtest_cases": 33,
+    "ctest_wrappers": 4,
+    "tests_failed": 0,
+    "tests_skipped": 0,
+    "exploratory_attempts": 10,
+    "exploratory_strict_failures": 9,
+    "exploratory_task_timeouts": 1,
+    "final_separate_strict_smoke_passed": true,
+    "frozen_confirmation_trials": 3,
+    "frozen_confirmation_physical_successes": 3,
+    "frozen_confirmation_strict_shutdown_successes": 3,
+    "clean_processes_per_confirmation": [
+      17,
+      17,
+      17
+    ],
+    "started_processes_per_confirmation": [
+      17,
+      17,
+      17
+    ],
+    "lift_delta_m": [
+      0.10073663223724694,
+      0.10074556658197531,
+      0.1007795719368827
+    ],
+    "place_error_m": [
+      0.004878825747202736,
+      0.0021970679516832106,
+      0.02070712056925035
+    ],
+    "source_manifests_verified_against_git": 13,
+    "source_file_bindings_verified_against_git": 1791,
+    "mtc_controller_adapter_development_physics_verified": true,
+    "uses_task_execute": false,
+    "original_cli_gui_shutdown_verified": false,
+    "clean_environment_reproduction_completed": false,
+    "controlled_framework_comparison_completed": false,
+    "custom_planning_contribution_completed": false,
+    "formal_physical_safety_cohorts_completed": false,
+    "stable_m2_acceptance_completed": false
+  },
+  "evidence": [
+    "artifacts/baselines/m2_native_lifecycle_20261001/README.md",
+    "artifacts/baselines/m2_native_lifecycle_20261001/README.zh-CN.md",
+    "artifacts/baselines/m2_native_lifecycle_20261001/summary.json",
+    "artifacts/baselines/m2_native_lifecycle_20261001/source_bindings.json",
+    "artifacts/baselines/m2_native_lifecycle_20261001/confirmation_protocol.json",
+    "artifacts/baselines/m2_native_lifecycle_20261001/native_debug_04/launch_output.txt",
+    "artifacts/baselines/m2_mtc_execution_20261001/README.md",
+    "artifacts/baselines/m2_mtc_shutdown_20261001/README.md"
+  ],
+  "release_notes": [
+    "docs/releases/v1.1.0-rc.11.md",
+    "docs/releases/v1.1.0-rc.11.zh-CN.md"
+  ],
+  "publication": {
+    "state": "queued_local",
+    "remote": "origin",
+    "target_branch": "main",
+    "requires_explicit_authorization": true
+  },
+  "withheld_historical_files": [
+    {
+      "name": "artifacts/baselines/m2_native_lifecycle_20261001/native_03/result.json",
+      "sha256": "8ac6ccfca4e42ea179dd5476ccac427a681c27b73cf4e5663a5bec0dbecb4b98"
+    },
+    {
+      "name": "artifacts/baselines/m2_native_lifecycle_20261001/confirmation_01/result.json",
+      "sha256": "5d64800ccc8c35051c36e5d3c46e5ce2d8251a04e8d728d7a3a5217135b54015"
+    },
+    {
+      "name": "artifacts/baselines/m2_native_lifecycle_20261001/confirmation_02/result.json",
+      "sha256": "2eb579f238f4bfd79e1d1430c0db2b28779f255d6848f433cf008e30dd00d480"
+    },
+    {
+      "name": "artifacts/baselines/m2_native_lifecycle_20261001/confirmation_03/result.json",
+      "sha256": "b4c0003e1ec7495a828a1469e168acb3487aca9b568f45c4169f173b4413516c"
+    }
+  ],
+  "publication_view": "Historical reference. Private logs and raw captures remain outside the public repository."
+}

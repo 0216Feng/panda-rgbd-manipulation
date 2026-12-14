@@ -1,0 +1,223 @@
+{
+  "development_subset": false,
+  "matrix": [
+    {
+      "capacity": 0,
+      "mode": "objective",
+      "planner": "RRTstarkConfigDefault",
+      "seed": 42,
+      "task": {
+        "id": "baseline_free",
+        "joint_fixture": "baseline",
+        "scene_profile": "none"
+      }
+    },
+    {
+      "capacity": 8192,
+      "mode": "objective",
+      "planner": "RRTstarkConfigDefault",
+      "seed": 42,
+      "task": {
+        "id": "baseline_free",
+        "joint_fixture": "baseline",
+        "scene_profile": "none"
+      }
+    },
+    {
+      "capacity": 8192,
+      "mode": "objective",
+      "planner": "RRTstarkConfigDefault",
+      "seed": 71,
+      "task": {
+        "id": "baseline_free",
+        "joint_fixture": "baseline",
+        "scene_profile": "none"
+      }
+    },
+    {
+      "capacity": 0,
+      "mode": "objective",
+      "planner": "RRTstarkConfigDefault",
+      "seed": 71,
+      "task": {
+        "id": "baseline_free",
+        "joint_fixture": "baseline",
+        "scene_profile": "none"
+      }
+    },
+    {
+      "capacity": 0,
+      "mode": "objective",
+      "planner": "RRTstarkConfigDefault",
+      "seed": 103,
+      "task": {
+        "id": "baseline_free",
+        "joint_fixture": "baseline",
+        "scene_profile": "none"
+      }
+    },
+    {
+      "capacity": 8192,
+      "mode": "objective",
+      "planner": "RRTstarkConfigDefault",
+      "seed": 103,
+      "task": {
+        "id": "baseline_free",
+        "joint_fixture": "baseline",
+        "scene_profile": "none"
+      }
+    },
+    {
+      "capacity": 8192,
+      "mode": "objective",
+      "planner": "RRTstarkConfigDefault",
+      "seed": 42,
+      "task": {
+        "id": "baseline_barrier",
+        "joint_fixture": "baseline",
+        "scene_profile": "barrier"
+      }
+    },
+    {
+      "capacity": 0,
+      "mode": "objective",
+      "planner": "RRTstarkConfigDefault",
+      "seed": 42,
+      "task": {
+        "id": "baseline_barrier",
+        "joint_fixture": "baseline",
+        "scene_profile": "barrier"
+      }
+    },
+    {
+      "capacity": 0,
+      "mode": "objective",
+      "planner": "RRTstarkConfigDefault",
+      "seed": 71,
+      "task": {
+        "id": "baseline_barrier",
+        "joint_fixture": "baseline",
+        "scene_profile": "barrier"
+      }
+    },
+    {
+      "capacity": 8192,
+      "mode": "objective",
+      "planner": "RRTstarkConfigDefault",
+      "seed": 71,
+      "task": {
+        "id": "baseline_barrier",
+        "joint_fixture": "baseline",
+        "scene_profile": "barrier"
+      }
+    },
+    {
+      "capacity": 8192,
+      "mode": "objective",
+      "planner": "RRTstarkConfigDefault",
+      "seed": 103,
+      "task": {
+        "id": "baseline_barrier",
+        "joint_fixture": "baseline",
+        "scene_profile": "barrier"
+      }
+    },
+    {
+      "capacity": 0,
+      "mode": "objective",
+      "planner": "RRTstarkConfigDefault",
+      "seed": 103,
+      "task": {
+        "id": "baseline_barrier",
+        "joint_fixture": "baseline",
+        "scene_profile": "barrier"
+      }
+    }
+  ],
+  "protocol": {
+    "capacities": [
+      0,
+      8192
+    ],
+    "date": "2026-10-02",
+    "descriptive_diagnostic_target": {
+      "maximum_plan_success_loss": 0.0,
+      "minimum_median_per_call_metric_duration_reduction": 0.25
+    },
+    "hard_constraints": false,
+    "interpretation": [
+      "Two tasks x three seeds x two capacities = 12 attempts; alternating order is balanced.",
+      "Objective, collisions, full joint values, stage goals and budgets remain unchanged; no retries or fallback.",
+      "Cache is request-local, exact bit-keyed, bounded LRU; every 256th hit is independently recomputed.",
+      "Parity failure poisons the request and invalidates any positive output; no collision/constraint result is cached.",
+      "Metric invocations include cache lookup; uncached computation attempts and parity recomputations are separate counters.",
+      "Primary timing comparison uses matched per-call means, including failed tasks; differing sampled states limit interpretation.",
+      "Publish all failures and 5 mm quality counts. Free-space clearance is not applicable, not zero.",
+      "The diagnostic target is not a statistical, trajectory-quality, general-planner or physical success claim."
+    ],
+    "minimum_quality_clearance_m": 0.005,
+    "parity_stride": 256,
+    "planner": "RRTstarkConfigDefault",
+    "planner_goal_bias": -1.0,
+    "planner_log_level": "info",
+    "planner_objective": "path_length",
+    "planner_range": 0.0,
+    "planning_budget_s": 3.0,
+    "protocol_id": "m2-conditioning-cache-ablation-v1",
+    "schema_version": 1,
+    "scope": "bounded exact-state cache diagnosis, not full M2 or physical acceptance",
+    "seeds": [
+      42,
+      71,
+      103
+    ],
+    "task_profile": "multistage",
+    "tasks": [
+      {
+        "id": "baseline_free",
+        "joint_fixture": "baseline",
+        "scene_profile": "none"
+      },
+      {
+        "id": "baseline_barrier",
+        "joint_fixture": "baseline",
+        "scene_profile": "barrier"
+      }
+    ],
+    "trial_timeout_s": 40.0,
+    "worker_timeout_s": 100.0
+  },
+  "protocol_sha256": "e99e2402d68c9358e5f7e2b7fde0284ddb34dcf591eaa244d7c5898692d04197",
+  "source_commit": "f858a0ee296a60a3003a551a8abf9637536f24c1",
+  "source_sha256": {
+    "docs/protocols/conditioning_cache_ablation_v1.json": "e99e2402d68c9358e5f7e2b7fde0284ddb34dcf591eaa244d7c5898692d04197",
+    "scripts/run_conditioned_ompl_smoke.py": "5493fe2dfb047ed0a99c35e49d65ab884df1678d3799610d0e131624a5157ac7",
+    "scripts/run_conditioning_ablation.py": "4e9b1ac582cf76a78e801cf43f04e21e44bbe0b076258b70f6de008ade993873",
+    "scripts/run_conditioning_cache_ablation.py": "fbbf8bedffc8df1650608653766e4ec6715f036d39bb1efb4b58c24e160d0d09",
+    "scripts/run_conditioning_profile.py": "e1b58110ccb1958f382d728be7e23f6c2d9b458b8bcf3bdd6f2f48b9e9a2bd16",
+    "scripts/run_mtc_plan_smoke.py": "0208680feeb68d7c4922d680c092e65968b3d00c89daf53abb26d8b825f15f7c",
+    "src/panda_manipulation/launch/mtc_plan_smoke.launch.py": "21d0701e3290173711c2c71d0da35c8ed2a6d148bb86bf296e0597688116ab04",
+    "src/panda_manipulation/package.xml": "60d3df7e64722cca1947fe7092994b67164b3e972583cf0415c43eb7440232b3",
+    "src/panda_manipulation/panda_manipulation/conditioning_fixtures.py": "dd95cbf8a6619fabc8c058fd152ace681adc746015603dc3829f09320e641f53",
+    "src/panda_manipulation/panda_manipulation/physics_benchmark.py": "b1adf5a60ea38465b0333473429e67fa8af80c29e5865397e8f36d2e2fb77a41",
+    "src/panda_manipulation/panda_manipulation/planning_world.py": "af27f5d8ae196fe19a18e2985698e414a6f88b8d7711609a331af0d7315112ba",
+    "src/panda_manipulation/panda_manipulation/scene_manager.py": "2e329af37fbe79325ccb5ac4de304de8534e2f3f3d85b0801dda3ada8ba79ded",
+    "src/panda_manipulation/urdf/panda_balanced.urdf.xacro": "dce4a12d6f315af925f3075c7ce58d93b48856ed9b309358caa75a40ba53b93a",
+    "src/panda_manipulation/urdf/panda_gz.urdf.xacro": "94fea703501fed9ef4438262b671f6f9b554241b97236f8b99503dad382efec7",
+    "src/panda_manipulation/worlds/panda_table.sdf": "4ec0d0655175adbd74f6203c230cc47f0ae76a474d40a4589f745496606b3edd",
+    "src/panda_manipulation_cpp/CMakeLists.txt": "2118d8ad003858330717bbeb72820eee2227c92a92a48ea5a2bd9cf6b0edec5a",
+    "src/panda_manipulation_cpp/conditioned_ompl_plugin.xml": "d9ee20db7427a23d2ba5237752833a28c5b8aa0a92eb9bfba6c57780ccf85e4d",
+    "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_cache.hpp": "d5c36fb13771d6656614bd80ba34f4b775cd063393fe34322c13a114995ac53a",
+    "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_policy.hpp": "620116903b86bb1f029803819be6ab4bc168402f8eae5c7a9b292f70d6248383",
+    "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_trajectory_metrics.hpp": "33ad71fbcfeca29651219367bd0d58e8cae4d4f6f7de5dd52e2106f8e6f1fdb4",
+    "src/panda_manipulation_cpp/include/panda_manipulation_cpp/measured_start_state.hpp": "273cfc911f8cce1229537b3a3b65c9ed73397403020411e5a3bf0cb7defa89ed",
+    "src/panda_manipulation_cpp/include/panda_manipulation_cpp/mtc_execution_contract.hpp": "bc6bb95775d5477245ea63a7b8bd016171b2eb244513c82ba3307c924212267c",
+    "src/panda_manipulation_cpp/include/panda_manipulation_cpp/trajectory_quality.hpp": "38ec0cea42489b058659701035c0bd19e239ed159c6122817c403d36ee734b08",
+    "src/panda_manipulation_cpp/msg/ConditionedPlanReport.msg": "7664adece040ea437f1256be726b0365b5e3bdaf91a85f40a13b288ac8081278",
+    "src/panda_manipulation_cpp/package.xml": "f25774d9deff958b7a9e2cae09be8ddcd754fb85408c215df990e30d7facda16",
+    "src/panda_manipulation_cpp/src/conditioned_ompl_planner.cpp": "3577361b6771c49b8c11a80e1b662d6af3c5bd3279ead6c721bb9e101695e681",
+    "src/panda_manipulation_cpp/src/mtc_manipulation_smoke.cpp": "69430a1b7da5091e3e76e73f89e260ef414632fa542b2e17688a9de6bf33d01d",
+    "src/panda_manipulation_cpp/src/mtc_plan_smoke.cpp": "a17c36c78d7bea5f997fe5599ce7ef83e44b8465a7f640044c35ae85071f2213",
+    "src/panda_manipulation_cpp/src/trajectory_quality.cpp": "a68557c0a4891939bac1fc588cc72990299ebcf3979275e55b40c1ca18d987da"
+  }
+}

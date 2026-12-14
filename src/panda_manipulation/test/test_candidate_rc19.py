@@ -10,7 +10,8 @@ def test_candidate_matches_frozen_execution_evidence_without_claiming_a_tag_or_s
     record=json.loads((ROOT/'docs/releases/manifests/v1.1.0-rc.19.json').read_text())
     data=json.loads((ROOT/'artifacts/baselines/recovered_cohort_20261028/evidence.json').read_text())
     public.validate(data)
-    assert (ROOT/'VERSION').read_text().strip()==record['version']=='1.1.0-rc.19'
+    assert record['version']=='1.1.0-rc.19'
+    assert (ROOT/'VERSION').read_text().strip()=='1.1.0'
     assert record['source_boundary_commit']==data['source_boundaries']['new_execution']
     assert record['tag_state']=='not_created_pending_authorization'
     assert record['publication']['state']=='queued_local' and record['publication']['requires_explicit_authorization']
@@ -27,7 +28,7 @@ def test_candidate_matches_frozen_execution_evidence_without_claiming_a_tag_or_s
 
 
 def test_gate_inventory_retains_original_criteria_and_does_not_promote_recovered_data():
-    status=json.loads((ROOT/'docs/releases/v1.1.0-status.json').read_text())
+    status=json.loads((ROOT/'docs/releases/history/rc19-status.json').read_text())
     assert [g['id'] for g in status['gates']]==list(range(1,8))
     assert status['criteria_changed'] is status['stable_acceptance_completed'] is False
     for gate in status['gates']:
@@ -87,7 +88,7 @@ def test_bilingual_homepages_distinguish_current_candidate_from_historical_check
 
 
 def test_independent_guest_build_does_not_replace_the_physical_gate():
-    status=json.loads((ROOT/'docs/releases/v1.1.0-status.json').read_text())
+    status=json.loads((ROOT/'docs/releases/history/rc19-status.json').read_text())
     gate=status['gates'][4]
     folder=ROOT/'artifacts/baselines/clean_noble_20261124'
     proof=json.loads((folder/'software-and-verifier.json').read_text())

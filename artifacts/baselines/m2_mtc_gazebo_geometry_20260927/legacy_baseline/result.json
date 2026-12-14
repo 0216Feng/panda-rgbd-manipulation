@@ -1,0 +1,103 @@
+{
+  "attached_payload_motion_stage_count": 4,
+  "cartesian_motion_stage_count": 4,
+  "collision_model_input_sha256": "",
+  "direct_transfer_blocked": null,
+  "direct_transfer_collision_pairs": [],
+  "direct_transfer_sample_count": 0,
+  "elapsed_s": 0.492829,
+  "execution_performed": false,
+  "final_state": "SUCCESS",
+  "geometry_validation_passed": true,
+  "gripper_motion_stage_count": 3,
+  "gripper_open_position_m": 0.035,
+  "motion_stage_count": 10,
+  "payload_scene_events": [
+    "attach payload",
+    "detach payload"
+  ],
+  "physical_execution_verified": false,
+  "plane_probe_count": 0,
+  "planned_final_payload_tilt_rad": 0.0,
+  "planned_home_error_rad": 7.9e-05,
+  "planned_payload_lift_m": 0.1,
+  "planned_placement_error_m": 0.0,
+  "planner_id": "RRTConnectkConfigDefault",
+  "planning_framework": "moveit_task_constructor",
+  "reason": "complete MTC manipulation task planned and audited; execution disabled",
+  "robot_model_frame": "world",
+  "scene_geometry": {
+    "base_translation_world": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "boxes": [
+      {
+        "id": "table",
+        "pose_xyz": [
+          0.65,
+          0.0,
+          -0.025
+        ],
+        "size": [
+          0.9,
+          1.2,
+          0.05
+        ]
+      },
+      {
+        "id": "target_cube",
+        "pose_xyz": [
+          0.52,
+          0.0,
+          0.04
+        ],
+        "size": [
+          0.05,
+          0.05,
+          0.08
+        ]
+      },
+      {
+        "id": "obstacle_block",
+        "pose_xyz": [
+          0.42,
+          0.3,
+          0.09
+        ],
+        "size": [
+          0.12,
+          0.12,
+          0.18
+        ]
+      }
+    ],
+    "frame_id": "panda_link0",
+    "mounting_contacts": [],
+    "planes": []
+  },
+  "scene_object_count": 3,
+  "scene_profile": "baseline",
+  "solution_count": 1,
+  "stage_names": [
+    "open gripper",
+    "move to pick",
+    "approach object",
+    "close gripper",
+    "lift object",
+    "move to place",
+    "lower object",
+    "release gripper",
+    "retreat",
+    "return home"
+  ],
+  "start_state_source": "fixed_joint_positions",
+  "task_profile": "manipulation",
+  "trajectory_validation_passed": true,
+  "validated_motion_stage_count": 10,
+  "validated_sample_count": 557,
+  "validated_waypoint_count": 120,
+  "validation_max_finger_step_m": 0.001,
+  "validation_max_joint_step_rad": 0.01
+}

@@ -1,0 +1,20 @@
+{
+  "dataset_valid": true,
+  "figure_sha256": {
+    "matched_timing.png": "1c9d8d1cadd0c7ec6f09486ce2b6ac96c304746b1c75891e7f6206832deb1722",
+    "matched_timing.svg": "7c1715e4ca41555b77fcb4a874eac9d9255966297098a63a1e48b02b084673b9",
+    "outcomes.png": "66113432770c9396bdb07d65b30e93644d8e09f3c189be750c8d64360c096801",
+    "outcomes.svg": "382d1c903ce546b11af4904b0ff9084f770506b3c93516679435f8eb52b47757"
+  },
+  "matched_call_pairs": 15,
+  "note": "Hashes reference normalized archived inputs; all failed-task observations included.",
+  "plotted_trials": 12,
+  "plotting_script_sha256": "b5bc55334efc0fa09016e1265df3a91e21c1c0fafc8a2f27e60ffd1f4537e375",
+  "schema_version": 1,
+  "source_commit": "f858a0ee296a60a3003a551a8abf9637536f24c1",
+  "source_sha256": {
+    "measurements.json": "6b99293638fb1d4dfded89dd3be5967f989948fce6ce3d84fac753fcb18e31c6",
+    "study_manifest.json": "f0122335a1d5200002ca52f4ca447d8d06b7e4b93379144cf0c04b045b9346d7",
+    "summary.json": "81320667b2756ffbe1731515b8c20b5d55db4d5adcc2c0e48f4ef8c067e2461a"
+  }
+}

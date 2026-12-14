@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "python_source_commit": "245a615fc005d281da0df56901422cb819a7d296",
+  "cpp_source_commit": "9b6e77e462c60fc1889e061bf90196e01b2aefa9",
+  "cpp_source_unchanged_in_python_revision": true,
+  "pytest_cases": 1707,
+  "gtest_cases": 94,
+  "ctest_wrappers": 9,
+  "checks_total": 1810,
+  "distinct_test_cases": 1801,
+  "failures": 0,
+  "skipped": 0,
+  "logs_sha256": {
+    "software/python_regression.log": "9d9ce07f49de0aa1efbb2ed0ebcc71ed7e65fef04afef53f7e57ef7ab1575d67",
+    "software/cpp_regression.log": "cd3211f86dc464df22102fbe338f20a5122b1607611f3dac2895751ef1e6d3fd",
+    "software/release_build.log": "80886475bb697f11a898756defc85f9305a2c2756d074bfb0508e86a9b988cc7"
+  },
+  "archive_guards_sha256": {
+    "scripts/archive_hand_execution_checks.py": "00d7db34e308c24a1ddf9f053131f657e66c18d30a2ee798845ec3ff58b89c6d",
+    "scripts/archive_shared_hand_checks.py": "76172411e767d58935fac673177578554fd8a70b11bf26d731a7d38ada28626d",
+    "src/panda_manipulation/panda_manipulation/shared_hand_execution.py": "1bbdad0b8e22227ce11a3340c4bff6d0d896106926c8de0eb9b9d93cd0d00b1b"
+  },
+  "scope": "software regression plus five separate development attempts; not a formal comparison or reliability cohort",
+  "source_bindings_verified": 971,
+  "development_attempts": 5,
+  "development_gate_passes": 2,
+  "development_gate_failures": 3,
+  "cohorts_pooled": false,
+  "stable_acceptance_completed": false
+}

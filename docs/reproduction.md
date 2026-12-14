@@ -2,6 +2,34 @@
 
 # Reproduction and Software CI
 
+## v1.1.0
+
+The tested stack used Ubuntu 24.04.5, ROS 2 Jazzy, Gazebo Sim 8.11.0, MoveIt 2.12.4, MTC 0.1.4 and OMPL 1.7.0. Current ROS packages can differ. Prefer the signed 2026-04-13 snapshot in the Dockerfile. Native setup below assumes compatible versions.
+
+```bash
+python3 scripts/verify_release_records.py
+python3 scripts/verify_v110.py
+docker build -t panda-v110 .
+docker run --rm -v "$PWD/.git:/workspace/.git:ro" panda-v110 bash -lc 'SKIP_PHYSICAL=1 bash scripts/run_release_candidate_validation.sh'
+```
+
+For a release-profile build in the pinned environment, use these options. Demonstrations and software checks add no formal credit.
+
+```bash
+source /opt/ros/jazzy/setup.bash
+colcon build --base-paths src --parallel-workers 2 --cmake-args -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DPANDA_BUILD_MOVE_GROUP_LIFECYCLE_FIX=ON -DPANDA_SERIALIZED_SENSOR_BOUNDED_RENDER_DEFERRAL=ON -DPANDA_NATIVE_CLOCK_RECOVERY_PROBE=OFF
+colcon test --base-paths src --return-code-on-test-failure
+colcon test-result --verbose
+source install/local_setup.bash
+python3 scripts/check_ros_graph_smoke.py --timeout-s 45
+```
+
+## Public tests and archive replay
+
+The formal and independent environments each ran all 8,682 software checks. The public checkout omits private raw captures. Unit tests use simulation geometry fixtures, selected event summaries and synthetic inputs. The 341 historical replays that require private originals explicitly report skips. Set `PANDA_REPLAY_BASELINES` to a complete local baseline store to require those replays. Missing inputs then fail. Git identity tests require a Git checkout. GitHub's generated ZIP does not contain commit objects.
+
+`python3 scripts/verify_v110.py` checks the public inventory, denominators, group thresholds, planning failures and media digests offline. It cannot reconstruct private trajectories or substitute for the formal run.
+
 ## Supported environment
 
 - Ubuntu 24.04 with ROS2 Jazzy installed, including WSL2 Ubuntu.
@@ -31,23 +59,35 @@ docker build -t panda-manipulation:dev .
 docker run --rm -it panda-manipulation:dev bash
 ```
 
-Inside the image, `/workspace` is the project root. Run the software validation command and source `/workspace/install/setup.bash` after building. The image installs the dependencies exercised by headless CI and does not silently ignore installation failures. `ament_python` is supplied by the ROS base image. The optional `moveit_servo` runtime is excluded from container rosdep resolution because some public Jazzy apt snapshots do not publish `ros-jazzy-moveit-servo`; Servo demonstrations remain supported and tested in the maintained native WSL2 environment. `.dockerignore` excludes Git metadata, existing builds, local secrets, raw experiment runs/logs and ROS bags while retaining the committed baseline data required by deterministic portfolio checks.
+Inside the image, `/workspace` is the project root. Run the software validation command and source `/workspace/install/setup.bash` after building. The image installs the dependencies exercised by headless CI and does not silently ignore installation failures. `ament_python` is supplied by the ROS base packages. The optional `moveit_servo` runtime is excluded from container rosdep resolution because some public Jazzy apt snapshots do not publish `ros-jazzy-moveit-servo`; Servo demonstrations remain supported and tested in the maintained native WSL2 environment. `.dockerignore` excludes Git metadata, existing builds, local secrets, raw experiment runs/logs and ROS bags while retaining the committed baseline data required by deterministic portfolio checks.
 
 The devcontainer binds the current checkout at `/workspace`, so edits target the visible source rather than an old image copy. It no longer requests privileged mode. The default container setup is for headless software work; GUI forwarding is not configured by these commands.
 
 ## CI scope
 
-`.github/workflows/ros2-ci.yml` builds this same Dockerfile on an Ubuntu 24.04 GitHub runner, then runs:
+The workflow uses read-only repository permissions. The image uses the signed Jazzy snapshot. CI checks the public v1.1.0 inventory, historical summaries, software for all four packages, the installed six-node synthetic graph and the read-only workcell verifier. Mount the Git metadata from a clean, credential-free public checkout read-only for source identity tests. CI retains diagnostics on failure. The local independent Ubuntu run and GitHub Actions are separate results.
 
-1. `colcon build`, the complete Python and C++ package test suites, and `colcon test-result`.
-2. An installed ROS graph smoke that observes `/detected_object_pose`, `/grasp_candidates`, and `/task_state`, then publishes a synthetic trajectory and validates `/trajectory_quality_metrics` in an isolated ROS domain.
-3. Test XML and log collection even when a preceding check fails.
+## Simulation acceptance and planning
 
-The ROS graph smoke uses `use_synthetic_pose:=true` and `dry_run:=true`. Its JSON explicitly reports `physical_execution_verified: false`. A pass proves installed entrypoints, the synthetic topic chain, and C++ trajectory metric computation work; it does not prove perception accuracy, MoveIt planning, Gazebo contact, or physical grasp success. Each attempt keeps a separate log directory, and timeout returns a nonzero status. The current local ROS2 Jazzy tree reports 329 passing tests; the frozen v1.0 release evidence remains 318/318.
+See the [acceptance criteria](releases/v1.1.0-acceptance.md), [formal results](../artifacts/baselines/v1.1.0/README.md) and [planning ablation](../artifacts/baselines/v1.1.0/planning/README.md). A demonstration or synthetic graph cannot replace the formal run. The 16 qualification tasks and 160 fresh formal tasks have separate denominators.
 
-The hosted workflow does not launch MoveIt Servo. Use the native setup for Servo, Gazebo GUI and physical simulation workflows until a supported Servo binary is available in the public Jazzy apt snapshot used by the container build.
+## Installed C++ consumer
 
-The CI workflow is prepared locally. A GitHub-hosted run and a fresh Docker image build must still be observed before claiming clean-environment validation; merely parsing this YAML or passing tests in an existing WSL installation is insufficient.
+The Python test suite also configures, builds and runs an independent CMake
+consumer against the active installed `panda_manipulation_cpp` prefix. It checks
+the public trajectory library and generated service serialization, with installed
+header/interface hashes matched to source. The hand-written target export contains
+`trajectory_quality`, including its public C++17 requirement; generated interfaces
+retain their standard rosidl targets. Executable nodes remain installed for `ros2 run` and are
+not exported as link libraries. The fixture uses package discovery, not source-tree
+include paths. This is an installed-API check, not clean-OS/container evidence.
+
+Native experiment admission handles both install layouts. A regular installed
+executable must match the build executable after RPATH removal on a temporary
+copy. A symlink install instead requires resolution to the exact expected
+workspace build executable and equality of the original SHA256 values, recorded
+as `resolved_build_symlink_v1`. A foreign link or stale installed hash is rejected;
+neither route modifies the executable or loosens physical acceptance.
 
 ## Physical release gate
 
@@ -70,6 +110,21 @@ It runs fixed 10, seeded-random 20, three representative static obstacles, and
 one real Gazebo wrench safe-stop trial. `evaluate_v1_release.py` rejects missing
 samples, mixed package source fingerprints, unblocked obstacle paths, or an
 incomplete safe-stop lifecycle, then writes one JSON/Markdown release verdict.
+
+## Installed verifier (development)
+
+After building and sourcing the workspace, test the read-only C++ checker without Gazebo or private run files:
+
+```bash
+ros2 run panda_manipulation_cpp check_loaded_endpoint --help
+python3 scripts/check_installed_workcell_verifier.py --output "$(mktemp -d)/verifier"
+```
+
+The script loads the installed Panda URDF/SRDF and sends three checks through
+`panda_manipulation.model_check_session.GenerationSession.from_install`. The
+middle scene puts an obstacle in the arm; the expected outcomes are clear,
+collision, clear. No controller goal or simulated pick is involved. This is
+an installation and scene-isolation check, not a v1.1 qualification task.
 
 ## References
 

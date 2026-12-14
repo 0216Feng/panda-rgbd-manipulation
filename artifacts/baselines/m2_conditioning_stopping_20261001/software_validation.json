@@ -1,0 +1,23 @@
+{
+  "runtime_source_commit": "18393b135704dd5755b36f3b6ff751e6c26fb48b",
+  "build_packages": ["panda_manipulation", "panda_manipulation_cpp"],
+  "build_succeeded": true,
+  "pytest_cases": 817,
+  "pytest_failed": 0,
+  "gtest_cases": 45,
+  "gtest_failed": 0,
+  "gtest_skipped": 0,
+  "ctest_wrappers": 6,
+  "ctest_wrappers_failed": 0,
+  "distinct_test_cases": 862,
+  "checks_including_wrappers": 868,
+  "commands": [
+    "source /opt/ros/jazzy/setup.bash && source install/setup.bash",
+    "python3 -m pytest src/panda_manipulation/test -q",
+    "colcon build --symlink-install --packages-select panda_manipulation panda_manipulation_cpp",
+    "colcon test --packages-select panda_manipulation_cpp --event-handlers console_direct+",
+    "colcon test-result --test-result-base build/panda_manipulation_cpp/test_results"
+  ],
+  "initial_collection_attempt": "Failed before tests: workspace overlay was not sourced, so panda_manipulation was unavailable. Retried after sourcing install/setup.bash.",
+  "scope": "Existing WSL Ubuntu/Jazzy development workspace, not clean-environment reproduction"
+}

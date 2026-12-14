@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-27",
+  "scope": "virtual_joint_state_and_collision_audit_prerequisite",
+  "runtime_evidence_commit": "2240ffa61e6e8c21d70a7b6bfc645313aef53536",
+  "python_three_scenarios": {
+    "trials": 3, "strict_full_pipeline_successes": 2,
+    "success_rate": 0.6666666666666666,
+    "wilson_95_ci": [0.2076596008020477, 0.9385080552796037],
+    "scene_profile": "gazebo_world", "timeout_s": 180.0,
+    "initial_finger_position_m": 0.024, "open_position_m": 0.035,
+    "closed_position_m": 0.022, "release_position_m": 0.028,
+    "failure_family": "positive_y_barrier",
+    "failure_stage": "ompl_to_approach_recovery",
+    "clearance_server_crash_trials": 3,
+    "clearance_server_exit_code": -11,
+    "all_required_services_survived_trials": 0,
+    "crash_caused_timeout_proven": false,
+    "physical_execution_verified": false
+  },
+  "separate_center_regression": {
+    "trials": 1, "successes": 1, "not_pooled_with_three_scenarios": true
+  },
+  "mtc_regressions": {
+    "trials": 3, "successes": 3, "validated_sample_count": 1995,
+    "motion_stages_per_trial": 10,
+    "initial_finger_position_m": 0.024, "open_position_m": 0.035,
+    "closed_position_m": 0.024,
+    "all_selected_direct_transfers_unblocked": true,
+    "physical_execution_verified": false
+  },
+  "negative_control": {
+    "unblocked_finger_samples": 13,
+    "blocked_control_valid": false,
+    "actual_collision_pair": ["panda_leftfinger", "_virtual_gripper_probe"],
+    "probe_scope": "request_only_attached_sphere_no_scene_mutation"
+  },
+  "separate_default_physical_regression": {
+    "trials": 1, "successes": 1,
+    "scene_profile": "simplified", "timeout_s": 180.0,
+    "lift_delta_m": 0.12722405928147795,
+    "place_error_m": 0.000538517729464757,
+    "rgbd_mean_error_m": 0.0005504944389219371,
+    "elapsed_s": 128.7302853960009,
+    "wilson_95_ci": [0.20654931437723745, 1.0],
+    "virtual_gripper_audit_enabled": false
+  },
+  "source_file_bindings_verified_against_git": 531,
+  "installed_graph_smoke_passed": true,
+  "exact_scene_physical_execution_verified": false,
+  "mtc_physical_execution_verified": false,
+  "controlled_framework_comparison_completed": false,
+  "unmatched_comparison_inputs": [
+    "TCP and grasp candidate families", "closed and release finger targets",
+    "target collision-object lifecycle and touch policy",
+    "planning configuration, resolution and time budget",
+    "complete task acceptance and timing scope"
+  ],
+  "previous_source_development_attempts": {
+    "retained_locally_under": "artifacts/runs/m2_virtual_gripper_20260927",
+    "directories": ["baseline", "center"],
+    "not_pooled_with_current_source_cohorts": true,
+    "reason": "captured before virtual return-home and timeout telemetry corrections"
+  }
+}

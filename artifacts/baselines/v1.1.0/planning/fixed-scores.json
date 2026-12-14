@@ -1,0 +1,698 @@
+{
+  "source": "581ee26e151f9230a63137922279b957eacbb19e",
+  "no_replan": true,
+  "inputs": 10,
+  "top_choice_changes": 0,
+  "cases": [
+    {
+      "case": "fixed.nominal.01.python",
+      "rounds": [
+        {
+          "round": 1,
+          "rankings": {
+            "full": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 104.70064140693233
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 103.97999475182766
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 101.97674763453202
+              }
+            ],
+            "joint_margin": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 101.66728681679494
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 100.95841598813834
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 98.95932079690492
+              }
+            ],
+            "legacy": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 99.0273141371434
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 98.82045871057777
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 98.22556383863913
+              }
+            ]
+          },
+          "rankable": 3,
+          "rejected": [
+            {
+              "candidate_id": "outside_stock_pivot40_v1_w5_b3",
+              "reason": "transfer: outside connection: IK branch discontinuity"
+            }
+          ],
+          "top_choice_changed": false
+        }
+      ]
+    },
+    {
+      "case": "fixed.nominal.02.python",
+      "rounds": [
+        {
+          "round": 1,
+          "rankings": {
+            "full": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 104.69388475808714
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 103.9749246702658
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 101.97390194206274
+              }
+            ],
+            "joint_margin": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 101.660188222977
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 100.9563909535867
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 98.95558134775263
+              }
+            ],
+            "legacy": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 99.02147884918878
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 98.81849015039799
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 98.22351898656058
+              }
+            ]
+          },
+          "rankable": 3,
+          "rejected": [
+            {
+              "candidate_id": "outside_stock_pivot40_v1_w5_b3",
+              "reason": "transfer: outside connection: IK branch discontinuity"
+            }
+          ],
+          "top_choice_changed": false
+        }
+      ]
+    },
+    {
+      "case": "fixed.nominal.03.python",
+      "rounds": [
+        {
+          "round": 1,
+          "rankings": {
+            "full": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 104.69675308894311
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 103.9698338712879
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 101.97777554085938
+              }
+            ],
+            "joint_margin": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 101.66393358537998
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 100.949337820684
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 98.95910676847691
+              }
+            ],
+            "legacy": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 99.02557004164512
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 98.81316111024367
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 98.22436334175106
+              }
+            ]
+          },
+          "rankable": 3,
+          "rejected": [
+            {
+              "candidate_id": "outside_stock_pivot40_v1_w5_b3",
+              "reason": "transfer: outside connection: IK branch discontinuity"
+            }
+          ],
+          "top_choice_changed": false
+        }
+      ]
+    },
+    {
+      "case": "fixed.nominal.04.python",
+      "rounds": [
+        {
+          "round": 1,
+          "rankings": {
+            "full": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 104.69914874677877
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 103.97469119325733
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 101.97439731453497
+              }
+            ],
+            "joint_margin": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 101.6669828365738
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 100.95359729795541
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 98.95353708944631
+              }
+            ],
+            "legacy": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 99.02824551381029
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 98.81850951246325
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 98.22041284967422
+              }
+            ]
+          },
+          "rankable": 3,
+          "rejected": [
+            {
+              "candidate_id": "outside_stock_pivot40_v1_w5_b3",
+              "reason": "transfer: outside connection: IK branch discontinuity"
+            }
+          ],
+          "top_choice_changed": false
+        }
+      ]
+    },
+    {
+      "case": "fixed.nominal.05.python",
+      "rounds": [
+        {
+          "round": 1,
+          "rankings": {
+            "full": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 104.69640231970648
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 103.97834595889135
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 101.97649295425525
+              }
+            ],
+            "joint_margin": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 101.66641506627532
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 100.95754881454134
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 98.9547546057381
+              }
+            ],
+            "legacy": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 99.02594749159722
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 98.81959196382589
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 98.22140062019558
+              }
+            ]
+          },
+          "rankable": 3,
+          "rejected": [
+            {
+              "candidate_id": "outside_stock_pivot40_v1_w5_b3",
+              "reason": "transfer: outside connection: IK branch discontinuity"
+            }
+          ],
+          "top_choice_changed": false
+        }
+      ]
+    },
+    {
+      "case": "fixed.nominal.06.python",
+      "rounds": [
+        {
+          "round": 1,
+          "rankings": {
+            "full": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 104.69662983786164
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 103.97554410719759
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 101.98109264712242
+              }
+            ],
+            "joint_margin": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 101.66331470491119
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 100.95640003265639
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 98.95995472061321
+              }
+            ],
+            "legacy": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 99.02310984355603
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 98.82039090975637
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 98.22574938105035
+              }
+            ]
+          },
+          "rankable": 3,
+          "rejected": [
+            {
+              "candidate_id": "outside_stock_pivot40_v1_w5_b3",
+              "reason": "transfer: outside connection: IK branch discontinuity"
+            }
+          ],
+          "top_choice_changed": false
+        }
+      ]
+    },
+    {
+      "case": "fixed.nominal.07.python",
+      "rounds": [
+        {
+          "round": 1,
+          "rankings": {
+            "full": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 104.69728007925949
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 103.96317234668649
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 101.97669877441804
+              }
+            ],
+            "joint_margin": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 101.66647499904643
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 100.94311343991141
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 98.9578678201902
+              }
+            ],
+            "legacy": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 99.0286104219736
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 98.80649555717181
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 98.22566143980946
+              }
+            ]
+          },
+          "rankable": 3,
+          "rejected": [
+            {
+              "candidate_id": "outside_stock_pivot40_v1_w5_b3",
+              "reason": "transfer: outside connection: IK branch discontinuity"
+            }
+          ],
+          "top_choice_changed": false
+        }
+      ]
+    },
+    {
+      "case": "fixed.nominal.08.python",
+      "rounds": [
+        {
+          "round": 1,
+          "rankings": {
+            "full": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 104.68282574282284
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 103.97086207000723
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 101.98230941754107
+              }
+            ],
+            "joint_margin": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 101.6525258548426
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 100.95420108208549
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 98.96171209220763
+              }
+            ],
+            "legacy": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 99.01313603413767
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 98.8188808768159
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 98.22692224178127
+              }
+            ]
+          },
+          "rankable": 3,
+          "rejected": [
+            {
+              "candidate_id": "outside_stock_pivot40_v1_w5_b3",
+              "reason": "transfer: outside connection: IK branch discontinuity"
+            }
+          ],
+          "top_choice_changed": false
+        }
+      ]
+    },
+    {
+      "case": "fixed.nominal.09.python",
+      "rounds": [
+        {
+          "round": 1,
+          "rankings": {
+            "full": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 104.69170340364954
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 103.97074225650782
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 101.97501309796432
+              }
+            ],
+            "joint_margin": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 101.66266976094559
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 100.94996358045765
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 98.9570011479044
+              }
+            ],
+            "legacy": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 99.02259705357604
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 98.81304320304716
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 98.22509644414022
+              }
+            ]
+          },
+          "rankable": 3,
+          "rejected": [
+            {
+              "candidate_id": "outside_stock_pivot40_v1_w5_b3",
+              "reason": "transfer: outside connection: IK branch discontinuity"
+            }
+          ],
+          "top_choice_changed": false
+        }
+      ]
+    },
+    {
+      "case": "fixed.nominal.10.python",
+      "rounds": [
+        {
+          "round": 1,
+          "rankings": {
+            "full": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 104.69774430225185
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 103.9734023822865
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 101.9752049414546
+              }
+            ],
+            "joint_margin": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 101.66518259349434
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 100.95493681130934
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 98.954288934018
+              }
+            ],
+            "legacy": [
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w5_b2",
+                "rank": 1,
+                "score": 99.02594672652512
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b2",
+                "rank": 2,
+                "score": 98.81930306519453
+              },
+              {
+                "candidate_id": "outside_stock_pivot40_v1_w6_b3",
+                "rank": 3,
+                "score": 98.22164943456319
+              }
+            ]
+          },
+          "rankable": 3,
+          "rejected": [
+            {
+              "candidate_id": "outside_stock_pivot40_v1_w5_b3",
+              "reason": "transfer: outside connection: IK branch discontinuity"
+            }
+          ],
+          "top_choice_changed": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "causal_performance_claim_allowed": false,
+  "controlled_input_pairs": 70,
+  "families": {
+    "all": {
+      "both": 70,
+      "controls": {
+        "complete_context_sequences_match": {
+          "different": 70,
+          "matched": 0,
+          "unavailable": 0
+        },
+        "complete_numeric_call_sequences_match": {
+          "different": 62,
+          "matched": 8,
+          "unavailable": 0
+        },
+        "computation_budget_limit_matches": {
+          "different": 0,
+          "matched": 70,
+          "unavailable": 0
+        },
+        "configured_placement_goal_matches": {
+          "different": 0,
+          "matched": 70,
+          "unavailable": 0
+        },
+        "first_reported_numeric_settings_match": {
+          "different": 0,
+          "matched": 70,
+          "unavailable": 0
+        },
+        "grasp_selection_policy_matches": {
+          "different": 70,
+          "matched": 0,
+          "unavailable": 0
+        },
+        "initial_conditions_aligned": {
+          "different": 0,
+          "matched": 70,
+          "unavailable": 0
+        },
+        "reported_ordered_grasp_trace_matches": {
+          "different": 0,
+          "matched": 0,
+          "unavailable": 70
+        },
+        "selected_grasp_id_matches": {
+          "different": 0,
+          "matched": 70,
+          "unavailable": 0
+        }
+      },
+      "native_only": 0,
+      "neither": 0,
+      "pairs": 70,
+      "python_only": 0
+    },
+    "fixed": {
+      "both": 10,
+      "controls": {
+        "complete_context_sequences_match": {
+          "different": 10,
+          "matched": 0,
+          "unavailable": 0
+        },
+        "complete_numeric_call_sequences_match": {
+          "different": 10,
+          "matched": 0,
+          "unavailable": 0
+        },
+        "computation_budget_limit_matches": {
+          "different": 0,
+          "matched": 10,
+          "unavailable": 0
+        },
+        "configured_placement_goal_matches": {
+          "different": 0,
+          "matched": 10,
+          "unavailable": 0
+        },
+        "first_reported_numeric_settings_match": {
+          "different": 0,
+          "matched": 10,
+          "unavailable": 0
+        },
+        "grasp_selection_policy_matches": {
+          "different": 10,
+          "matched": 0,
+          "unavailable": 0
+        },
+        "initial_conditions_aligned": {
+          "different": 0,
+          "matched": 10,
+          "unavailable": 0
+        },
+        "reported_ordered_grasp_trace_matches": {
+          "different": 0,
+          "matched": 0,
+          "unavailable": 10
+        },
+        "selected_grasp_id_matches": {
+          "different": 0,
+          "matched": 10,
+          "unavailable": 0
+        }
+      },
+      "native_only": 0,
+      "neither": 0,
+      "pairs": 10,
+      "python_only": 0
+    },
+    "obstacle": {
+      "both": 30,
+      "controls": {
+        "complete_context_sequences_match": {
+          "different": 30,
+          "matched": 0,
+          "unavailable": 0
+        },
+        "complete_numeric_call_sequences_match": {
+          "different": 22,
+          "matched": 8,
+          "unavailable": 0
+        },
+        "computation_budget_limit_matches": {
+          "different": 0,
+          "matched": 30,
+          "unavailable": 0
+        },
+        "configured_placement_goal_matches": {
+          "different": 0,
+          "matched": 30,
+          "unavailable": 0
+        },
+        "first_reported_numeric_settings_match": {
+          "different": 0,
+          "matched": 30,
+          "unavailable": 0
+        },
+        "grasp_selection_policy_matches": {
+          "different": 30,
+          "matched": 0,
+          "unavailable": 0
+        },
+        "initial_conditions_aligned": {
+          "different": 0,
+          "matched": 30,
+          "unavailable": 0
+        },
+        "reported_ordered_grasp_trace_matches": {
+          "different": 0,
+          "matched": 0,
+          "unavailable": 30
+        },
+        "selected_grasp_id_matches": {
+          "different": 0,
+          "matched": 30,
+          "unavailable": 0
+        }
+      },
+      "native_only": 0,
+      "neither": 0,
+      "pairs": 30,
+      "python_only": 0
+    },
+    "random": {
+      "both": 30,
+      "controls": {
+        "complete_context_sequences_match": {
+          "different": 30,
+          "matched": 0,
+          "unavailable": 0
+        },
+        "complete_numeric_call_sequences_match": {
+          "different": 30,
+          "matched": 0,
+          "unavailable": 0
+        },
+        "computation_budget_limit_matches": {
+          "different": 0,
+          "matched": 30,
+          "unavailable": 0
+        },
+        "configured_placement_goal_matches": {
+          "different": 0,
+          "matched": 30,
+          "unavailable": 0
+        },
+        "first_reported_numeric_settings_match": {
+          "different": 0,
+          "matched": 30,
+          "unavailable": 0
+        },
+        "grasp_selection_policy_matches": {
+          "different": 30,
+          "matched": 0,
+          "unavailable": 0
+        },
+        "initial_conditions_aligned": {
+          "different": 0,
+          "matched": 30,
+          "unavailable": 0
+        },
+        "reported_ordered_grasp_trace_matches": {
+          "different": 0,
+          "matched": 0,
+          "unavailable": 30
+        },
+        "selected_grasp_id_matches": {
+          "different": 0,
+          "matched": 30,
+          "unavailable": 0
+        }
+      },
+      "native_only": 0,
+      "neither": 0,
+      "pairs": 30,
+      "python_only": 0
+    }
+  },
+  "formal_audit_sha256": "998ea04065e63a62f43e671240d684f528b75425821ee27b77e0b8705268bf58",
+  "new_formal_slots_credited": 0,
+  "source_commit": "581ee26e151f9230a63137922279b957eacbb19e",
+  "stop_pairs_reported_separately": 10
+}

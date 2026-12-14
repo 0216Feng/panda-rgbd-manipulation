@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "version": "1.1.0-rc.7",
+  "tag": "v1.1.0-rc.7",
+  "status": "release_candidate",
+  "date": "2026-09-27",
+  "base_tag": "v1.1.0-rc.6",
+  "source_boundary_commit": "181fb009ac7a896ed0ba69c46d3c40b552c3667d",
+  "runtime_evidence_commit": "181fb009ac7a896ed0ba69c46d3c40b552c3667d",
+  "tagged_commit": "resolved_by_annotated_tag",
+  "manifest_in_tag": true,
+  "validation": {
+    "scope": "software_static_geometry_parity_and_default_python_physics_regression",
+    "tests_total": 524, "tests_failed": 0, "tests_skipped": 0,
+    "runtime_boundary_tests_total": 522, "packaging_pytest_cases": 518,
+    "installed_graph_smoke_passed": true,
+    "exact_scene_readbacks": 3, "exact_scene_successes": 3,
+    "legacy_scene_regressions": 1, "legacy_scene_successes": 1,
+    "mtc_planning_regressions": 3, "mtc_planning_successes": 3,
+    "mtc_validated_states": 1926,
+    "default_python_physical_trials": 3, "default_python_physical_successes": 3,
+    "default_python_physical_timeout_s": 180.0,
+    "retained_previous_source_timeouts": 1,
+    "retained_previous_source_timeout_s": 120.0,
+    "mtc_physical_execution_verified": false,
+    "exact_scene_physical_execution_verified": false,
+    "controlled_framework_comparison_completed": false
+  },
+  "evidence": [
+    "artifacts/baselines/m2_shared_collision_scene_20260927/README.md",
+    "artifacts/baselines/m2_shared_collision_scene_20260927/cohort_summary.json",
+    "artifacts/baselines/m2_shared_collision_scene_20260927/software_validation.json",
+    "artifacts/baselines/m2_shared_collision_scene_20260927/installed_graph_result.json",
+    "artifacts/baselines/m2_shared_collision_scene_20260927/readback_center/source_manifest.json",
+    "artifacts/baselines/m2_shared_collision_scene_20260927/mtc_center/model_inputs.json",
+    "artifacts/baselines/m2_shared_collision_scene_20260927/physical_180s/physical.csv",
+    "artifacts/baselines/m2_shared_collision_scene_20260927/diagnostic_timeout_120s/physical.csv"
+  ],
+  "release_notes": ["docs/releases/v1.1.0-rc.7.md", "docs/releases/v1.1.0-rc.7.zh-CN.md"],
+  "publication": {
+    "state": "queued_local", "remote": "origin", "target_branch": "main",
+    "requires_explicit_authorization": true
+  }
+}

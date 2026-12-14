@@ -1,0 +1,22 @@
+{
+  "scope": "three predeclared development repeats, not stable acceptance",
+  "source_commit": "05f8b81d1c327dfbe53139cccc6db53749e1028f",
+  "trials": 3,
+  "timeout_s": 180,
+  "native_services": true,
+  "require_clean_shutdown": true,
+  "debug_move_group": false,
+  "scene": "unchanged panda_table.sdf",
+  "place_position": [
+    0.45,
+    -0.08,
+    0.041
+  ],
+  "minimum_lift_m": 0.05,
+  "maximum_placement_error_m": 0.05,
+  "maximum_tilt_deg": 15,
+  "all_started_nodes_must_exit_cleanly": true,
+  "retain_failures": true,
+  "retry_failed_trials": false,
+  "supervisor_sha256": "1b3d44a7c0845816281da27e95080187201fff2a9bbcf736dbdeb86738cf3e80"
+}

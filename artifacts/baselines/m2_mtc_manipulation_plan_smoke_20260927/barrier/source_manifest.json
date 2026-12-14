@@ -1,0 +1,14 @@
+{
+  "files": {
+    "scripts/run_mtc_plan_smoke.py": "ac45d3d1706aa9fa5d344c659d9281b10af88f0b58c96bc231d3cd2cae51d478",
+    "src/panda_manipulation/launch/mtc_plan_smoke.launch.py": "269f39735af6081176cd8415b25c831b6e1d1a456f65dae1e68bae5a5b468170",
+    "src/panda_manipulation/package.xml": "60d3df7e64722cca1947fe7092994b67164b3e972583cf0415c43eb7440232b3",
+    "src/panda_manipulation/panda_manipulation/scene_manager.py": "10ea1d2f2a9a933ce94e0aa22f0d3554ecde3ef21966dd3b4c81e0602e5d5a3e",
+    "src/panda_manipulation_cpp/CMakeLists.txt": "3900f5a42d9f5dae41caec5e5a564e3f5803bc0d4636dede09c3e264311be5ab",
+    "src/panda_manipulation_cpp/package.xml": "51c7226049ea509673ada49ee015b6f9b32c20b8df38d40cc09eae4582afe538",
+    "src/panda_manipulation_cpp/src/mtc_manipulation_smoke.cpp": "ad045861f13d481304ec4eca8d358f0a16dd4730ffa36c9f3009fc9cffc1f01f",
+    "src/panda_manipulation_cpp/src/mtc_plan_smoke.cpp": "15c83fae8f5eccfa675a6bc99a23b1866574a425476c3668879a4ee2cb76653c"
+  },
+  "schema_version": 1,
+  "sha256": "d5f22f33a316237a67c89c0dfc4651896ba3851bc0b0fb3226df361ad6bd91c4"
+}

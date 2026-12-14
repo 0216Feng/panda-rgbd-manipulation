@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="480" viewBox="0 0 1560 480">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="40" y="44" font-family="sans-serif" font-size="24" font-weight="700" fill="#111827">Grasp candidate score ablation</text>
+<text x="40" y="70" font-family="sans-serif" font-size="13" fill="#475569">Rank-one means over fixed collision-prevalidated candidate sets</text>
+<text x="40" y="112" font-family="sans-serif" font-size="15" font-weight="600" fill="#1f2937">Joint-limit margin</text>
+<text x="40" y="140" font-family="sans-serif" font-size="12" fill="#334155">legacy</text>
+<rect x="40" y="150" width="270" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="40" y="150" width="123.41" height="24" rx="3" fill="#64748b"/>
+<text x="46" y="167" font-family="monospace" font-size="12" fill="#0f172a">0.4571</text>
+<text x="40" y="222" font-family="sans-serif" font-size="12" fill="#334155">joint_margin</text>
+<rect x="40" y="232" width="270" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="40" y="232" width="123.41" height="24" rx="3" fill="#0f766e"/>
+<text x="46" y="249" font-family="monospace" font-size="12" fill="#0f172a">0.4571</text>
+<text x="40" y="304" font-family="sans-serif" font-size="12" fill="#334155">full</text>
+<rect x="40" y="314" width="270" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="40" y="314" width="122.10" height="24" rx="3" fill="#2563eb"/>
+<text x="46" y="331" font-family="monospace" font-size="12" fill="#0f172a">0.4522</text>
+<text x="345" y="112" font-family="sans-serif" font-size="15" font-weight="600" fill="#1f2937">Translational isotropy</text>
+<text x="345" y="140" font-family="sans-serif" font-size="12" fill="#334155">legacy</text>
+<rect x="345" y="150" width="270" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="345" y="150" width="78.36" height="24" rx="3" fill="#64748b"/>
+<text x="351" y="167" font-family="monospace" font-size="12" fill="#0f172a">0.2902</text>
+<text x="345" y="222" font-family="sans-serif" font-size="12" fill="#334155">joint_margin</text>
+<rect x="345" y="232" width="270" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="345" y="232" width="78.36" height="24" rx="3" fill="#0f766e"/>
+<text x="351" y="249" font-family="monospace" font-size="12" fill="#0f172a">0.2902</text>
+<text x="345" y="304" font-family="sans-serif" font-size="12" fill="#334155">full</text>
+<rect x="345" y="314" width="270" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="345" y="314" width="78.42" height="24" rx="3" fill="#2563eb"/>
+<text x="351" y="331" font-family="monospace" font-size="12" fill="#0f172a">0.2905</text>
+<text x="650" y="112" font-family="sans-serif" font-size="15" font-weight="600" fill="#1f2937">Min obstacle clearance (m)</text>
+<text x="650" y="140" font-family="sans-serif" font-size="12" fill="#334155">legacy</text>
+<rect x="650" y="150" width="270" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="650" y="150" width="inf" height="24" rx="3" fill="#64748b"/>
+<text x="656" y="167" font-family="monospace" font-size="12" fill="#0f172a">4858630094222475072303472642089289442347345097026420742048140122974123235000937422662309106279212278576580144174313647536458982535166664430370895454230154750728458572450251065574729482695847080354372593877105469802040460710080045276769445913786900272438859770116122016201791745035964676401560307580855648256.0000</text>
+<text x="650" y="222" font-family="sans-serif" font-size="12" fill="#334155">joint_margin</text>
+<rect x="650" y="232" width="270" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="650" y="232" width="inf" height="24" rx="3" fill="#0f766e"/>
+<text x="656" y="249" font-family="monospace" font-size="12" fill="#0f172a">4858630094222475072303472642089289442347345097026420742048140122974123235000937422662309106279212278576580144174313647536458982535166664430370895454230154750728458572450251065574729482695847080354372593877105469802040460710080045276769445913786900272438859770116122016201791745035964676401560307580855648256.0000</text>
+<text x="650" y="304" font-family="sans-serif" font-size="12" fill="#334155">full</text>
+<rect x="650" y="314" width="270" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="650" y="314" width="inf" height="24" rx="3" fill="#2563eb"/>
+<text x="656" y="331" font-family="monospace" font-size="12" fill="#0f172a">4858630094222475072303472642089289442347345097026420742048140122974123235000937422662309106279212278576580144174313647536458982535166664430370895454230154750728458572450251065574729482695847080354372593877105469802040460710080045276769445913786900272438859770116122016201791745035964676401560307580855648256.0000</text>
+<text x="955" y="112" font-family="sans-serif" font-size="15" font-weight="600" fill="#1f2937">Joint path length (rad)</text>
+<text x="955" y="140" font-family="sans-serif" font-size="12" fill="#334155">legacy</text>
+<rect x="955" y="150" width="270" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="955" y="150" width="218.12" height="24" rx="3" fill="#64748b"/>
+<text x="961" y="167" font-family="monospace" font-size="12" fill="#0f172a">2.0666</text>
+<text x="955" y="222" font-family="sans-serif" font-size="12" fill="#334155">joint_margin</text>
+<rect x="955" y="232" width="270" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="955" y="232" width="218.12" height="24" rx="3" fill="#0f766e"/>
+<text x="961" y="249" font-family="monospace" font-size="12" fill="#0f172a">2.0666</text>
+<text x="955" y="304" font-family="sans-serif" font-size="12" fill="#334155">full</text>
+<rect x="955" y="314" width="270" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="955" y="314" width="245.45" height="24" rx="3" fill="#2563eb"/>
+<text x="961" y="331" font-family="monospace" font-size="12" fill="#0f172a">2.3256</text>
+<text x="1260" y="112" font-family="sans-serif" font-size="15" font-weight="600" fill="#1f2937">Max joint step (rad)</text>
+<text x="1260" y="140" font-family="sans-serif" font-size="12" fill="#334155">legacy</text>
+<rect x="1260" y="150" width="270" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="1260" y="150" width="237.03" height="24" rx="3" fill="#64748b"/>
+<text x="1266" y="167" font-family="monospace" font-size="12" fill="#0f172a">0.0226</text>
+<text x="1260" y="222" font-family="sans-serif" font-size="12" fill="#334155">joint_margin</text>
+<rect x="1260" y="232" width="270" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="1260" y="232" width="237.03" height="24" rx="3" fill="#0f766e"/>
+<text x="1266" y="249" font-family="monospace" font-size="12" fill="#0f172a">0.0226</text>
+<text x="1260" y="304" font-family="sans-serif" font-size="12" fill="#334155">full</text>
+<rect x="1260" y="314" width="270" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="1260" y="314" width="245.45" height="24" rx="3" fill="#2563eb"/>
+<text x="1266" y="331" font-family="monospace" font-size="12" fill="#0f172a">0.0234</text>
+</svg>

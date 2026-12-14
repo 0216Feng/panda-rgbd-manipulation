@@ -5,6 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+from archived_inputs import original as private_fixture
 import yaml
 
 from panda_manipulation.native_lift_probe import (
@@ -232,7 +233,7 @@ def test_explicit_projection_proof_is_exact_not_a_relaxed_pose_comparison(damage
 
 @pytest.mark.parametrize('case', ['force8', 'force16'])
 def test_library_projection_explains_old_representation_but_never_regrades_old_capture(case):
-    path = ROOT/'artifacts/baselines/native_lift_probe_20261005'/case
+    path = private_fixture('native_lift_probe_20261005')/case
     data = json.loads((path/'logged_terminal.json').read_text())
     rollback = data['native_recovery_rollback']
     projected = projected_world_pose(rollback['admission'])

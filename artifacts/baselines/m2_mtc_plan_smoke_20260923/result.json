@@ -1,0 +1,13 @@
+{
+  "elapsed_s": 0.303844,
+  "execution_performed": false,
+  "final_state": "SUCCESS",
+  "physical_execution_verified": false,
+  "planner_id": "RRTConnectkConfigDefault",
+  "planning_framework": "moveit_task_constructor",
+  "planning_group": "panda_arm",
+  "planning_pipeline_id": "ompl",
+  "reason": "MTC task planned without execution",
+  "solution_count": 1,
+  "start_state_source": "fixed_joint_positions"
+}

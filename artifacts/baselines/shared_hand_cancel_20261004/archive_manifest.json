@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "scope": "separate development cancellation probes, not a formal fault cohort",
+  "attempts": [
+    {
+      "attempt": "shared_hand_cancel_20261004",
+      "source_commit": "5c7287b54cbe2e3f40d027525849f02852df0762",
+      "probe_state": "FAILED",
+      "errors": [
+        "expected physical cancellation probe failure missing",
+        "cancellation goal UUID missing",
+        "owned-goal cancellation acknowledgement missing",
+        "cancellation transport or deadline error",
+        "probe cancellation stage or original reason differs",
+        "expected physical cancellation probe failure missing",
+        "cancellation goal UUID missing",
+        "owned-goal cancellation acknowledgement missing",
+        "cancellation transport or deadline error",
+        "probe cancellation stage or original reason differs"
+      ],
+      "task_state": "FAILED",
+      "physical_trial_state": "FAILED",
+      "independent_stop_state": "FAILED",
+      "strict_shutdown_verified": true,
+      "cancellation": [
+        {
+          "policy": "shared_hand_cancel_v1",
+          "stage": "gripper_open",
+          "original_reason": "development hand cancellation probe",
+          "requested": true,
+          "goal_uuid": [],
+          "ack_wait_s": 5.0,
+          "terminal_wait_s": 5.0,
+          "ack_return_code": 0,
+          "ack_goal_uuids": [],
+          "acknowledged": false,
+          "terminal_status": 5,
+          "terminal_error_code": 0,
+          "ack_elapsed_s": 0.0008825940000178889,
+          "terminal_elapsed_s": 0.04882232899996097,
+          "transport_errors": [
+            "invalid cancellation goal UUID",
+            "cancel acknowledgement: invalid cancellation goal UUID"
+          ],
+          "verified": false,
+          "physical_stop_verified": false,
+          "errors": [
+            "cancellation goal UUID missing",
+            "owned-goal cancellation acknowledgement missing",
+            "cancellation transport or deadline error"
+          ]
+        }
+      ],
+      "stop_sample_count": 10
+    },
+    {
+      "attempt": "shared_hand_cancel_uuid_20261004",
+      "source_commit": "94c16bdcb63fede2195a03ea21f557f9ac5243c5",
+      "probe_state": "FAILED",
+      "errors": [
+        "both physical fingers did not demonstrate pre-cancel motion"
+      ],
+      "task_state": "FAILED",
+      "physical_trial_state": "FAILED",
+      "independent_stop_state": "FAILED",
+      "strict_shutdown_verified": true,
+      "cancellation": [
+        {
+          "policy": "shared_hand_cancel_v1",
+          "stage": "gripper_open",
+          "original_reason": "development hand cancellation probe",
+          "requested": true,
+          "goal_uuid": [
+            215,
+            71,
+            27,
+            130,
+            188,
+            55,
+            74,
+            92,
+            161,
+            240,
+            107,
+            4,
+            193,
+            25,
+            160,
+            177
+          ],
+          "ack_wait_s": 5.0,
+          "terminal_wait_s": 5.0,
+          "ack_return_code": 0,
+          "ack_goal_uuids": [
+            [
+              215,
+              71,
+              27,
+              130,
+              188,
+              55,
+              74,
+              92,
+              161,
+              240,
+              107,
+              4,
+              193,
+              25,
+              160,
+              177
+            ]
+          ],
+          "acknowledged": true,
+          "terminal_status": 5,
+          "terminal_error_code": 0,
+          "ack_elapsed_s": 0.0008385099999941303,
+          "terminal_elapsed_s": 0.04913368199999013,
+          "transport_errors": [],
+          "verified": true,
+          "physical_stop_verified": false,
+          "errors": []
+        }
+      ],
+      "stop_sample_count": 10
+    },
+    {
+      "attempt": "shared_hand_cancel_motion_20261004",
+      "source_commit": "b63e084fb577e7b4aff6adc20f7a7e91e686090e",
+      "probe_state": "SUCCESS",
+      "errors": [],
+      "task_state": "FAILED",
+      "physical_trial_state": "FAILED",
+      "independent_stop_state": "SUCCESS",
+      "strict_shutdown_verified": true,
+      "cancellation": [
+        {
+          "policy": "shared_hand_cancel_v1",
+          "stage": "gripper_open",
+          "original_reason": "development hand cancellation probe",
+          "requested": true,
+          "goal_uuid": [
+            141,
+            88,
+            165,
+            230,
+            219,
+            245,
+            75,
+            145,
+            137,
+            2,
+            44,
+            147,
+            238,
+            142,
+            158,
+            199
+          ],
+          "ack_wait_s": 5.0,
+          "terminal_wait_s": 5.0,
+          "ack_return_code": 0,
+          "ack_goal_uuids": [
+            [
+              141,
+              88,
+              165,
+              230,
+              219,
+              245,
+              75,
+              145,
+              137,
+              2,
+              44,
+              147,
+              238,
+              142,
+              158,
+              199
+            ]
+          ],
+          "acknowledged": true,
+          "terminal_status": 5,
+          "terminal_error_code": 0,
+          "ack_elapsed_s": 0.0008828679999908218,
+          "terminal_elapsed_s": 0.04902491000001419,
+          "transport_errors": [],
+          "verified": true,
+          "physical_stop_verified": false,
+          "errors": []
+        }
+      ],
+      "stop_sample_count": 10
+    }
+  ],
+  "source_bindings_verified": 599,
+  "frozen_verifier_replayed": true,
+  "task_failures_promoted": false,
+  "stable_acceptance_completed": false,
+  "original_sha256": {
+    "shared_hand_cancel_20261004/cleanup.json": "44af12321adebdb66c866267b07c878a8548938c6d8da6334f4793d1b4b51601",
+    "shared_hand_cancel_20261004/experiment_config.json": "70504bb8b8f05e29a05e494b56d8c8c466fffc1f70903eff20fe701a278d6b82",
+    "shared_hand_cancel_20261004/result.json": "5b8d55dc322fed73a81c5c0645c86c9223a36543a0fbe1fcf842d71367827dc4",
+    "shared_hand_cancel_20261004/shutdown_health.json": "51c8c32b3f11d07178cd6dfe95e07695935298b3060473ea9fde574d3172022e",
+    "shared_hand_cancel_20261004/source_manifest.json": "98a77fc3b3fb87f9acda1f9b5d0f9f74ef6ebb1db64792ce8cb43af145af479a",
+    "shared_hand_cancel_20261004/trial_001.log": "9c3f98d2b272763909f5abea55dd05f3f45fc249fa67c8a62f07c5265468691f",
+    "shared_hand_cancel_20261004/world.sdf": "4ec0d0655175adbd74f6203c230cc47f0ae76a474d40a4589f745496606b3edd",
+    "shared_hand_cancel_uuid_20261004/cleanup.json": "44af12321adebdb66c866267b07c878a8548938c6d8da6334f4793d1b4b51601",
+    "shared_hand_cancel_uuid_20261004/experiment_config.json": "5ef77eaa956db382e9f24ddd0f411510509ddeaa79b418e9f4e48de127f35211",
+    "shared_hand_cancel_uuid_20261004/result.json": "9ad208c5a784e46e93fc62023c4db75c0fbb47bbdb3f83e94fd15b6a41a51efc",
+    "shared_hand_cancel_uuid_20261004/shutdown_health.json": "51c8c32b3f11d07178cd6dfe95e07695935298b3060473ea9fde574d3172022e",
+    "shared_hand_cancel_uuid_20261004/source_manifest.json": "d7ca13021d9f1eff2fd02e2789b2c38c679d38f447c5e17c0b86b5a9f92dde6f",
+    "shared_hand_cancel_uuid_20261004/trial_001.log": "ca7ae9ecd144ab9fe010344f0aab05150d54a61cf9340054a8886c06b1283dfe",
+    "shared_hand_cancel_uuid_20261004/world.sdf": "4ec0d0655175adbd74f6203c230cc47f0ae76a474d40a4589f745496606b3edd",
+    "shared_hand_cancel_motion_20261004/cleanup.json": "44af12321adebdb66c866267b07c878a8548938c6d8da6334f4793d1b4b51601",
+    "shared_hand_cancel_motion_20261004/experiment_config.json": "9416459617cc7871af6987d1dc1e122847f9d916b0dd24792db9b327f58dc5c1",
+    "shared_hand_cancel_motion_20261004/result.json": "86c85429fe4c9a6b22dfcaaeb498e0b16a02ec40c1ae35a7778b9e2c6e697fae",
+    "shared_hand_cancel_motion_20261004/shutdown_health.json": "51c8c32b3f11d07178cd6dfe95e07695935298b3060473ea9fde574d3172022e",
+    "shared_hand_cancel_motion_20261004/source_manifest.json": "db7069725aa46b93ff8ce4c77c1fde8c9be27cd7642c458cd13761efdfaaec53",
+    "shared_hand_cancel_motion_20261004/trial_001.log": "b805b9ff33e42e0d9626319d51bbfbb2be6248bc6cf0d94c17a09d7a02c83aa8",
+    "shared_hand_cancel_motion_20261004/world.sdf": "4ec0d0655175adbd74f6203c230cc47f0ae76a474d40a4589f745496606b3edd"
+  },
+  "normalization": "machine roots redacted; JSON formatted; trailing log whitespace removed; outcomes unchanged"
+}

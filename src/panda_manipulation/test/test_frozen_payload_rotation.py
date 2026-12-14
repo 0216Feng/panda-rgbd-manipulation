@@ -3,15 +3,14 @@ import json
 from pathlib import Path
 
 import pytest
+from archived_inputs import original as private_fixture
 
 from panda_manipulation.geometry import compose_pose, pose_from_dict, rotate_vector, Vector3
 from panda_manipulation.shared_grasp_candidates import shared_payload
 
 
 def test_frozen_endpoint_contact_agrees_with_observed_wrong_attachment_rotation():
-    root = Path(__file__).resolve().parents[3]
-    result = json.loads((root / 'artifacts/baselines/execution_descent_diagnostic_20261003/capture'
-                        '/shared_hand_python_descent_diagnostic_20261003/result.json').read_text())
+    result = json.loads((private_fixture('execution_descent_diagnostic_20261003/capture/shared_hand_python_descent_diagnostic_20261003/result.json')).read_text())
     pipeline = result['pipeline_result']
     report = pipeline['rejected_execution_descent_diagnostics'][0]
     assert result['final_state'] == 'FAILED' and report['endpoint_valid'] is False

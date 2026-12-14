@@ -1,0 +1,246 @@
+{
+  "policy": "release_connected_stock_obstacle_session_v1",
+  "source_commit": "07369a953d7c11c4d2031b83fd538dcf8a097687",
+  "state": "HALTED",
+  "plan_id": "a04e1e17e45799dd7319d58d0743ca7cbc9210b25c15b93eeef16eb6b31f9dec",
+  "head_event_id": "5ddaed877bdc4f6ea60e237df30a2080b6d2d62dd68ab252f7d99f03b5d86006",
+  "corpus_id": "3993718be060f69cf64bf83083d3f976db9f0b7fd5ce899c357c2674935ed246",
+  "halt_reason": "source, integrity or controller gate failed; no retry",
+  "backends": {
+    "native": {
+      "planned": 3,
+      "recorded": 3,
+      "unrun": 0,
+      "successes": 2,
+      "failures": 1,
+      "strata": {
+        "center_tall_barrier": {
+          "planned": 1,
+          "recorded": 1,
+          "successes": 1
+        },
+        "negative_y_barrier": {
+          "planned": 1,
+          "recorded": 1,
+          "successes": 0
+        },
+        "positive_y_barrier": {
+          "planned": 1,
+          "recorded": 1,
+          "successes": 1
+        }
+      },
+      "gate": "FAIL",
+      "remaining": 0,
+      "running": 0,
+      "interrupted_slots": 0,
+      "attempts": 3
+    },
+    "python": {
+      "planned": 3,
+      "recorded": 2,
+      "unrun": 1,
+      "successes": 1,
+      "failures": 1,
+      "strata": {
+        "center_tall_barrier": {
+          "planned": 1,
+          "recorded": 1,
+          "successes": 0
+        },
+        "negative_y_barrier": {
+          "planned": 1,
+          "recorded": 0,
+          "successes": 0
+        },
+        "positive_y_barrier": {
+          "planned": 1,
+          "recorded": 1,
+          "successes": 1
+        }
+      },
+      "gate": "INCOMPLETE",
+      "remaining": 1,
+      "running": 0,
+      "interrupted_slots": 0,
+      "attempts": 2
+    }
+  },
+  "source_passes": 3,
+  "six_of_six": false,
+  "stable_acceptance_completed": false,
+  "sources": [
+    {
+      "slot": "obstacle.center_tall_barrier.01",
+      "status": "RECORDED",
+      "attempts": 1,
+      "passed": true,
+      "integrity_verified": true,
+      "errors": [],
+      "return_code": 0,
+      "snapshot_id": "5c10717b0bd486c03b5be1158a6a0d0006e6f0caab9c0f961b47687f6daf50d8",
+      "world_sha256": "75fb286b6fd84146e9313b3075bb9bfe5c7271a02a2b5066477f6976f06dc21d"
+    },
+    {
+      "slot": "obstacle.positive_y_barrier.01",
+      "status": "RECORDED",
+      "attempts": 1,
+      "passed": true,
+      "integrity_verified": true,
+      "errors": [],
+      "return_code": 0,
+      "snapshot_id": "cffd17f468212180108490fdfd723f559d3c87bea15523938caa5f0c5513794f",
+      "world_sha256": "9d3cd265de4591262ab3462454e3c08012adb92eb4a6e399f9635ae9b7be6293"
+    },
+    {
+      "slot": "obstacle.negative_y_barrier.01",
+      "status": "RECORDED",
+      "attempts": 1,
+      "passed": true,
+      "integrity_verified": true,
+      "errors": [],
+      "return_code": 0,
+      "snapshot_id": "d161115b9927cf2392c356466835f86e8835c9f3825b47b63d94675698555177",
+      "world_sha256": "81c3f40bdc416c309559e45cd5619b48c2e79b3b15cb69f6e9af075dbe426d24"
+    }
+  ],
+  "tasks": [
+    {
+      "slot": "obstacle.center_tall_barrier.01.native",
+      "status": "RECORDED",
+      "attempts": 1,
+      "passed": true,
+      "integrity_verified": true,
+      "errors": [],
+      "return_code": 0,
+      "physics": {
+        "lift_delta_m": 0.12029978528547036,
+        "place_error_m": 0.0012265955216944615,
+        "final_tilt_deg": 7.804443857551214e-05
+      },
+      "state": "SUCCESS",
+      "controller_failure": false,
+      "reason": "MTC stages executed through MoveIt arm and physical dual-finger controllers; independent physics validation required",
+      "computation_s": 8.499476394999988,
+      "wall_s": 131.70437702200002,
+      "result_sha256": "345d1c9ae24015f2796eebbae45b4f35a724f20d63980c30bde5e4a54baf3a12"
+    },
+    {
+      "slot": "obstacle.center_tall_barrier.01.python",
+      "status": "RECORDED",
+      "attempts": 1,
+      "passed": false,
+      "integrity_verified": true,
+      "errors": [
+        "explicit object placement goal: finite physical placement measurement required",
+        "original capture/task did not pass",
+        "physical measurement failed: lift_delta_m",
+        "physical measurement failed: place_error_m",
+        "physical measurement failed: final_tilt_deg",
+        "independent physical terminal failed",
+        "physical replay: raw maximum height or terminal metrics unavailable/nonfinite",
+        "Shared hand execution evidence: shared hand command/result/audit ordering incomplete or retried",
+        "complete target-preserving physical task did not pass",
+        "independent home failed"
+      ],
+      "return_code": 1,
+      "physics": {
+        "lift_delta_m": null,
+        "place_error_m": null,
+        "final_tilt_deg": null
+      },
+      "state": "FAILED",
+      "controller_failure": false,
+      "reason": "outside segment joint start differs",
+      "computation_s": 11.751458063999735,
+      "wall_s": 88.10696079099989,
+      "result_sha256": "dc1eb1ccda795d969267b82929bdea262810fa615abc92b99daf4e9565b3be1e"
+    },
+    {
+      "slot": "obstacle.positive_y_barrier.01.python",
+      "status": "RECORDED",
+      "attempts": 1,
+      "passed": true,
+      "integrity_verified": true,
+      "errors": [],
+      "return_code": 0,
+      "physics": {
+        "lift_delta_m": 0.12029018914279155,
+        "place_error_m": 0.0027263989741445963,
+        "final_tilt_deg": 4.450282334700548e-05
+      },
+      "state": "SUCCESS",
+      "controller_failure": false,
+      "reason": null,
+      "computation_s": 18.942543121000426,
+      "wall_s": 156.90204697699983,
+      "result_sha256": "bf80ee3950d5bb645418e1e80796a572e7a96003916e55e157b2cf6e7cce9369"
+    },
+    {
+      "slot": "obstacle.positive_y_barrier.01.native",
+      "status": "RECORDED",
+      "attempts": 1,
+      "passed": true,
+      "integrity_verified": true,
+      "errors": [],
+      "return_code": 0,
+      "physics": {
+        "lift_delta_m": 0.1204698024186236,
+        "place_error_m": 0.0032293931778283195,
+        "final_tilt_deg": 8.491936728663331e-05
+      },
+      "state": "SUCCESS",
+      "controller_failure": false,
+      "reason": "MTC stages executed through MoveIt arm and physical dual-finger controllers; independent physics validation required",
+      "computation_s": 11.814254138999786,
+      "wall_s": 122.20931704000009,
+      "result_sha256": "be04f5db78b83f5f679740d3a5a3b7061d0e410b137fdc4a291e065d97a62e76"
+    },
+    {
+      "slot": "obstacle.negative_y_barrier.01.native",
+      "status": "RECORDED",
+      "attempts": 1,
+      "passed": false,
+      "integrity_verified": false,
+      "errors": [
+        "explicit object placement goal: finite physical placement measurement required",
+        "native controlled target: 'NoneType' object is not subscriptable",
+        "original capture/task did not pass",
+        "physical measurement failed: lift_delta_m",
+        "physical measurement failed: place_error_m",
+        "physical measurement failed: final_tilt_deg",
+        "independent physical terminal failed",
+        "physical replay: raw maximum height or terminal metrics unavailable/nonfinite",
+        "Shared hand execution evidence: shared hand command/result/audit ordering incomplete or retried",
+        "payload settling: settling/calibration transaction coverage differs",
+        "native calibration execution: 'NoneType' object is not subscriptable",
+        "native scene readback count differs",
+        "native scene readback count differs",
+        "native probe/rollback command coverage differs",
+        "native physical probe/rollback evidence: native probe execution scope or command continuation differs",
+        "complete ordered payload contact phases missing",
+        "complete shared-phase command order differs",
+        "independent home failed",
+        "payload rotation diagnostic: rotation baseline or contact-supported sample count insufficient",
+        "strict Stop/owned cleanup not verified"
+      ],
+      "return_code": 1,
+      "physics": {
+        "lift_delta_m": null,
+        "place_error_m": null,
+        "final_tilt_deg": null
+      },
+      "state": "FAILED",
+      "controller_failure": false,
+      "reason": "Failing stage(s):\n",
+      "computation_s": 2.765312521999931,
+      "wall_s": 27.26861018799991,
+      "result_sha256": "db036fa610cdb599b93d6ae40c7fcda2592f9e1a5a18cbd937c5758c1b1a7844"
+    },
+    {
+      "slot": "obstacle.negative_y_barrier.01.python",
+      "status": "UNRUN",
+      "attempts": 0
+    }
+  ]
+}

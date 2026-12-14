@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "protocol_id": "m2-conditioning-callback-profile-v1",
+  "date": "2026-10-01",
+  "scope": "instrumented callback diagnostics, not performance improvement or physical acceptance",
+  "task": {"id": "baseline_free", "joint_fixture": "baseline", "scene_profile": "none"},
+  "planner": "RRTstarkConfigDefault",
+  "modes": ["control", "objective"],
+  "seeds": [42, 71, 103],
+  "task_profile": "multistage",
+  "planning_budget_s": 3.0,
+  "trial_timeout_s": 40.0,
+  "worker_timeout_s": 100.0,
+  "planner_objective": "path_length",
+  "planner_range": 0.0,
+  "planner_goal_bias": -1.0,
+  "planner_log_level": "info",
+  "hard_constraints": false,
+  "interpretation": [
+    "Retain all six attempts, including planning failures; no retries or alternate planners.",
+    "Nested metric/validity/objective elapsed sums must not be added or treated as CPU utilization.",
+    "Counters sum across threads and may exceed solve wall time; timing instrumentation has overhead.",
+    "Metric timing covers robot-state copying, Jacobian and SVD; it is not isolated SVD timing.",
+    "Objective activity covers native search/simplification, not the independent post-solve audit.",
+    "This revision changes instrumentation, not the objective, validity or motion constraints.",
+    "Three matched seeds on one fixture do not establish generality or causal attribution."
+  ]
+}

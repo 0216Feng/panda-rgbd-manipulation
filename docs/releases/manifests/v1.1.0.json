@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "version": "1.1.0",
+  "tag": "v1.1.0",
+  "status": "stable",
+  "date": "2026-12-15",
+  "source_boundary_commit": "2b98d89f452bf5b3500e06ea9d8d24524af73eef",
+  "runtime_evidence_commit": "581ee26e151f9230a63137922279b957eacbb19e",
+  "tagged_commit": "resolved_by_annotated_tag",
+  "manifest_in_tag": true,
+  "validation": {
+    "tests_total": 8682,
+    "tests_failed": 0,
+    "tests_skipped": 0,
+    "qualification_passed": 16,
+    "formal_slots": 160,
+    "formal_passed": 160,
+    "simulation_only": true,
+    "independent_ubuntu_userland": true,
+    "shared_wsl_kernel": true,
+    "public_archive_replays_requiring_external_inputs": 341,
+    "source_scope": "frozen software with all archive fixtures",
+    "public_profile": "Data-dependent replays are reported separately when the original archives are unavailable."
+  },
+  "evidence": [
+    "docs/releases/v1.1.0-status.json",
+    "artifacts/baselines/v1.1.0/README.md",
+    "artifacts/baselines/v1.1.0/README.zh-CN.md",
+    "artifacts/baselines/v1.1.0/release_summary.json",
+    "artifacts/baselines/v1.1.0/video.json",
+    "docs/assets/demo/v1.1.0-showcase.mp4"
+  ],
+  "release_notes": [
+    "docs/releases/v1.1.0.md",
+    "docs/releases/v1.1.0.zh-CN.md"
+  ]
+}

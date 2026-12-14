@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-27",
+  "scope": "native_plane_distance_repair_and_fail_closed_scoring",
+  "runtime_evidence_commit": "ab372490425894854f01b469e7fcdc02c7cbb171",
+  "source_file_bindings_verified_against_git": 504,
+  "binding_manifests": 4,
+  "runtime_software_tests": 573,
+  "crash_reproducer": {
+    "final_state": "FAILED", "expected_failure": true,
+    "native_source_tag": "v1.1.0-rc.8",
+    "native_source_sha256_verified_against_tag": "3e3d7afbd65d6ac0421d15e8e7c0d7bc42b491aae252b85dab45290fe737a983",
+    "diagnostic_source_sha256": "e970a96c02c7de70bb235c47e457dd08a048158adcffb770ed9b8e711d23a15b",
+    "native_signal": "SIGSEGV", "stack": ["__ccdSupport", "GJKDistance", "distanceCallback", "distanceRobot"],
+    "diagnostic_was_uncommitted_working_tree": true,
+    "not_a_full_commit_bound_before_after_performance_comparison": true
+  },
+  "native_plane_controls": {
+    "passed": true, "physical_execution_verified": false,
+    "original_scene_objects": 10,
+    "sphere_radius_m": 0.01,
+    "sphere_world_z_m": [-0.05, -0.005, 0.005, 0.05],
+    "expected_signed_clearance_m": [0.04, -0.005, -0.005, 0.04],
+    "ground_plane_only_clearance_m": 0.7199675072249374,
+    "scene_geometry_acm_and_attachments_preserved": true,
+    "unknown_joint_request_rejected": true,
+    "finger_negative_control_passed": true,
+    "unblocked_finger_samples": 13
+  },
+  "python_exact_scene_full_chain": {
+    "trials": 3, "successes": 2,
+    "success_rate": 0.6666666666666666,
+    "wilson_95_ci": [0.2076596008020477, 0.9385080552796037],
+    "scene_profile": "gazebo_world", "timeout_s": 180.0,
+    "clearance_server_crash_log_trials": 0,
+    "valid_clearance_response_candidates_per_trial": [10, 11, 11],
+    "strict_feasible_candidates_per_trial": [5, 0, 10],
+    "selected_clearance_available_trials": 3,
+    "service_health_scope": "finite recorded scoring responses and no process-death log during each trial; not an uptime certification",
+    "failure_family": "positive_y_barrier",
+    "failure_reason": "ompl_to_approach_recovery: planner_id=RRTConnectkConfigDefault, action_status=6, moveit_error_code=99999",
+    "elapsed_s": [43.08859574900089, 165.9349423370004, 31.495514923999508],
+    "physical_execution_verified": false
+  },
+  "retained_cache_failure": {
+    "runtime_evidence_commit": "a7a99b697b220c8bd9ad71082ab96c45fb84fbe4",
+    "trials": 3, "successes": 0,
+    "reason": "scoring points shared cached prefix objects; appending virtual fingers broke arm-only dimensions",
+    "not_pooled_with_repaired_cohort": true
+  },
+  "separate_scored_physical_regression": {
+    "trials": 1, "successes": 1, "scene_profile": "simplified",
+    "rgbd_perception": true, "grasp_candidate_prevalidation": true,
+    "timeout_s": 180.0, "elapsed_s": 119.3869332180002,
+    "lift_delta_m": 0.12765951890598315,
+    "place_error_m": 0.0022621656757108224,
+    "perception_mean_error_m": 0.0005504944389219371,
+    "final_tilt_deg": 0.00006715026068350921,
+    "selected_obstacle_clearance_m": 0.12602583971113815,
+    "selected_scene_clearance_m": 0.03330052711589049,
+    "wilson_95_ci": [0.20654931437723745, 1.0],
+    "not_exact_scene_physical_execution": true,
+    "not_a_reliability_improvement_claim": true
+  },
+  "development_probe_attempts": {
+    "after": "basic service responds; ownership diagnostic world copy contaminated minimum; not accepted as final control",
+    "plane_controls": "failed message-level scene equality check",
+    "plane_controls_v2": "failed exact world-object count because detach reintroduced the diagnostic object",
+    "plane_controls_v3": "passed controls before final clean source boundary; superseded, not pooled"
+  },
+  "installed_graph_smoke_passed": true,
+  "exact_scene_physical_execution_verified": false,
+  "mtc_physical_execution_verified": false,
+  "controlled_framework_comparison_completed": false,
+  "stable_m2_acceptance_completed": false,
+  "remote_publication_performed": false
+}

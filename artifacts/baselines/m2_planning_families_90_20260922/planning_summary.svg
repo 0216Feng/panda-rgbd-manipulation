@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="470" viewBox="0 0 1560 470">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="40" y="44" font-family="sans-serif" font-size="24" font-weight="700" fill="#111827">Planning-only grasp candidate benchmark</text>
+<text x="40" y="70" font-family="sans-serif" font-size="13" fill="#475569">Fresh PlanningScene trials; no arm or gripper execution</text>
+<text x="40" y="112" font-family="sans-serif" font-size="14" font-weight="600" fill="#1f2937">Success rate</text>
+<text x="40" y="140" font-family="sans-serif" font-size="11" fill="#334155">ompl/RRTConnect</text>
+<rect x="40" y="150" width="255" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="40" y="150" width="136.00" height="24" rx="3" fill="#2563eb"/>
+<text x="46" y="167" font-family="monospace" font-size="12" fill="#0f172a">0.5333</text>
+<text x="40" y="226" font-family="sans-serif" font-size="11" fill="#334155">pilz_industrial_motion_planner/PTP</text>
+<rect x="40" y="236" width="255" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="40" y="236" width="85.00" height="24" rx="3" fill="#0f766e"/>
+<text x="46" y="253" font-family="monospace" font-size="12" fill="#0f172a">0.3333</text>
+<text x="40" y="312" font-family="sans-serif" font-size="11" fill="#334155">stomp/STOMP</text>
+<rect x="40" y="322" width="255" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="40" y="322" width="93.50" height="24" rx="3" fill="#b45309"/>
+<text x="46" y="339" font-family="monospace" font-size="12" fill="#0f172a">0.3667</text>
+<text x="340" y="112" font-family="sans-serif" font-size="14" font-weight="600" fill="#1f2937">Planning time (s)</text>
+<text x="340" y="140" font-family="sans-serif" font-size="11" fill="#334155">ompl/RRTConnect</text>
+<rect x="340" y="150" width="255" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="340" y="150" width="231.82" height="24" rx="3" fill="#2563eb"/>
+<text x="346" y="167" font-family="monospace" font-size="12" fill="#0f172a">0.0393</text>
+<text x="340" y="226" font-family="sans-serif" font-size="11" fill="#334155">pilz_industrial_motion_planner/PTP</text>
+<rect x="340" y="236" width="255" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="340" y="236" width="2.32" height="24" rx="3" fill="#0f766e"/>
+<text x="346" y="253" font-family="monospace" font-size="12" fill="#0f172a">0.0004</text>
+<text x="340" y="312" font-family="sans-serif" font-size="11" fill="#334155">stomp/STOMP</text>
+<rect x="340" y="322" width="255" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="340" y="322" width="163.93" height="24" rx="3" fill="#b45309"/>
+<text x="346" y="339" font-family="monospace" font-size="12" fill="#0f172a">0.0278</text>
+<text x="640" y="112" font-family="sans-serif" font-size="14" font-weight="600" fill="#1f2937">Path length (rad)</text>
+<text x="640" y="140" font-family="sans-serif" font-size="11" fill="#334155">ompl/RRTConnect</text>
+<rect x="640" y="150" width="255" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="640" y="150" width="231.82" height="24" rx="3" fill="#2563eb"/>
+<text x="646" y="167" font-family="monospace" font-size="12" fill="#0f172a">2.7731</text>
+<text x="640" y="226" font-family="sans-serif" font-size="11" fill="#334155">pilz_industrial_motion_planner/PTP</text>
+<rect x="640" y="236" width="255" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="640" y="236" width="176.98" height="24" rx="3" fill="#0f766e"/>
+<text x="646" y="253" font-family="monospace" font-size="12" fill="#0f172a">2.1172</text>
+<text x="640" y="312" font-family="sans-serif" font-size="11" fill="#334155">stomp/STOMP</text>
+<rect x="640" y="322" width="255" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="640" y="322" width="155.83" height="24" rx="3" fill="#b45309"/>
+<text x="646" y="339" font-family="monospace" font-size="12" fill="#0f172a">1.8642</text>
+<text x="940" y="112" font-family="sans-serif" font-size="14" font-weight="600" fill="#1f2937">Max joint step (rad)</text>
+<text x="940" y="140" font-family="sans-serif" font-size="11" fill="#334155">ompl/RRTConnect</text>
+<rect x="940" y="150" width="255" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="940" y="150" width="231.00" height="24" rx="3" fill="#2563eb"/>
+<text x="946" y="167" font-family="monospace" font-size="12" fill="#0f172a">0.0239</text>
+<text x="940" y="226" font-family="sans-serif" font-size="11" fill="#334155">pilz_industrial_motion_planner/PTP</text>
+<rect x="940" y="236" width="255" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="940" y="236" width="210.08" height="24" rx="3" fill="#0f766e"/>
+<text x="946" y="253" font-family="monospace" font-size="12" fill="#0f172a">0.0218</text>
+<text x="940" y="312" font-family="sans-serif" font-size="11" fill="#334155">stomp/STOMP</text>
+<rect x="940" y="322" width="255" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="940" y="322" width="231.82" height="24" rx="3" fill="#b45309"/>
+<text x="946" y="339" font-family="monospace" font-size="12" fill="#0f172a">0.0240</text>
+<text x="1240" y="112" font-family="sans-serif" font-size="14" font-weight="600" fill="#1f2937">Min obstacle clearance (m)</text>
+<text x="1240" y="140" font-family="sans-serif" font-size="11" fill="#334155">ompl/RRTConnect</text>
+<rect x="1240" y="150" width="255" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="1240" y="150" width="213.72" height="24" rx="3" fill="#2563eb"/>
+<text x="1246" y="167" font-family="monospace" font-size="12" fill="#0f172a">0.0130</text>
+<text x="1240" y="226" font-family="sans-serif" font-size="11" fill="#334155">pilz_industrial_motion_planner/PTP</text>
+<rect x="1240" y="236" width="255" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="1240" y="236" width="231.82" height="24" rx="3" fill="#0f766e"/>
+<text x="1246" y="253" font-family="monospace" font-size="12" fill="#0f172a">0.0141</text>
+<text x="1240" y="312" font-family="sans-serif" font-size="11" fill="#334155">stomp/STOMP</text>
+<rect x="1240" y="322" width="255" height="24" rx="3" fill="#e2e8f0"/>
+<rect x="1240" y="322" width="200.18" height="24" rx="3" fill="#b45309"/>
+<text x="1246" y="339" font-family="monospace" font-size="12" fill="#0f172a">0.0122</text>
+</svg>

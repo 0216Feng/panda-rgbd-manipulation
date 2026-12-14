@@ -1,0 +1,13 @@
+{
+  "producer_commit": "2d3a9382db8524167aacb5e25c5c8a03f159fc51",
+  "raw_results_sha256": "59cf84aca52d81af3ef84c859935e64a5c9809923d2a88b207ce81a48fb8cb10",
+  "source_bindings_verified": 539,
+  "attempts": 9,
+  "strict_trial_ids": [
+    3,
+    6,
+    9
+  ],
+  "ranking_and_metric_rows_unchanged": 24,
+  "physical_execution_verified": false
+}

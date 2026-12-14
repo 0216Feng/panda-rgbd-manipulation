@@ -1,0 +1,29 @@
+{
+  "policy": "sdk_exit_component_isolation_v1",
+  "scope": "component isolation diagnostics, never manipulation or formal reliability",
+  "world_sha256": "4ec0d0655175adbd74f6203c230cc47f0ae76a474d40a4589f745496606b3edd",
+  "activity_spec": {
+    "policy": "sdk_exit_component_probe_v1",
+    "readiness_timeout_s": 60.0,
+    "dwell_s": 20.0,
+    "maximum_receipt_age_s": 0.5,
+    "minimum_messages": 5,
+    "manipulation_commands_sent": 0
+  },
+  "cases": [
+    {"case_id": "sensors_only_01", "profile": "sensors_only"},
+    {"case_id": "robot_idle_01", "profile": "robot_idle"},
+    {"case_id": "robot_idle_02", "profile": "robot_idle"},
+    {"case_id": "sensors_only_02", "profile": "sensors_only"},
+    {"case_id": "sensors_only_03", "profile": "sensors_only"},
+    {"case_id": "robot_idle_03", "profile": "robot_idle"}
+  ],
+  "no_replacements": true,
+  "no_mid_matrix_source_or_runtime_changes": true,
+  "failure_only_owned_attach": true,
+  "stop_exit_wait_s": 5.0,
+  "gdb_snapshot_timeout_s": 5.0,
+  "retain_partial_gdb_output": true,
+  "root_cause_claimed": false,
+  "formal_reliability_claimed": false
+}

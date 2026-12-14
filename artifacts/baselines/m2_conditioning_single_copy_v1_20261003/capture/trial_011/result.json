@@ -1,0 +1,244 @@
+{
+  "errors": [
+    "final_state='FAILED', expected 'SUCCESS'",
+    "trajectory_validation_passed=False, expected True",
+    "solution_count must be at least 1",
+    "trajectory validation must cover every motion stage",
+    "trajectory validation must sample complete trajectories",
+    "minimum_clearance_m is outside its validation limits",
+    "common trajectory measurements are unavailable",
+    "conditioning_min_sigma_m_per_rad is missing, nonfinite or negative",
+    "conditioning_max_condition is missing, nonfinite or negative",
+    "conditioning_min_joint_margin is missing, nonfinite or negative",
+    "conditioning_joint_path_length_l2_rad is missing, nonfinite or negative",
+    "conditioning_integrated_cost is missing, nonfinite or negative",
+    "conditioning_max_joint_step_rad is missing, nonfinite or negative",
+    "integrated_squared_acceleration_rad2_s3 is missing, nonfinite or negative",
+    "planned_execution_duration_s is missing, nonfinite or negative",
+    "planner interface timings do not cover the task",
+    "successful interface calls do not cover the task"
+  ],
+  "model_inputs": {
+    "collision_mesh_files": {
+      "package://moveit_resources_panda_description/meshes/collision/finger.stl": "2d07a740392f3b9b0816f65d64fff9927d3d57c897870fc4b6ff9c56fff3a0c8",
+      "package://moveit_resources_panda_description/meshes/collision/hand.stl": "94493e94f30fe940f2c8ca2f155c3bbe67bbff406d3edf5e261670d2f0f6e2ed",
+      "package://moveit_resources_panda_description/meshes/collision/link0.stl": "dfc6d94330de8ddb005b311bfdba9f3b8e1aa7c256b71592ee7ff32cb9a9a5aa",
+      "package://moveit_resources_panda_description/meshes/collision/link1.stl": "e41a39a94108fcf56aacff603fc91ec80541f4c1af17b51a0de5617f5566e6d2",
+      "package://moveit_resources_panda_description/meshes/collision/link2.stl": "370f7605a0fae3529db169ded50f52f171024aa792d4d773bc84197301f6a039",
+      "package://moveit_resources_panda_description/meshes/collision/link3.stl": "0a8d638b9349c6c0eefc4e888636ac4838c4b27170f18a51699321118af709c1",
+      "package://moveit_resources_panda_description/meshes/collision/link4.stl": "0180ebb5772ec9840cb049750cffb29a9ddc90311752a16ea34757782ef9e48d",
+      "package://moveit_resources_panda_description/meshes/collision/link5.stl": "dd17e688c7870e722283525879643d53a74c0024d328b0e14b034b54c8b6c31a",
+      "package://moveit_resources_panda_description/meshes/collision/link6.stl": "20b768e99a0e0440b5754dcca108016434e57937cc356acd9c352ccd3cb27f77",
+      "package://moveit_resources_panda_description/meshes/collision/link7.stl": "92ac6afcf7574c034d3170d8a68e95ac9048ab9d0dd5bbd8311b86e551b9ab1c"
+    },
+    "collision_urdf_sha256": "32acbc234d106752b8e7ae8e3b74692e799aed8607df2f1de51c1d412b10a144",
+    "planning_configuration_sha256": "4dbb0a48d264990d6fb430c012f339653490e159ff3e87006ccc0542d39d3870",
+    "schema_version": 1,
+    "sha256": "c8772b62677477481dcaf20a5d93dd8469b6e7a21feb45cd4df5602d5ee44769"
+  },
+  "passed": false,
+  "reports": [
+    {
+      "approximate_solution": false,
+      "audit_wall_time_s": 0.000796472,
+      "checked_samples": 68,
+      "conditioning_validity_calls": 30489,
+      "conditioning_validity_elapsed_ns": 59472209,
+      "hard_constraints": false,
+      "integrated_cost": 0.7736415606792774,
+      "joint_path_length": 0.4354146068223551,
+      "max_condition": 2.5477281381444614,
+      "max_joint_step": 0.0077587247286783345,
+      "metric_cache_capacity": 0,
+      "metric_cache_entries": 0,
+      "metric_cache_evictions": 0,
+      "metric_cache_hits": 0,
+      "metric_cache_parity_checks": 0,
+      "metric_cache_parity_failures": 0,
+      "metric_cache_schema_version": 1,
+      "metric_computations": 1692571,
+      "metric_invalid_inputs": 0,
+      "min_joint_margin": 0.2317029747839317,
+      "min_sigma": 0.25552227251517234,
+      "objective_elapsed_ns": 2702464731,
+      "objective_enabled": true,
+      "planner_id": "RRTstarkConfigDefault",
+      "profiling_schema_version": 1,
+      "reason": "",
+      "rejected_states": 0,
+      "search_cost_evaluations": 1662082,
+      "search_metric_elapsed_ns": 2681562346,
+      "search_metric_evaluations": 1692571,
+      "single_copy_computations": 1692571,
+      "single_copy_evaluation": true,
+      "single_copy_parity_checks": 6611,
+      "single_copy_parity_failures": 0,
+      "solution_available": true,
+      "solution_difference": 0.0,
+      "solve_wall_time_s": 3.000997251,
+      "state_evaluation_schema_version": 1,
+      "success": true
+    },
+    {
+      "approximate_solution": true,
+      "audit_wall_time_s": 2.475e-06,
+      "checked_samples": 0,
+      "conditioning_validity_calls": 31847,
+      "conditioning_validity_elapsed_ns": 57709160,
+      "hard_constraints": false,
+      "integrated_cost": 0.0,
+      "joint_path_length": 0.0,
+      "max_condition": 0.0,
+      "max_joint_step": 0.0,
+      "metric_cache_capacity": 0,
+      "metric_cache_entries": 0,
+      "metric_cache_evictions": 0,
+      "metric_cache_hits": 0,
+      "metric_cache_parity_checks": 0,
+      "metric_cache_parity_failures": 0,
+      "metric_cache_schema_version": 1,
+      "metric_computations": 1788480,
+      "metric_invalid_inputs": 0,
+      "min_joint_margin": 0.0,
+      "min_sigma": 0.0,
+      "objective_elapsed_ns": 2712750306,
+      "objective_enabled": true,
+      "planner_id": "RRTstarkConfigDefault",
+      "profiling_schema_version": 1,
+      "reason": "planner did not return a successful trajectory",
+      "rejected_states": 0,
+      "search_cost_evaluations": 1756633,
+      "search_metric_elapsed_ns": 2691945908,
+      "search_metric_evaluations": 1788480,
+      "single_copy_computations": 1788480,
+      "single_copy_evaluation": true,
+      "single_copy_parity_checks": 6986,
+      "single_copy_parity_failures": 0,
+      "solution_available": true,
+      "solution_difference": 4.674090855557076,
+      "solve_wall_time_s": 3.00375572,
+      "state_evaluation_schema_version": 1,
+      "success": false
+    }
+  ],
+  "task_result": {
+    "barrier_endpoint_clearance_m": 0.035288,
+    "barrier_position": [
+      0.414064,
+      -0.0185851,
+      0.667302
+    ],
+    "blocked_direct_transition_count": 1,
+    "conditioning_integrated_cost": null,
+    "conditioning_joint_path_length_l2_rad": null,
+    "conditioning_max_condition": null,
+    "conditioning_max_joint_step_rad": null,
+    "conditioning_metrics_valid": false,
+    "conditioning_min_joint_margin": null,
+    "conditioning_min_sigma_m_per_rad": null,
+    "direct_midpoint_end_effector_positions": [
+      [
+        0.335752,
+        0.0613743,
+        0.626809
+      ],
+      [
+        0.387431,
+        -0.0180378,
+        0.663647
+      ],
+      [
+        0.3434,
+        -0.0786322,
+        0.631329
+      ]
+    ],
+    "direct_transition_collisions": [
+      false,
+      true,
+      false
+    ],
+    "elapsed_s": 6.505079,
+    "execution_performed": false,
+    "final_state": "FAILED",
+    "goal_positions": [
+      0.2,
+      -0.6,
+      0.1,
+      -2.1,
+      0.1,
+      1.7,
+      0.9
+    ],
+    "integrated_squared_acceleration_rad2_s3": null,
+    "joint_path_length_rad": 0.0,
+    "maximum_stage_gap_rad": 0.0,
+    "minimum_clearance_m": null,
+    "motion_stage_count": 3,
+    "physical_execution_verified": false,
+    "planned_execution_duration_s": null,
+    "planner_id": "RRTstarkConfigDefault",
+    "planner_interface_call_success": [
+      true,
+      false
+    ],
+    "planner_interface_wall_time_s": [
+      3.014587,
+      3.014703
+    ],
+    "planning_framework": "moveit_task_constructor",
+    "planning_group": "panda_arm",
+    "planning_pipeline_id": "ompl",
+    "reason": "Failing stage(s):\ntransfer above place (0/1): \n",
+    "scene_object_count": 2,
+    "scene_profile": "barrier",
+    "solution_count": 0,
+    "stage_names": [
+      "move to pre-grasp",
+      "transfer above place",
+      "return home"
+    ],
+    "start_positions": [
+      0,
+      -0.785,
+      0,
+      -2.356,
+      0,
+      1.571,
+      0.785
+    ],
+    "start_state_source": "fixed_joint_positions",
+    "task_profile": "multistage",
+    "trajectory_validation_passed": false,
+    "transfer_positions": [
+      -0.75,
+      -0.55,
+      0.25,
+      -2.05,
+      -0.1,
+      1.75,
+      0.5
+    ],
+    "validated_motion_stage_count": 0,
+    "validated_sample_count": 0,
+    "validated_waypoint_count": 0,
+    "validation_max_joint_step_rad": 0.01,
+    "waypoint_end_effector_positions": [
+      [
+        0.352415,
+        0.131491,
+        0.661003
+      ],
+      [
+        0.360515,
+        -0.173922,
+        0.666326
+      ],
+      [
+        0.30702,
+        -5.22133e-12,
+        0.59027
+      ]
+    ]
+  }
+}

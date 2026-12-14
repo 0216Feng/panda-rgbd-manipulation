@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-27",
+  "scope": "software_tests_and_installed_synthetic_graph",
+  "test_packages": ["panda_manipulation", "panda_manipulation_cpp"],
+  "pytest_cases": 516, "gtest_cases": 5, "ctest_report_tests": 1,
+  "colcon_reported_tests": 522, "errors": 0, "failures": 0, "skipped": 0,
+  "commands": [
+    "colcon test --packages-select panda_manipulation panda_manipulation_cpp --event-handlers console_direct+",
+    "colcon test-result --verbose",
+    "python3 scripts/check_ros_graph_smoke.py --output-dir artifacts/runs/m2_scene_bridge_installed_graph"
+  ],
+  "installed_graph_result": "installed_graph_result.json",
+  "physical_execution_verified": false
+}

@@ -1,0 +1,147 @@
+{
+  "binding": {
+    "additional_formal_slots": 0,
+    "additional_physical_slots": 0,
+    "admission_id": "f80162dfb36af5763122cf4c3697f844ce11a0a21b6f194fd39ce25bdfb48ddb",
+    "archive_inputs_sha256": "0e01a542f708ec80cb4b8f6ba0d28b17106cdf037ed9062482c2efbfedbca534",
+    "archived_runtime_performance_not_credited": true,
+    "formal_audit_sha256": "998ea04065e63a62f43e671240d684f528b75425821ee27b77e0b8705268bf58",
+    "package_inventory_sha256": "fdcd8eaf50d783db5eec5c6296347ba8fb49468c0147ea3cb281f34ba3850237",
+    "requested_bounded_modes": 4,
+    "software_sha256": "9754d4dffb56456da4e67c4d2fc9b29d8b9a7e65372afc82d95dcdaa525f4013",
+    "source_commit": "581ee26e151f9230a63137922279b957eacbb19e"
+  },
+  "passed": true,
+  "bounded_attempts": 4,
+  "modes": [
+    {
+      "mode": "upstream",
+      "worker_exit": 0,
+      "model_id": "d16f6ef2530c9aa51048306e34166b1caf1439345f9ebfe43be9c4167b29e026",
+      "task_state": "SUCCESS",
+      "evidence_passed": true,
+      "worker_errors": [],
+      "typed_reports": 0,
+      "rejected_states": 0,
+      "checked_samples": 0,
+      "reasons": [],
+      "result_sha256": "8b2584eb00fb3cc287c92da1bed6365566ef0eaa6c0449e9cf4b57eb42130741",
+      "metrics": {
+        "conditioning_min_sigma_m_per_rad": 0.255522,
+        "conditioning_max_condition": 2.547594,
+        "conditioning_min_joint_margin": 0.231703,
+        "conditioning_max_joint_step_rad": 0.015998,
+        "conditioning_joint_path_length_l2_rad": 0.435376
+      },
+      "criterion_met": true,
+      "declared_model_equal": true,
+      "plan_only": true,
+      "no_motion_argument_proof": "verified_installed_default_false"
+    },
+    {
+      "mode": "control",
+      "worker_exit": 0,
+      "model_id": "0f23bfa8284c967d3b67b0a3f083504927c1ce1f0a68b1dcfc8d8090c85862d4",
+      "task_state": "SUCCESS",
+      "evidence_passed": true,
+      "worker_errors": [],
+      "typed_reports": 1,
+      "rejected_states": 0,
+      "checked_samples": 650,
+      "reasons": [],
+      "result_sha256": "a37e526e7b8f5475ca2fcc2ebd790e87137bb58a7f4ebbc2bc092e64a7e83042",
+      "metrics": {
+        "conditioning_min_sigma_m_per_rad": 0.255522,
+        "conditioning_max_condition": 2.5475,
+        "conditioning_min_joint_margin": 0.231703,
+        "conditioning_max_joint_step_rad": 0.015989,
+        "conditioning_joint_path_length_l2_rad": 0.435411
+      },
+      "criterion_met": true,
+      "declared_model_equal": true,
+      "plan_only": true,
+      "no_motion_argument_proof": "verified_installed_default_false"
+    },
+    {
+      "mode": "objective",
+      "worker_exit": 0,
+      "model_id": "5176e7fd92f823af6b4e8995c2d496fb8d9b9e1b3c0f2a966bb3619ff4da93b4",
+      "task_state": "SUCCESS",
+      "evidence_passed": true,
+      "worker_errors": [],
+      "typed_reports": 1,
+      "rejected_states": 0,
+      "checked_samples": 650,
+      "reasons": [],
+      "result_sha256": "9fd69efa8afb0f51575bd2f795e296c7fb60cb4af7397e71aeb4f535ab856c70",
+      "metrics": {
+        "conditioning_min_sigma_m_per_rad": 0.255522,
+        "conditioning_max_condition": 2.547667,
+        "conditioning_min_joint_margin": 0.231703,
+        "conditioning_max_joint_step_rad": 0.015997,
+        "conditioning_joint_path_length_l2_rad": 0.435389
+      },
+      "criterion_met": true,
+      "declared_model_equal": true,
+      "plan_only": true,
+      "no_motion_argument_proof": "verified_installed_default_false"
+    },
+    {
+      "mode": "reject",
+      "worker_exit": 0,
+      "model_id": "bb0486d2978838c8ee3c18ecb455fd31b48a20a575d8206f81474c3444e41d55",
+      "task_state": "FAILED",
+      "evidence_passed": true,
+      "worker_errors": [],
+      "typed_reports": 1,
+      "rejected_states": 9,
+      "checked_samples": 0,
+      "reasons": [
+        "planner did not return a successful trajectory"
+      ],
+      "result_sha256": "7c07a98c6c338098ba368bf54bc4591c2c539ee8f41b439d1ae768f8199405cf",
+      "criterion_met": true,
+      "metrics": null,
+      "declared_model_equal": true,
+      "plan_only": true,
+      "no_motion_argument_proof": "verified_installed_default_false"
+    }
+  ],
+  "runtime": {
+    "installed": {
+      "mtc_plan_smoke": "591a098bdca6a3c7d221cc7ece1414166efe80ec9d788b2001024ba7573c04e7",
+      "conditioned_ompl_planner": "3bbd70e06aab37241aea44a0241de0ac7fb1ffbaee169e486bd9f05145de2ba5",
+      "report_python_interface": "349d5beac43f7f8e434f6c6125fa6aa8fef3e35409dfd219a7de997abbdb3d6d"
+    },
+    "dependencies": {
+      "moveit_core": "2.12.4",
+      "moveit_resources_panda_moveit_config": "3.1.0",
+      "moveit_task_constructor_core": "0.1.4",
+      "moveit_resources_panda_description": "3.1.0",
+      "geometric_shapes": "2.3.2",
+      "moveit_planners_ompl": "2.12.4",
+      "ompl": "1.7.0"
+    }
+  },
+  "archived_planner_dependencies": {
+    "geometric_shapes": "2.3.2",
+    "moveit_core": "2.12.4",
+    "moveit_planners_ompl": "2.12.4",
+    "moveit_resources_panda_description": "3.1.0",
+    "moveit_resources_panda_moveit_config": "3.1.0",
+    "moveit_task_constructor_core": "0.1.8",
+    "ompl": "1.7.0"
+  },
+  "plan_only_launch": {
+    "launch_sha256": "af488a450905d3fec1eb31331642d8116f5549eb5a2340516c0b03d7937ef1cf",
+    "defaults": {
+      "execute_task": "false",
+      "scene_profile": "none",
+      "start_state_source": "fixed_joint_positions",
+      "task_profile": "single_goal",
+      "use_sim_time": "false"
+    }
+  },
+  "additional_physical_slots": 0,
+  "additional_formal_slots": 0
+}

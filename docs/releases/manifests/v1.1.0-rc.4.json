@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "version": "1.1.0-rc.4",
+  "tag": "v1.1.0-rc.4",
+  "status": "release_candidate",
+  "date": "2026-09-27",
+  "base_tag": "v1.1.0-rc.3",
+  "source_boundary_commit": "938724e78558e080af8281a29775a65093338d34",
+  "runtime_evidence_commit": "938724e78558e080af8281a29775a65093338d34",
+  "tagged_commit": "resolved_by_annotated_tag",
+  "manifest_in_tag": true,
+  "validation": {
+    "scope": "software_full_chain_plan_only_and_mtc_collision_integration",
+    "tests_total": 407,
+    "tests_failed": 0,
+    "tests_skipped": 0,
+    "pytest_cases": 401,
+    "installed_graph_smoke_passed": true,
+    "mtc_smoke_trials": 5,
+    "mtc_smoke_successes": 5,
+    "mtc_barrier_trials": 3,
+    "mtc_barrier_successes": 3,
+    "mtc_barrier_runtime_sha256": "1d64b7cfe054d43c720232541abf0c844ea501d01d1b4b1d73479ec2202f8f1a",
+    "physical_execution_verified": false
+  },
+  "evidence": [
+    "artifacts/baselines/m2_obstacle_full_pipeline_plan_only_20260923/README.md",
+    "artifacts/baselines/m2_obstacle_full_pipeline_three_scenario_20260923/README.md",
+    "artifacts/baselines/m2_mtc_plan_smoke_20260923/README.md",
+    "artifacts/baselines/m2_mtc_multistage_plan_smoke_20260923/README.md",
+    "artifacts/baselines/m2_mtc_collision_scene_smoke_20260927/README.md",
+    "artifacts/baselines/m2_mtc_collision_scene_smoke_20260927/barrier_01/result.json",
+    "artifacts/baselines/m2_mtc_collision_scene_smoke_20260927/barrier_02/result.json",
+    "artifacts/baselines/m2_mtc_collision_scene_smoke_20260927/barrier_03/result.json",
+    "artifacts/baselines/m2_mtc_collision_scene_smoke_20260927/barrier_01/source_manifest.json"
+  ],
+  "release_notes": [
+    "docs/releases/v1.1.0-rc.4.md",
+    "docs/releases/v1.1.0-rc.4.zh-CN.md"
+  ],
+  "publication": {
+    "state": "queued_local",
+    "remote": "origin",
+    "target_branch": "main",
+    "requires_explicit_authorization": true
+  }
+}

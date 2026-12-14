@@ -1,0 +1,20 @@
+{
+  "dataset_valid": true,
+  "figure_sha256": {
+    "matched_timing.png": "98c604a66925343f69b731abcea9cca826c9fd25a20c73f227920a8bede8fbb5",
+    "matched_timing.svg": "4c85f889ae51f4625995108dd8ad83d3bd6a5ffd61cb3e00072c90698d989719",
+    "outcomes.png": "7e4f14eaced9f3a831fe06687b6187893299a9cbc90d2f0bda9a040af68d3ab7",
+    "outcomes.svg": "a4b0fd2c6b960fb51530517793e05d45148ee53affd2ee2f6b59cedd9fdd7bf9"
+  },
+  "matched_call_pairs": 15,
+  "note": "Hashes bind normalized archived inputs. Every failed-task observation is included.",
+  "plotted_trials": 12,
+  "plotting_script_sha256": "056f264eb54b75467fe1c6d4ce72a812a610ceb2b78300b20ea443d1eb872536",
+  "schema_version": 1,
+  "source_commit": "f6b87d34b7271e5379c574283d940096377b26e2",
+  "source_sha256": {
+    "measurements.json": "9aaea3899868baaaae8f91b8810a88049da09dcd03d154aa712fafdf1e01f29c",
+    "study_manifest.json": "f65c0720a06e6fdfb05fbcb71b5e01a40b24152a2d733a032621449b92f870e9",
+    "summary.json": "6ffdc625060d0032b31bbceb322d91360c20e93fd743812ec6515690dcedb995"
+  }
+}

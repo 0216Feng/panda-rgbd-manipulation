@@ -1,0 +1,177 @@
+{
+  "by_planner": [
+    {
+      "elapsed_s": {
+        "count": 3,
+        "mean": 15.945144301666668,
+        "stddev": 5.192600641385975
+      },
+      "failure_reasons": {
+        "grasp candidate prevalidation requires bounded recovery; no strict-feasible candidate was found": 1
+      },
+      "failures": 1,
+      "planner_id": "PRMkConfigDefault",
+      "selected_joint_limit_margin": {
+        "count": 2,
+        "mean": 0.0910133017383413,
+        "stddev": 0.025133913319944752
+      },
+      "selected_joint_path_length_rad": {
+        "count": 2,
+        "mean": 3.592797231204834,
+        "stddev": 0.2807051792670361
+      },
+      "selected_joint_path_tortuosity": {
+        "count": 2,
+        "mean": 1.038405279669351,
+        "stddev": 0.03840527966935103
+      },
+      "selected_max_joint_step_rad": {
+        "count": 2,
+        "mean": 0.02175898769915363,
+        "stddev": 8.987699148144124e-06
+      },
+      "selected_minimum_obstacle_clearance_m": {
+        "count": 2,
+        "mean": 0.011933731831634143,
+        "stddev": 0.01149227903299015
+      },
+      "selected_planning_time_s": {
+        "count": 2,
+        "mean": 0.07292254199999999,
+        "stddev": 0.05231075
+      },
+      "selected_translational_isotropy": {
+        "count": 2,
+        "mean": 0.2948673015629779,
+        "stddev": 0.017508018616294224
+      },
+      "success_rate": 0.6666666666666666,
+      "success_rate_ci": [
+        0.2076596008020477,
+        0.9385080552796037
+      ],
+      "successes": 2,
+      "trials": 3
+    },
+    {
+      "elapsed_s": {
+        "count": 3,
+        "mean": 17.585880589333335,
+        "stddev": 5.066935678736463
+      },
+      "failure_reasons": {
+        "grasp candidate prevalidation requires bounded recovery; no strict-feasible candidate was found": 1
+      },
+      "failures": 1,
+      "planner_id": "RRTConnectkConfigDefault",
+      "selected_joint_limit_margin": {
+        "count": 2,
+        "mean": 0.4241758743664512,
+        "stddev": 0.12668192495907918
+      },
+      "selected_joint_path_length_rad": {
+        "count": 2,
+        "mean": 2.383377620113766,
+        "stddev": 0.8489117969759116
+      },
+      "selected_joint_path_tortuosity": {
+        "count": 2,
+        "mean": 1.0206826009895815,
+        "stddev": 0.020682600989581412
+      },
+      "selected_max_joint_step_rad": {
+        "count": 2,
+        "mean": 0.021750000000005903,
+        "stddev": 1.3600232051658168e-15
+      },
+      "selected_minimum_obstacle_clearance_m": {
+        "count": 2,
+        "mean": 0.0017549091868800844,
+        "stddev": 0.0002689041908721008
+      },
+      "selected_planning_time_s": {
+        "count": 2,
+        "mean": 0.012787780499999998,
+        "stddev": 0.005420753499999999
+      },
+      "selected_translational_isotropy": {
+        "count": 2,
+        "mean": 0.2885796753198816,
+        "stddev": 0.0006046145571689254
+      },
+      "success_rate": 0.6666666666666666,
+      "success_rate_ci": [
+        0.2076596008020477,
+        0.9385080552796037
+      ],
+      "successes": 2,
+      "trials": 3
+    },
+    {
+      "elapsed_s": {
+        "count": 3,
+        "mean": 49.961097561333325,
+        "stddev": 7.962009477388135
+      },
+      "failure_reasons": {
+        "grasp candidate prevalidation requires bounded recovery; no strict-feasible candidate was found": 1
+      },
+      "failures": 1,
+      "planner_id": "RRTstarkConfigDefault",
+      "selected_joint_limit_margin": {
+        "count": 2,
+        "mean": 0.3802103185226454,
+        "stddev": 0.1652590369482052
+      },
+      "selected_joint_path_length_rad": {
+        "count": 2,
+        "mean": 2.5547996499033,
+        "stddev": 0.5721098223019497
+      },
+      "selected_joint_path_tortuosity": {
+        "count": 2,
+        "mean": 1.0252775952692565,
+        "stddev": 0.025277595269256437
+      },
+      "selected_max_joint_step_rad": {
+        "count": 2,
+        "mean": 0.023764136602160507,
+        "stddev": 0.0020141366021534657
+      },
+      "selected_minimum_obstacle_clearance_m": {
+        "count": 2,
+        "mean": 0.008411581922750282,
+        "stddev": 0.005479258795719715
+      },
+      "selected_planning_time_s": {
+        "count": 2,
+        "mean": 8.0024491415,
+        "stddev": 0.0005593914999995064
+      },
+      "selected_translational_isotropy": {
+        "count": 2,
+        "mean": 0.2971012917020242,
+        "stddev": 0.006562477326960137
+      },
+      "success_rate": 0.6666666666666666,
+      "success_rate_ci": [
+        0.2076596008020477,
+        0.9385080552796037
+      ],
+      "successes": 2,
+      "trials": 3
+    }
+  ],
+  "candidate_sets": 6,
+  "physical_execution_verified": false,
+  "prevalidation_failures": 3,
+  "prevalidation_success_rate": 0.6666666666666666,
+  "prevalidation_success_rate_ci": [
+    0.3542021355803963,
+    0.879416181613089
+  ],
+  "prevalidation_successes": 6,
+  "schema_version": 1,
+  "trials": 9
+}

@@ -1,0 +1,5 @@
+Selected event occurrences from the original diagnostic
+Source SHA-256 1852d06bedae605f77c2c42d4690e3c83063992df5d2d3ac0ef122ae6df2534c
+geometric::RRTConnect
+geometric::RRTConnect
+Executing return_home.

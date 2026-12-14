@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "source_boundary_commit": "37a3013cf8deb0ec3c362f844915b52d53b58277",
+  "scope": "software_tests_not_physical_acceptance",
+  "build_packages": ["panda_manipulation", "panda_manipulation_cpp"],
+  "pytest_cases": 598,
+  "gtest_cases": 13,
+  "ctest_reports": 2,
+  "colcon_reported_tests": 613,
+  "errors": 0,
+  "failures": 0,
+  "skipped": 0,
+  "installed_graph_scope": "synthetic_pose_ros_wiring_only",
+  "installed_graph_source_commit": "08125f13bf9ee9a3d5ce79819adbc14c673afb3a",
+  "installed_graph_result_passed": true,
+  "installed_graph_clean_shutdown_verified": false,
+  "shutdown_observation": "SIGINT after successful observation produced KeyboardInterrupt exits and scene_manager repeated rcl_shutdown error; original sanitized launch log retained"
+}

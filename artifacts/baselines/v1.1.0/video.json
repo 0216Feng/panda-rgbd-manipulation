@@ -1,0 +1,57 @@
+{
+  "case": "obstacle.center_tall_barrier.01.python",
+  "source": "581ee26e151f9230a63137922279b957eacbb19e",
+  "simulation": true,
+  "physical_success": true,
+  "additional_formal_credit": 0,
+  "measured_home_covered": true,
+  "maximum_frame_gap_s": 0.215449609,
+  "media": {
+    "codec": "h264",
+    "pixel_format": "yuv420p",
+    "width": 640,
+    "height": 360,
+    "frames": 1516,
+    "duration_s": 101.066667,
+    "fps": 15.0
+  },
+  "sha256": "72fd0d9ef22635cc14eaaf6726d8141fb631c7f492ccb23c8ca0e78831b81f57",
+  "preview_speed": 2,
+  "review": {
+    "date": "2026-12-15",
+    "source_commit": "581ee26e151f9230a63137922279b957eacbb19e",
+    "clip_sha256": "72fd0d9ef22635cc14eaaf6726d8141fb631c7f492ccb23c8ca0e78831b81f57",
+    "verification_sha256": "36cb4bd95e050269c24ad208ebcb9ab5c66eaac16e64a011e6c4c31f61c1c1ea",
+    "stages_visible": [
+      "approach",
+      "grasp",
+      "lift",
+      "transfer",
+      "place",
+      "release",
+      "retreat",
+      "return to home"
+    ],
+    "frame_range_inclusive": [
+      0,
+      1515
+    ],
+    "method": "Decoded the full MP4, checked target visibility against independent projections, and visually inspected the work area in chronological order across eight consecutive frame sheets, plus a full-scene overview and nine detailed views.",
+    "reviewer": "Codex",
+    "workpiece_remains_visible": true,
+    "critical_action_obscured": false,
+    "partial_occlusion": "The gripper covers the upper contact surface while carrying the block. The red side remains visible. The top of the arm is cropped near Home.",
+    "lift_above_50mm_interval_s": [
+      31.5333,
+      71.4
+    ],
+    "first_measured_home_video_s": 99.4667,
+    "original_video_receipts_unchanged": true,
+    "independent_human_signoff": false,
+    "public_release_authorized": false
+  },
+  "earlier_attempts": [
+    "refused before acquisition",
+    "refused for bridge timeout and frame gaps"
+  ]
+}

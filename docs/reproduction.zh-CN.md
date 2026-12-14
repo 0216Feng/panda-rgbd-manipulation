@@ -2,6 +2,34 @@
 
 # 复现与软件 CI
 
+## v1.1.0
+
+发布验证使用 Ubuntu 24.04.5、ROS 2 Jazzy、Gazebo Sim 8.11.0、MoveIt 2.12.4、MTC 0.1.4、OMPL 1.7.0。ROS 滚动更新可能改变 SDK 版本。优先使用 Dockerfile 中的 2026-04-13 签名快照。以下原生安装步骤要求已有匹配版本。
+
+```bash
+python3 scripts/verify_release_records.py
+python3 scripts/verify_v110.py
+docker build -t panda-v110 .
+docker run --rm -v "$PWD/.git:/workspace/.git:ro" panda-v110 bash -lc 'SKIP_PHYSICAL=1 bash scripts/run_release_candidate_validation.sh'
+```
+
+在锁定环境中完整构建时使用以下选项。演示和软件检查不计入正式批次。
+
+```bash
+source /opt/ros/jazzy/setup.bash
+colcon build --base-paths src --parallel-workers 2 --cmake-args -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DPANDA_BUILD_MOVE_GROUP_LIFECYCLE_FIX=ON -DPANDA_SERIALIZED_SENSOR_BOUNDED_RENDER_DEFERRAL=ON -DPANDA_NATIVE_CLOCK_RECOVERY_PROBE=OFF
+colcon test --base-paths src --return-code-on-test-failure
+colcon test-result --verbose
+source install/local_setup.bash
+python3 scripts/check_ros_graph_smoke.py --timeout-s 45
+```
+
+## 公开测试与本地回放
+
+正式环境与独立环境均完整执行了 8,682 项软件检查。公开检出不包含未经整理的历史原始采集。单元测试使用仿真几何夹具、事件签名摘要及合成输入，依赖私有原件的 341 项历史回放会明确报告跳过。验证历史原件时将 `PANDA_REPLAY_BASELINES` 指向完整的本地基线目录。指定后若缺文件会报错。Git 身份校验需要 Git 检出，GitHub 自动生成的 ZIP 不含提交对象。
+
+`python3 scripts/verify_v110.py` 独立核对公开发布文件、全部试验分母、分组门槛、规划失败及媒体摘要。它不启动 ROS，不能代替原始轨迹回放或 160 项执行。
+
 ## 支持环境
 
 - Ubuntu 24.04 + ROS2 Jazzy，包括 WSL2 Ubuntu。
@@ -31,23 +59,29 @@ docker build -t panda-manipulation:dev .
 docker run --rm -it panda-manipulation:dev bash
 ```
 
-镜像中的 `/workspace` 是项目根目录。构建后运行软件验证，并 source `/workspace/install/setup.bash`。镜像安装无界面 CI 实际使用的依赖，任何安装失败仍会使构建失败；`ament_python` 已由 ROS 基础镜像提供。由于部分公开 Jazzy apt 快照不发布 `ros-jazzy-moveit-servo`，容器 rosdep 明确排除可选的 `moveit_servo` runtime；Servo 演示仍在维护者原生 WSL2 环境中支持并验证。`.dockerignore` 排除了 Git 元数据、已有构建、密钥、原始实验 runs/logs 和 rosbag，同时保留确定性作品集检查所需的已提交基线数据。devcontainer 将当前 checkout 映射到 `/workspace`，默认用于无界面软件开发，不包含 GUI 转发设置。
+镜像中的 `/workspace` 是项目根目录。构建后运行软件验证，并 source `/workspace/install/setup.bash`。镜像安装无界面 CI 实际使用的依赖，任何安装失败仍会使构建失败；`ament_python` 已由 ROS 基础包提供。由于部分公开 Jazzy apt 快照不发布 `ros-jazzy-moveit-servo`，容器 rosdep 明确排除可选的 `moveit_servo` runtime；Servo 演示仍在维护者原生 WSL2 环境中支持并验证。`.dockerignore` 排除了 Git 元数据、已有构建、密钥、原始实验 runs/logs 和 rosbag，同时保留确定性作品集检查所需的已提交基线数据。devcontainer 将当前 checkout 映射到 `/workspace`，默认用于无界面软件开发，不包含 GUI 转发设置。
 
 ## CI 范围
 
-`.github/workflows/ros2-ci.yml` 在 Ubuntu 24.04 runner 上构建同一个 Dockerfile，并依次执行：
+工作流使用只读仓库权限。构建环境采用 Jazzy 签名快照，检查 v1.1.0 公开清单、历史回放摘要、四包软件测试、安装后的六节点合成 ROS 图和工作站只读验证器。Git 身份测试需要完整公开工作区，将不含凭据的公开检出的 Git 元数据只读挂载到容器。测试失败仍保留诊断。独立 Ubuntu 的本地结果与 GitHub Actions 分别报告。
 
-1. `colcon build`、完整 Python/C++ 双包测试与 `colcon test-result`。
-2. 在隔离 ROS domain 中检查 `/detected_object_pose`、`/grasp_candidates` 与 `/task_state`，随后发布合成轨迹并校验 `/trajectory_quality_metrics`。
-3. 即使前一步失败，也收集测试 XML 与日志。
+## 仿真验收与规划
 
-节点图 smoke 使用 `use_synthetic_pose:=true` 与 `dry_run:=true`，JSON 明确写入 `physical_execution_verified: false`。通过仅证明安装后的入口、合成 topic 链路与 C++ 轨迹指标计算可用，不证明视觉精度、MoveIt 规划、Gazebo 接触或物理抓取。当前本地 ROS2 Jazzy 开发树汇总 `329` 项测试通过；冻结 `v1.0` 证据仍保持 `318/318`。
+复核 v1.1.0 请使用[验收标准](releases/v1.1.0-acceptance.zh-CN.md)、[正式成绩](../artifacts/baselines/v1.1.0/README.zh-CN.md)和[规划消融](../artifacts/baselines/v1.1.0/planning/README.zh-CN.md)。一次演示或合成 ROS 图不能代替正式实验。冻结的 16 项资格与新采集的 160 项正式任务独立计数。
 
-Hosted workflow 不启动 MoveIt Servo。在公开 Jazzy apt 快照提供受支持的 Servo 二进制包之前，Servo、Gazebo GUI 与物理仿真流程应使用原生 WSL2 安装。
+## 安装后 C++ 消费者
 
-在首次推送并实际观察 GitHub-hosted workflow、以及完成全新 Docker 镜像构建之前，不应声明干净环境 CI 已通过。
+Python 测试还会通过当前激活的 `panda_manipulation_cpp` 安装前缀，独立配置、编译并运行一个 CMake 消费者，
+检查轨迹库和生成服务的序列化，并核对安装头文件/接口与源码的哈希。
+手写 C++ 目标的导出集合只包含 `trajectory_quality`，并传播其公开的 C++17 要求；生成接口仍按 rosidl 标准目标导出。
+可执行节点继续安装供 `ros2 run` 使用，不作为链接库导出。
+测试通过包发现而非源码目录头文件路径访问接口。这是安装后 API 检查，不构成干净系统或容器复现证明。
 
-## 物理发布门槛
+原生实验准入核对两类安装。普通安装文件必须与在临时副本上移除 RPATH 后的构建产物一致。
+符号链接安装必须解析到同一工作区的预期构建文件，且原始 SHA256 一致，记录为
+`resolved_build_symlink_v1`。外部链接和过期的安装哈希仍拒绝；不会修改可执行文件或放宽物理门槛。
+
+## v1.0 历史物理发布门槛
 
 物理 smoke 和发布实验与软件 CI 分开。固定/随机 RGB-D、障碍场景与物理结果要求见[长期路线图](roadmap.zh-CN.md)。合成 ROS 图结果不得计入物理成功率。
 
@@ -64,6 +98,20 @@ bash scripts/run_v1_release_validation.sh
 ```
 
 它执行固定 10 次、固定种子随机 20 次、三类代表性静态障碍与一次真实 Gazebo wrench 安全停止。`evaluate_v1_release.py` 会拒绝样本缺失、机械臂源码指纹混用、障碍直线路径未阻断或安全停止生命周期不完整，并输出统一 JSON/Markdown 判定。
+
+## 安装态检查器（开发版）
+
+完成构建并加载工作区环境后，无需 Gazebo 或私有采集文件即可验证只读 C++ 检查器：
+
+```bash
+ros2 run panda_manipulation_cpp check_loaded_endpoint --help
+python3 scripts/check_installed_workcell_verifier.py --output "$(mktemp -d)/verifier"
+```
+
+脚本加载已安装的 Panda URDF/SRDF，使用
+`panda_manipulation.model_check_session.GenerationSession.from_install` 连续检查三个场景。
+中间场景将障碍放入机械臂，预期得到“无碰撞、碰撞、无碰撞”。不发送控制器目标，
+不运行抓取；这是安装和场景隔离验证，不是 v1.1 资格任务。
 
 ## 参考资料
 

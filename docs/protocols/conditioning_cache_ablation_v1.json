@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "protocol_id": "m2-conditioning-cache-ablation-v1",
+  "date": "2026-10-02",
+  "scope": "bounded exact-state cache diagnosis, not full M2 or physical acceptance",
+  "tasks": [
+    {"id": "baseline_free", "joint_fixture": "baseline", "scene_profile": "none"},
+    {"id": "baseline_barrier", "joint_fixture": "baseline", "scene_profile": "barrier"}
+  ],
+  "planner": "RRTstarkConfigDefault",
+  "capacities": [0, 8192],
+  "seeds": [42, 71, 103],
+  "task_profile": "multistage",
+  "planning_budget_s": 3.0,
+  "trial_timeout_s": 40.0,
+  "worker_timeout_s": 100.0,
+  "planner_objective": "path_length",
+  "planner_range": 0.0,
+  "planner_goal_bias": -1.0,
+  "planner_log_level": "info",
+  "hard_constraints": false,
+  "minimum_quality_clearance_m": 0.005,
+  "parity_stride": 256,
+  "descriptive_diagnostic_target": {
+    "minimum_median_per_call_metric_duration_reduction": 0.25,
+    "maximum_plan_success_loss": 0.0
+  },
+  "interpretation": [
+    "Two tasks x three seeds x two capacities = 12 attempts; alternating order is balanced.",
+    "Objective, collisions, full joint values, stage goals and budgets remain unchanged; no retries or fallback.",
+    "Cache is request-local, exact bit-keyed, bounded LRU; every 256th hit is independently recomputed.",
+    "Parity failure poisons the request and invalidates any positive output; no collision/constraint result is cached.",
+    "Metric invocations include cache lookup; uncached computation attempts and parity recomputations are separate counters.",
+    "Primary timing comparison uses matched per-call means, including failed tasks; differing sampled states limit interpretation.",
+    "Publish all failures and 5 mm quality counts. Free-space clearance is not applicable, not zero.",
+    "The diagnostic target is not a statistical, trajectory-quality, general-planner or physical success claim."
+  ]
+}

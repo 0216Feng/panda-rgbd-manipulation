@@ -9,7 +9,7 @@ import pytest
 import yaml
 
 ROOT=Path(__file__).resolve().parents[3]
-PACKAGES=['panda_manipulation','panda_manipulation_cpp','panda_gazebo_sensors']
+PACKAGES=['panda_manipulation','panda_manipulation_cpp','panda_gazebo_sensors','panda_gazebo_lifecycle']
 
 
 @pytest.fixture

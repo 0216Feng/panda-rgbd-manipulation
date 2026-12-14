@@ -1,0 +1,27 @@
+{
+  "policy": "source_exception_provenance_probe_v1",
+  "scope": "bounded action-free development observations; not qualification or physical tasks",
+  "collector_policy": "source_acquisition_exception_provenance_v1",
+  "source_commit_binding": "one clean commit for all declared observations",
+  "parent_scene_protocol_id": "f93d89258ad2ec9f4b6b78359a3d02bc67cd44e11c22b5df16fa147d9e05bb03",
+  "planned": 6,
+  "acquisition_timeout_s": 120,
+  "retries_added": 0,
+  "replacement_observations_allowed": false,
+  "mid_run_source_changes_allowed": false,
+  "qualification_input_allowed": false,
+  "formal_random_cohort_dispatched": 0,
+  "physical_tasks": 0,
+  "debugger_or_external_observer_wrapper": false,
+  "stop_on_unverified_owned_cleanup": true,
+  "retain_all_errors_not_only_errno_61": true,
+  "original_error_root_cause_or_repair_awarded_by_successes": false,
+  "cases": [
+    {"case_id": "source_exception.r1.negative_y", "scene_id": "random.negative_y.01"},
+    {"case_id": "source_exception.r1.center_y", "scene_id": "random.center_y.01"},
+    {"case_id": "source_exception.r1.positive_y", "scene_id": "random.positive_y.01"},
+    {"case_id": "source_exception.r2.negative_y", "scene_id": "random.negative_y.01"},
+    {"case_id": "source_exception.r2.center_y", "scene_id": "random.center_y.01"},
+    {"case_id": "source_exception.r2.positive_y", "scene_id": "random.positive_y.01"}
+  ]
+}

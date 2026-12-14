@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import pytest
+from archived_inputs import original as private_fixture
 import yaml
 
 from geometry_msgs.msg import Pose
@@ -86,7 +87,7 @@ def test_wrong_add_operation_is_not_repaired_into_valid_scene():
 
 
 def test_historical_authority_record_does_not_gain_a_typed_proof():
-    path = ROOT/'artifacts/baselines/native_source_fault_20261006/captures/source_absent_v1/source_fault_authority.json'
+    path = private_fixture('native_source_fault_20261006/captures/source_absent_v1/source_fault_authority.json')
     old = json.loads(path.read_text())
     assert authority_representation_errors(old)
     with pytest.raises(ValueError, match='actual PlanningScene'):

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "protocol_id": "m2-conditioning-integration-v1",
+  "date": "2026-10-03",
+  "scope": "paired development search-work diagnosis, not full-task, physical or numerical-accuracy acceptance",
+  "tasks": [
+    {"id": "baseline_free", "joint_fixture": "baseline", "scene_profile": "none"},
+    {"id": "baseline_barrier", "joint_fixture": "baseline", "scene_profile": "barrier"}
+  ],
+  "planner": "RRTstarkConfigDefault",
+  "integration_modes": [false, true],
+  "seeds": [42, 71, 103],
+  "task_profile": "multistage",
+  "planning_budget_s": 3.0,
+  "trial_timeout_s": 40.0,
+  "worker_timeout_s": 100.0,
+  "planner_objective": "path_length",
+  "planner_range": 0.0,
+  "planner_goal_bias": -1.0,
+  "planner_log_level": "info",
+  "hard_constraints": false,
+  "metric_cache_capacity": 0,
+  "single_copy_evaluation": false,
+  "collision_segment_fraction": 0.001,
+  "minimum_quality_clearance_m": 0.005,
+  "integration_schema_version": 1,
+  "relative_embedded_error_tolerance": 0.001,
+  "maximum_edge_samples": 227,
+  "build_profile": {"cmake_build_type": "Release", "export_compile_commands": true, "optimization_flag": "-O3", "ndebug_flag": "-DNDEBUG", "fast_math_allowed": false},
+  "interpretation": [
+    "Two tasks x three seeds x two edge-integral modes = twelve attempts. Alternate first mode within each task/seed pair.",
+    "Both modes use the same newly built source, model, starts, goals, policy, collision resolution, returned-path audit and original three-second stage budget. Keep cache and single-copy modes off.",
+    "Preserve all failed calls, omitted stages, rejected edges and approximate solutions. No retry, fallback, timeout increase, obstacle removal, threshold relaxation or historical timing comparison.",
+    "Native original OMPL is not a cell in this numerical-integration diagnosis. Its missing search-log coverage in the previous range study remains unresolved and that study remains invalid.",
+    "Compare common 0.01-rad task-quality metrics and five-millimetre clearance. Matched reached-call timing/sample reductions are descriptive only: search trees and stage coverage may differ.",
+    "Embedded-rule errors are not true integration-error certificates. Independent returned-edge fine-reference agreement is still required before claiming numerical accuracy or candidate readiness. The captured common trajectory cost is not that agreement test.",
+    "This diagnostic has no post-hoc pass target and cannot close stable, full-task, physical, general performance or continuous-safety gates."
+  ]
+}

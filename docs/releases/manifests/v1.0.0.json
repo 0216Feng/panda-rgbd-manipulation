@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0",
+  "tag": "v1.0.0",
+  "status": "stable",
+  "date": "2026-09-13",
+  "source_boundary_commit": "2fa0440a00afeb29ff1987e88ca6d676d2df65ac",
+  "tagged_commit": "13277b1eb2e5b8ee0c39c6053c466aa3b9c98639",
+  "manifest_in_tag": false,
+  "validation": {
+    "scope": "software_and_gazebo_physical",
+    "tests_total": 318,
+    "tests_failed": 0
+  },
+  "evidence": [
+    "artifacts/baselines/v1.0.0/README.md",
+    "docs/github_release_readiness.md"
+  ],
+  "release_notes": [
+    "docs/releases/v1.0.0.md",
+    "docs/releases/v1.0.0.zh-CN.md"
+  ]
+}

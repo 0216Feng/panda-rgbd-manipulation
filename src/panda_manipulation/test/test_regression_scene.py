@@ -28,7 +28,8 @@ def input_fixture(scene_id='random.negative_y.01', *, pacing=None, target_pose=N
     world, _ = scene.prepare_world(BASE, scene_id, pacing=pacing, target_pose=target_pose)
     derived, _, _ = sensor_runtime.prepare_sensor_world(world, sensor()['selected_sensor'], 'absolute_sdf')
     path = ROOT / 'artifacts/baselines/shared_sensor_runtime_20261018/evidence/captures/serialized_source_01/snapshot.json'
-    value = json.loads(path.read_text())
+    from test_controlled_target_snapshot import snapshot as synthetic_snapshot
+    value = json.loads(path.read_text()) if path.is_file() else synthetic_snapshot()
     value['body']['world_sha256'] = sha256(derived).hexdigest()
     value['snapshot_id'] = canonical_id(value['body'])
     return value, world, derived

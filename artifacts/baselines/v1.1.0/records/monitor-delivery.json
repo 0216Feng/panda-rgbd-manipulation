@@ -1,0 +1,10 @@
+{
+  "source_commit": "581ee26e151f9230a63137922279b957eacbb19e",
+  "total": 70,
+  "recreated_subscription": 0,
+  "max_start_ms": 60.566918,
+  "median_start_ms": 40.349481,
+  "max_first_transfer_ms": 92.134554,
+  "median_first_transfer_ms": 40.436047,
+  "historical_loss_cause_proven": false
+}

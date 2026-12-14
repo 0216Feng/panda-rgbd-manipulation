@@ -1,0 +1,21 @@
+{
+  "arguments": {
+    "challenge_jitter_m": 0.02,
+    "challenge_obstacles": true,
+    "challenge_scenario": null,
+    "planner_id": null,
+    "planner_suite": false,
+    "planning_family_suite": true,
+    "planning_pipeline_id": "ompl",
+    "randomize_target": false,
+    "seed": 42,
+    "target_x_max": 0.56,
+    "target_x_min": 0.48,
+    "target_y_max": 0.06,
+    "target_y_min": -0.06,
+    "timeout_s": 120.0,
+    "trials": 30
+  },
+  "schema_version": 1,
+  "source_sha256": "26768de62f14b0af334d9a8696a17e34df513e3b6928f1da1e8cb4439e61b5f2"
+}

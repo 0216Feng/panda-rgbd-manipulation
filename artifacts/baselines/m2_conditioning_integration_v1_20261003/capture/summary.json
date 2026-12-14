@@ -1,0 +1,181 @@
+{
+  "candidate_ready": false,
+  "complete": true,
+  "completed_trials": 12,
+  "dataset_valid": true,
+  "evidence_faults": 0,
+  "full_task_verified": false,
+  "general_performance_improvement_demonstrated": false,
+  "groups": [
+    {
+      "adaptive": false,
+      "attempts": 6,
+      "plans_passed": 3,
+      "quality_plans_passed": 0
+    },
+    {
+      "adaptive": true,
+      "attempts": 6,
+      "plans_passed": 3,
+      "quality_plans_passed": 0
+    }
+  ],
+  "matched_reached_calls": [
+    {
+      "adaptive_cost_evaluations": 1401570,
+      "adaptive_success": true,
+      "legacy_cost_evaluations": 1775764,
+      "legacy_success": true,
+      "reached_call": 1,
+      "relative_cost_callback_reduction": 0.2107228212758001,
+      "seed": 42,
+      "task_id": "baseline_free"
+    },
+    {
+      "adaptive_cost_evaluations": 1351993,
+      "adaptive_success": true,
+      "legacy_cost_evaluations": 1743577,
+      "legacy_success": true,
+      "reached_call": 2,
+      "relative_cost_callback_reduction": 0.22458658264017017,
+      "seed": 42,
+      "task_id": "baseline_free"
+    },
+    {
+      "adaptive_cost_evaluations": 1346373,
+      "adaptive_success": true,
+      "legacy_cost_evaluations": 1731709,
+      "legacy_success": true,
+      "reached_call": 3,
+      "relative_cost_callback_reduction": 0.22251775558133613,
+      "seed": 42,
+      "task_id": "baseline_free"
+    },
+    {
+      "adaptive_cost_evaluations": 1409313,
+      "adaptive_success": true,
+      "legacy_cost_evaluations": 1658706,
+      "legacy_success": true,
+      "reached_call": 1,
+      "relative_cost_callback_reduction": 0.15035395060969214,
+      "seed": 71,
+      "task_id": "baseline_free"
+    },
+    {
+      "adaptive_cost_evaluations": 1403970,
+      "adaptive_success": true,
+      "legacy_cost_evaluations": 1594921,
+      "legacy_success": true,
+      "reached_call": 2,
+      "relative_cost_callback_reduction": 0.11972442522231508,
+      "seed": 71,
+      "task_id": "baseline_free"
+    },
+    {
+      "adaptive_cost_evaluations": 1479448,
+      "adaptive_success": true,
+      "legacy_cost_evaluations": 1589626,
+      "legacy_success": true,
+      "reached_call": 3,
+      "relative_cost_callback_reduction": 0.06931064288077826,
+      "seed": 71,
+      "task_id": "baseline_free"
+    },
+    {
+      "adaptive_cost_evaluations": 1405693,
+      "adaptive_success": true,
+      "legacy_cost_evaluations": 1633207,
+      "legacy_success": true,
+      "reached_call": 1,
+      "relative_cost_callback_reduction": 0.13930506053427394,
+      "seed": 103,
+      "task_id": "baseline_free"
+    },
+    {
+      "adaptive_cost_evaluations": 1371510,
+      "adaptive_success": true,
+      "legacy_cost_evaluations": 1557890,
+      "legacy_success": true,
+      "reached_call": 2,
+      "relative_cost_callback_reduction": 0.11963617456944975,
+      "seed": 103,
+      "task_id": "baseline_free"
+    },
+    {
+      "adaptive_cost_evaluations": 1344240,
+      "adaptive_success": true,
+      "legacy_cost_evaluations": 1603875,
+      "legacy_success": true,
+      "reached_call": 3,
+      "relative_cost_callback_reduction": 0.16187982230535425,
+      "seed": 103,
+      "task_id": "baseline_free"
+    },
+    {
+      "adaptive_cost_evaluations": 1393603,
+      "adaptive_success": true,
+      "legacy_cost_evaluations": 1665487,
+      "legacy_success": true,
+      "reached_call": 1,
+      "relative_cost_callback_reduction": 0.16324594548021087,
+      "seed": 42,
+      "task_id": "baseline_barrier"
+    },
+    {
+      "adaptive_cost_evaluations": 1343758,
+      "adaptive_success": false,
+      "legacy_cost_evaluations": 1584071,
+      "legacy_success": false,
+      "reached_call": 2,
+      "relative_cost_callback_reduction": 0.15170595257409547,
+      "seed": 42,
+      "task_id": "baseline_barrier"
+    },
+    {
+      "adaptive_cost_evaluations": 1366735,
+      "adaptive_success": true,
+      "legacy_cost_evaluations": 1630959,
+      "legacy_success": true,
+      "reached_call": 1,
+      "relative_cost_callback_reduction": 0.16200529872302127,
+      "seed": 71,
+      "task_id": "baseline_barrier"
+    },
+    {
+      "adaptive_cost_evaluations": 1307875,
+      "adaptive_success": false,
+      "legacy_cost_evaluations": 1584391,
+      "legacy_success": false,
+      "reached_call": 2,
+      "relative_cost_callback_reduction": 0.17452510144276256,
+      "seed": 71,
+      "task_id": "baseline_barrier"
+    },
+    {
+      "adaptive_cost_evaluations": 1397554,
+      "adaptive_success": true,
+      "legacy_cost_evaluations": 1808151,
+      "legacy_success": true,
+      "reached_call": 1,
+      "relative_cost_callback_reduction": 0.22708114532469914,
+      "seed": 103,
+      "task_id": "baseline_barrier"
+    },
+    {
+      "adaptive_cost_evaluations": 1364278,
+      "adaptive_success": false,
+      "legacy_cost_evaluations": 1744375,
+      "legacy_success": false,
+      "reached_call": 2,
+      "relative_cost_callback_reduction": 0.2178986743102831,
+      "seed": 103,
+      "task_id": "baseline_barrier"
+    }
+  ],
+  "median_cost_callback_reduction": 0.16200529872302127,
+  "numerical_accuracy_verified": false,
+  "original_ompl_log_coverage_verified": false,
+  "physical_execution_verified": false,
+  "schema_version": 1,
+  "stable_acceptance_completed": false
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "scope": "development checks, not a paired reliability cohort",
+  "attempts": [
+    {
+      "final_state": "SUCCESS",
+      "errors": [],
+      "selected_id": "shared_palm_v1_pitch-20_yaw00",
+      "hand_command_count": 3,
+      "literal_hand_goals_verified": true,
+      "independent_physical_state": "SUCCESS",
+      "lift_delta_m": 0.12001047228797068,
+      "place_error_m": 0.0004563630609420254,
+      "final_tilt_deg": 3.593971293663644e-05,
+      "strict_shutdown_verified": false,
+      "captured_build_profile_unchanged": null,
+      "attempt": "python_execution_descent",
+      "source_commit": "0cacc3324498902470f6df4599961e927ff42088",
+      "endpoint_diagnostic_count": 0,
+      "endpoint_contacts": [],
+      "intermediate_path_cause_proven": false
+    }
+  ],
+  "source_bindings_verified": 181,
+  "paired_comparison_completed": false,
+  "stable_acceptance_completed": false,
+  "framework_ranking_supported": false,
+  "original_sha256": {
+    "shared_hand_python_attachment_readback_20261003/experiment_config.json": "268b890f8712af1f76daa2f76995c947c2c633f5fc70757636c2c9446d9bfe95",
+    "shared_hand_python_attachment_readback_20261003/result.json": "ed89146a1c9a1b18f25e42dbb4aaaceb7a176522bedb07ef64e64334b92a181b",
+    "shared_hand_python_attachment_readback_20261003/source_manifest.json": "3e82ed142bf5281320969e40776be3d7d5f879e02f426b5be93472ad87222ef3",
+    "shared_hand_python_attachment_readback_20261003/trial_001.log": "bf17e9d07b7aba862ec28310e2c2d525e483e6f8a46df8306b5b2f83cb6188bd",
+    "shared_hand_python_attachment_readback_20261003/world.sdf": "4ec0d0655175adbd74f6203c230cc47f0ae76a474d40a4589f745496606b3edd"
+  },
+  "normalization": "machine roots redacted; JSON formatted; trailing log whitespace removed; outcomes unchanged"
+}

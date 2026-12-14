@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-27",
+  "runtime_evidence_commit": "ab372490425894854f01b469e7fcdc02c7cbb171",
+  "native_dependencies": {
+    "libccd2": "2.1-2",
+    "libfcl0.7": "0.7.0-3build2",
+    "ros-jazzy-moveit-core": "2.12.4-1noble.20260412.053952"
+  },
+  "runtime_pytest_cases": 558,
+  "gtest_cases": 13,
+  "ctest_report_tests": 2,
+  "runtime_colcon_reported_tests": 573,
+  "packaging_pytest_cases": 560,
+  "packaging_colcon_reported_tests": 575,
+  "packaging_result_log": "packaging_test_result.log",
+  "errors": 0, "failures": 0, "skipped": 0,
+  "runtime_result_log": "runtime_test_result.log",
+  "installed_graph_result": "installed_graph/result.json",
+  "physical_execution_verified_by_software_tests": false
+}

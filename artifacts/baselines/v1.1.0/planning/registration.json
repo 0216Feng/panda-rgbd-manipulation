@@ -1,0 +1,38 @@
+{
+  "archived_results_credited": 0,
+  "formal_slots": 0,
+  "input_comparison_sha256": "0e01a542f708ec80cb4b8f6ba0d28b17106cdf037ed9062482c2efbfedbca534",
+  "installed_launch": {
+    "defaults": {
+      "execute_task": "false",
+      "scene_profile": "none",
+      "start_state_source": "fixed_joint_positions",
+      "task_profile": "single_goal",
+      "use_sim_time": "false"
+    },
+    "launch_sha256": "af488a450905d3fec1eb31331642d8116f5549eb5a2340516c0b03d7937ef1cf"
+  },
+  "installed_runtime": {
+    "dependencies": {
+      "geometric_shapes": "2.3.2",
+      "moveit_core": "2.12.4",
+      "moveit_planners_ompl": "2.12.4",
+      "moveit_resources_panda_description": "3.1.0",
+      "moveit_resources_panda_moveit_config": "3.1.0",
+      "moveit_task_constructor_core": "0.1.4",
+      "ompl": "1.7.0"
+    },
+    "installed": {
+      "conditioned_ompl_planner": "3bbd70e06aab37241aea44a0241de0ac7fb1ffbaee169e486bd9f05145de2ba5",
+      "mtc_plan_smoke": "591a098bdca6a3c7d221cc7ece1414166efe80ec9d788b2001024ba7573c04e7",
+      "report_python_interface": "349d5beac43f7f8e434f6c6125fa6aa8fef3e35409dfd219a7de997abbdb3d6d"
+    }
+  },
+  "matrix_sha256": "63495da2715089e1d31f94bb155e35567ba25852b39f4aed38735d89929e5cd7",
+  "physical_slots": 0,
+  "planned": 90,
+  "protocol_sha256": "004732ba117735da409d80b6ba23f18b2b9c130d88fe52641c755de4eabfdb4d",
+  "run_while_formal_live": false,
+  "source_commit": "581ee26e151f9230a63137922279b957eacbb19e",
+  "trial_templates_sha256": "f16898c55dc6951b58bb0d849a4b5e744ce3bbe63ced4328f411c92b8bb87f47"
+}

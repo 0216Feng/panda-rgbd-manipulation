@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-03",
+  "runtime_source_commit": "3ef044a6901c0120ff88e9b05db652450fc0b28b",
+  "scope": "Existing WSL Ubuntu/Jazzy Release environment, not a clean installation or stable acceptance. Archive-only tooling, tests and documents added after capture; runtime source and installed binaries unchanged.",
+  "python_cases_passed": 1146,
+  "python_elapsed_s": 49.56,
+  "cpp_cases_passed": 77,
+  "ctest_wrappers_passed": 7,
+  "distinct_python_cpp_cases": 1223,
+  "total_checks_including_wrappers": 1230,
+  "release_records_verified": 15,
+  "existing_tags_verified": true,
+  "current_version": "1.1.0-rc.14",
+  "new_version_tag_created": false,
+  "remote_upload_performed": false,
+  "raw_and_normalized_captures_independently_verified": true,
+  "source_bindings_verified": 357,
+  "typed_reports_verified": 30,
+  "numerical_accuracy_verified": false,
+  "candidate_ready": false,
+  "stable_acceptance_completed": false,
+  "local_raw_log_sha256": {
+    "adaptive_cost_build_20261003.log": "b5c9996f69dcaaa099f2b7809a9ea8edb7d2a82cbd2f98656454d05f69e69741",
+    "adaptive_cost_cpp_tests_20261003.log": "dde76c922cc9b1d3d9fc61e3a92479f856fac33ad11035aaeb85dde360464ee5",
+    "conditioning_integration_archive_tests_20261003.log": "8e56628c2a74eb7336215d3ff9f574e4e7c9893d8660b422bbd4b723cb75f1b7",
+    "conditioning_integration_archive_release_records_20261003.log": "84e20040c4f5b6467f697f9f98e0b985a736770843959ff56c46d173ba9b926f"
+  },
+  "raw_log_location": "Ignored local artifacts/runs; machine-root paths are not published. Hashes retain local raw-log identity, not a remote signature."
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "runtime_source_commit": "e82ed8eeefb406b9b03635ee14dd45a249add17f",
+  "linux_python_package_tests_passed": 1453,
+  "linux_python_package_tests_failed": 0,
+  "python_test_duration_s": 51.17,
+  "gtest_cases_passed": 91,
+  "ctest_wrappers_passed": 9,
+  "checks_total": 1553,
+  "distinct_test_cases": 1544,
+  "repair_physical_attempts": 1,
+  "repair_physical_passes": 1,
+  "git_source_bindings_verified": 179,
+  "normalized_linux_capture_reverified": true,
+  "strict_python_shutdown_verified": false,
+  "independent_python_home_collector_verified": false,
+  "framework_ranking_supported": false,
+  "formal_physical_safety_cohorts_completed": false,
+  "stable_acceptance_completed": false
+}

@@ -1,0 +1,21 @@
+{
+  "scope": "Retained local replay only. Set PANDA_REPLAY_BASELINES to the complete original store for strict replay. Missing files in a selected store are errors.",
+  "not_distributed": [
+    "command_clearance_20261015/captures/native_normal",
+    "command_clearance_20261015/captures/python_normal",
+    "execution_descent_diagnostic_20261003/capture/shared_hand_python_descent_diagnostic_20261003/result.json",
+    "full_probe_recovery_20261014/input_source/snapshot.json",
+    "gazebo_exit_diagnostics_20261016/post_stop_attach/captures/python_attach_01",
+    "native_lift_probe_20261005",
+    "native_pose_calibration_20261024/evidence.tar.gz",
+    "native_probe_repair_20261005/force8/result.json",
+    "native_probe_repair_20261005/normal/result.json",
+    "native_recovery_continuation_20261005/captures",
+    "native_source_fault_20261006/captures/source_absent_v1/source_fault_authority.json",
+    "random_regression_20261018/evidence/cohort/captures/random.negative_y.02.native",
+    "settling_hand_axis_pair_20261025/evidence.tar.gz",
+    "settling_reset_physics_20261025/evidence.tar.gz",
+    "shared_sensor_runtime_20261018/evidence/captures/serialized_source_01/snapshot.json",
+    "source_exception_provenance_20261018/evidence/qualification/sources/random.negative_y.01"
+  ]
+}

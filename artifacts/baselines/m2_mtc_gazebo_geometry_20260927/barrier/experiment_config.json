@@ -1,0 +1,16 @@
+{
+  "hold_after_result_s": 0.1,
+  "planner_id": "RRTConnectkConfigDefault",
+  "runtime_package_versions": {
+    "geometric_shapes": "2.3.2",
+    "moveit_core": "2.12.4",
+    "moveit_resources_panda_description": "3.1.0",
+    "moveit_resources_panda_moveit_config": "3.1.0",
+    "moveit_task_constructor_core": "0.1.8"
+  },
+  "scene_profile": "barrier",
+  "schema_version": 1,
+  "source_sha256": "8f9a46a6dcda5e7071ef1be0dd34c3d47510ced3384e6ff7f6c45d1d5d0a1645",
+  "task_profile": "multistage",
+  "use_rviz": false
+}

@@ -1,0 +1,66 @@
+{
+  "candidate_ready": false,
+  "complete": true,
+  "completed_trials": 18,
+  "dataset_valid": true,
+  "descriptive_reference_target_met": true,
+  "evidence_faults": 0,
+  "full_task_verified": false,
+  "general_performance_improvement_demonstrated": false,
+  "groups": [
+    {
+      "adaptive": false,
+      "attempts": 3,
+      "plans_passed": 3,
+      "quality_clearance_passes": 0,
+      "task_id": "free_rrtstar"
+    },
+    {
+      "adaptive": true,
+      "attempts": 3,
+      "plans_passed": 3,
+      "quality_clearance_passes": 0,
+      "task_id": "free_rrtstar"
+    },
+    {
+      "adaptive": false,
+      "attempts": 3,
+      "plans_passed": 0,
+      "quality_clearance_passes": 0,
+      "task_id": "barrier_rrtstar"
+    },
+    {
+      "adaptive": true,
+      "attempts": 3,
+      "plans_passed": 0,
+      "quality_clearance_passes": 0,
+      "task_id": "barrier_rrtstar"
+    },
+    {
+      "adaptive": false,
+      "attempts": 3,
+      "plans_passed": 3,
+      "quality_clearance_passes": 1,
+      "task_id": "barrier_prm"
+    },
+    {
+      "adaptive": true,
+      "attempts": 3,
+      "plans_passed": 2,
+      "quality_clearance_passes": 1,
+      "task_id": "barrier_prm"
+    }
+  ],
+  "mathematical_true_error_verified": false,
+  "maximum_positive_adaptive_fine_relative_error": 1.728941780008877e-06,
+  "maximum_positive_coarse_fine_relative_error": 4.114377899828944e-06,
+  "physical_execution_verified": false,
+  "positive_reference_edges": 2620,
+  "positive_reference_reports": 42,
+  "reference_adaptive_samples": 44540,
+  "reference_density_samples": 62346,
+  "reference_failed_edges": 0,
+  "schema_version": 1,
+  "stable_acceptance_completed": false,
+  "typed_reports": 48
+}

@@ -47,3 +47,8 @@ refactoring separate. Follow [the release-readiness checklist](docs/github_relea
 release acceptance. Third-party models and code retain their upstream licensing;
 verify notices before including new assets. Remote publication is a separate
 release action after the local candidate and public contents have been reviewed.
+Record every releasable milestone in `VERSION`, the bilingual changelog,
+`docs/releases/`, and a machine-readable manifest. Run
+`python3 scripts/verify_release_records.py --require-tags` after creating the
+annotated local tag. Do not duplicate the source tree in a release directory;
+Git tags are the canonical snapshots.

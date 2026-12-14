@@ -1,0 +1,1078 @@
+{
+  "manifest_id": "e201eb0ac432231ac874fc651d587f4f24d9529fa5c2f0981f259439925185e8",
+  "body": {
+    "policy": "frozen_random_scene_regression_v1",
+    "parent_protocol_id": "f93d89258ad2ec9f4b6b78359a3d02bc67cd44e11c22b5df16fa147d9e05bb03",
+    "spec": {
+      "policy": "release_candidate_regression_v2",
+      "scope": "candidate_source_prerequisites_not_complete_release_acceptance",
+      "seed": 20261015,
+      "fixed_per_backend": 10,
+      "fixed_required": 9,
+      "random_per_backend": 30,
+      "random_required": 27,
+      "random_per_stratum": 10,
+      "random_stratum_required": 9,
+      "obstacle_per_backend": 30,
+      "obstacle_per_family": 10,
+      "obstacle_family_required": 9,
+      "stop_per_backend": 10,
+      "stop_required": 10,
+      "minimum_lift_m": 0.05,
+      "maximum_place_error_m": 0.05,
+      "maximum_final_tilt_deg": 15.0,
+      "maximum_unexplained_controller_failures": 0,
+      "maximum_unverified_cleanup": 0,
+      "outer_trial_timeout_s": 240.0,
+      "computation_allowance_s": 40.0,
+      "required_command_clearance_policy": "phase_world_clearance_v1",
+      "no_replacements": true,
+      "no_mid_cohort_source_changes": true,
+      "omit_unrun_from_gate_denominator": false,
+      "fixed_world_sha256": "9062d121a992fd9d6b0c9a77a665887df8378d0f9d2b71040e6752c127f782c1",
+      "fixed_snapshot_id": "b37302d2ead81535ab38bf4989844a6d2507edc22be6a0a75df1907ef2a947f8",
+      "base_world_sha256": "4ec0d0655175adbd74f6203c230cc47f0ae76a474d40a4589f745496606b3edd",
+      "sensor_implementation": "serialized",
+      "sensor_binding": "absolute_sdf",
+      "sdk_sha256": "13a84480024cf3c2565c547d64101e5be3d0c2d6ba8c885b5c8275e03ceb1b24",
+      "sensor_sha256": "c7f04de5711fe2bd62631330abe1893b85ec0eba2d3a92b9c89884ec6caeacc5",
+      "source_capture_commit": "5a156dd5a9cf95c77bf966dd2db95573897db5a6",
+      "candidate_source_commit": "2896d77d9b333240e360d021d9a2ceaa7c99e06a",
+      "actual_untraced_owned_sensor_map_required": true
+    },
+    "source_order": [
+      {
+        "repetition": 1,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.553147,
+          -0.052062
+        ],
+        "obstacle": null,
+        "scene_id": "random.negative_y.01",
+        "family": "random"
+      },
+      {
+        "repetition": 1,
+        "scenario": "center_y",
+        "target_xy": [
+          0.518478,
+          0.012798
+        ],
+        "obstacle": null,
+        "scene_id": "random.center_y.01",
+        "family": "random"
+      },
+      {
+        "repetition": 1,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.483224,
+          0.044402
+        ],
+        "obstacle": null,
+        "scene_id": "random.positive_y.01",
+        "family": "random"
+      },
+      {
+        "repetition": 2,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.522014,
+          -0.043099
+        ],
+        "obstacle": null,
+        "scene_id": "random.negative_y.02",
+        "family": "random"
+      },
+      {
+        "repetition": 2,
+        "scenario": "center_y",
+        "target_xy": [
+          0.51166,
+          0.006104
+        ],
+        "obstacle": null,
+        "scene_id": "random.center_y.02",
+        "family": "random"
+      },
+      {
+        "repetition": 2,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.558425,
+          0.045248
+        ],
+        "obstacle": null,
+        "scene_id": "random.positive_y.02",
+        "family": "random"
+      },
+      {
+        "repetition": 3,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.532249,
+          -0.020194
+        ],
+        "obstacle": null,
+        "scene_id": "random.negative_y.03",
+        "family": "random"
+      },
+      {
+        "repetition": 3,
+        "scenario": "center_y",
+        "target_xy": [
+          0.546451,
+          0.011588
+        ],
+        "obstacle": null,
+        "scene_id": "random.center_y.03",
+        "family": "random"
+      },
+      {
+        "repetition": 3,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.519813,
+          0.054101
+        ],
+        "obstacle": null,
+        "scene_id": "random.positive_y.03",
+        "family": "random"
+      },
+      {
+        "repetition": 4,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.484647,
+          -0.050633
+        ],
+        "obstacle": null,
+        "scene_id": "random.negative_y.04",
+        "family": "random"
+      },
+      {
+        "repetition": 4,
+        "scenario": "center_y",
+        "target_xy": [
+          0.494398,
+          0.019631
+        ],
+        "obstacle": null,
+        "scene_id": "random.center_y.04",
+        "family": "random"
+      },
+      {
+        "repetition": 4,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.501694,
+          0.034051
+        ],
+        "obstacle": null,
+        "scene_id": "random.positive_y.04",
+        "family": "random"
+      },
+      {
+        "repetition": 5,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.554411,
+          -0.049199
+        ],
+        "obstacle": null,
+        "scene_id": "random.negative_y.05",
+        "family": "random"
+      },
+      {
+        "repetition": 5,
+        "scenario": "center_y",
+        "target_xy": [
+          0.511268,
+          0.013908
+        ],
+        "obstacle": null,
+        "scene_id": "random.center_y.05",
+        "family": "random"
+      },
+      {
+        "repetition": 5,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.483637,
+          0.052589
+        ],
+        "obstacle": null,
+        "scene_id": "random.positive_y.05",
+        "family": "random"
+      },
+      {
+        "repetition": 6,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.553966,
+          -0.027942
+        ],
+        "obstacle": null,
+        "scene_id": "random.negative_y.06",
+        "family": "random"
+      },
+      {
+        "repetition": 6,
+        "scenario": "center_y",
+        "target_xy": [
+          0.523012,
+          -0.002992
+        ],
+        "obstacle": null,
+        "scene_id": "random.center_y.06",
+        "family": "random"
+      },
+      {
+        "repetition": 6,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.550892,
+          0.045839
+        ],
+        "obstacle": null,
+        "scene_id": "random.positive_y.06",
+        "family": "random"
+      },
+      {
+        "repetition": 7,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.532814,
+          -0.040146
+        ],
+        "obstacle": null,
+        "scene_id": "random.negative_y.07",
+        "family": "random"
+      },
+      {
+        "repetition": 7,
+        "scenario": "center_y",
+        "target_xy": [
+          0.489148,
+          -0.017227
+        ],
+        "obstacle": null,
+        "scene_id": "random.center_y.07",
+        "family": "random"
+      },
+      {
+        "repetition": 7,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.495244,
+          0.021487
+        ],
+        "obstacle": null,
+        "scene_id": "random.positive_y.07",
+        "family": "random"
+      },
+      {
+        "repetition": 8,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.515276,
+          -0.024791
+        ],
+        "obstacle": null,
+        "scene_id": "random.negative_y.08",
+        "family": "random"
+      },
+      {
+        "repetition": 8,
+        "scenario": "center_y",
+        "target_xy": [
+          0.496313,
+          -0.019265
+        ],
+        "obstacle": null,
+        "scene_id": "random.center_y.08",
+        "family": "random"
+      },
+      {
+        "repetition": 8,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.555584,
+          0.042456
+        ],
+        "obstacle": null,
+        "scene_id": "random.positive_y.08",
+        "family": "random"
+      },
+      {
+        "repetition": 9,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.526576,
+          -0.031529
+        ],
+        "obstacle": null,
+        "scene_id": "random.negative_y.09",
+        "family": "random"
+      },
+      {
+        "repetition": 9,
+        "scenario": "center_y",
+        "target_xy": [
+          0.558192,
+          0.01977
+        ],
+        "obstacle": null,
+        "scene_id": "random.center_y.09",
+        "family": "random"
+      },
+      {
+        "repetition": 9,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.510381,
+          0.057109
+        ],
+        "obstacle": null,
+        "scene_id": "random.positive_y.09",
+        "family": "random"
+      },
+      {
+        "repetition": 10,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.537268,
+          -0.05467
+        ],
+        "obstacle": null,
+        "scene_id": "random.negative_y.10",
+        "family": "random"
+      },
+      {
+        "repetition": 10,
+        "scenario": "center_y",
+        "target_xy": [
+          0.504413,
+          -0.018685
+        ],
+        "obstacle": null,
+        "scene_id": "random.center_y.10",
+        "family": "random"
+      },
+      {
+        "repetition": 10,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.521131,
+          0.034095
+        ],
+        "obstacle": null,
+        "scene_id": "random.positive_y.10",
+        "family": "random"
+      }
+    ],
+    "task_order": [
+      {
+        "case_id": "random.negative_y.01.native",
+        "backend": "native",
+        "repetition": 1,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.553147,
+          -0.052062
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.negative_y.01.python",
+        "backend": "python",
+        "repetition": 1,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.553147,
+          -0.052062
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.center_y.01.python",
+        "backend": "python",
+        "repetition": 1,
+        "scenario": "center_y",
+        "target_xy": [
+          0.518478,
+          0.012798
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.center_y.01.native",
+        "backend": "native",
+        "repetition": 1,
+        "scenario": "center_y",
+        "target_xy": [
+          0.518478,
+          0.012798
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.positive_y.01.native",
+        "backend": "native",
+        "repetition": 1,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.483224,
+          0.044402
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.positive_y.01.python",
+        "backend": "python",
+        "repetition": 1,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.483224,
+          0.044402
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.negative_y.02.python",
+        "backend": "python",
+        "repetition": 2,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.522014,
+          -0.043099
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.negative_y.02.native",
+        "backend": "native",
+        "repetition": 2,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.522014,
+          -0.043099
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.center_y.02.native",
+        "backend": "native",
+        "repetition": 2,
+        "scenario": "center_y",
+        "target_xy": [
+          0.51166,
+          0.006104
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.center_y.02.python",
+        "backend": "python",
+        "repetition": 2,
+        "scenario": "center_y",
+        "target_xy": [
+          0.51166,
+          0.006104
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.positive_y.02.python",
+        "backend": "python",
+        "repetition": 2,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.558425,
+          0.045248
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.positive_y.02.native",
+        "backend": "native",
+        "repetition": 2,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.558425,
+          0.045248
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.negative_y.03.native",
+        "backend": "native",
+        "repetition": 3,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.532249,
+          -0.020194
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.negative_y.03.python",
+        "backend": "python",
+        "repetition": 3,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.532249,
+          -0.020194
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.center_y.03.python",
+        "backend": "python",
+        "repetition": 3,
+        "scenario": "center_y",
+        "target_xy": [
+          0.546451,
+          0.011588
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.center_y.03.native",
+        "backend": "native",
+        "repetition": 3,
+        "scenario": "center_y",
+        "target_xy": [
+          0.546451,
+          0.011588
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.positive_y.03.native",
+        "backend": "native",
+        "repetition": 3,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.519813,
+          0.054101
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.positive_y.03.python",
+        "backend": "python",
+        "repetition": 3,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.519813,
+          0.054101
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.negative_y.04.python",
+        "backend": "python",
+        "repetition": 4,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.484647,
+          -0.050633
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.negative_y.04.native",
+        "backend": "native",
+        "repetition": 4,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.484647,
+          -0.050633
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.center_y.04.native",
+        "backend": "native",
+        "repetition": 4,
+        "scenario": "center_y",
+        "target_xy": [
+          0.494398,
+          0.019631
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.center_y.04.python",
+        "backend": "python",
+        "repetition": 4,
+        "scenario": "center_y",
+        "target_xy": [
+          0.494398,
+          0.019631
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.positive_y.04.python",
+        "backend": "python",
+        "repetition": 4,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.501694,
+          0.034051
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.positive_y.04.native",
+        "backend": "native",
+        "repetition": 4,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.501694,
+          0.034051
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.negative_y.05.native",
+        "backend": "native",
+        "repetition": 5,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.554411,
+          -0.049199
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.negative_y.05.python",
+        "backend": "python",
+        "repetition": 5,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.554411,
+          -0.049199
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.center_y.05.python",
+        "backend": "python",
+        "repetition": 5,
+        "scenario": "center_y",
+        "target_xy": [
+          0.511268,
+          0.013908
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.center_y.05.native",
+        "backend": "native",
+        "repetition": 5,
+        "scenario": "center_y",
+        "target_xy": [
+          0.511268,
+          0.013908
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.positive_y.05.native",
+        "backend": "native",
+        "repetition": 5,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.483637,
+          0.052589
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.positive_y.05.python",
+        "backend": "python",
+        "repetition": 5,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.483637,
+          0.052589
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.negative_y.06.python",
+        "backend": "python",
+        "repetition": 6,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.553966,
+          -0.027942
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.negative_y.06.native",
+        "backend": "native",
+        "repetition": 6,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.553966,
+          -0.027942
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.center_y.06.native",
+        "backend": "native",
+        "repetition": 6,
+        "scenario": "center_y",
+        "target_xy": [
+          0.523012,
+          -0.002992
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.center_y.06.python",
+        "backend": "python",
+        "repetition": 6,
+        "scenario": "center_y",
+        "target_xy": [
+          0.523012,
+          -0.002992
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.positive_y.06.python",
+        "backend": "python",
+        "repetition": 6,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.550892,
+          0.045839
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.positive_y.06.native",
+        "backend": "native",
+        "repetition": 6,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.550892,
+          0.045839
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.negative_y.07.native",
+        "backend": "native",
+        "repetition": 7,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.532814,
+          -0.040146
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.negative_y.07.python",
+        "backend": "python",
+        "repetition": 7,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.532814,
+          -0.040146
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.center_y.07.python",
+        "backend": "python",
+        "repetition": 7,
+        "scenario": "center_y",
+        "target_xy": [
+          0.489148,
+          -0.017227
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.center_y.07.native",
+        "backend": "native",
+        "repetition": 7,
+        "scenario": "center_y",
+        "target_xy": [
+          0.489148,
+          -0.017227
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.positive_y.07.native",
+        "backend": "native",
+        "repetition": 7,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.495244,
+          0.021487
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.positive_y.07.python",
+        "backend": "python",
+        "repetition": 7,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.495244,
+          0.021487
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.negative_y.08.python",
+        "backend": "python",
+        "repetition": 8,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.515276,
+          -0.024791
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.negative_y.08.native",
+        "backend": "native",
+        "repetition": 8,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.515276,
+          -0.024791
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.center_y.08.native",
+        "backend": "native",
+        "repetition": 8,
+        "scenario": "center_y",
+        "target_xy": [
+          0.496313,
+          -0.019265
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.center_y.08.python",
+        "backend": "python",
+        "repetition": 8,
+        "scenario": "center_y",
+        "target_xy": [
+          0.496313,
+          -0.019265
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.positive_y.08.python",
+        "backend": "python",
+        "repetition": 8,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.555584,
+          0.042456
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.positive_y.08.native",
+        "backend": "native",
+        "repetition": 8,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.555584,
+          0.042456
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.negative_y.09.native",
+        "backend": "native",
+        "repetition": 9,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.526576,
+          -0.031529
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.negative_y.09.python",
+        "backend": "python",
+        "repetition": 9,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.526576,
+          -0.031529
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.center_y.09.python",
+        "backend": "python",
+        "repetition": 9,
+        "scenario": "center_y",
+        "target_xy": [
+          0.558192,
+          0.01977
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.center_y.09.native",
+        "backend": "native",
+        "repetition": 9,
+        "scenario": "center_y",
+        "target_xy": [
+          0.558192,
+          0.01977
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.positive_y.09.native",
+        "backend": "native",
+        "repetition": 9,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.510381,
+          0.057109
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.positive_y.09.python",
+        "backend": "python",
+        "repetition": 9,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.510381,
+          0.057109
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.negative_y.10.python",
+        "backend": "python",
+        "repetition": 10,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.537268,
+          -0.05467
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.negative_y.10.native",
+        "backend": "native",
+        "repetition": 10,
+        "scenario": "negative_y",
+        "target_xy": [
+          0.537268,
+          -0.05467
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.center_y.10.native",
+        "backend": "native",
+        "repetition": 10,
+        "scenario": "center_y",
+        "target_xy": [
+          0.504413,
+          -0.018685
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.center_y.10.python",
+        "backend": "python",
+        "repetition": 10,
+        "scenario": "center_y",
+        "target_xy": [
+          0.504413,
+          -0.018685
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.positive_y.10.python",
+        "backend": "python",
+        "repetition": 10,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.521131,
+          0.034095
+        ],
+        "obstacle": null
+      },
+      {
+        "case_id": "random.positive_y.10.native",
+        "backend": "native",
+        "repetition": 10,
+        "scenario": "positive_y",
+        "target_xy": [
+          0.521131,
+          0.034095
+        ],
+        "obstacle": null
+      }
+    ],
+    "qualification_scene_ids": [
+      "random.negative_y.01",
+      "random.center_y.01",
+      "random.positive_y.01"
+    ],
+    "acquisition_timeout_s": 120,
+    "source_files": [
+      "source_manifest.json",
+      "experiment_config.json",
+      "world.sdf",
+      "snapshot.json",
+      "owned_sdk_sensor.json",
+      "cleanup.json",
+      "result.json",
+      "launch.log"
+    ],
+    "acquisition_policy": "all declared action-free sources pass and corpus freezes before any task",
+    "qualification_policy": "same clean source/runtime; three fresh sources and six complete tasks; no probe inputs",
+    "no_resume": true,
+    "no_replacements": true,
+    "default_plan_only": true,
+    "fresh_cli_run_id": true,
+    "snapshot_binds_acquisition_plan_and_mode": true,
+    "single_capture_context_awards_no_cohort_gate": true,
+    "stable_acceptance_completed": false,
+    "execution_profile": {
+      "name": "full_pose_v2",
+      "native_calibration_policy": "native_measured_attachment_pose_suffix_v2",
+      "python_calibration_policy": "python_owned_attachment_pose_calibration_v2",
+      "sampling_policy": "shared_measured_fk_sampling_v2",
+      "measurement_source": "simulator_pose_delta_plus_initial_orientation_prior",
+      "visual_6d_pose": false,
+      "maximum_translation_delta_m": 0.02,
+      "maximum_rotation_delta_deg": 30.0,
+      "maximum_observation_translation_m": 0.002,
+      "maximum_observation_rotation_deg": 1.0,
+      "changes_to_physical_limits": false,
+      "changes_to_trial_counts": false,
+      "framework_ranking_supported": false
+    }
+  }
+}

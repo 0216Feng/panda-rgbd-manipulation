@@ -1,0 +1,20 @@
+{
+  "elapsed_s": 0.29968,
+  "execution_performed": false,
+  "final_state": "SUCCESS",
+  "motion_stage_count": 3,
+  "physical_execution_verified": false,
+  "planner_id": "RRTConnectkConfigDefault",
+  "planning_framework": "moveit_task_constructor",
+  "planning_group": "panda_arm",
+  "planning_pipeline_id": "ompl",
+  "reason": "MTC multi-stage task planned without execution",
+  "solution_count": 1,
+  "stage_names": [
+    "move to pre-grasp",
+    "transfer above place",
+    "return home"
+  ],
+  "start_state_source": "fixed_joint_positions",
+  "task_profile": "multistage"
+}

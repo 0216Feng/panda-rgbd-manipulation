@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "python_source_commit": "b63e084fb577e7b4aff6adc20f7a7e91e686090e",
+  "cpp_source_unchanged_from_tag": "v1.1.0-rc.17",
+  "cpp_test_build_type": "Release",
+  "cpp_tests_rerun": true,
+  "pytest_cases": 1782,
+  "packaging_pytest_cases_rerun": 1782,
+  "packaging_rerun_counted_as_additional_cases": false,
+  "gtest_cases": 94,
+  "ctest_wrappers": 9,
+  "checks_total": 1885,
+  "distinct_test_cases": 1876,
+  "failures": 0,
+  "skipped": 0,
+  "logs_sha256": {
+    "software/python_regression.log": "fd868f28cd8b577221ff4248050be097bd704e8f2f33bef017a565c8f9cb30e0",
+    "software/cpp_regression.log": "9243353af425f3d77a8258bc485ea9813cdcf6ad870364fd6106ea48f4c8aab3",
+    "software/packaging_regression.log": "36c58a39640e97634219b8eec6753c339f7bb83da34c1ebf524c26d77a0e6bc6"
+  },
+  "original_cpp_log_sha256": "0219ddfafaf4cdc4c08ff6edab32cd9f8f304fadcc9b3dd24b03df42a13eee99",
+  "cpp_log_normalization": "machine roots redacted; trailing whitespace removed; results unchanged",
+  "archive_guards_sha256": {
+    "scripts/archive_hand_cancel_checks.py": "b35bdb0533938b80eaf5093caa57f1de395069770784e6cfeed801f71d54a993",
+    "scripts/archive_hand_execution_checks.py": "00d7db34e308c24a1ddf9f053131f657e66c18d30a2ee798845ec3ff58b89c6d"
+  },
+  "cancellation_source_bindings_verified": 599,
+  "normal_pick_source_bindings_verified": 200,
+  "cancellation_development_attempts": 3,
+  "cancellation_probe_passes": 1,
+  "cancellation_probe_failures_retained": 2,
+  "normal_pick_regressions": 1,
+  "task_failures_promoted": false,
+  "cohorts_pooled": false,
+  "formal_fault_acceptance_completed": false,
+  "stable_acceptance_completed": false
+}

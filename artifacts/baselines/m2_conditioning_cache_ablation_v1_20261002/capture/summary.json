@@ -1,0 +1,162 @@
+{
+  "complete": true,
+  "completed_trials": 12,
+  "dataset_valid": true,
+  "descriptive_diagnostic_target_met": false,
+  "evidence_faults": 0,
+  "general_performance_improvement_demonstrated": false,
+  "groups": [
+    {
+      "attempts": 6,
+      "barrier_attempts": 3,
+      "cache_evictions": 0,
+      "cache_hits": 0,
+      "capacity": 0,
+      "metric_invocations": 2315490,
+      "parity_checks": 0,
+      "parity_failures": 0,
+      "plans_passed": 1,
+      "quality_clearance_passes": 0,
+      "uncached_computation_attempts": 2315490
+    },
+    {
+      "attempts": 6,
+      "barrier_attempts": 3,
+      "cache_evictions": 2045645,
+      "cache_hits": 182690,
+      "capacity": 8192,
+      "metric_invocations": 2351215,
+      "parity_checks": 706,
+      "parity_failures": 0,
+      "plans_passed": 1,
+      "quality_clearance_passes": 0,
+      "uncached_computation_attempts": 2168525
+    }
+  ],
+  "matched_call_durations": [
+    {
+      "cached_mean_us": 19.823122463880487,
+      "call": 1,
+      "relative_reduction": -0.10958882277823045,
+      "seed": 42,
+      "task_id": "baseline_free",
+      "uncached_mean_us": 17.865286723280615
+    },
+    {
+      "cached_mean_us": 18.512774007887835,
+      "call": 2,
+      "relative_reduction": -0.05409389567991996,
+      "seed": 42,
+      "task_id": "baseline_free",
+      "uncached_mean_us": 17.562737137327392
+    },
+    {
+      "cached_mean_us": 18.49400997641379,
+      "call": 3,
+      "relative_reduction": -0.018870646666756086,
+      "seed": 42,
+      "task_id": "baseline_free",
+      "uncached_mean_us": 18.15147981435828
+    },
+    {
+      "cached_mean_us": 18.650323810778428,
+      "call": 1,
+      "relative_reduction": -0.05448334154996881,
+      "seed": 71,
+      "task_id": "baseline_free",
+      "uncached_mean_us": 17.686693640285114
+    },
+    {
+      "cached_mean_us": 18.07699936259871,
+      "call": 2,
+      "relative_reduction": -0.03885968343312274,
+      "seed": 71,
+      "task_id": "baseline_free",
+      "uncached_mean_us": 17.40080941716748
+    },
+    {
+      "cached_mean_us": 18.490204663402693,
+      "call": 3,
+      "relative_reduction": 0.002796374719974626,
+      "seed": 71,
+      "task_id": "baseline_free",
+      "uncached_mean_us": 18.542055197814236
+    },
+    {
+      "cached_mean_us": 20.247619921997696,
+      "call": 1,
+      "relative_reduction": -0.0341123925228044,
+      "seed": 103,
+      "task_id": "baseline_free",
+      "uncached_mean_us": 19.57970919640748
+    },
+    {
+      "cached_mean_us": 19.745540881727127,
+      "call": 2,
+      "relative_reduction": -0.012100452675518403,
+      "seed": 103,
+      "task_id": "baseline_free",
+      "uncached_mean_us": 19.5094674935963
+    },
+    {
+      "cached_mean_us": 19.818884941427328,
+      "call": 3,
+      "relative_reduction": -0.04089430997230248,
+      "seed": 103,
+      "task_id": "baseline_free",
+      "uncached_mean_us": 19.040247171640985
+    },
+    {
+      "cached_mean_us": 20.103293727238693,
+      "call": 1,
+      "relative_reduction": 0.11478802270550437,
+      "seed": 42,
+      "task_id": "baseline_barrier",
+      "uncached_mean_us": 22.710146544425545
+    },
+    {
+      "cached_mean_us": 20.499931712786353,
+      "call": 2,
+      "relative_reduction": -0.04479033775601571,
+      "seed": 42,
+      "task_id": "baseline_barrier",
+      "uncached_mean_us": 19.62109618740903
+    },
+    {
+      "cached_mean_us": 19.49974756212546,
+      "call": 1,
+      "relative_reduction": -0.02488687606245299,
+      "seed": 71,
+      "task_id": "baseline_barrier",
+      "uncached_mean_us": 19.02624379096568
+    },
+    {
+      "cached_mean_us": 19.968415381509367,
+      "call": 2,
+      "relative_reduction": -0.04994542013638337,
+      "seed": 71,
+      "task_id": "baseline_barrier",
+      "uncached_mean_us": 19.018527057259373
+    },
+    {
+      "cached_mean_us": 19.891568039714503,
+      "call": 1,
+      "relative_reduction": -0.0148296485407724,
+      "seed": 103,
+      "task_id": "baseline_barrier",
+      "uncached_mean_us": 19.60089367542293
+    },
+    {
+      "cached_mean_us": 19.591385344795082,
+      "call": 2,
+      "relative_reduction": -0.022402089771310196,
+      "seed": 103,
+      "task_id": "baseline_barrier",
+      "uncached_mean_us": 19.16211394792558
+    }
+  ],
+  "median_metric_duration_reduction": -0.0341123925228044,
+  "physical_execution_verified": false,
+  "schema_version": 1,
+  "stable_acceptance_completed": false
+}

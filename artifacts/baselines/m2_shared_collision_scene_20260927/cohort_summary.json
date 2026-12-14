@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-27",
+  "scope": "shared_static_geometry_and_default_python_regression",
+  "controlled_framework_comparison_completed": false,
+  "mtc_physical_execution_verified": false,
+  "readback": {
+    "trials": 3, "successes": 3,
+    "source_sha256": "d0816ec307141995d328e2ea499efbdc9397d26ab65d48c9115285fd6b5ad5d1",
+    "source_file_count": 123, "objects_per_scene": 10,
+    "floor_probes_per_scene": 4, "task_ownership_observation_wall_s": 2.5,
+    "collision_model_matches_mtc": true, "planning_configuration_compared": false,
+    "families": ["center", "positive", "negative"],
+    "elapsed_s": [11.746204024, 16.699659844, 11.475946836]
+  },
+  "legacy_readback": {
+    "trials": 1, "successes": 1, "payload_diff_semantics_verified": true
+  },
+  "mtc_regression": {
+    "trials": 3, "successes": 3,
+    "source_sha256": "c501e7551286b153a0fd5ea76c661945b3408eac29378680a89dea106ced46e7",
+    "source_file_count": 13,
+    "model_input_sha256": "6bfc3821c9d2ab4c7d927ee5cb9144969043bed58639dd209b86fad6f26f5021",
+    "validated_sample_count": 1926, "motions_per_task": 10,
+    "directly_blocked_transfers": 0,
+    "native_planning_s": [0.995816, 1.027847, 0.748853],
+    "execution_performed": false
+  },
+  "default_python_physical_regression": {
+    "trials": 3, "successes": 3,
+    "source_sha256": "68eec954232dd38795fd76806853aeafa5871fad7491c42654a8f510e1159893",
+    "source_file_count": 121,
+    "scene_profile": "simplified", "perception_mode": "rgbd", "timeout_s": 180.0,
+    "elapsed_s": [109.217354247, 121.647791235, 105.66266077],
+    "success_rate_wilson_95_percent": [43.9, 100.0],
+    "physical_execution_verified": true, "not_an_exact_scene_physical_gate": true
+  },
+  "retained_previous_source_diagnostic": {
+    "trials": 1, "successes": 0,
+    "source_sha256": "ec79ea4a370c17a965291d0eb19a78785e66f5cb84f0a5a1629c2f7d6f72bc9b",
+    "timeout_s": 120.0, "failure_category": "timeout",
+    "observed_last_activity": "Executing return_home.",
+    "original_reason_was_stale_startup_status": true,
+    "not_pooled_with_180s_regression": true,
+    "pre_diagnostic_fix_files": [
+      "scripts/run_gazebo_physics_benchmark.py",
+      "src/panda_manipulation/test/test_benchmark_telemetry.py"
+    ],
+    "pre_diagnostic_fix_ref": "v1.1.0-rc.6"
+  }
+}

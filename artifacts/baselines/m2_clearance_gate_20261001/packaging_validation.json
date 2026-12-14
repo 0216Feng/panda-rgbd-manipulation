@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "runtime_source_boundary_commit": "37a3013cf8deb0ec3c362f844915b52d53b58277",
+  "packaging_commit": "resolved_by_annotated_tag_v1.1.0-rc.10",
+  "runtime_files_unchanged_after_boundary": true,
+  "scope": "software_and_evidence_contracts_not_stable_acceptance",
+  "pytest_cases": 600,
+  "gtest_cases": 13,
+  "ctest_reports": 2,
+  "colcon_reported_tests": 615,
+  "errors": 0,
+  "failures": 0,
+  "skipped": 0,
+  "release_records_checked": 11,
+  "source_manifests_checked": 16,
+  "git_file_bindings_checked": 2011,
+  "stable_m2_acceptance_completed": false,
+  "remote_publication_performed": false
+}

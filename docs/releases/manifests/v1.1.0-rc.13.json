@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "version": "1.1.0-rc.13",
+  "tag": "v1.1.0-rc.13",
+  "status": "release_candidate",
+  "date": "2026-10-01",
+  "base_tag": "v1.1.0-rc.12",
+  "source_boundary_commit": "0eb612e70fe9807fca16ac129fb2009ee8f9de43",
+  "runtime_evidence_commit": "0eb612e70fe9807fca16ac129fb2009ee8f9de43",
+  "ablation_runtime_commit": "be947215d80a5f34c90d012b6df467b78f759e24",
+  "tagged_commit": "resolved_by_annotated_tag",
+  "manifest_in_tag": true,
+  "validation": {
+    "scope": "complete_fixed_joint_conditioning_ablation_and_separate_instrumented_callback_diagnosis",
+    "tests_total": 967,
+    "pytest_cases": 913,
+    "gtest_cases": 48,
+    "ctest_wrappers": 6,
+    "distinct_test_cases": 961,
+    "runtime_preexecution_checks": 965,
+    "tests_failed": 0,
+    "tests_skipped": 0,
+    "frozen_source_manifests": 98,
+    "source_file_bindings_verified_against_git": 2357,
+    "joint_space_ablation_completed": true,
+    "ablation_attempts": 90,
+    "ablation_audited_plans": 64,
+    "ablation_dataset_valid": true,
+    "ablation_descriptive_targets_passed": false,
+    "callback_profile_attempts": 6,
+    "callback_profile_typed_reports": 18,
+    "callback_profile_control_plans_passed": 3,
+    "callback_profile_custom_plans_passed": 1,
+    "callback_profile_dataset_valid": true,
+    "cohorts_pooled": false,
+    "general_performance_improvement_demonstrated": false,
+    "physical_execution_verified_by_this_cohort": false,
+    "clean_environment_reproduction_completed": false,
+    "controlled_framework_comparison_completed": false,
+    "formal_custom_planning_ablation_completed": false,
+    "formal_physical_safety_cohorts_completed": false,
+    "stable_m2_acceptance_completed": false
+  },
+  "evidence": [
+    "artifacts/baselines/m2_conditioning_ablation_v1_20261001/README.md",
+    "artifacts/baselines/m2_conditioning_ablation_v1_20261001/README.zh-CN.md",
+    "artifacts/baselines/m2_conditioning_ablation_v1_20261001/source_bindings.json",
+    "artifacts/baselines/m2_conditioning_callback_profile_v1_20261001/README.md",
+    "artifacts/baselines/m2_conditioning_callback_profile_v1_20261001/README.zh-CN.md",
+    "artifacts/baselines/m2_conditioning_callback_profile_v1_20261001/callback_measurements.csv",
+    "artifacts/baselines/m2_conditioning_callback_profile_v1_20261001/source_bindings.json",
+    "docs/protocols/conditioning_callback_profile_v1-software.json",
+    "artifacts/baselines/m2_conditioning_callback_profile_v1_20261001/packaging_checks.json"
+  ],
+  "release_notes": [
+    "docs/releases/v1.1.0-rc.13.md",
+    "docs/releases/v1.1.0-rc.13.zh-CN.md"
+  ],
+  "publication": {
+    "state": "queued_local",
+    "remote": "origin",
+    "target_branch": "main",
+    "requires_explicit_authorization": true
+  },
+  "withheld_historical_files": [
+    {
+      "name": "artifacts/baselines/m2_conditioning_ablation_v1_20261001/capture/measurements.csv",
+      "sha256": "58f0544a3ae4bf5f2fde5512e6f0ae75b0bed63db09dfbd358937f0548ba2be1"
+    }
+  ],
+  "publication_view": "Historical reference. Private logs and raw captures remain outside the public repository."
+}

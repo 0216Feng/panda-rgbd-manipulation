@@ -15,8 +15,7 @@ def ledger(monkeypatch, profile):
     for name in ('probe_errors', 'hand_errors', 'preclose_errors', 'guard_errors', 'stationarity_errors',
                  'disturbance_lifecycle_errors', 'authority_representation_errors'):
         monkeypatch.setattr(fault, name, lambda *args, **kwargs: [])
-    historical = json.loads((ROOT/'artifacts/baselines/native_probe_repair_20261005/force8/result.json').read_text())
-    raw = historical['native_result']['native_recovery_rollback']['source_yaml']
+    raw = (Path(__file__).parent/'fixtures/rollback_source_yaml.yaml').read_text()
     expected = yaml.safe_load(raw)
     names = [f'panda_joint{i}' for i in range(1, 8)]+['panda_finger_joint1', 'panda_finger_joint2']
     feedback = dict(joint_names=names, positions=[0.]*7+[.035, .035], velocities=[0.]*9,

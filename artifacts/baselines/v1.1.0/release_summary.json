@@ -1,0 +1,28 @@
+{
+  "version": "1.1.0",
+  "date": "2026-12-15",
+  "source_boundary_commit": "2b98d89f452bf5b3500e06ea9d8d24524af73eef",
+  "validation_source_commit": "581ee26e151f9230a63137922279b957eacbb19e",
+  "validation_tree": "b9ebd27a2c9fbdac9060f5d311ab8e88c3f086e7",
+  "formal_audit_sha256": "998ea04065e63a62f43e671240d684f528b75425821ee27b77e0b8705268bf58",
+  "declaration_sha256": "5b9d4070da56609f188e0c3eee42eef73ff5d5033c93a611afc89e107af04702",
+  "runtime_sha256": "a9290de5c4a7b205dd5ad23006ae1542fafc80ecb9e0b3465410236f4676d0f0",
+  "software_sha256": "9754d4dffb56456da4e67c4d2fc9b29d8b9a7e65372afc82d95dcdaa525f4013",
+  "targeted_pairs": {
+    "screen": 5,
+    "confirm": 5
+  },
+  "qualification": 16,
+  "qualification_scopes": 24,
+  "formal": 160,
+  "fresh_inputs": 80,
+  "previous_inputs_excluded": 290,
+  "closed_scopes": 240,
+  "physical_pick_success": 140,
+  "stop_checks_passed": 20,
+  "physical_stop_task_success": 0,
+  "replacement_attempts": 0,
+  "simulation_only": true,
+  "hardware_verified": false,
+  "planner_superiority_demonstrated": false
+}

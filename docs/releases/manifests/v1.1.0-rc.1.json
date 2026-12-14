@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "version": "1.1.0-rc.1",
+  "tag": "v1.1.0-rc.1",
+  "status": "release_candidate",
+  "date": "2026-09-22",
+  "base_tag": "v1.0.0",
+  "source_boundary_commit": "70898457ecf1681b3f047c9e70d84ee6b7fe2713",
+  "tagged_commit": "resolved_by_annotated_tag",
+  "manifest_in_tag": true,
+  "validation": {
+    "scope": "software_and_planning_only",
+    "tests_total": 359,
+    "tests_failed": 0,
+    "planning_trials": 9,
+    "strict_prevalidation_successes": 6,
+    "physical_execution_verified": false
+  },
+  "evidence": [
+    "artifacts/baselines/m2_grasp_candidate_planning_20260922/README.md",
+    "artifacts/baselines/m2_grasp_candidate_planning_20260922/summary.json",
+    "artifacts/baselines/m2_grasp_candidate_planning_20260922/source_manifest.json"
+  ],
+  "release_notes": [
+    "docs/releases/v1.1.0-rc.1.md",
+    "docs/releases/v1.1.0-rc.1.zh-CN.md"
+  ],
+  "included_commits": [
+    "75c10f810e56a5f45eae984ea20a966a7f0b647d",
+    "657a92ae8bb1ecda2e2fce4c6998a8d5d818a1eb",
+    "5755691e7aac793fbdebabb015f82769eb5727db",
+    "d00c92756e314d9ddcfbdf53eb80c16a6a917698",
+    "ffa486a8912c4f2b748d6b1018237603c25ef775",
+    "d70d509f2095ee1122eb70f6760a93efb9312ae1",
+    "5768df3619d3eaf1cf5ae9fc8fbaaaa3f63cb15a",
+    "946d71b3658b7e28ffb0e5138b38fa84e94d9752",
+    "ee857da74921a6354dc4f0643205461460d24cf9",
+    "70898457ecf1681b3f047c9e70d84ee6b7fe2713"
+  ],
+  "publication": {
+    "state": "queued_local",
+    "remote": "origin",
+    "target_branch": "main",
+    "requires_explicit_authorization": true
+  }
+}

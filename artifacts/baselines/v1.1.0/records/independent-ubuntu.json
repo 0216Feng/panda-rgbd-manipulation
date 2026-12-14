@@ -1,0 +1,29 @@
+{
+  "terminal": {
+    "build_evidence_sha256": "903eca438cafc9cd0cdf8a1763bd6619ddbd5cc903ba064352bd6ed6a2386065",
+    "completed_empty_world_sdk_exit": true,
+    "completed_independent_build": true,
+    "completed_ros_graph": true,
+    "exit_code": 0,
+    "formal_audit_sha256": "998ea04065e63a62f43e671240d684f528b75425821ee27b77e0b8705268bf58",
+    "formal_credit": 0,
+    "independent_ubuntu_userland_verified": true,
+    "new_physical_slots": 0,
+    "package_changes_performed": 0,
+    "scope_log_sha256": "0b92d06d71419671dfcf671f8f9bf1cc9893f0b4b96bbf5fa2ff3747499362bc",
+    "sdk_evidence_sha256": "3e8e0d80117feafd3aeb70c42116be19f6951bb10055af756b116e4997e6bedb",
+    "shared_wsl_kernel": true,
+    "source_commit": "581ee26e151f9230a63137922279b957eacbb19e",
+    "typed_v5_stop_verified": true
+  },
+  "terminal_sha256": "3a68a42b7c5ffce7203071eb429b18a0d5eeb95d4215cc9645108c15e82ca5f1",
+  "build_sha256": "50a974ab4f6d7b8d950fa5a9d8097d5b1ac894fcd77fdbe5ff0644a6ee6d151f",
+  "suite_sha256": "75bc6f0b206c096ea7eadfb9a3d94d0c8eac935c11c5caeafae930f79477539a",
+  "colcon": "Summary: 8682 tests, 0 errors, 0 failures, 0 skipped",
+  "test_cases": 8682,
+  "expected_catalogue_sha256": "20e0080ade5466d75bde62cb9d265e27ecabdc49e1752c7ed7cb3f6101aabd18",
+  "installed_nodes": 6,
+  "system": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"",
+  "commit_sha256": "c289e0fbd44d618979ed6469e0a887cd19c913a49aa56dbbff132e1a62cc1ee5",
+  "source_tree": "b9ebd27a2c9fbdac9060f5d311ab8e88c3f086e7"
+}

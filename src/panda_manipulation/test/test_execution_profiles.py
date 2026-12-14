@@ -5,6 +5,7 @@ import json
 import sys
 import tarfile
 import pytest
+from archived_inputs import original as private_fixture
 
 from panda_manipulation import execution_profiles as profiles,random_regression as random,regression_scene as scene
 from test_random_regression import COMMIT,SENSOR,binding,drive
@@ -150,7 +151,7 @@ def archived_native(tmp_path):
     from hashlib import sha256
     from test_regression_scene import declared_capture_fixture
     import run_mtc_plan_smoke as planning
-    bundle=ROOT/'artifacts/baselines/native_pose_calibration_20261024/evidence.tar.gz'
+    bundle=private_fixture('native_pose_calibration_20261024/evidence.tar.gz')
     with tarfile.open(bundle,'r:gz') as archive:
         for member in archive.getmembers():
             if not member.name.startswith('pilot/native/'):continue
@@ -210,7 +211,7 @@ def archived_normal_reset_native(tmp_path):
     from test_regression_scene import declared_capture_fixture
     import run_mtc_plan_smoke as planning
     import run_fixed_regression as reader
-    bundle=ROOT/'artifacts/baselines/settling_reset_physics_20261025/evidence.tar.gz'
+    bundle=private_fixture('settling_reset_physics_20261025/evidence.tar.gz')
     with tarfile.open(bundle,'r:gz') as archive:
         for member in archive.getmembers():
             prefix='captures/native/'
@@ -247,7 +248,7 @@ def test_v4_full_reader_replays_ordinary_v2_and_preserves_all_failure_and_no_fau
     elif fault=='hidden_pulse':
         from hashlib import sha256
         import run_mtc_plan_smoke as planning
-        with tarfile.open(ROOT/'artifacts/baselines/settling_hand_axis_pair_20261025/evidence.tar.gz','r:gz') as archive:
+        with tarfile.open(private_fixture('settling_hand_axis_pair_20261025/evidence.tar.gz'),'r:gz') as archive:
             lines=archive.extractfile('captures/native/launch_raw.log').read().decode().splitlines()
         line=next(line for line in lines if '[settling_disturbance_injector]' in line and 'settling_disturbance_v1' in line)
         raw=(tmp_path/'launch_raw.log').read_bytes()+('\n'+line+'\n').encode()

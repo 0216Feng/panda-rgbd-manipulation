@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-01",
+  "phase": "pre-execution software checks, not native diagnostic outcomes",
+  "packages_built": ["panda_manipulation_cpp", "panda_manipulation"],
+  "pytest_passed": 911,
+  "pytest_failed": 0,
+  "pytest_skipped": 0,
+  "pytest_duration_s": 44.28,
+  "gtest_passed": 48,
+  "gtest_errors": 0,
+  "gtest_failures": 0,
+  "gtest_skipped": 0,
+  "ctest_wrappers_passed": 6,
+  "distinct_test_cases": 959,
+  "checks_including_wrappers": 965,
+  "diagnostic_cohort_completed": false,
+  "physical_execution_verified": false,
+  "stable_acceptance_completed": false,
+  "known_test_logs": "Synthetic kinematic unit fixtures emit ROS logger/context and missing geometry notices; expected invalid-link case emits an error. Native cohort health is evaluated separately.",
+  "known_build_warning": "Existing verified MoveIt 2.12.4 include-layout compatibility path remains in use."
+}

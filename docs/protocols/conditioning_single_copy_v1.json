@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "protocol_id": "m2-conditioning-single-copy-v1",
+  "date": "2026-10-03",
+  "scope": "copy-elision diagnosis; not full-task, physical or stable acceptance",
+  "tasks": [
+    {"id": "baseline_free", "joint_fixture": "baseline", "scene_profile": "none"},
+    {"id": "baseline_barrier", "joint_fixture": "baseline", "scene_profile": "barrier"}
+  ],
+  "planner": "RRTstarkConfigDefault",
+  "single_copy_modes": [false, true],
+  "seeds": [42, 71, 103],
+  "task_profile": "multistage",
+  "planning_budget_s": 3.0,
+  "trial_timeout_s": 40.0,
+  "worker_timeout_s": 100.0,
+  "planner_objective": "path_length",
+  "planner_range": 0.0,
+  "planner_goal_bias": -1.0,
+  "planner_log_level": "info",
+  "hard_constraints": false,
+  "metric_cache_capacity": 0,
+  "parity_stride": 256,
+  "build_profile": {
+    "cmake_build_type": "Release",
+    "export_compile_commands": true,
+    "optimization_flag": "-O3",
+    "ndebug_flag": "-DNDEBUG",
+    "fast_math_allowed": false,
+    "cross_historical_build_timing_comparison": false
+  },
+  "minimum_quality_clearance_m": 0.005,
+  "descriptive_diagnostic_target": {
+    "minimum_matched_pipeline_calls": 15,
+    "minimum_median_metric_duration_reduction": 0.05,
+    "maximum_plan_success_loss": 0.0
+  },
+  "interpretation": [
+    "Two tasks x three seeds x two copy modes = twelve attempts, with balanced alternating first mode.",
+    "Both modes use the same source/build, policy/Jacobian/SVD kernel, objective, collision checks and budgets.",
+    "Use a newly built Release binary with exported compiler commands, object and installed-binary hashes checked before/after every trial. Historical compiler profiles were not captured; do not compare elapsed times across those cohorts.",
+    "Each callback owns its RobotState; only the second copy is optional. The independent trajectory audit retains its by-value state copy.",
+    "Metric cache remains disabled. Each 256th single-copy computation is checked against the original by-value path; any discrepancy rejects the request's output.",
+    "The old cache protocol and its failed 25%/18-pair target remain unchanged. This is a new optimization protocol.",
+    "Minimum coverage of fifteen pairs is based on previously observed three-stage free and two-stage failed barrier calls, before this cohort starts. Missing stages stay missing.",
+    "Elapsed metric time includes sampled parity overhead. Failed-task calls are included and sampled search states can differ.",
+    "Publish every outcome, missing stage, finite clearance and parity count. Passing this timing diagnosis cannot close algorithm-quality, full-task or physical gates."
+  ]
+}

@@ -412,7 +412,7 @@ def test_frozen_manipulation_cohort_retains_audits_and_source_binding(name):
     run = evidence / name
     assert {path.name for path in run.iterdir()} == {
         'result.json', 'experiment_config.json', 'source_manifest.json',
-        'run.log',
+        'run.events.txt',
     }
     result = json.loads((run / 'result.json').read_text())
     config = json.loads((run / 'experiment_config.json').read_text())
@@ -433,9 +433,9 @@ def test_frozen_manipulation_cohort_retains_audits_and_source_binding(name):
     assert load_runner().result_errors(
         result, config['task_profile'], config['scene_profile'],
     ) == []
-    log = (run / 'run.log').read_text(encoding='utf-8')
+    log = (run / 'run.events.txt').read_text(encoding='utf-8')
     assert 'geometric::RRTConnect' in log
-    for path in ('/home/fixture', '/mnt/c/Users', 'C:\\Users'):
+    for path in ('/home/', '/mnt/c/Users', 'C:\\Users'):
         assert path not in log
     for path in (ROOT / 'README.md', ROOT / 'README.zh-CN.md'):
         assert evidence.name in path.read_text(encoding='utf-8')
@@ -639,7 +639,7 @@ def test_frozen_world_cohort_binds_geometry_models_and_expected_failures(
     assert result['physical_execution_verified'] is False
     files = {
         'result.json', 'experiment_config.json', 'source_manifest.json',
-        'run.log',
+        'run.events.txt',
     }
     world = config['scene_profile'] == 'gazebo_world'
     if world:
@@ -681,8 +681,8 @@ def test_frozen_world_cohort_binds_geometry_models_and_expected_failures(
                 0.0, -20.0, 20.0, -35.0, 35.0,
             ]
             assert config['grasp_yaw_sample_count'] == 8
-    log = (run / 'run.log').read_text(encoding='utf-8')
-    for local in ('/home/fixture', '/mnt/c/Users', 'C:\\Users'):
+    log = (run / 'run.events.txt').read_text(encoding='utf-8')
+    for local in ('/home/', '/mnt/c/Users', 'C:\\Users'):
         assert local not in log
     for path in (ROOT / 'README.md', ROOT / 'README.zh-CN.md'):
         assert evidence.name in path.read_text(encoding='utf-8')

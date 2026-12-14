@@ -1,0 +1,68 @@
+{
+  "slot": "obstacle.center_tall_barrier.02.python",
+  "event_id": "54727a27bfd0f145928f016067970899ddb46edaa082fd5cb6886942f1a85911",
+  "manifest_sha256": "ecd170b4ade3c6c7472d15355173e3f9a8a3889b4aeb4b894685a75301d9bd71",
+  "result_sha256": "683c66efe7ee367a08161640ce250e6a7a4ab9cc57eed1465fc97f2e6ac2d3ba",
+  "passed": false,
+  "integrity": true,
+  "task_state": "FAILED",
+  "physics_state": "FAILED",
+  "reason": "shared arm timing: initial joints are moving",
+  "strict_shutdown": true,
+  "timing": [
+    {
+      "step": "ompl_to_pre_grasp",
+      "controller_commanded": true,
+      "executed": true,
+      "errors": []
+    },
+    {
+      "step": "cartesian_pre_grasp_alignment",
+      "controller_commanded": true,
+      "executed": true,
+      "errors": []
+    },
+    {
+      "step": "cartesian_approach",
+      "controller_commanded": true,
+      "executed": true,
+      "errors": []
+    },
+    {
+      "step": "cartesian_grasp_probe",
+      "controller_commanded": true,
+      "executed": true,
+      "errors": []
+    },
+    {
+      "step": "cartesian_lift",
+      "controller_commanded": true,
+      "executed": true,
+      "errors": []
+    },
+    {
+      "step": "cartesian_pre_place_transfer_stage_1_of_4",
+      "controller_commanded": true,
+      "executed": true,
+      "errors": []
+    },
+    {
+      "step": "cartesian_pre_place_transfer_stage_2_of_4",
+      "controller_commanded": false,
+      "executed": false,
+      "errors": [
+        "initial joints are moving"
+      ]
+    }
+  ],
+  "arm_actions": [
+    "ompl_to_pre_grasp",
+    "cartesian_pre_grasp_alignment",
+    "cartesian_approach",
+    "cartesian_grasp_probe",
+    "cartesian_lift",
+    "cartesian_pre_place_transfer_stage_1_of_4"
+  ],
+  "handoff": "ACCEPTED",
+  "handoff_step": "cartesian_pre_place_transfer_stage_2_of_4"
+}

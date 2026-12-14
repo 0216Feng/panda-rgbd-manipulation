@@ -1,0 +1,17 @@
+run,final_state,expected_success,verified,elapsed_s,samples,direct_transfer_blocked,reason
+center_01,SUCCESS,True,True,0.99602,666,False,complete MTC manipulation task planned and audited; execution disabled
+center_02,SUCCESS,True,True,1.033186,667,False,complete MTC manipulation task planned and audited; execution disabled
+center_03,SUCCESS,True,True,0.9866,665,False,complete MTC manipulation task planned and audited; execution disabled
+positive_01,SUCCESS,True,True,1.065527,613,False,complete MTC manipulation task planned and audited; execution disabled
+positive_02,SUCCESS,True,True,0.930585,650,False,complete MTC manipulation task planned and audited; execution disabled
+positive_03,SUCCESS,True,True,0.904393,651,False,complete MTC manipulation task planned and audited; execution disabled
+negative_01,SUCCESS,True,True,0.808492,681,False,complete MTC manipulation task planned and audited; execution disabled
+negative_02,SUCCESS,True,True,0.778281,682,False,complete MTC manipulation task planned and audited; execution disabled
+negative_03,SUCCESS,True,True,0.787663,682,False,complete MTC manipulation task planned and audited; execution disabled
+rgbd_baseline_goal,SUCCESS,True,True,0.779247,548,False,complete MTC manipulation task planned and audited; execution disabled
+invalid_default_goal,FAILED,False,True,7.832099,0,,"Failing stage(s):
+place IK (0/716):  eef in collision: static_auxiliary_obstacle - target_cube
+"
+legacy_baseline,SUCCESS,True,True,0.492829,557,,complete MTC manipulation task planned and audited; execution disabled
+single_goal,SUCCESS,True,True,0.270979,39,,MTC task planned without execution
+barrier,SUCCESS,True,True,0.407821,370,,MTC multi-stage task planned without execution

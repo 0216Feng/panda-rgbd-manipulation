@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import sys
 import pytest
+from archived_inputs import original as private_fixture
 
 from panda_manipulation import random_regression as random
 from panda_manipulation import regression_cohorts as original,regression_scene as scene,sensor_regression,execution_profiles as profiles
@@ -262,7 +263,7 @@ def test_every_frozen_input_file_is_checked_before_a_task(tmp_path,monkeypatch):
 def test_source_reader_replays_real_archive_structure_but_never_counts_fixture_as_an_observation(tmp_path,monkeypatch,fault,fixture_sensor_path,acquisition_family):
     import run_random_regression as runner
     from panda_manipulation.controlled_target_snapshot import canonical_id
-    archived=ROOT/'artifacts/baselines/source_exception_provenance_20261018/evidence/qualification/sources/random.negative_y.01'
+    archived=private_fixture('source_exception_provenance_20261018/evidence/qualification/sources/random.negative_y.01')
     base=tmp_path/'fixture';base.mkdir()
     for path in archived.iterdir():
         data=gzip.decompress(path.read_bytes()) if path.suffix=='.gz' else path.read_bytes()

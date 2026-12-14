@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-27",
+  "scope": "software_tests_and_installed_synthetic_graph",
+  "runtime_source_sha256": "8f9a46a6dcda5e7071ef1be0dd34c3d47510ced3384e6ff7f6c45d1d5d0a1645",
+  "test_packages": ["panda_manipulation", "panda_manipulation_cpp"],
+  "pytest_cases": 489,
+  "gtest_cases": 5,
+  "ctest_report_tests": 1,
+  "colcon_reported_tests": 495,
+  "errors": 0,
+  "failures": 0,
+  "skipped": 0,
+  "commands": [
+    "colcon test --packages-select panda_manipulation panda_manipulation_cpp --event-handlers console_direct+",
+    "colcon test-result --verbose",
+    "python3 scripts/check_ros_graph_smoke.py --output-dir artifacts/runs/m2_mtc_geometry_graph_smoke_20260927"
+  ],
+  "installed_graph_result": "installed_graph_result.json",
+  "physical_execution_verified": false
+}

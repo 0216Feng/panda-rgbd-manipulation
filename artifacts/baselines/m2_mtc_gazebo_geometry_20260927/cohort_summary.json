@@ -1,0 +1,147 @@
+{
+  "scope": "planning_only_static_sdf_geometry",
+  "source_sha256": "8f9a46a6dcda5e7071ef1be0dd34c3d47510ced3384e6ff7f6c45d1d5d0a1645",
+  "rows": [
+    {
+      "run": "center_01",
+      "final_state": "SUCCESS",
+      "expected_success": true,
+      "verified": true,
+      "elapsed_s": 0.99602,
+      "samples": 666,
+      "direct_transfer_blocked": false,
+      "reason": "complete MTC manipulation task planned and audited; execution disabled"
+    },
+    {
+      "run": "center_02",
+      "final_state": "SUCCESS",
+      "expected_success": true,
+      "verified": true,
+      "elapsed_s": 1.033186,
+      "samples": 667,
+      "direct_transfer_blocked": false,
+      "reason": "complete MTC manipulation task planned and audited; execution disabled"
+    },
+    {
+      "run": "center_03",
+      "final_state": "SUCCESS",
+      "expected_success": true,
+      "verified": true,
+      "elapsed_s": 0.9866,
+      "samples": 665,
+      "direct_transfer_blocked": false,
+      "reason": "complete MTC manipulation task planned and audited; execution disabled"
+    },
+    {
+      "run": "positive_01",
+      "final_state": "SUCCESS",
+      "expected_success": true,
+      "verified": true,
+      "elapsed_s": 1.065527,
+      "samples": 613,
+      "direct_transfer_blocked": false,
+      "reason": "complete MTC manipulation task planned and audited; execution disabled"
+    },
+    {
+      "run": "positive_02",
+      "final_state": "SUCCESS",
+      "expected_success": true,
+      "verified": true,
+      "elapsed_s": 0.930585,
+      "samples": 650,
+      "direct_transfer_blocked": false,
+      "reason": "complete MTC manipulation task planned and audited; execution disabled"
+    },
+    {
+      "run": "positive_03",
+      "final_state": "SUCCESS",
+      "expected_success": true,
+      "verified": true,
+      "elapsed_s": 0.904393,
+      "samples": 651,
+      "direct_transfer_blocked": false,
+      "reason": "complete MTC manipulation task planned and audited; execution disabled"
+    },
+    {
+      "run": "negative_01",
+      "final_state": "SUCCESS",
+      "expected_success": true,
+      "verified": true,
+      "elapsed_s": 0.808492,
+      "samples": 681,
+      "direct_transfer_blocked": false,
+      "reason": "complete MTC manipulation task planned and audited; execution disabled"
+    },
+    {
+      "run": "negative_02",
+      "final_state": "SUCCESS",
+      "expected_success": true,
+      "verified": true,
+      "elapsed_s": 0.778281,
+      "samples": 682,
+      "direct_transfer_blocked": false,
+      "reason": "complete MTC manipulation task planned and audited; execution disabled"
+    },
+    {
+      "run": "negative_03",
+      "final_state": "SUCCESS",
+      "expected_success": true,
+      "verified": true,
+      "elapsed_s": 0.787663,
+      "samples": 682,
+      "direct_transfer_blocked": false,
+      "reason": "complete MTC manipulation task planned and audited; execution disabled"
+    },
+    {
+      "run": "rgbd_baseline_goal",
+      "final_state": "SUCCESS",
+      "expected_success": true,
+      "verified": true,
+      "elapsed_s": 0.779247,
+      "samples": 548,
+      "direct_transfer_blocked": false,
+      "reason": "complete MTC manipulation task planned and audited; execution disabled"
+    },
+    {
+      "run": "invalid_default_goal",
+      "final_state": "FAILED",
+      "expected_success": false,
+      "verified": true,
+      "elapsed_s": 7.832099,
+      "samples": 0,
+      "direct_transfer_blocked": null,
+      "reason": "Failing stage(s):\nplace IK (0/716):  eef in collision: static_auxiliary_obstacle - target_cube\n"
+    },
+    {
+      "run": "legacy_baseline",
+      "final_state": "SUCCESS",
+      "expected_success": true,
+      "verified": true,
+      "elapsed_s": 0.492829,
+      "samples": 557,
+      "direct_transfer_blocked": null,
+      "reason": "complete MTC manipulation task planned and audited; execution disabled"
+    },
+    {
+      "run": "single_goal",
+      "final_state": "SUCCESS",
+      "expected_success": true,
+      "verified": true,
+      "elapsed_s": 0.270979,
+      "samples": 39,
+      "direct_transfer_blocked": null,
+      "reason": "MTC task planned without execution"
+    },
+    {
+      "run": "barrier",
+      "final_state": "SUCCESS",
+      "expected_success": true,
+      "verified": true,
+      "elapsed_s": 0.407821,
+      "samples": 370,
+      "direct_transfer_blocked": null,
+      "reason": "MTC multi-stage task planned without execution"
+    }
+  ],
+  "all_gates_passed": true
+}

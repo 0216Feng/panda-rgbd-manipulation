@@ -1,0 +1,48 @@
+{
+  "barrier_endpoint_clearance_m": 0.0,
+  "barrier_position": null,
+  "blocked_direct_transition_count": 0,
+  "direct_midpoint_end_effector_positions": [
+    [
+      0.335752,
+      0.0613743,
+      0.626809
+    ]
+  ],
+  "direct_transition_collisions": [
+    false
+  ],
+  "elapsed_s": 0.270979,
+  "execution_performed": false,
+  "final_state": "SUCCESS",
+  "joint_path_length_rad": 1.084875,
+  "maximum_stage_gap_rad": 0.0,
+  "minimum_clearance_m": null,
+  "motion_stage_count": 1,
+  "physical_execution_verified": false,
+  "planner_id": "RRTConnectkConfigDefault",
+  "planning_framework": "moveit_task_constructor",
+  "planning_group": "panda_arm",
+  "planning_pipeline_id": "ompl",
+  "reason": "MTC task planned without execution",
+  "scene_object_count": 0,
+  "scene_profile": "none",
+  "solution_count": 1,
+  "stage_names": [
+    "move to joint goal"
+  ],
+  "start_state_source": "fixed_joint_positions",
+  "task_profile": "single_goal",
+  "trajectory_validation_passed": true,
+  "validated_motion_stage_count": 1,
+  "validated_sample_count": 39,
+  "validated_waypoint_count": 8,
+  "validation_max_joint_step_rad": 0.01,
+  "waypoint_end_effector_positions": [
+    [
+      0.352415,
+      0.131491,
+      0.661003
+    ]
+  ]
+}

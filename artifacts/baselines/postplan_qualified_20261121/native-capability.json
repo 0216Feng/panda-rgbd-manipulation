@@ -1,0 +1,155 @@
+{
+  "source_commit": "72ae31e457ddddec527af313cd4052623d9cd52b",
+  "qualification_plan_id": "67f9af5535c63edcc38b13974d0710f8889ffdf4396a1481cb42061ce3a767f2",
+  "gate_id": 2,
+  "scope": "native full-task capability only; simulated controllers, not hardware or population reliability",
+  "layouts": {
+    "center_tall_barrier": {
+      "result_sha256": "8c1cc1d6e8fdb1df5c696c60329053625eae2fd0c7857b27ff10634458ad71ef",
+      "snapshot_id": "fa6b24c5940c5951a6835c942a0017601def74e5670a324989916030dd6dd07b",
+      "joint_state_start": [
+        0.0,
+        -0.785,
+        0.0,
+        -2.356,
+        -0.0,
+        1.571,
+        0.785,
+        0.039999819,
+        0.040000003
+      ],
+      "commanded_stages": [
+        "open gripper",
+        "move to pick",
+        "approach object",
+        "close gripper",
+        "cartesian_grasp_probe",
+        "lift object",
+        "move to place",
+        "lower object",
+        "release gripper",
+        "retreat",
+        "return home"
+      ],
+      "measured_endpoints": 11,
+      "hand_actions": 3,
+      "arm_actions": 8,
+      "attached_then_detached": true,
+      "contact_phases": [
+        "READY_WORLD",
+        "APPROACH_WORLD",
+        "ATTACHED_LIFT",
+        "ATTACHED_TRANSFER",
+        "ATTACHED_DESCENT",
+        "RELEASED_CLEARANCE",
+        "FINISHED_WORLD"
+      ],
+      "scene_readbacks": 31,
+      "home_samples": 10,
+      "physics": {
+        "lift_delta_m": 0.12045199941834861,
+        "place_error_m": 0.0009714201105413532,
+        "final_tilt_deg": 0.00015025688508419512
+      },
+      "clean_exit": true
+    },
+    "positive_y_barrier": {
+      "result_sha256": "cd3359320336100f09ced4e9d324dbb14e8b29c60cabc69f4c1192ce6380536a",
+      "snapshot_id": "9d9b1211976b17e3c0eed9595bb30bd434784e481e0110141f868ba8ffaae411",
+      "joint_state_start": [
+        0.0,
+        -0.785,
+        0.0,
+        -2.356,
+        -0.0,
+        1.571,
+        0.785,
+        0.039999819,
+        0.04
+      ],
+      "commanded_stages": [
+        "open gripper",
+        "move to pick",
+        "approach object",
+        "close gripper",
+        "cartesian_grasp_probe",
+        "lift object",
+        "move to place",
+        "lower object",
+        "release gripper",
+        "retreat",
+        "return home"
+      ],
+      "measured_endpoints": 11,
+      "hand_actions": 3,
+      "arm_actions": 8,
+      "attached_then_detached": true,
+      "contact_phases": [
+        "READY_WORLD",
+        "APPROACH_WORLD",
+        "ATTACHED_LIFT",
+        "ATTACHED_TRANSFER",
+        "ATTACHED_DESCENT",
+        "RELEASED_CLEARANCE",
+        "FINISHED_WORLD"
+      ],
+      "scene_readbacks": 31,
+      "home_samples": 10,
+      "physics": {
+        "lift_delta_m": 0.12046817433713941,
+        "place_error_m": 0.0029750925010515045,
+        "final_tilt_deg": 9.686098703712204e-05
+      },
+      "clean_exit": true
+    },
+    "negative_y_barrier": {
+      "result_sha256": "ca2059f3723315afe39ba47cbd72b44d96236dbb81b0195bc37b02916fd8c7b6",
+      "snapshot_id": "50f66144f6c73cca80a0e9bb7cf4f25083210208fbbde63e70fc3c4f64cdc699",
+      "joint_state_start": [
+        0.0,
+        -0.785,
+        0.0,
+        -2.356,
+        -0.0,
+        1.571,
+        0.785,
+        0.039999819,
+        0.04
+      ],
+      "commanded_stages": [
+        "open gripper",
+        "move to pick",
+        "approach object",
+        "close gripper",
+        "cartesian_grasp_probe",
+        "lift object",
+        "move to place",
+        "lower object",
+        "release gripper",
+        "retreat",
+        "return home"
+      ],
+      "measured_endpoints": 11,
+      "hand_actions": 3,
+      "arm_actions": 8,
+      "attached_then_detached": true,
+      "contact_phases": [
+        "READY_WORLD",
+        "APPROACH_WORLD",
+        "ATTACHED_LIFT",
+        "ATTACHED_TRANSFER",
+        "ATTACHED_DESCENT",
+        "RELEASED_CLEARANCE",
+        "FINISHED_WORLD"
+      ],
+      "scene_readbacks": 31,
+      "home_samples": 10,
+      "physics": {
+        "lift_delta_m": 0.11986689652762939,
+        "place_error_m": 0.003263273057467218,
+        "final_tilt_deg": 7.886669070828255e-05
+      },
+      "clean_exit": true
+    }
+  }
+}

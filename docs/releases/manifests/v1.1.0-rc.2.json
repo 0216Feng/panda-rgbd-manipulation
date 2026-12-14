@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "version": "1.1.0-rc.2",
+  "tag": "v1.1.0-rc.2",
+  "status": "release_candidate",
+  "date": "2026-09-22",
+  "base_tag": "v1.1.0-rc.1",
+  "source_boundary_commit": "709d6bc6726faa75dc7d9f02cbcbde9493ff0682",
+  "runtime_evidence_commit": "2a3451191bec38b409110e697e6818c6b8d833b2",
+  "tagged_commit": "resolved_by_annotated_tag",
+  "manifest_in_tag": true,
+  "validation": {
+    "scope": "software_and_planning_family_integration",
+    "tests_total": 366,
+    "tests_failed": 0,
+    "tests_skipped": 0,
+    "planning_trials": 6,
+    "strict_prevalidation_successes": 4,
+    "planning_families": 3,
+    "physical_execution_verified": false
+  },
+  "evidence": [
+    "artifacts/baselines/m2_planning_families_20260922/README.md",
+    "artifacts/baselines/m2_planning_families_20260922/baseline/summary.json",
+    "artifacts/baselines/m2_planning_families_20260922/baseline/source_manifest.json",
+    "artifacts/baselines/m2_planning_families_20260922/center_barrier/summary.json",
+    "artifacts/baselines/m2_planning_families_20260922/center_barrier/source_manifest.json"
+  ],
+  "release_notes": [
+    "docs/releases/v1.1.0-rc.2.md",
+    "docs/releases/v1.1.0-rc.2.zh-CN.md"
+  ],
+  "included_commits": [
+    "eb397f62977ea2d9443d18006dcae4c981166136",
+    "2a3451191bec38b409110e697e6818c6b8d833b2",
+    "709d6bc6726faa75dc7d9f02cbcbde9493ff0682"
+  ],
+  "publication": {
+    "state": "queued_local",
+    "remote": "origin",
+    "target_branch": "main",
+    "requires_explicit_authorization": true
+  }
+}

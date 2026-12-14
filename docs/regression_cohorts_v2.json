@@ -1,0 +1,2659 @@
+{
+  "manifest_id": "f93d89258ad2ec9f4b6b78359a3d02bc67cd44e11c22b5df16fa147d9e05bb03",
+  "body": {
+    "spec": {
+      "policy": "release_candidate_regression_v2",
+      "scope": "candidate_source_prerequisites_not_complete_release_acceptance",
+      "seed": 20261015,
+      "fixed_per_backend": 10,
+      "fixed_required": 9,
+      "random_per_backend": 30,
+      "random_required": 27,
+      "random_per_stratum": 10,
+      "random_stratum_required": 9,
+      "obstacle_per_backend": 30,
+      "obstacle_per_family": 10,
+      "obstacle_family_required": 9,
+      "stop_per_backend": 10,
+      "stop_required": 10,
+      "minimum_lift_m": 0.05,
+      "maximum_place_error_m": 0.05,
+      "maximum_final_tilt_deg": 15,
+      "maximum_unexplained_controller_failures": 0,
+      "maximum_unverified_cleanup": 0,
+      "outer_trial_timeout_s": 240,
+      "computation_allowance_s": 40,
+      "required_command_clearance_policy": "phase_world_clearance_v1",
+      "no_replacements": true,
+      "no_mid_cohort_source_changes": true,
+      "omit_unrun_from_gate_denominator": false,
+      "fixed_world_sha256": "9062d121a992fd9d6b0c9a77a665887df8378d0f9d2b71040e6752c127f782c1",
+      "fixed_snapshot_id": "b37302d2ead81535ab38bf4989844a6d2507edc22be6a0a75df1907ef2a947f8",
+      "base_world_sha256": "4ec0d0655175adbd74f6203c230cc47f0ae76a474d40a4589f745496606b3edd",
+      "sensor_implementation": "serialized",
+      "sensor_binding": "absolute_sdf",
+      "sdk_sha256": "13a84480024cf3c2565c547d64101e5be3d0c2d6ba8c885b5c8275e03ceb1b24",
+      "sensor_sha256": "c7f04de5711fe2bd62631330abe1893b85ec0eba2d3a92b9c89884ec6caeacc5",
+      "source_capture_commit": "5a156dd5a9cf95c77bf966dd2db95573897db5a6",
+      "candidate_source_commit": "2896d77d9b333240e360d021d9a2ceaa7c99e06a",
+      "actual_untraced_owned_sensor_map_required": true
+    },
+    "order": {
+      "fixed": [
+        {
+          "case_id": "fixed.nominal.01.native",
+          "backend": "native",
+          "repetition": 1,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "fixed.nominal.01.python",
+          "backend": "python",
+          "repetition": 1,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "fixed.nominal.02.python",
+          "backend": "python",
+          "repetition": 2,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "fixed.nominal.02.native",
+          "backend": "native",
+          "repetition": 2,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "fixed.nominal.03.native",
+          "backend": "native",
+          "repetition": 3,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "fixed.nominal.03.python",
+          "backend": "python",
+          "repetition": 3,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "fixed.nominal.04.python",
+          "backend": "python",
+          "repetition": 4,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "fixed.nominal.04.native",
+          "backend": "native",
+          "repetition": 4,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "fixed.nominal.05.native",
+          "backend": "native",
+          "repetition": 5,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "fixed.nominal.05.python",
+          "backend": "python",
+          "repetition": 5,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "fixed.nominal.06.python",
+          "backend": "python",
+          "repetition": 6,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "fixed.nominal.06.native",
+          "backend": "native",
+          "repetition": 6,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "fixed.nominal.07.native",
+          "backend": "native",
+          "repetition": 7,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "fixed.nominal.07.python",
+          "backend": "python",
+          "repetition": 7,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "fixed.nominal.08.python",
+          "backend": "python",
+          "repetition": 8,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "fixed.nominal.08.native",
+          "backend": "native",
+          "repetition": 8,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "fixed.nominal.09.native",
+          "backend": "native",
+          "repetition": 9,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "fixed.nominal.09.python",
+          "backend": "python",
+          "repetition": 9,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "fixed.nominal.10.python",
+          "backend": "python",
+          "repetition": 10,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "fixed.nominal.10.native",
+          "backend": "native",
+          "repetition": 10,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        }
+      ],
+      "random": [
+        {
+          "case_id": "random.negative_y.01.native",
+          "backend": "native",
+          "repetition": 1,
+          "scenario": "negative_y",
+          "target_xy": [
+            0.553147,
+            -0.052062
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.negative_y.01.python",
+          "backend": "python",
+          "repetition": 1,
+          "scenario": "negative_y",
+          "target_xy": [
+            0.553147,
+            -0.052062
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.center_y.01.python",
+          "backend": "python",
+          "repetition": 1,
+          "scenario": "center_y",
+          "target_xy": [
+            0.518478,
+            0.012798
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.center_y.01.native",
+          "backend": "native",
+          "repetition": 1,
+          "scenario": "center_y",
+          "target_xy": [
+            0.518478,
+            0.012798
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.positive_y.01.native",
+          "backend": "native",
+          "repetition": 1,
+          "scenario": "positive_y",
+          "target_xy": [
+            0.483224,
+            0.044402
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.positive_y.01.python",
+          "backend": "python",
+          "repetition": 1,
+          "scenario": "positive_y",
+          "target_xy": [
+            0.483224,
+            0.044402
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.negative_y.02.python",
+          "backend": "python",
+          "repetition": 2,
+          "scenario": "negative_y",
+          "target_xy": [
+            0.522014,
+            -0.043099
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.negative_y.02.native",
+          "backend": "native",
+          "repetition": 2,
+          "scenario": "negative_y",
+          "target_xy": [
+            0.522014,
+            -0.043099
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.center_y.02.native",
+          "backend": "native",
+          "repetition": 2,
+          "scenario": "center_y",
+          "target_xy": [
+            0.51166,
+            0.006104
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.center_y.02.python",
+          "backend": "python",
+          "repetition": 2,
+          "scenario": "center_y",
+          "target_xy": [
+            0.51166,
+            0.006104
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.positive_y.02.python",
+          "backend": "python",
+          "repetition": 2,
+          "scenario": "positive_y",
+          "target_xy": [
+            0.558425,
+            0.045248
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.positive_y.02.native",
+          "backend": "native",
+          "repetition": 2,
+          "scenario": "positive_y",
+          "target_xy": [
+            0.558425,
+            0.045248
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.negative_y.03.native",
+          "backend": "native",
+          "repetition": 3,
+          "scenario": "negative_y",
+          "target_xy": [
+            0.532249,
+            -0.020194
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.negative_y.03.python",
+          "backend": "python",
+          "repetition": 3,
+          "scenario": "negative_y",
+          "target_xy": [
+            0.532249,
+            -0.020194
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.center_y.03.python",
+          "backend": "python",
+          "repetition": 3,
+          "scenario": "center_y",
+          "target_xy": [
+            0.546451,
+            0.011588
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.center_y.03.native",
+          "backend": "native",
+          "repetition": 3,
+          "scenario": "center_y",
+          "target_xy": [
+            0.546451,
+            0.011588
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.positive_y.03.native",
+          "backend": "native",
+          "repetition": 3,
+          "scenario": "positive_y",
+          "target_xy": [
+            0.519813,
+            0.054101
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.positive_y.03.python",
+          "backend": "python",
+          "repetition": 3,
+          "scenario": "positive_y",
+          "target_xy": [
+            0.519813,
+            0.054101
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.negative_y.04.python",
+          "backend": "python",
+          "repetition": 4,
+          "scenario": "negative_y",
+          "target_xy": [
+            0.484647,
+            -0.050633
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.negative_y.04.native",
+          "backend": "native",
+          "repetition": 4,
+          "scenario": "negative_y",
+          "target_xy": [
+            0.484647,
+            -0.050633
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.center_y.04.native",
+          "backend": "native",
+          "repetition": 4,
+          "scenario": "center_y",
+          "target_xy": [
+            0.494398,
+            0.019631
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.center_y.04.python",
+          "backend": "python",
+          "repetition": 4,
+          "scenario": "center_y",
+          "target_xy": [
+            0.494398,
+            0.019631
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.positive_y.04.python",
+          "backend": "python",
+          "repetition": 4,
+          "scenario": "positive_y",
+          "target_xy": [
+            0.501694,
+            0.034051
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.positive_y.04.native",
+          "backend": "native",
+          "repetition": 4,
+          "scenario": "positive_y",
+          "target_xy": [
+            0.501694,
+            0.034051
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.negative_y.05.native",
+          "backend": "native",
+          "repetition": 5,
+          "scenario": "negative_y",
+          "target_xy": [
+            0.554411,
+            -0.049199
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.negative_y.05.python",
+          "backend": "python",
+          "repetition": 5,
+          "scenario": "negative_y",
+          "target_xy": [
+            0.554411,
+            -0.049199
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.center_y.05.python",
+          "backend": "python",
+          "repetition": 5,
+          "scenario": "center_y",
+          "target_xy": [
+            0.511268,
+            0.013908
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.center_y.05.native",
+          "backend": "native",
+          "repetition": 5,
+          "scenario": "center_y",
+          "target_xy": [
+            0.511268,
+            0.013908
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.positive_y.05.native",
+          "backend": "native",
+          "repetition": 5,
+          "scenario": "positive_y",
+          "target_xy": [
+            0.483637,
+            0.052589
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.positive_y.05.python",
+          "backend": "python",
+          "repetition": 5,
+          "scenario": "positive_y",
+          "target_xy": [
+            0.483637,
+            0.052589
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.negative_y.06.python",
+          "backend": "python",
+          "repetition": 6,
+          "scenario": "negative_y",
+          "target_xy": [
+            0.553966,
+            -0.027942
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.negative_y.06.native",
+          "backend": "native",
+          "repetition": 6,
+          "scenario": "negative_y",
+          "target_xy": [
+            0.553966,
+            -0.027942
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.center_y.06.native",
+          "backend": "native",
+          "repetition": 6,
+          "scenario": "center_y",
+          "target_xy": [
+            0.523012,
+            -0.002992
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.center_y.06.python",
+          "backend": "python",
+          "repetition": 6,
+          "scenario": "center_y",
+          "target_xy": [
+            0.523012,
+            -0.002992
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.positive_y.06.python",
+          "backend": "python",
+          "repetition": 6,
+          "scenario": "positive_y",
+          "target_xy": [
+            0.550892,
+            0.045839
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.positive_y.06.native",
+          "backend": "native",
+          "repetition": 6,
+          "scenario": "positive_y",
+          "target_xy": [
+            0.550892,
+            0.045839
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.negative_y.07.native",
+          "backend": "native",
+          "repetition": 7,
+          "scenario": "negative_y",
+          "target_xy": [
+            0.532814,
+            -0.040146
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.negative_y.07.python",
+          "backend": "python",
+          "repetition": 7,
+          "scenario": "negative_y",
+          "target_xy": [
+            0.532814,
+            -0.040146
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.center_y.07.python",
+          "backend": "python",
+          "repetition": 7,
+          "scenario": "center_y",
+          "target_xy": [
+            0.489148,
+            -0.017227
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.center_y.07.native",
+          "backend": "native",
+          "repetition": 7,
+          "scenario": "center_y",
+          "target_xy": [
+            0.489148,
+            -0.017227
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.positive_y.07.native",
+          "backend": "native",
+          "repetition": 7,
+          "scenario": "positive_y",
+          "target_xy": [
+            0.495244,
+            0.021487
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.positive_y.07.python",
+          "backend": "python",
+          "repetition": 7,
+          "scenario": "positive_y",
+          "target_xy": [
+            0.495244,
+            0.021487
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.negative_y.08.python",
+          "backend": "python",
+          "repetition": 8,
+          "scenario": "negative_y",
+          "target_xy": [
+            0.515276,
+            -0.024791
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.negative_y.08.native",
+          "backend": "native",
+          "repetition": 8,
+          "scenario": "negative_y",
+          "target_xy": [
+            0.515276,
+            -0.024791
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.center_y.08.native",
+          "backend": "native",
+          "repetition": 8,
+          "scenario": "center_y",
+          "target_xy": [
+            0.496313,
+            -0.019265
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.center_y.08.python",
+          "backend": "python",
+          "repetition": 8,
+          "scenario": "center_y",
+          "target_xy": [
+            0.496313,
+            -0.019265
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.positive_y.08.python",
+          "backend": "python",
+          "repetition": 8,
+          "scenario": "positive_y",
+          "target_xy": [
+            0.555584,
+            0.042456
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.positive_y.08.native",
+          "backend": "native",
+          "repetition": 8,
+          "scenario": "positive_y",
+          "target_xy": [
+            0.555584,
+            0.042456
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.negative_y.09.native",
+          "backend": "native",
+          "repetition": 9,
+          "scenario": "negative_y",
+          "target_xy": [
+            0.526576,
+            -0.031529
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.negative_y.09.python",
+          "backend": "python",
+          "repetition": 9,
+          "scenario": "negative_y",
+          "target_xy": [
+            0.526576,
+            -0.031529
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.center_y.09.python",
+          "backend": "python",
+          "repetition": 9,
+          "scenario": "center_y",
+          "target_xy": [
+            0.558192,
+            0.01977
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.center_y.09.native",
+          "backend": "native",
+          "repetition": 9,
+          "scenario": "center_y",
+          "target_xy": [
+            0.558192,
+            0.01977
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.positive_y.09.native",
+          "backend": "native",
+          "repetition": 9,
+          "scenario": "positive_y",
+          "target_xy": [
+            0.510381,
+            0.057109
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.positive_y.09.python",
+          "backend": "python",
+          "repetition": 9,
+          "scenario": "positive_y",
+          "target_xy": [
+            0.510381,
+            0.057109
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.negative_y.10.python",
+          "backend": "python",
+          "repetition": 10,
+          "scenario": "negative_y",
+          "target_xy": [
+            0.537268,
+            -0.05467
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.negative_y.10.native",
+          "backend": "native",
+          "repetition": 10,
+          "scenario": "negative_y",
+          "target_xy": [
+            0.537268,
+            -0.05467
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.center_y.10.native",
+          "backend": "native",
+          "repetition": 10,
+          "scenario": "center_y",
+          "target_xy": [
+            0.504413,
+            -0.018685
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.center_y.10.python",
+          "backend": "python",
+          "repetition": 10,
+          "scenario": "center_y",
+          "target_xy": [
+            0.504413,
+            -0.018685
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.positive_y.10.python",
+          "backend": "python",
+          "repetition": 10,
+          "scenario": "positive_y",
+          "target_xy": [
+            0.521131,
+            0.034095
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "random.positive_y.10.native",
+          "backend": "native",
+          "repetition": 10,
+          "scenario": "positive_y",
+          "target_xy": [
+            0.521131,
+            0.034095
+          ],
+          "obstacle": null
+        }
+      ],
+      "obstacle": [
+        {
+          "case_id": "obstacle.center_tall_barrier.01.native",
+          "backend": "native",
+          "repetition": 1,
+          "scenario": "center_tall_barrier",
+          "target_xy": [
+            0.55,
+            0
+          ],
+          "obstacle": {
+            "name": "center_tall_barrier",
+            "target_x": 0.55,
+            "target_y": 0,
+            "obstacle_pose_xyz": [
+              0.37,
+              0,
+              0.18
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.18,
+              0.36
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.center_tall_barrier.01.python",
+          "backend": "python",
+          "repetition": 1,
+          "scenario": "center_tall_barrier",
+          "target_xy": [
+            0.55,
+            0
+          ],
+          "obstacle": {
+            "name": "center_tall_barrier",
+            "target_x": 0.55,
+            "target_y": 0,
+            "obstacle_pose_xyz": [
+              0.37,
+              0,
+              0.18
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.18,
+              0.36
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.positive_y_barrier.01.python",
+          "backend": "python",
+          "repetition": 1,
+          "scenario": "positive_y_barrier",
+          "target_xy": [
+            0.54,
+            -0.1
+          ],
+          "obstacle": {
+            "name": "positive_y_barrier",
+            "target_x": 0.54,
+            "target_y": -0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.positive_y_barrier.01.native",
+          "backend": "native",
+          "repetition": 1,
+          "scenario": "positive_y_barrier",
+          "target_xy": [
+            0.54,
+            -0.1
+          ],
+          "obstacle": {
+            "name": "positive_y_barrier",
+            "target_x": 0.54,
+            "target_y": -0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.negative_y_barrier.01.native",
+          "backend": "native",
+          "repetition": 1,
+          "scenario": "negative_y_barrier",
+          "target_xy": [
+            0.54,
+            0.1
+          ],
+          "obstacle": {
+            "name": "negative_y_barrier",
+            "target_x": 0.54,
+            "target_y": 0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              -0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.negative_y_barrier.01.python",
+          "backend": "python",
+          "repetition": 1,
+          "scenario": "negative_y_barrier",
+          "target_xy": [
+            0.54,
+            0.1
+          ],
+          "obstacle": {
+            "name": "negative_y_barrier",
+            "target_x": 0.54,
+            "target_y": 0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              -0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.center_tall_barrier.02.python",
+          "backend": "python",
+          "repetition": 2,
+          "scenario": "center_tall_barrier",
+          "target_xy": [
+            0.55,
+            0
+          ],
+          "obstacle": {
+            "name": "center_tall_barrier",
+            "target_x": 0.55,
+            "target_y": 0,
+            "obstacle_pose_xyz": [
+              0.37,
+              0,
+              0.18
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.18,
+              0.36
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.center_tall_barrier.02.native",
+          "backend": "native",
+          "repetition": 2,
+          "scenario": "center_tall_barrier",
+          "target_xy": [
+            0.55,
+            0
+          ],
+          "obstacle": {
+            "name": "center_tall_barrier",
+            "target_x": 0.55,
+            "target_y": 0,
+            "obstacle_pose_xyz": [
+              0.37,
+              0,
+              0.18
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.18,
+              0.36
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.positive_y_barrier.02.native",
+          "backend": "native",
+          "repetition": 2,
+          "scenario": "positive_y_barrier",
+          "target_xy": [
+            0.54,
+            -0.1
+          ],
+          "obstacle": {
+            "name": "positive_y_barrier",
+            "target_x": 0.54,
+            "target_y": -0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.positive_y_barrier.02.python",
+          "backend": "python",
+          "repetition": 2,
+          "scenario": "positive_y_barrier",
+          "target_xy": [
+            0.54,
+            -0.1
+          ],
+          "obstacle": {
+            "name": "positive_y_barrier",
+            "target_x": 0.54,
+            "target_y": -0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.negative_y_barrier.02.python",
+          "backend": "python",
+          "repetition": 2,
+          "scenario": "negative_y_barrier",
+          "target_xy": [
+            0.54,
+            0.1
+          ],
+          "obstacle": {
+            "name": "negative_y_barrier",
+            "target_x": 0.54,
+            "target_y": 0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              -0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.negative_y_barrier.02.native",
+          "backend": "native",
+          "repetition": 2,
+          "scenario": "negative_y_barrier",
+          "target_xy": [
+            0.54,
+            0.1
+          ],
+          "obstacle": {
+            "name": "negative_y_barrier",
+            "target_x": 0.54,
+            "target_y": 0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              -0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.center_tall_barrier.03.native",
+          "backend": "native",
+          "repetition": 3,
+          "scenario": "center_tall_barrier",
+          "target_xy": [
+            0.55,
+            0
+          ],
+          "obstacle": {
+            "name": "center_tall_barrier",
+            "target_x": 0.55,
+            "target_y": 0,
+            "obstacle_pose_xyz": [
+              0.37,
+              0,
+              0.18
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.18,
+              0.36
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.center_tall_barrier.03.python",
+          "backend": "python",
+          "repetition": 3,
+          "scenario": "center_tall_barrier",
+          "target_xy": [
+            0.55,
+            0
+          ],
+          "obstacle": {
+            "name": "center_tall_barrier",
+            "target_x": 0.55,
+            "target_y": 0,
+            "obstacle_pose_xyz": [
+              0.37,
+              0,
+              0.18
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.18,
+              0.36
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.positive_y_barrier.03.python",
+          "backend": "python",
+          "repetition": 3,
+          "scenario": "positive_y_barrier",
+          "target_xy": [
+            0.54,
+            -0.1
+          ],
+          "obstacle": {
+            "name": "positive_y_barrier",
+            "target_x": 0.54,
+            "target_y": -0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.positive_y_barrier.03.native",
+          "backend": "native",
+          "repetition": 3,
+          "scenario": "positive_y_barrier",
+          "target_xy": [
+            0.54,
+            -0.1
+          ],
+          "obstacle": {
+            "name": "positive_y_barrier",
+            "target_x": 0.54,
+            "target_y": -0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.negative_y_barrier.03.native",
+          "backend": "native",
+          "repetition": 3,
+          "scenario": "negative_y_barrier",
+          "target_xy": [
+            0.54,
+            0.1
+          ],
+          "obstacle": {
+            "name": "negative_y_barrier",
+            "target_x": 0.54,
+            "target_y": 0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              -0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.negative_y_barrier.03.python",
+          "backend": "python",
+          "repetition": 3,
+          "scenario": "negative_y_barrier",
+          "target_xy": [
+            0.54,
+            0.1
+          ],
+          "obstacle": {
+            "name": "negative_y_barrier",
+            "target_x": 0.54,
+            "target_y": 0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              -0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.center_tall_barrier.04.python",
+          "backend": "python",
+          "repetition": 4,
+          "scenario": "center_tall_barrier",
+          "target_xy": [
+            0.55,
+            0
+          ],
+          "obstacle": {
+            "name": "center_tall_barrier",
+            "target_x": 0.55,
+            "target_y": 0,
+            "obstacle_pose_xyz": [
+              0.37,
+              0,
+              0.18
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.18,
+              0.36
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.center_tall_barrier.04.native",
+          "backend": "native",
+          "repetition": 4,
+          "scenario": "center_tall_barrier",
+          "target_xy": [
+            0.55,
+            0
+          ],
+          "obstacle": {
+            "name": "center_tall_barrier",
+            "target_x": 0.55,
+            "target_y": 0,
+            "obstacle_pose_xyz": [
+              0.37,
+              0,
+              0.18
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.18,
+              0.36
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.positive_y_barrier.04.native",
+          "backend": "native",
+          "repetition": 4,
+          "scenario": "positive_y_barrier",
+          "target_xy": [
+            0.54,
+            -0.1
+          ],
+          "obstacle": {
+            "name": "positive_y_barrier",
+            "target_x": 0.54,
+            "target_y": -0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.positive_y_barrier.04.python",
+          "backend": "python",
+          "repetition": 4,
+          "scenario": "positive_y_barrier",
+          "target_xy": [
+            0.54,
+            -0.1
+          ],
+          "obstacle": {
+            "name": "positive_y_barrier",
+            "target_x": 0.54,
+            "target_y": -0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.negative_y_barrier.04.python",
+          "backend": "python",
+          "repetition": 4,
+          "scenario": "negative_y_barrier",
+          "target_xy": [
+            0.54,
+            0.1
+          ],
+          "obstacle": {
+            "name": "negative_y_barrier",
+            "target_x": 0.54,
+            "target_y": 0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              -0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.negative_y_barrier.04.native",
+          "backend": "native",
+          "repetition": 4,
+          "scenario": "negative_y_barrier",
+          "target_xy": [
+            0.54,
+            0.1
+          ],
+          "obstacle": {
+            "name": "negative_y_barrier",
+            "target_x": 0.54,
+            "target_y": 0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              -0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.center_tall_barrier.05.native",
+          "backend": "native",
+          "repetition": 5,
+          "scenario": "center_tall_barrier",
+          "target_xy": [
+            0.55,
+            0
+          ],
+          "obstacle": {
+            "name": "center_tall_barrier",
+            "target_x": 0.55,
+            "target_y": 0,
+            "obstacle_pose_xyz": [
+              0.37,
+              0,
+              0.18
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.18,
+              0.36
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.center_tall_barrier.05.python",
+          "backend": "python",
+          "repetition": 5,
+          "scenario": "center_tall_barrier",
+          "target_xy": [
+            0.55,
+            0
+          ],
+          "obstacle": {
+            "name": "center_tall_barrier",
+            "target_x": 0.55,
+            "target_y": 0,
+            "obstacle_pose_xyz": [
+              0.37,
+              0,
+              0.18
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.18,
+              0.36
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.positive_y_barrier.05.python",
+          "backend": "python",
+          "repetition": 5,
+          "scenario": "positive_y_barrier",
+          "target_xy": [
+            0.54,
+            -0.1
+          ],
+          "obstacle": {
+            "name": "positive_y_barrier",
+            "target_x": 0.54,
+            "target_y": -0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.positive_y_barrier.05.native",
+          "backend": "native",
+          "repetition": 5,
+          "scenario": "positive_y_barrier",
+          "target_xy": [
+            0.54,
+            -0.1
+          ],
+          "obstacle": {
+            "name": "positive_y_barrier",
+            "target_x": 0.54,
+            "target_y": -0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.negative_y_barrier.05.native",
+          "backend": "native",
+          "repetition": 5,
+          "scenario": "negative_y_barrier",
+          "target_xy": [
+            0.54,
+            0.1
+          ],
+          "obstacle": {
+            "name": "negative_y_barrier",
+            "target_x": 0.54,
+            "target_y": 0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              -0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.negative_y_barrier.05.python",
+          "backend": "python",
+          "repetition": 5,
+          "scenario": "negative_y_barrier",
+          "target_xy": [
+            0.54,
+            0.1
+          ],
+          "obstacle": {
+            "name": "negative_y_barrier",
+            "target_x": 0.54,
+            "target_y": 0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              -0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.center_tall_barrier.06.python",
+          "backend": "python",
+          "repetition": 6,
+          "scenario": "center_tall_barrier",
+          "target_xy": [
+            0.55,
+            0
+          ],
+          "obstacle": {
+            "name": "center_tall_barrier",
+            "target_x": 0.55,
+            "target_y": 0,
+            "obstacle_pose_xyz": [
+              0.37,
+              0,
+              0.18
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.18,
+              0.36
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.center_tall_barrier.06.native",
+          "backend": "native",
+          "repetition": 6,
+          "scenario": "center_tall_barrier",
+          "target_xy": [
+            0.55,
+            0
+          ],
+          "obstacle": {
+            "name": "center_tall_barrier",
+            "target_x": 0.55,
+            "target_y": 0,
+            "obstacle_pose_xyz": [
+              0.37,
+              0,
+              0.18
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.18,
+              0.36
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.positive_y_barrier.06.native",
+          "backend": "native",
+          "repetition": 6,
+          "scenario": "positive_y_barrier",
+          "target_xy": [
+            0.54,
+            -0.1
+          ],
+          "obstacle": {
+            "name": "positive_y_barrier",
+            "target_x": 0.54,
+            "target_y": -0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.positive_y_barrier.06.python",
+          "backend": "python",
+          "repetition": 6,
+          "scenario": "positive_y_barrier",
+          "target_xy": [
+            0.54,
+            -0.1
+          ],
+          "obstacle": {
+            "name": "positive_y_barrier",
+            "target_x": 0.54,
+            "target_y": -0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.negative_y_barrier.06.python",
+          "backend": "python",
+          "repetition": 6,
+          "scenario": "negative_y_barrier",
+          "target_xy": [
+            0.54,
+            0.1
+          ],
+          "obstacle": {
+            "name": "negative_y_barrier",
+            "target_x": 0.54,
+            "target_y": 0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              -0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.negative_y_barrier.06.native",
+          "backend": "native",
+          "repetition": 6,
+          "scenario": "negative_y_barrier",
+          "target_xy": [
+            0.54,
+            0.1
+          ],
+          "obstacle": {
+            "name": "negative_y_barrier",
+            "target_x": 0.54,
+            "target_y": 0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              -0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.center_tall_barrier.07.native",
+          "backend": "native",
+          "repetition": 7,
+          "scenario": "center_tall_barrier",
+          "target_xy": [
+            0.55,
+            0
+          ],
+          "obstacle": {
+            "name": "center_tall_barrier",
+            "target_x": 0.55,
+            "target_y": 0,
+            "obstacle_pose_xyz": [
+              0.37,
+              0,
+              0.18
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.18,
+              0.36
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.center_tall_barrier.07.python",
+          "backend": "python",
+          "repetition": 7,
+          "scenario": "center_tall_barrier",
+          "target_xy": [
+            0.55,
+            0
+          ],
+          "obstacle": {
+            "name": "center_tall_barrier",
+            "target_x": 0.55,
+            "target_y": 0,
+            "obstacle_pose_xyz": [
+              0.37,
+              0,
+              0.18
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.18,
+              0.36
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.positive_y_barrier.07.python",
+          "backend": "python",
+          "repetition": 7,
+          "scenario": "positive_y_barrier",
+          "target_xy": [
+            0.54,
+            -0.1
+          ],
+          "obstacle": {
+            "name": "positive_y_barrier",
+            "target_x": 0.54,
+            "target_y": -0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.positive_y_barrier.07.native",
+          "backend": "native",
+          "repetition": 7,
+          "scenario": "positive_y_barrier",
+          "target_xy": [
+            0.54,
+            -0.1
+          ],
+          "obstacle": {
+            "name": "positive_y_barrier",
+            "target_x": 0.54,
+            "target_y": -0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.negative_y_barrier.07.native",
+          "backend": "native",
+          "repetition": 7,
+          "scenario": "negative_y_barrier",
+          "target_xy": [
+            0.54,
+            0.1
+          ],
+          "obstacle": {
+            "name": "negative_y_barrier",
+            "target_x": 0.54,
+            "target_y": 0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              -0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.negative_y_barrier.07.python",
+          "backend": "python",
+          "repetition": 7,
+          "scenario": "negative_y_barrier",
+          "target_xy": [
+            0.54,
+            0.1
+          ],
+          "obstacle": {
+            "name": "negative_y_barrier",
+            "target_x": 0.54,
+            "target_y": 0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              -0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.center_tall_barrier.08.python",
+          "backend": "python",
+          "repetition": 8,
+          "scenario": "center_tall_barrier",
+          "target_xy": [
+            0.55,
+            0
+          ],
+          "obstacle": {
+            "name": "center_tall_barrier",
+            "target_x": 0.55,
+            "target_y": 0,
+            "obstacle_pose_xyz": [
+              0.37,
+              0,
+              0.18
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.18,
+              0.36
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.center_tall_barrier.08.native",
+          "backend": "native",
+          "repetition": 8,
+          "scenario": "center_tall_barrier",
+          "target_xy": [
+            0.55,
+            0
+          ],
+          "obstacle": {
+            "name": "center_tall_barrier",
+            "target_x": 0.55,
+            "target_y": 0,
+            "obstacle_pose_xyz": [
+              0.37,
+              0,
+              0.18
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.18,
+              0.36
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.positive_y_barrier.08.native",
+          "backend": "native",
+          "repetition": 8,
+          "scenario": "positive_y_barrier",
+          "target_xy": [
+            0.54,
+            -0.1
+          ],
+          "obstacle": {
+            "name": "positive_y_barrier",
+            "target_x": 0.54,
+            "target_y": -0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.positive_y_barrier.08.python",
+          "backend": "python",
+          "repetition": 8,
+          "scenario": "positive_y_barrier",
+          "target_xy": [
+            0.54,
+            -0.1
+          ],
+          "obstacle": {
+            "name": "positive_y_barrier",
+            "target_x": 0.54,
+            "target_y": -0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.negative_y_barrier.08.python",
+          "backend": "python",
+          "repetition": 8,
+          "scenario": "negative_y_barrier",
+          "target_xy": [
+            0.54,
+            0.1
+          ],
+          "obstacle": {
+            "name": "negative_y_barrier",
+            "target_x": 0.54,
+            "target_y": 0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              -0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.negative_y_barrier.08.native",
+          "backend": "native",
+          "repetition": 8,
+          "scenario": "negative_y_barrier",
+          "target_xy": [
+            0.54,
+            0.1
+          ],
+          "obstacle": {
+            "name": "negative_y_barrier",
+            "target_x": 0.54,
+            "target_y": 0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              -0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.center_tall_barrier.09.native",
+          "backend": "native",
+          "repetition": 9,
+          "scenario": "center_tall_barrier",
+          "target_xy": [
+            0.55,
+            0
+          ],
+          "obstacle": {
+            "name": "center_tall_barrier",
+            "target_x": 0.55,
+            "target_y": 0,
+            "obstacle_pose_xyz": [
+              0.37,
+              0,
+              0.18
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.18,
+              0.36
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.center_tall_barrier.09.python",
+          "backend": "python",
+          "repetition": 9,
+          "scenario": "center_tall_barrier",
+          "target_xy": [
+            0.55,
+            0
+          ],
+          "obstacle": {
+            "name": "center_tall_barrier",
+            "target_x": 0.55,
+            "target_y": 0,
+            "obstacle_pose_xyz": [
+              0.37,
+              0,
+              0.18
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.18,
+              0.36
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.positive_y_barrier.09.python",
+          "backend": "python",
+          "repetition": 9,
+          "scenario": "positive_y_barrier",
+          "target_xy": [
+            0.54,
+            -0.1
+          ],
+          "obstacle": {
+            "name": "positive_y_barrier",
+            "target_x": 0.54,
+            "target_y": -0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.positive_y_barrier.09.native",
+          "backend": "native",
+          "repetition": 9,
+          "scenario": "positive_y_barrier",
+          "target_xy": [
+            0.54,
+            -0.1
+          ],
+          "obstacle": {
+            "name": "positive_y_barrier",
+            "target_x": 0.54,
+            "target_y": -0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.negative_y_barrier.09.native",
+          "backend": "native",
+          "repetition": 9,
+          "scenario": "negative_y_barrier",
+          "target_xy": [
+            0.54,
+            0.1
+          ],
+          "obstacle": {
+            "name": "negative_y_barrier",
+            "target_x": 0.54,
+            "target_y": 0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              -0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.negative_y_barrier.09.python",
+          "backend": "python",
+          "repetition": 9,
+          "scenario": "negative_y_barrier",
+          "target_xy": [
+            0.54,
+            0.1
+          ],
+          "obstacle": {
+            "name": "negative_y_barrier",
+            "target_x": 0.54,
+            "target_y": 0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              -0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.center_tall_barrier.10.python",
+          "backend": "python",
+          "repetition": 10,
+          "scenario": "center_tall_barrier",
+          "target_xy": [
+            0.55,
+            0
+          ],
+          "obstacle": {
+            "name": "center_tall_barrier",
+            "target_x": 0.55,
+            "target_y": 0,
+            "obstacle_pose_xyz": [
+              0.37,
+              0,
+              0.18
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.18,
+              0.36
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.center_tall_barrier.10.native",
+          "backend": "native",
+          "repetition": 10,
+          "scenario": "center_tall_barrier",
+          "target_xy": [
+            0.55,
+            0
+          ],
+          "obstacle": {
+            "name": "center_tall_barrier",
+            "target_x": 0.55,
+            "target_y": 0,
+            "obstacle_pose_xyz": [
+              0.37,
+              0,
+              0.18
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.18,
+              0.36
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.positive_y_barrier.10.native",
+          "backend": "native",
+          "repetition": 10,
+          "scenario": "positive_y_barrier",
+          "target_xy": [
+            0.54,
+            -0.1
+          ],
+          "obstacle": {
+            "name": "positive_y_barrier",
+            "target_x": 0.54,
+            "target_y": -0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.positive_y_barrier.10.python",
+          "backend": "python",
+          "repetition": 10,
+          "scenario": "positive_y_barrier",
+          "target_xy": [
+            0.54,
+            -0.1
+          ],
+          "obstacle": {
+            "name": "positive_y_barrier",
+            "target_x": 0.54,
+            "target_y": -0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.negative_y_barrier.10.python",
+          "backend": "python",
+          "repetition": 10,
+          "scenario": "negative_y_barrier",
+          "target_xy": [
+            0.54,
+            0.1
+          ],
+          "obstacle": {
+            "name": "negative_y_barrier",
+            "target_x": 0.54,
+            "target_y": 0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              -0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        },
+        {
+          "case_id": "obstacle.negative_y_barrier.10.native",
+          "backend": "native",
+          "repetition": 10,
+          "scenario": "negative_y_barrier",
+          "target_xy": [
+            0.54,
+            0.1
+          ],
+          "obstacle": {
+            "name": "negative_y_barrier",
+            "target_x": 0.54,
+            "target_y": 0.1,
+            "obstacle_pose_xyz": [
+              0.37,
+              -0.08,
+              0.17
+            ],
+            "obstacle_size_xyz": [
+              0.12,
+              0.2,
+              0.34
+            ]
+          }
+        }
+      ],
+      "stop": [
+        {
+          "case_id": "stop.nominal.01.native",
+          "backend": "native",
+          "repetition": 1,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "stop.nominal.01.python",
+          "backend": "python",
+          "repetition": 1,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "stop.nominal.02.python",
+          "backend": "python",
+          "repetition": 2,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "stop.nominal.02.native",
+          "backend": "native",
+          "repetition": 2,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "stop.nominal.03.native",
+          "backend": "native",
+          "repetition": 3,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "stop.nominal.03.python",
+          "backend": "python",
+          "repetition": 3,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "stop.nominal.04.python",
+          "backend": "python",
+          "repetition": 4,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "stop.nominal.04.native",
+          "backend": "native",
+          "repetition": 4,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "stop.nominal.05.native",
+          "backend": "native",
+          "repetition": 5,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "stop.nominal.05.python",
+          "backend": "python",
+          "repetition": 5,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "stop.nominal.06.python",
+          "backend": "python",
+          "repetition": 6,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "stop.nominal.06.native",
+          "backend": "native",
+          "repetition": 6,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "stop.nominal.07.native",
+          "backend": "native",
+          "repetition": 7,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "stop.nominal.07.python",
+          "backend": "python",
+          "repetition": 7,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "stop.nominal.08.python",
+          "backend": "python",
+          "repetition": 8,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "stop.nominal.08.native",
+          "backend": "native",
+          "repetition": 8,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "stop.nominal.09.native",
+          "backend": "native",
+          "repetition": 9,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "stop.nominal.09.python",
+          "backend": "python",
+          "repetition": 9,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "stop.nominal.10.python",
+          "backend": "python",
+          "repetition": 10,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        },
+        {
+          "case_id": "stop.nominal.10.native",
+          "backend": "native",
+          "repetition": 10,
+          "scenario": "nominal",
+          "target_xy": [
+            0.52,
+            0
+          ],
+          "obstacle": null
+        }
+      ]
+    },
+    "planner": "RRTConnectkConfigDefault",
+    "ompl_rng_seed_claimed": false,
+    "random_and_obstacle_adapters_ready": false,
+    "input_acquisition": "new action-free RGB-D source for explicit derived world; changed random/obstacle worlds still require new acquisition",
+    "predecessor_policy": "release_candidate_regression_v1",
+    "predecessor_protocol_unchanged": true,
+    "sensor_map_scope": "one owned untraced map in capture loop, not a motion interlock"
+  }
+}

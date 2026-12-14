@@ -27,3 +27,12 @@ artifacts/*
 artifacts/baselines/**/*_logs
 artifacts/baselines/**/*.log
 artifacts/baselines/**/worlds
+
+# Reviewed, static test fixtures and release summaries.
+!artifacts/baselines/m2_virtual_joint_state_20260927/three_scenarios/worlds/
+!artifacts/baselines/m2_plane_clearance_20260927/three_scenarios/worlds/
+!artifacts/baselines/m2_virtual_joint_state_20260927/three_scenarios/worlds/*.sdf
+!artifacts/baselines/m2_plane_clearance_20260927/three_scenarios/worlds/*.sdf
+!docs/assets/**/*.svg
+!docs/assets/**/*.csv
+!docs/assets/*.svg

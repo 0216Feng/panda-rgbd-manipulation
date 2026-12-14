@@ -1,0 +1,18 @@
+Selected event occurrences from the original diagnostic
+Source SHA-256 b44bdcb0cf7e377d3063c6e6c08e61b3fa9eb22c7f9d6351af53f57d4627913c
+SIGINT
+SIGINT
+SIGINT
+SIGINT
+SIGINT
+SIGINT
+SIGINT
+SIGINT
+rcl_shutdown already called
+rcl_shutdown already called
+rcl_shutdown already called
+rcl_shutdown already called
+rcl_shutdown already called
+rcl_shutdown already called
+rcl_shutdown already called
+rcl_shutdown already called

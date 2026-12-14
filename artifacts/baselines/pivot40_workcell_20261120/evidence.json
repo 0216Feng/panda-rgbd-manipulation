@@ -1,0 +1,323 @@
+{
+  "square": {
+    "cases": {
+      "A": {
+        "endpoint_counts": {
+          "0": 1,
+          "90": 0,
+          "180": 0,
+          "270": 6
+        },
+        "closures": 4,
+        "closure_passes": 0,
+        "motion": {
+          "104-2": {
+            "loaded_descent": {
+              "passed": true,
+              "clearance_m": 0.012824892897654054,
+              "samples": 600,
+              "collisions": 0
+            },
+            "open_retreat": {
+              "passed": true,
+              "clearance_m": 0.004916560226288952,
+              "samples": 600,
+              "collisions": 0
+            }
+          },
+          "104-3": {
+            "loaded_descent": {
+              "passed": true,
+              "clearance_m": 0.01282489289853891,
+              "samples": 600,
+              "collisions": 0
+            },
+            "open_retreat": {
+              "passed": true,
+              "clearance_m": 0.0049165602273579375,
+              "samples": 600,
+              "collisions": 0
+            }
+          },
+          "112-2": {
+            "loaded_descent": {
+              "passed": true,
+              "clearance_m": 0.013262803024818545,
+              "samples": 600,
+              "collisions": 0
+            },
+            "open_retreat": {
+              "passed": true,
+              "clearance_m": 0.004916560226155306,
+              "samples": 600,
+              "collisions": 0
+            }
+          },
+          "112-3": {
+            "loaded_descent": {
+              "passed": true,
+              "clearance_m": 0.013262803027767152,
+              "samples": 600,
+              "collisions": 0
+            },
+            "open_retreat": {
+              "passed": true,
+              "clearance_m": 0.004916560227384246,
+              "samples": 600,
+              "collisions": 0
+            }
+          },
+          "120-2": {
+            "loaded_descent": {
+              "passed": true,
+              "clearance_m": 0.018397845996453388,
+              "samples": 600,
+              "collisions": 0
+            },
+            "open_retreat": {
+              "passed": true,
+              "clearance_m": 0.00491656022638355,
+              "samples": 600,
+              "collisions": 0
+            }
+          },
+          "120-3": {
+            "loaded_descent": {
+              "passed": true,
+              "clearance_m": 0.018397845997572326,
+              "samples": 600,
+              "collisions": 0
+            },
+            "open_retreat": {
+              "passed": true,
+              "clearance_m": 0.004916560226904838,
+              "samples": 600,
+              "collisions": 0
+            }
+          }
+        }
+      },
+      "B": {
+        "endpoint_counts": {
+          "0": 0,
+          "90": 0,
+          "180": 0,
+          "270": 6
+        },
+        "closures": 4,
+        "closure_passes": 0,
+        "motion": {
+          "104-2": {
+            "loaded_descent": {
+              "passed": true,
+              "clearance_m": 0.02159640850120743,
+              "samples": 600,
+              "collisions": 0
+            },
+            "open_retreat": {
+              "passed": true,
+              "clearance_m": 0.005561909962582117,
+              "samples": 600,
+              "collisions": 0
+            }
+          },
+          "104-3": {
+            "loaded_descent": {
+              "passed": true,
+              "clearance_m": 0.021596408502161574,
+              "samples": 600,
+              "collisions": 0
+            },
+            "open_retreat": {
+              "passed": true,
+              "clearance_m": 0.005561909964089035,
+              "samples": 600,
+              "collisions": 0
+            }
+          },
+          "112-2": {
+            "loaded_descent": {
+              "passed": true,
+              "clearance_m": 0.02216863856579504,
+              "samples": 600,
+              "collisions": 0
+            },
+            "open_retreat": {
+              "passed": true,
+              "clearance_m": 0.00556190996256969,
+              "samples": 600,
+              "collisions": 0
+            }
+          },
+          "112-3": {
+            "loaded_descent": {
+              "passed": true,
+              "clearance_m": 0.022168638568324905,
+              "samples": 600,
+              "collisions": 0
+            },
+            "open_retreat": {
+              "passed": true,
+              "clearance_m": 0.005561909964230199,
+              "samples": 600,
+              "collisions": 0
+            }
+          },
+          "120-2": {
+            "loaded_descent": {
+              "passed": true,
+              "clearance_m": 0.022168638565509213,
+              "samples": 600,
+              "collisions": 0
+            },
+            "open_retreat": {
+              "passed": true,
+              "clearance_m": 0.0055619099629142365,
+              "samples": 600,
+              "collisions": 0
+            }
+          },
+          "120-3": {
+            "loaded_descent": {
+              "passed": true,
+              "clearance_m": 0.02216863856644191,
+              "samples": 600,
+              "collisions": 0
+            },
+            "open_retreat": {
+              "passed": true,
+              "clearance_m": 0.00556190996377704,
+              "samples": 600,
+              "collisions": 0
+            }
+          }
+        }
+      }
+    },
+    "shared_release_routes": [
+      "104-2",
+      "104-3",
+      "112-2",
+      "112-3",
+      "120-2",
+      "120-3"
+    ],
+    "physical": false,
+    "motion_source_sha256": "fdac05ef4714397a8dcd6f4384902b745aae6907c8b5e6d1b7fcd3868c13ce0e"
+  },
+  "pitch": {
+    "cases": {
+      "A": {
+        "endpoint_counts": {
+          "0": 1
+        },
+        "closures": 4,
+        "closure_passes": 4,
+        "motion": {
+          "72-2": {
+            "loaded_descent": {
+              "passed": true,
+              "clearance_m": 0.009328427878299012,
+              "samples": 600,
+              "collisions": 0
+            },
+            "open_retreat": {
+              "passed": true,
+              "clearance_m": 0.004982278735206625,
+              "samples": 600,
+              "collisions": 0
+            }
+          }
+        }
+      },
+      "B": {
+        "endpoint_counts": {
+          "0": 1
+        },
+        "closures": 4,
+        "closure_passes": 4,
+        "motion": {
+          "72-2": {
+            "loaded_descent": {
+              "passed": true,
+              "clearance_m": 0.008448834383362134,
+              "samples": 600,
+              "collisions": 0
+            },
+            "open_retreat": {
+              "passed": true,
+              "clearance_m": 0.005254365217757234,
+              "samples": 600,
+              "collisions": 0
+            }
+          }
+        }
+      }
+    },
+    "shared_release_routes": [
+      "72-2"
+    ],
+    "physical": false,
+    "motion_source_sha256": "93ca2886da24fd907ae956179b2b0218548d006252bf8dc2b16182735e29ba10"
+  },
+  "development": {
+    "source_commit": "1fab13af2ab07c73cfde15e2fdf463f83c41fe05",
+    "snapshot_id": "147dd649890761e8f6a08f0a88b64e6a841a9a2883342c10c245de184b5e2ad7",
+    "world_sha256": "81c3f40bdc416c309559e45cd5619b48c2e79b3b15cb69f6e9af075dbe426d24",
+    "native": {
+      "lift_delta_m": 0.11983352440825923,
+      "place_error_m": 0.0033265517497564267,
+      "final_tilt_deg": 2.7888487077090034e-05,
+      "result_sha256": "12c7dc61511ea70aeeae35644ef4803b51c4a31ee5eaeec04d4805a45d28fa83",
+      "home": {
+        "samples": 10,
+        "arm_max_rad": 9.753121284372668e-05,
+        "finger_max_m": 2.5427350558437922e-08
+      },
+      "compute_s": 7.988364638000178,
+      "wall_s": 133.18561254399998,
+      "controller_commands": [
+        "open gripper",
+        "move to pick",
+        "approach object",
+        "close gripper",
+        "cartesian_grasp_probe",
+        "lift object",
+        "move to place",
+        "lower object",
+        "release gripper",
+        "retreat",
+        "return home"
+      ]
+    },
+    "python": {
+      "lift_delta_m": 0.1197643709488877,
+      "place_error_m": 0.003356862262778251,
+      "final_tilt_deg": 0.00010664654723546729,
+      "home_max_error_rad": 0.007467668152094562,
+      "released_finger_max_error_m": 1.2457112260680359e-06,
+      "source_sha256": "0a0cd23324780e556c3d00b04464bf5ba80402a9fe6014606680638411a7d1ce",
+      "post_terminal_samples": 11,
+      "computation_s": 25.726573615000007,
+      "wall_s": 174.093399546
+    },
+    "qualification": false
+  },
+  "qualification": {
+    "source_commit": "1fab13af2ab07c73cfde15e2fdf463f83c41fe05",
+    "source_passes": 3,
+    "passed": 0,
+    "failed": 1,
+    "unrun": 5,
+    "state": "HALTED",
+    "plan_id": "9af8932f57b81466d5382afc657bbccda98760888da1294aedc1e404dcef5312",
+    "corpus_id": "d77e87308dd10807722ac68828b313277bb773605884e137e1023ad01266cf8b",
+    "head_event_id": "5c8c0f6a8a5d9121f48eb2611c2243696e237b4ee99dd57612e638c23d7a04fc",
+    "reason": "arm, hand, and feedback controllers did not become active within readiness budget; reads=199",
+    "return_code": -9,
+    "integrity": false,
+    "shutdown_health_file_present": false,
+    "saved_launch_hash": "19aa686318996eb9758074be609a3ea0d3706e512f2e6ee3bfbe3de0acdcdfda",
+    "independent_replay_sha256": "b4e3cb06735e0e93041cb3fce41e174638c94ee7661c551c8ed4da00b7402488"
+  }
+}

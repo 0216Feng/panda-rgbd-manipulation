@@ -1,0 +1,600 @@
+{
+  "scope": "native service lifecycle development diagnosis and confirmations, not stable acceptance",
+  "software_source_commit": "05f8b81d1c327dfbe53139cccc6db53749e1028f",
+  "pytest_and_gtest_cases": 757,
+  "ctest_wrappers": 4,
+  "software_checks": 761,
+  "software_errors": 0,
+  "software_failures": 0,
+  "software_skipped": 0,
+  "attempts": [
+    {
+      "name": "diagnostic_01",
+      "cohort": "exploratory",
+      "source_commit": "ab648f866431f2db91596ae704238489d031a820",
+      "final_state": "FAILED",
+      "physical_execution_state": "SUCCESS",
+      "shutdown_health_verified": false,
+      "started_processes": 17,
+      "clean_processes": 15,
+      "health_error_markers": [
+        "process has died",
+        "Segmentation fault",
+        "SEVERE WARNING!!! Attempting to unload library",
+        "failed to terminate",
+        "received signal SIGSEGV"
+      ],
+      "errors": [
+        "complete launch shutdown health was not verified"
+      ],
+      "physical_validation": {
+        "final_state": "SUCCESS",
+        "pipeline_state": "SUCCESS",
+        "initial_pose": [
+          0.52,
+          2.0007447406531074e-20,
+          0.7599922905891091
+        ],
+        "max_z": 0.8605140215521747,
+        "final_pose": [
+          0.4513070944748732,
+          -0.07946285216718797,
+          0.7599999633252731
+        ],
+        "lift_delta_m": 0.1005217309630656,
+        "place_error_m": 0.0014131609115326375,
+        "final_tilt_deg": 8.982494063825559e-05,
+        "reason": "physical lift and upright placement verified",
+        "direct_path_fraction": null,
+        "direct_path_unchecked_fraction": null,
+        "direct_path_blocked": null,
+        "ompl_planning_time_s": null,
+        "ompl_joint_path_length_rad": null,
+        "ompl_metrics": null,
+        "cpp_trajectory_metrics_summary": null,
+        "active_grasp_yaw_offset_deg": null,
+        "selected_grasp_candidate_metrics": null
+      },
+      "elapsed_s": 56.425590219000014
+    },
+    {
+      "name": "native_01",
+      "cohort": "exploratory",
+      "source_commit": "564c952980cd9540127ac6759ff58cd7e451eecd",
+      "final_state": "FAILED",
+      "physical_execution_state": "SUCCESS",
+      "shutdown_health_verified": false,
+      "started_processes": 17,
+      "clean_processes": 15,
+      "health_error_markers": [
+        "process has died",
+        "failed to terminate"
+      ],
+      "errors": [
+        "complete launch shutdown health was not verified"
+      ],
+      "physical_validation": {
+        "final_state": "SUCCESS",
+        "pipeline_state": "SUCCESS",
+        "initial_pose": [
+          0.52,
+          2.0007447406531074e-20,
+          0.7599922905891091
+        ],
+        "max_z": 0.8606649770422309,
+        "final_pose": [
+          0.4535125762338373,
+          -0.07789379396783337,
+          0.7599999388931782
+        ],
+        "lift_delta_m": 0.10067268645312177,
+        "place_error_m": 0.004095643496715452,
+        "final_tilt_deg": 7.134503677743306e-05,
+        "reason": "physical lift and upright placement verified",
+        "direct_path_fraction": null,
+        "direct_path_unchecked_fraction": null,
+        "direct_path_blocked": null,
+        "ompl_planning_time_s": null,
+        "ompl_joint_path_length_rad": null,
+        "ompl_metrics": null,
+        "cpp_trajectory_metrics_summary": null,
+        "active_grasp_yaw_offset_deg": null,
+        "selected_grasp_candidate_metrics": null
+      },
+      "elapsed_s": 56.795680266999966
+    },
+    {
+      "name": "native_02",
+      "cohort": "exploratory",
+      "source_commit": "dad63b61f22aac95f965dcd99e6fdccc057f203f",
+      "final_state": "FAILED",
+      "physical_execution_state": "SUCCESS",
+      "shutdown_health_verified": false,
+      "started_processes": 17,
+      "clean_processes": 16,
+      "health_error_markers": [
+        "process has died"
+      ],
+      "errors": [
+        "complete launch shutdown health was not verified"
+      ],
+      "physical_validation": {
+        "final_state": "SUCCESS",
+        "pipeline_state": "SUCCESS",
+        "initial_pose": [
+          0.52,
+          2.0007447406531074e-20,
+          0.7599922905891091
+        ],
+        "max_z": 0.8606889775626348,
+        "final_pose": [
+          0.45003846714526335,
+          -0.07983017277995934,
+          0.7599999904423191
+        ],
+        "lift_delta_m": 0.10069668697352574,
+        "place_error_m": 0.00017412927962522675,
+        "final_tilt_deg": 1.4787793334710982e-06,
+        "reason": "physical lift and upright placement verified",
+        "direct_path_fraction": null,
+        "direct_path_unchecked_fraction": null,
+        "direct_path_blocked": null,
+        "ompl_planning_time_s": null,
+        "ompl_joint_path_length_rad": null,
+        "ompl_metrics": null,
+        "cpp_trajectory_metrics_summary": null,
+        "active_grasp_yaw_offset_deg": null,
+        "selected_grasp_candidate_metrics": null
+      },
+      "elapsed_s": 56.53394032700001
+    },
+    {
+      "name": "native_03",
+      "cohort": "exploratory",
+      "source_commit": "1b7569c2bf80b957833efb64ab8a076c9caa61fd",
+      "final_state": "FAILED",
+      "physical_execution_state": "FAILED",
+      "shutdown_health_verified": false,
+      "started_processes": 17,
+      "clean_processes": 15,
+      "health_error_markers": [
+        "process has died",
+        "failed to terminate"
+      ],
+      "errors": [
+        "final_state does not satisfy execution contract",
+        "execute_task_requested does not satisfy execution contract",
+        "execution_performed does not satisfy execution contract",
+        "physical_execution_verified does not satisfy execution contract",
+        "execution_backend does not satisfy execution contract",
+        "start_state_source does not satisfy execution contract",
+        "measured_start_verified does not satisfy execution contract",
+        "target_pose_source does not satisfy execution contract",
+        "detected_center_verified does not satisfy execution contract",
+        "trajectory_validation_passed does not satisfy execution contract",
+        "geometry_validation_passed does not satisfy execution contract",
+        "executed_home_verified does not satisfy execution contract",
+        "execution_validated_arm_stages does not satisfy execution contract",
+        "executed_stage_names does not satisfy execution contract",
+        "runtime fixed-state joint readback is incomplete",
+        "complete ordered controller command evidence missing",
+        "active controller lifecycle evidence missing",
+        "complete measured motion endpoints missing",
+        "physical validation missing",
+        "independent lift/placement/upright metrics failed",
+        "independently measured final home pose failed",
+        "initial_pose missing or nonfinite",
+        "final_pose missing or nonfinite",
+        "effective model input fingerprint mismatch",
+        "complete launch shutdown health was not verified"
+      ],
+      "physical_validation": {},
+      "elapsed_s": 180.008871968
+    },
+    {
+      "name": "native_04",
+      "cohort": "exploratory",
+      "source_commit": "7e2d9886392255391d0772e669d6d25640d2d5e5",
+      "final_state": "FAILED",
+      "physical_execution_state": "SUCCESS",
+      "shutdown_health_verified": false,
+      "started_processes": 17,
+      "clean_processes": 16,
+      "health_error_markers": [
+        "process has died"
+      ],
+      "errors": [
+        "complete launch shutdown health was not verified"
+      ],
+      "physical_validation": {
+        "final_state": "SUCCESS",
+        "pipeline_state": "SUCCESS",
+        "initial_pose": [
+          0.52,
+          2.0007447406531074e-20,
+          0.7599922905891091
+        ],
+        "max_z": 0.8607801585684558,
+        "final_pose": [
+          0.4524422126718639,
+          -0.08004746956369196,
+          0.7599999415296526
+        ],
+        "lift_delta_m": 0.10078786797934669,
+        "place_error_m": 0.0024426739646355757,
+        "final_tilt_deg": 4.262887626376283e-05,
+        "reason": "physical lift and upright placement verified",
+        "direct_path_fraction": null,
+        "direct_path_unchecked_fraction": null,
+        "direct_path_blocked": null,
+        "ompl_planning_time_s": null,
+        "ompl_joint_path_length_rad": null,
+        "ompl_metrics": null,
+        "cpp_trajectory_metrics_summary": null,
+        "active_grasp_yaw_offset_deg": null,
+        "selected_grasp_candidate_metrics": null
+      },
+      "elapsed_s": 56.921995724
+    },
+    {
+      "name": "native_05",
+      "cohort": "exploratory",
+      "source_commit": "05f8b81d1c327dfbe53139cccc6db53749e1028f",
+      "final_state": "SUCCESS",
+      "physical_execution_state": "SUCCESS",
+      "shutdown_health_verified": true,
+      "started_processes": 17,
+      "clean_processes": 17,
+      "health_error_markers": [],
+      "errors": [],
+      "physical_validation": {
+        "final_state": "SUCCESS",
+        "pipeline_state": "SUCCESS",
+        "initial_pose": [
+          0.52,
+          2.0007447406531074e-20,
+          0.7599922905891091
+        ],
+        "max_z": 0.8606344979346044,
+        "final_pose": [
+          0.45239169909681703,
+          -0.07980630180761597,
+          0.7599999847088431
+        ],
+        "lift_delta_m": 0.10064220734549534,
+        "place_error_m": 0.0023995298622192696,
+        "final_tilt_deg": 1.2518779069552075e-05,
+        "reason": "physical lift and upright placement verified",
+        "direct_path_fraction": null,
+        "direct_path_unchecked_fraction": null,
+        "direct_path_blocked": null,
+        "ompl_planning_time_s": null,
+        "ompl_joint_path_length_rad": null,
+        "ompl_metrics": null,
+        "cpp_trajectory_metrics_summary": null,
+        "active_grasp_yaw_offset_deg": null,
+        "selected_grasp_candidate_metrics": null
+      },
+      "elapsed_s": 56.64716219800002
+    },
+    {
+      "name": "native_debug_01",
+      "cohort": "exploratory",
+      "source_commit": "564c952980cd9540127ac6759ff58cd7e451eecd",
+      "final_state": "FAILED",
+      "physical_execution_state": "SUCCESS",
+      "shutdown_health_verified": false,
+      "started_processes": 17,
+      "clean_processes": 15,
+      "health_error_markers": [
+        "process has died",
+        "Segmentation fault",
+        "failed to terminate",
+        "received signal SIGSEGV"
+      ],
+      "errors": [
+        "complete launch shutdown health was not verified"
+      ],
+      "physical_validation": {
+        "final_state": "SUCCESS",
+        "pipeline_state": "SUCCESS",
+        "initial_pose": [
+          0.52,
+          2.0007447406531074e-20,
+          0.7599922905891091
+        ],
+        "max_z": 0.8605020590411095,
+        "final_pose": [
+          0.4503459739089147,
+          -0.0798925189967266,
+          0.7599999033846454
+        ],
+        "lift_delta_m": 0.10050976845200044,
+        "place_error_m": 0.0003622845857180192,
+        "final_tilt_deg": 0.00013014098322955867,
+        "reason": "physical lift and upright placement verified",
+        "direct_path_fraction": null,
+        "direct_path_unchecked_fraction": null,
+        "direct_path_blocked": null,
+        "ompl_planning_time_s": null,
+        "ompl_joint_path_length_rad": null,
+        "ompl_metrics": null,
+        "cpp_trajectory_metrics_summary": null,
+        "active_grasp_yaw_offset_deg": null,
+        "selected_grasp_candidate_metrics": null
+      },
+      "elapsed_s": 53.93502088299999
+    },
+    {
+      "name": "native_debug_02",
+      "cohort": "exploratory",
+      "source_commit": "dad63b61f22aac95f965dcd99e6fdccc057f203f",
+      "final_state": "FAILED",
+      "physical_execution_state": "SUCCESS",
+      "shutdown_health_verified": false,
+      "started_processes": 17,
+      "clean_processes": 16,
+      "health_error_markers": [
+        "process has died",
+        "Segmentation fault",
+        "received signal SIGSEGV"
+      ],
+      "errors": [
+        "complete launch shutdown health was not verified"
+      ],
+      "physical_validation": {
+        "final_state": "SUCCESS",
+        "pipeline_state": "SUCCESS",
+        "initial_pose": [
+          0.52,
+          2.0007447406531074e-20,
+          0.7599922905891091
+        ],
+        "max_z": 0.8607610065051025,
+        "final_pose": [
+          0.45365488507855845,
+          -0.07785947195815522,
+          0.7599999853419904
+        ],
+        "lift_delta_m": 0.10076871591599335,
+        "place_error_m": 0.004235569056881,
+        "final_tilt_deg": 1.2342862421580037e-05,
+        "reason": "physical lift and upright placement verified",
+        "direct_path_fraction": null,
+        "direct_path_unchecked_fraction": null,
+        "direct_path_blocked": null,
+        "ompl_planning_time_s": null,
+        "ompl_joint_path_length_rad": null,
+        "ompl_metrics": null,
+        "cpp_trajectory_metrics_summary": null,
+        "active_grasp_yaw_offset_deg": null,
+        "selected_grasp_candidate_metrics": null
+      },
+      "elapsed_s": 58.07491935600001
+    },
+    {
+      "name": "native_debug_03",
+      "cohort": "exploratory",
+      "source_commit": "bf0bca75c3444c48b8fc1cc435f4901653c30525",
+      "final_state": "FAILED",
+      "physical_execution_state": "SUCCESS",
+      "shutdown_health_verified": false,
+      "started_processes": 17,
+      "clean_processes": 16,
+      "health_error_markers": [
+        "process has died",
+        "Segmentation fault",
+        "received signal SIGSEGV"
+      ],
+      "errors": [
+        "complete launch shutdown health was not verified"
+      ],
+      "physical_validation": {
+        "final_state": "SUCCESS",
+        "pipeline_state": "SUCCESS",
+        "initial_pose": [
+          0.52,
+          2.0007447406531074e-20,
+          0.7599922905891091
+        ],
+        "max_z": 0.8606861754776255,
+        "final_pose": [
+          0.4556457699925092,
+          -0.07995235523529669,
+          0.7599999348774411
+        ],
+        "lift_delta_m": 0.10069388488851638,
+        "place_error_m": 0.0056459710268617225,
+        "final_tilt_deg": 8.809603701298814e-05,
+        "reason": "physical lift and upright placement verified",
+        "direct_path_fraction": null,
+        "direct_path_unchecked_fraction": null,
+        "direct_path_blocked": null,
+        "ompl_planning_time_s": null,
+        "ompl_joint_path_length_rad": null,
+        "ompl_metrics": null,
+        "cpp_trajectory_metrics_summary": null,
+        "active_grasp_yaw_offset_deg": null,
+        "selected_grasp_candidate_metrics": null
+      },
+      "elapsed_s": 55.02251654600002
+    },
+    {
+      "name": "native_debug_04",
+      "cohort": "exploratory",
+      "source_commit": "2ad00b6614b2e64ef3ce9294ed025a11c779e03a",
+      "final_state": "FAILED",
+      "physical_execution_state": "SUCCESS",
+      "shutdown_health_verified": false,
+      "started_processes": 17,
+      "clean_processes": 16,
+      "health_error_markers": [
+        "process has died",
+        "Segmentation fault",
+        "received signal SIGSEGV"
+      ],
+      "errors": [
+        "complete launch shutdown health was not verified"
+      ],
+      "physical_validation": {
+        "final_state": "SUCCESS",
+        "pipeline_state": "SUCCESS",
+        "initial_pose": [
+          0.52,
+          2.0007447406531074e-20,
+          0.7599922905891091
+        ],
+        "max_z": 0.860579882031865,
+        "final_pose": [
+          0.45369308433768735,
+          -0.08218426753348439,
+          0.7599999648137765
+        ],
+        "lift_delta_m": 0.10058759144275586,
+        "place_error_m": 0.004290675539392782,
+        "final_tilt_deg": 9.811712950000616e-05,
+        "reason": "physical lift and upright placement verified",
+        "direct_path_fraction": null,
+        "direct_path_unchecked_fraction": null,
+        "direct_path_blocked": null,
+        "ompl_planning_time_s": null,
+        "ompl_joint_path_length_rad": null,
+        "ompl_metrics": null,
+        "cpp_trajectory_metrics_summary": null,
+        "active_grasp_yaw_offset_deg": null,
+        "selected_grasp_candidate_metrics": null
+      },
+      "elapsed_s": 53.532313041000066
+    },
+    {
+      "name": "confirmation_01",
+      "cohort": "confirmation",
+      "source_commit": "05f8b81d1c327dfbe53139cccc6db53749e1028f",
+      "final_state": "SUCCESS",
+      "physical_execution_state": "SUCCESS",
+      "shutdown_health_verified": true,
+      "started_processes": 17,
+      "clean_processes": 17,
+      "health_error_markers": [],
+      "errors": [],
+      "physical_validation": {
+        "final_state": "SUCCESS",
+        "pipeline_state": "SUCCESS",
+        "initial_pose": [
+          0.52,
+          2.0007447406531074e-20,
+          0.7599922905891091
+        ],
+        "max_z": 0.860728922826356,
+        "final_pose": [
+          0.4548788049129184,
+          -0.07998574191494894,
+          0.7599999837943311
+        ],
+        "lift_delta_m": 0.10073663223724694,
+        "place_error_m": 0.004878825747202736,
+        "final_tilt_deg": 1.2460416145305404e-05,
+        "reason": "physical lift and upright placement verified",
+        "direct_path_fraction": null,
+        "direct_path_unchecked_fraction": null,
+        "direct_path_blocked": null,
+        "ompl_planning_time_s": null,
+        "ompl_joint_path_length_rad": null,
+        "ompl_metrics": null,
+        "cpp_trajectory_metrics_summary": null,
+        "active_grasp_yaw_offset_deg": null,
+        "selected_grasp_candidate_metrics": null
+      },
+      "elapsed_s": 57.075765321000006
+    },
+    {
+      "name": "confirmation_02",
+      "cohort": "confirmation",
+      "source_commit": "05f8b81d1c327dfbe53139cccc6db53749e1028f",
+      "final_state": "SUCCESS",
+      "physical_execution_state": "SUCCESS",
+      "shutdown_health_verified": true,
+      "started_processes": 17,
+      "clean_processes": 17,
+      "health_error_markers": [],
+      "errors": [],
+      "physical_validation": {
+        "final_state": "SUCCESS",
+        "pipeline_state": "SUCCESS",
+        "initial_pose": [
+          0.52,
+          2.0007447406531074e-20,
+          0.7599922905891091
+        ],
+        "max_z": 0.8607378571710844,
+        "final_pose": [
+          0.4515662319252116,
+          -0.07845921281858328,
+          0.7599999515919083
+        ],
+        "lift_delta_m": 0.10074556658197531,
+        "place_error_m": 0.0021970679516832106,
+        "final_tilt_deg": 4.762802131385614e-05,
+        "reason": "physical lift and upright placement verified",
+        "direct_path_fraction": null,
+        "direct_path_unchecked_fraction": null,
+        "direct_path_blocked": null,
+        "ompl_planning_time_s": null,
+        "ompl_joint_path_length_rad": null,
+        "ompl_metrics": null,
+        "cpp_trajectory_metrics_summary": null,
+        "active_grasp_yaw_offset_deg": null,
+        "selected_grasp_candidate_metrics": null
+      },
+      "elapsed_s": 53.12856405400004
+    },
+    {
+      "name": "confirmation_03",
+      "cohort": "confirmation",
+      "source_commit": "05f8b81d1c327dfbe53139cccc6db53749e1028f",
+      "final_state": "SUCCESS",
+      "physical_execution_state": "SUCCESS",
+      "shutdown_health_verified": true,
+      "started_processes": 17,
+      "clean_processes": 17,
+      "health_error_markers": [],
+      "errors": [],
+      "physical_validation": {
+        "final_state": "SUCCESS",
+        "pipeline_state": "SUCCESS",
+        "initial_pose": [
+          0.52,
+          2.0007447406531074e-20,
+          0.7599922905891091
+        ],
+        "max_z": 0.8607718625259918,
+        "final_pose": [
+          0.47070441983074307,
+          -0.08033442748321612,
+          0.7599999834408895
+        ],
+        "lift_delta_m": 0.1007795719368827,
+        "place_error_m": 0.02070712056925035,
+        "final_tilt_deg": 1.2749559400407728e-05,
+        "reason": "physical lift and upright placement verified",
+        "direct_path_fraction": null,
+        "direct_path_unchecked_fraction": null,
+        "direct_path_blocked": null,
+        "ompl_planning_time_s": null,
+        "ompl_joint_path_length_rad": null,
+        "ompl_metrics": null,
+        "cpp_trajectory_metrics_summary": null,
+        "active_grasp_yaw_offset_deg": null,
+        "selected_grasp_candidate_metrics": null
+      },
+      "elapsed_s": 55.046911072
+    }
+  ],
+  "limitations": [
+    "headless opt-in only; original CLI/GUI shutdown is not accepted",
+    "controller adapter, not Task.execute()",
+    "known upright box with simulation-calibrated RGB-D center",
+    "no controlled Python/MTC comparison or clean-environment reproduction",
+    "all exploratory failures retained; do not pool with frozen confirmations"
+  ]
+}

@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <package format="3">
   <name>panda_gazebo_sensors</name>
-  <version>0.1.0</version>
+  <version>1.1.0</version>
   <description>Isolated Gazebo 8.11.0 sensor Stop serialization candidate.</description>
   <maintainer email="90129509+0216Feng@users.noreply.github.com">HUO ZHIFENG</maintainer>
   <license>Apache-2.0</license>

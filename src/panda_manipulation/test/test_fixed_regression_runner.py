@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import sys
 import pytest
+from archived_inputs import original as private_fixture
 from panda_manipulation import fixed_regression as fixed
 from panda_manipulation.owned_execution_identity import ROLES, execution_files, validate_identity
 
@@ -16,6 +17,12 @@ import run_fixed_regression as runner
 
 
 def snapshot():
+    # The scheduler consumes these two frozen identities only. No captured pose is distributed.
+    import os
+    if os.environ.get('PANDA_REPLAY_BASELINES'):
+        return json.loads(private_fixture('full_probe_recovery_20261014/input_source/snapshot.json').read_text())
+    if not runner.DEFAULT_SNAPSHOT.exists():
+        return dict(snapshot_id=fixed.SPEC['fixed_snapshot_id'],body=dict(world_sha256=fixed.SPEC['fixed_world_sha256']))
     return json.loads(runner.DEFAULT_SNAPSHOT.read_text())
 
 
@@ -157,8 +164,8 @@ def put(path, value):path.write_text(json.dumps(value, allow_nan=False))
 def synthetic_capture(request, tmp_path):
     """Mutated unit fixture only; never published as a new physical observation."""
     backend = request.param
-    source = (ROOT / 'artifacts/baselines/command_clearance_20261015/captures/native_normal' if backend == 'native' else
-              ROOT / 'artifacts/baselines/gazebo_exit_diagnostics_20261016/post_stop_attach/captures/python_attach_01')
+    source = (private_fixture('command_clearance_20261015/captures/native_normal') if backend == 'native' else
+              private_fixture('gazebo_exit_diagnostics_20261016/post_stop_attach/captures/python_attach_01'))
     base = unpack(source, tmp_path / 'fixture')
     config = runner.read(base / 'experiment_config.json'); result = runner.read(base / 'result.json')
     config['debugger_observer_interference'] = False
@@ -365,6 +372,8 @@ def test_cli_defaults_to_no_launch_and_requires_qualification_before_any_dispatc
     root = tmp_path / 'repo'; (root / 'docs').mkdir(parents=True)
     put(root / 'docs/regression_cohorts_v1.json', fixed.protocol_manifest())
     monkeypatch.setattr(runner, 'ROOT', root)
+    if not runner.DEFAULT_SNAPSHOT.exists():
+        monkeypatch.setattr(runner, 'load_snapshot', lambda *args, **kwargs: snapshot())
     monkeypatch.setattr(runner, 'git', lambda *args: 'a' * 40 if args[0] == 'rev-parse' else '')
     calls = []
     def child(command, **kwargs):
@@ -414,7 +423,7 @@ def test_inspector_and_dependency_exceptions_are_retained_and_never_dispatch_nex
 
 
 def test_historical_failed_capture_keeps_original_verdict_when_current_source_rejects_it(tmp_path):
-    base = unpack(ROOT / 'artifacts/baselines/command_clearance_20261015/captures/python_normal', tmp_path / 'old')
+    base = unpack(private_fixture('command_clearance_20261015/captures/python_normal'), tmp_path / 'old')
     result = runner.grade_capture(base, 'python', 'a' * 40, snapshot())
     assert result['original_capture_state'] == 'FAILED' and not result['passed']
     assert result['original_capture_errors'] == ['complete launch shutdown health was not verified']

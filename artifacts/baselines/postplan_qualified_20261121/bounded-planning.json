@@ -1,0 +1,185 @@
+{
+  "source": "72ae31e457ddddec527af313cd4052623d9cd52b",
+  "source_files_verified": 34,
+  "qualification_or_physical_trials": 0,
+  "upstream_ablation": "conditioning_matrix_20261108",
+  "matrices": [
+    {
+      "protocol": "full_model_identity_v1",
+      "plan_sha256": "773f5f0c50a753632d47e31d1f916087564064f76b253f7b16bb8e13bcfb1924",
+      "driver_sha256": "66251226a45abce6c00cdd57827d574dddf7816a1964c82f9d72d38c8837f162",
+      "matrix_passed": false,
+      "rows": [
+        {
+          "mode": "upstream",
+          "worker_exit": 0,
+          "model_id": "d16f6ef2530c9aa51048306e34166b1caf1439345f9ebfe43be9c4167b29e026",
+          "task_state": "SUCCESS",
+          "evidence_passed": true,
+          "worker_errors": [],
+          "typed_reports": 0,
+          "rejected_states": 0,
+          "checked_samples": 0,
+          "reasons": [],
+          "result_sha256": "ea24d4e158e663dce6c7c4a51ceb2e1c5b0f94c4c65ec704c651be8c3522fb29",
+          "metrics": {
+            "conditioning_min_sigma_m_per_rad": 0.255522,
+            "conditioning_max_condition": 2.547688,
+            "conditioning_min_joint_margin": 0.231703,
+            "conditioning_max_joint_step_rad": 0.016004,
+            "conditioning_joint_path_length_l2_rad": 0.435399
+          },
+          "criterion_met": true
+        },
+        {
+          "mode": "control",
+          "worker_exit": 0,
+          "model_id": "0f23bfa8284c967d3b67b0a3f083504927c1ce1f0a68b1dcfc8d8090c85862d4",
+          "task_state": "SUCCESS",
+          "evidence_passed": true,
+          "worker_errors": [],
+          "typed_reports": 1,
+          "rejected_states": 0,
+          "checked_samples": 650,
+          "reasons": [],
+          "result_sha256": "3202e09e6e07bda4aa6f936bdacf31f1a7a1a1d978155da13e6e6f2f8cee9919",
+          "metrics": {
+            "conditioning_min_sigma_m_per_rad": 0.255522,
+            "conditioning_max_condition": 2.54759,
+            "conditioning_min_joint_margin": 0.231703,
+            "conditioning_max_joint_step_rad": 0.016,
+            "conditioning_joint_path_length_l2_rad": 0.435391
+          },
+          "criterion_met": true
+        },
+        {
+          "mode": "objective",
+          "worker_exit": 0,
+          "model_id": "5176e7fd92f823af6b4e8995c2d496fb8d9b9e1b3c0f2a966bb3619ff4da93b4",
+          "task_state": "SUCCESS",
+          "evidence_passed": true,
+          "worker_errors": [],
+          "typed_reports": 1,
+          "rejected_states": 0,
+          "checked_samples": 650,
+          "reasons": [],
+          "result_sha256": "e7589cf9ef36067df7fc173f422f3f007021e0072b42df555c25b817bd034132",
+          "metrics": {
+            "conditioning_min_sigma_m_per_rad": 0.255522,
+            "conditioning_max_condition": 2.54764,
+            "conditioning_min_joint_margin": 0.231703,
+            "conditioning_max_joint_step_rad": 0.015988,
+            "conditioning_joint_path_length_l2_rad": 0.435457
+          },
+          "criterion_met": true
+        },
+        {
+          "mode": "reject",
+          "worker_exit": 0,
+          "model_id": "bb0486d2978838c8ee3c18ecb455fd31b48a20a575d8206f81474c3444e41d55",
+          "task_state": "FAILED",
+          "evidence_passed": true,
+          "worker_errors": [],
+          "typed_reports": 1,
+          "rejected_states": 8,
+          "checked_samples": 0,
+          "reasons": [
+            "planner did not return a successful trajectory"
+          ],
+          "result_sha256": "f207b5eaf67d35e0afa7282229cbba3d6f7a53bbcb00add5e5509741f85bf4cd",
+          "criterion_met": true,
+          "metrics": null
+        }
+      ]
+    },
+    {
+      "protocol": "bounded_planning_mode_specific_models_v2",
+      "plan_sha256": "0087db974ae12756b2c33d3b30ad06dbeb121bd4c86fb28cb35f11670e8ab990",
+      "driver_sha256": "ed9decb034e0c874b7e8edef3c48cce0933f13ec990043157ac1ed86f7b5921f",
+      "matrix_passed": true,
+      "rows": [
+        {
+          "mode": "upstream",
+          "worker_exit": 0,
+          "model_id": "d16f6ef2530c9aa51048306e34166b1caf1439345f9ebfe43be9c4167b29e026",
+          "task_state": "SUCCESS",
+          "evidence_passed": true,
+          "worker_errors": [],
+          "typed_reports": 0,
+          "rejected_states": 0,
+          "checked_samples": 0,
+          "reasons": [],
+          "result_sha256": "2efe09e60d2d43928905761aca7d33bd8460ef6b5f082bb53d1d8387f4a13bda",
+          "metrics": {
+            "conditioning_min_sigma_m_per_rad": 0.255522,
+            "conditioning_max_condition": 2.547645,
+            "conditioning_min_joint_margin": 0.231703,
+            "conditioning_max_joint_step_rad": 0.016003,
+            "conditioning_joint_path_length_l2_rad": 0.43545
+          },
+          "criterion_met": true
+        },
+        {
+          "mode": "control",
+          "worker_exit": 0,
+          "model_id": "0f23bfa8284c967d3b67b0a3f083504927c1ce1f0a68b1dcfc8d8090c85862d4",
+          "task_state": "SUCCESS",
+          "evidence_passed": true,
+          "worker_errors": [],
+          "typed_reports": 1,
+          "rejected_states": 0,
+          "checked_samples": 650,
+          "reasons": [],
+          "result_sha256": "0252b529b81df31b6003773998a571c29f4b7084e10c241a454c1cb919e556aa",
+          "metrics": {
+            "conditioning_min_sigma_m_per_rad": 0.255522,
+            "conditioning_max_condition": 2.54766,
+            "conditioning_min_joint_margin": 0.231703,
+            "conditioning_max_joint_step_rad": 0.015991,
+            "conditioning_joint_path_length_l2_rad": 0.435432
+          },
+          "criterion_met": true
+        },
+        {
+          "mode": "objective",
+          "worker_exit": 0,
+          "model_id": "5176e7fd92f823af6b4e8995c2d496fb8d9b9e1b3c0f2a966bb3619ff4da93b4",
+          "task_state": "SUCCESS",
+          "evidence_passed": true,
+          "worker_errors": [],
+          "typed_reports": 1,
+          "rejected_states": 0,
+          "checked_samples": 650,
+          "reasons": [],
+          "result_sha256": "d26c6eb6725150e7930af70c0bc7cb99dd6e80b0890040611bb3db3f9bfb6620",
+          "metrics": {
+            "conditioning_min_sigma_m_per_rad": 0.255522,
+            "conditioning_max_condition": 2.547486,
+            "conditioning_min_joint_margin": 0.231703,
+            "conditioning_max_joint_step_rad": 0.015996,
+            "conditioning_joint_path_length_l2_rad": 0.435334
+          },
+          "criterion_met": true
+        },
+        {
+          "mode": "reject",
+          "worker_exit": 0,
+          "model_id": "bb0486d2978838c8ee3c18ecb455fd31b48a20a575d8206f81474c3444e41d55",
+          "task_state": "FAILED",
+          "evidence_passed": true,
+          "worker_errors": [],
+          "typed_reports": 1,
+          "rejected_states": 30,
+          "checked_samples": 0,
+          "reasons": [
+            "planner did not return a successful trajectory"
+          ],
+          "result_sha256": "7b4ed38880706ddf27bf596912726f733150c7781238c0a695276edbbe0b7977",
+          "criterion_met": true,
+          "metrics": null
+        }
+      ]
+    }
+  ],
+  "caution": "First overall failure is retained. Bounded single-goal checks do not measure task reliability or general benefit."
+}

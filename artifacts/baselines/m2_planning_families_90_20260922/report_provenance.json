@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "runtime_commit": "c7cf0f23c24e88018faec3a1ce613715da36bbbb",
+  "runtime_source_sha256": "26768de62f14b0af334d9a8696a17e34df513e3b6928f1da1e8cb4439e61b5f2",
+  "report_commits": [
+    "4c28764417119be1c1e19b98b2d6de66cb3f1bf7",
+    "fef1552680708a8337e648b609ace482187fdc02"
+  ],
+  "results_jsonl_sha256": "94e24ddf81b6a8609544f17342f4973fda3714838204a411ca783ebeb8559819",
+  "report_changes": [
+    "exclude unbounded obstacle-clearance sentinels from aggregate statistics",
+    "add scenario-family aggregation",
+    "separate strict-feasible, bounded-recovery-required, and hard-failure outcomes"
+  ],
+  "trial_outcomes_modified": false,
+  "physical_execution_verified": false
+}

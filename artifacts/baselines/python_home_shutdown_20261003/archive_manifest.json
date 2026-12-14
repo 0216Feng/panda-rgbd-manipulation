@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "scope": "development checks, not a paired reliability cohort",
+  "attempts": [
+    {
+      "final_state": "SUCCESS",
+      "errors": [],
+      "selected_id": "shared_palm_v1_pitch-20_yaw00",
+      "hand_command_count": 3,
+      "literal_hand_goals_verified": true,
+      "independent_physical_state": "SUCCESS",
+      "lift_delta_m": 0.1189382092461081,
+      "place_error_m": 0.005481861076633391,
+      "final_tilt_deg": 4.439622960508399e-05,
+      "strict_shutdown_verified": true,
+      "captured_build_profile_unchanged": null,
+      "attempt": "python_execution_descent",
+      "source_commit": "a6b712cdbc5076ca9702e2dce444d7c7d1e85a2f",
+      "endpoint_diagnostic_count": 0,
+      "endpoint_contacts": [],
+      "intermediate_path_cause_proven": false
+    }
+  ],
+  "source_bindings_verified": 190,
+  "paired_comparison_completed": false,
+  "stable_acceptance_completed": false,
+  "framework_ranking_supported": false,
+  "original_sha256": {
+    "shared_hand_python_home_shutdown_20261003/cleanup.json": "44af12321adebdb66c866267b07c878a8548938c6d8da6334f4793d1b4b51601",
+    "shared_hand_python_home_shutdown_20261003/experiment_config.json": "b319035cdc230ba2bd97938c8adee84c594b7cf3d8c2ef68ffde53fb0988b274",
+    "shared_hand_python_home_shutdown_20261003/result.json": "5acac189376c3710c109445f6e15f89b45629f6a43913afded909f7b61cdb5df",
+    "shared_hand_python_home_shutdown_20261003/shutdown_health.json": "15f4787b294070479840a211c2f9492e91c56795c287fa4e89ca0ee9dae29323",
+    "shared_hand_python_home_shutdown_20261003/source_manifest.json": "353b0222def794ea38bfde9dc22a29a2563f08f15aa60b415b4b1ef321358b59",
+    "shared_hand_python_home_shutdown_20261003/trial_001.log": "767c5780b6a3c07645d88db4f6b8baf876a247420e9f5dcd58e937bd5778e14f",
+    "shared_hand_python_home_shutdown_20261003/world.sdf": "4ec0d0655175adbd74f6203c230cc47f0ae76a474d40a4589f745496606b3edd"
+  },
+  "normalization": "machine roots redacted; JSON formatted; trailing log whitespace removed; outcomes unchanged"
+}

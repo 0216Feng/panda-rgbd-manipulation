@@ -1,0 +1,208 @@
+{
+  "source_commit": "72ae31e457ddddec527af313cd4052623d9cd52b",
+  "mode": "cohort",
+  "qualification": false,
+  "source_passes": 30,
+  "state": "HALTED",
+  "plan_id": "1eed9b364f1966a3506d589e4dfb40aa2f6226b584620ec1dfdcd0e3763984df",
+  "corpus_id": "16108d5f6d47db8753925dbadef2378161f8319dad648b1d330274fc236008dc",
+  "groups": {
+    "center_tall_barrier.native": {
+      "planned": 10,
+      "recorded": 4,
+      "passes": 4,
+      "failures": 0,
+      "unrun": 6,
+      "pass_fraction_planned": 0.4,
+      "wall_s": {
+        "valid_success_n": 4,
+        "mean": 128.46450647100028
+      },
+      "computation_s": {
+        "valid_success_n": 4,
+        "mean": 8.368732139250142
+      },
+      "min_loaded_command_clearance_m": {
+        "valid_success_n": 4,
+        "mean": 0.021976357546278556
+      },
+      "place_error_m": {
+        "valid_success_n": 4,
+        "mean": 0.0009406445113562013
+      },
+      "reference_length_rad": {
+        "valid_success_n": 4,
+        "mean": 6.664414317910219
+      },
+      "tracking_rmse_rad": {
+        "valid_success_n": 4,
+        "mean": 0.000198999484609625
+      }
+    },
+    "positive_y_barrier.native": {
+      "planned": 10,
+      "recorded": 4,
+      "passes": 4,
+      "failures": 0,
+      "unrun": 6,
+      "pass_fraction_planned": 0.4,
+      "wall_s": {
+        "valid_success_n": 4,
+        "mean": 119.38848409000002
+      },
+      "computation_s": {
+        "valid_success_n": 4,
+        "mean": 8.32644782274997
+      },
+      "min_loaded_command_clearance_m": {
+        "valid_success_n": 4,
+        "mean": 0.021491676371319556
+      },
+      "place_error_m": {
+        "valid_success_n": 4,
+        "mean": 0.0031691460674253885
+      },
+      "reference_length_rad": {
+        "valid_success_n": 4,
+        "mean": 6.06570316691864
+      },
+      "tracking_rmse_rad": {
+        "valid_success_n": 4,
+        "mean": 0.0001983331884362324
+      }
+    },
+    "negative_y_barrier.native": {
+      "planned": 10,
+      "recorded": 4,
+      "passes": 3,
+      "failures": 1,
+      "unrun": 6,
+      "pass_fraction_planned": 0.3,
+      "wall_s": {
+        "valid_success_n": 3,
+        "mean": 129.76383231
+      },
+      "computation_s": {
+        "valid_success_n": 3,
+        "mean": 7.660763176667085
+      },
+      "min_loaded_command_clearance_m": {
+        "valid_success_n": 3,
+        "mean": 0.00891674937697222
+      },
+      "place_error_m": {
+        "valid_success_n": 3,
+        "mean": 0.0027774660727474558
+      },
+      "reference_length_rad": {
+        "valid_success_n": 3,
+        "mean": 6.600606102666488
+      },
+      "tracking_rmse_rad": {
+        "valid_success_n": 3,
+        "mean": 0.00019560329099490903
+      }
+    },
+    "center_tall_barrier.python": {
+      "planned": 10,
+      "recorded": 4,
+      "passes": 3,
+      "failures": 1,
+      "unrun": 6,
+      "pass_fraction_planned": 0.3,
+      "wall_s": {
+        "valid_success_n": 3,
+        "mean": 159.79659478899976
+      },
+      "computation_s": {
+        "valid_success_n": 3,
+        "mean": 21.30474936033291
+      },
+      "min_loaded_command_clearance_m": {
+        "valid_success_n": 3,
+        "mean": 0.02049914569395478
+      },
+      "place_error_m": {
+        "valid_success_n": 3,
+        "mean": 0.0008733361437942845
+      },
+      "reference_length_rad": {
+        "valid_success_n": 3,
+        "mean": 5.907921302501417
+      },
+      "tracking_rmse_rad": {
+        "valid_success_n": 3,
+        "mean": 0.00016192692607906224
+      }
+    },
+    "positive_y_barrier.python": {
+      "planned": 10,
+      "recorded": 4,
+      "passes": 3,
+      "failures": 1,
+      "unrun": 6,
+      "pass_fraction_planned": 0.3,
+      "wall_s": {
+        "valid_success_n": 3,
+        "mean": 143.82044325100014
+      },
+      "computation_s": {
+        "valid_success_n": 3,
+        "mean": 20.685388914663537
+      },
+      "min_loaded_command_clearance_m": {
+        "valid_success_n": 3,
+        "mean": 0.03623526823432944
+      },
+      "place_error_m": {
+        "valid_success_n": 3,
+        "mean": 0.0029796935100690233
+      },
+      "reference_length_rad": {
+        "valid_success_n": 3,
+        "mean": 5.310074332757796
+      },
+      "tracking_rmse_rad": {
+        "valid_success_n": 3,
+        "mean": 0.00016489003164481524
+      }
+    },
+    "negative_y_barrier.python": {
+      "planned": 10,
+      "recorded": 4,
+      "passes": 4,
+      "failures": 0,
+      "unrun": 6,
+      "pass_fraction_planned": 0.4,
+      "wall_s": {
+        "valid_success_n": 4,
+        "mean": 166.88683634725044
+      },
+      "computation_s": {
+        "valid_success_n": 4,
+        "mean": 24.620797429500044
+      },
+      "min_loaded_command_clearance_m": {
+        "valid_success_n": 4,
+        "mean": 0.009043603796511894
+      },
+      "place_error_m": {
+        "valid_success_n": 4,
+        "mean": 0.002705671278608259
+      },
+      "reference_length_rad": {
+        "valid_success_n": 4,
+        "mean": 6.692156703769034
+      },
+      "tracking_rmse_rad": {
+        "valid_success_n": 4,
+        "mean": 0.0001659673932551304
+      }
+    }
+  },
+  "input_replay_sha256": "3c664b06b22cbf30210b833747ad5a3af5031c0459b445deb820798bf13dfc87",
+  "csv_sha256": "596c48f82a5aebdef8a0615f2b7e6691b656b6c92d2f63b8f2b54f7803d49aea",
+  "limits_met": false,
+  "fresh_trials_added": 0,
+  "caveat": "Sampled controller-state paths include all retained stages and exclude gaps. Planning time scopes differ; no algorithm speed attribution."
+}

@@ -1,0 +1,76 @@
+{
+  "barrier_endpoint_clearance_m": 0.035288,
+  "barrier_position": [
+    0.414064,
+    -0.0185851,
+    0.667302
+  ],
+  "blocked_direct_transition_count": 1,
+  "direct_midpoint_end_effector_positions": [
+    [
+      0.335752,
+      0.0613743,
+      0.626809
+    ],
+    [
+      0.387431,
+      -0.0180378,
+      0.663647
+    ],
+    [
+      0.3434,
+      -0.0786322,
+      0.631329
+    ]
+  ],
+  "direct_transition_collisions": [
+    false,
+    true,
+    false
+  ],
+  "elapsed_s": 0.43626,
+  "execution_performed": false,
+  "final_state": "SUCCESS",
+  "joint_path_length_rad": 12.036416,
+  "maximum_stage_gap_rad": 0.0,
+  "minimum_clearance_m": 0.012628,
+  "motion_stage_count": 3,
+  "physical_execution_verified": false,
+  "planner_id": "RRTConnectkConfigDefault",
+  "planning_framework": "moveit_task_constructor",
+  "planning_group": "panda_arm",
+  "planning_pipeline_id": "ompl",
+  "reason": "MTC multi-stage task planned without execution",
+  "scene_object_count": 2,
+  "scene_profile": "barrier",
+  "solution_count": 1,
+  "stage_names": [
+    "move to pre-grasp",
+    "transfer above place",
+    "return home"
+  ],
+  "start_state_source": "fixed_joint_positions",
+  "task_profile": "multistage",
+  "trajectory_validation_passed": true,
+  "validated_motion_stage_count": 3,
+  "validated_sample_count": 396,
+  "validated_waypoint_count": 46,
+  "validation_max_joint_step_rad": 0.01,
+  "waypoint_end_effector_positions": [
+    [
+      0.352415,
+      0.131491,
+      0.661003
+    ],
+    [
+      0.360515,
+      -0.173922,
+      0.666326
+    ],
+    [
+      0.30702,
+      -5.22133e-12,
+      0.59027
+    ]
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "all_bound": true,
+  "verified_file_bindings": 2011,
+  "manifest_count": 16,
+  "records": [
+    {
+      "manifest": "artifacts/baselines/m2_tcp_branch_diagnostic_20260927/negative_pitch20/source_manifest.json",
+      "sha256": "16b653a45d9a69962fcd10bc8985187411d9db570f7518c4d911f51c591a8122",
+      "verified_files": 126,
+      "matching_commits": [
+        "f6fbeed960e696596c05b9fb0468763fe4f52e56"
+      ],
+      "nearest_commit": "f6fbeed960e696596c05b9fb0468763fe4f52e56",
+      "mismatched_files": []
+    },
+    {
+      "manifest": "artifacts/baselines/m2_tcp_branch_diagnostic_20260927/positive_pitch20/source_manifest.json",
+      "sha256": "16b653a45d9a69962fcd10bc8985187411d9db570f7518c4d911f51c591a8122",
+      "verified_files": 126,
+      "matching_commits": [
+        "f6fbeed960e696596c05b9fb0468763fe4f52e56"
+      ],
+      "nearest_commit": "f6fbeed960e696596c05b9fb0468763fe4f52e56",
+      "mismatched_files": []
+    },
+    {
+      "manifest": "artifacts/baselines/m2_tcp_branch_diagnostic_20260927/tcp115_negative_pitch20/source_manifest.json",
+      "sha256": "89a02e3d557664b2e30dc118d052bad0c5a41d20c741a2f642fb846c2bbec11f",
+      "verified_files": 126,
+      "matching_commits": [
+        "745a76a7aafccae5ec65ed65876a24e56599cb2a"
+      ],
+      "nearest_commit": "745a76a7aafccae5ec65ed65876a24e56599cb2a",
+      "mismatched_files": []
+    },
+    {
+      "manifest": "artifacts/baselines/m2_tcp_branch_diagnostic_20260927/tcp115_positive_jitter/source_manifest.json",
+      "sha256": "fa2a75bdcaf1836d059cca9c41bab90fbe0c00f14600760d53b5727349028bce",
+      "verified_files": 126,
+      "matching_commits": [
+        "141ef716510da4615223bea579e87bb50508b440"
+      ],
+      "nearest_commit": "141ef716510da4615223bea579e87bb50508b440",
+      "mismatched_files": []
+    },
+    {
+      "manifest": "artifacts/baselines/m2_tcp_branch_diagnostic_20260927/tcp115_three_scenarios/source_manifest.json",
+      "sha256": "fa2a75bdcaf1836d059cca9c41bab90fbe0c00f14600760d53b5727349028bce",
+      "verified_files": 126,
+      "matching_commits": [
+        "141ef716510da4615223bea579e87bb50508b440"
+      ],
+      "nearest_commit": "141ef716510da4615223bea579e87bb50508b440",
+      "mismatched_files": []
+    },
+    {
+      "manifest": "artifacts/baselines/m2_clearance_gate_20261001/early_prune_three_scenarios/source_manifest.json",
+      "sha256": "5d9e08ab11e8278f32b596b6bb8e9c68ac0d35fb2fb2fd02198a25c1f410189c",
+      "verified_files": 126,
+      "matching_commits": [
+        "87f49418376d115307e8343c9b03158f589f9fcf"
+      ],
+      "nearest_commit": "87f49418376d115307e8343c9b03158f589f9fcf",
+      "mismatched_files": []
+    },
+    {
+      "manifest": "artifacts/baselines/m2_clearance_gate_20261001/positive5mm/source_manifest.json",
+      "sha256": "540c36f90b8405949a71d9e3be4492e520de2d0bc2d3abbbafbcdf38ffa34b5a",
+      "verified_files": 126,
+      "matching_commits": [
+        "08125f13bf9ee9a3d5ce79819adbc14c673afb3a"
+      ],
+      "nearest_commit": "08125f13bf9ee9a3d5ce79819adbc14c673afb3a",
+      "mismatched_files": []
+    },
+    {
+      "manifest": "artifacts/baselines/m2_clearance_gate_20261001/rejection1m/source_manifest.json",
+      "sha256": "540c36f90b8405949a71d9e3be4492e520de2d0bc2d3abbbafbcdf38ffa34b5a",
+      "verified_files": 126,
+      "matching_commits": [
+        "08125f13bf9ee9a3d5ce79819adbc14c673afb3a"
+      ],
+      "nearest_commit": "08125f13bf9ee9a3d5ce79819adbc14c673afb3a",
+      "mismatched_files": []
+    },
+    {
+      "manifest": "artifacts/baselines/m2_clearance_gate_20261001/remeasured_rejection1m/source_manifest.json",
+      "sha256": "8e2a2ca19ced2b19c0fff12043bf104f7323623070082f62351a027b86fd90ed",
+      "verified_files": 126,
+      "matching_commits": [
+        "37a3013cf8deb0ec3c362f844915b52d53b58277"
+      ],
+      "nearest_commit": "37a3013cf8deb0ec3c362f844915b52d53b58277",
+      "mismatched_files": []
+    },
+    {
+      "manifest": "artifacts/baselines/m2_clearance_gate_20261001/remeasured_three_scenarios5mm/source_manifest.json",
+      "sha256": "8e2a2ca19ced2b19c0fff12043bf104f7323623070082f62351a027b86fd90ed",
+      "verified_files": 126,
+      "matching_commits": [
+        "37a3013cf8deb0ec3c362f844915b52d53b58277"
+      ],
+      "nearest_commit": "37a3013cf8deb0ec3c362f844915b52d53b58277",
+      "mismatched_files": []
+    },
+    {
+      "manifest": "artifacts/baselines/m2_clearance_gate_20261001/three_scenarios5mm/source_manifest.json",
+      "sha256": "540c36f90b8405949a71d9e3be4492e520de2d0bc2d3abbbafbcdf38ffa34b5a",
+      "verified_files": 126,
+      "matching_commits": [
+        "08125f13bf9ee9a3d5ce79819adbc14c673afb3a"
+      ],
+      "nearest_commit": "08125f13bf9ee9a3d5ce79819adbc14c673afb3a",
+      "mismatched_files": []
+    },
+    {
+      "manifest": "artifacts/baselines/m2_clearance_gate_20261001/prior_physical/m2_tcp115_physical_probe/results.csv.source.json",
+      "sha256": "1f2ebc0be00ade5dbecb73ce4de9de69594aa17804b9688b610f80656928e903",
+      "verified_files": 125,
+      "matching_commits": [
+        "141ef716510da4615223bea579e87bb50508b440"
+      ],
+      "nearest_commit": "141ef716510da4615223bea579e87bb50508b440",
+      "mismatched_files": []
+    },
+    {
+      "manifest": "artifacts/baselines/m2_clearance_gate_20261001/prior_physical/m2_tcp115_rgbd_positive3/results.csv.source.json",
+      "sha256": "1f2ebc0be00ade5dbecb73ce4de9de69594aa17804b9688b610f80656928e903",
+      "verified_files": 125,
+      "matching_commits": [
+        "141ef716510da4615223bea579e87bb50508b440"
+      ],
+      "nearest_commit": "141ef716510da4615223bea579e87bb50508b440",
+      "mismatched_files": []
+    },
+    {
+      "manifest": "artifacts/baselines/m2_clearance_gate_20261001/prior_physical/m2_tcp115_rgbd_probe/results.csv.source.json",
+      "sha256": "1f2ebc0be00ade5dbecb73ce4de9de69594aa17804b9688b610f80656928e903",
+      "verified_files": 125,
+      "matching_commits": [
+        "141ef716510da4615223bea579e87bb50508b440"
+      ],
+      "nearest_commit": "141ef716510da4615223bea579e87bb50508b440",
+      "mismatched_files": []
+    },
+    {
+      "manifest": "artifacts/baselines/m2_clearance_gate_20261001/remeasured_rgbd5mm/results.csv.source.json",
+      "sha256": "213aa3455d1af2d2e897a2566280905128dd81536f9de3d2ad577cb3634253a2",
+      "verified_files": 125,
+      "matching_commits": [
+        "37a3013cf8deb0ec3c362f844915b52d53b58277"
+      ],
+      "nearest_commit": "37a3013cf8deb0ec3c362f844915b52d53b58277",
+      "mismatched_files": []
+    },
+    {
+      "manifest": "artifacts/baselines/m2_clearance_gate_20261001/rgbd5mm/results.csv.source.json",
+      "sha256": "efe73b4766edf9a788f80bdf6a5de106135814318fc7b61522997876d1ade69a",
+      "verified_files": 125,
+      "matching_commits": [
+        "08125f13bf9ee9a3d5ce79819adbc14c673afb3a"
+      ],
+      "nearest_commit": "08125f13bf9ee9a3d5ce79819adbc14c673afb3a",
+      "mismatched_files": []
+    }
+  ]
+}

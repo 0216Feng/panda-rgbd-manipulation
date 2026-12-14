@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "version": "1.1.0-rc.14",
+  "tag": "v1.1.0-rc.14",
+  "status": "release_candidate",
+  "date": "2026-10-03",
+  "base_tag": "v1.1.0-rc.13",
+  "source_boundary_commit": "f6b87d34b7271e5379c574283d940096377b26e2",
+  "runtime_evidence_commit": "f6b87d34b7271e5379c574283d940096377b26e2",
+  "cache_runtime_commit": "f858a0ee296a60a3003a551a8abf9637536f24c1",
+  "tagged_commit": "resolved_by_annotated_tag",
+  "manifest_in_tag": true,
+  "validation": {
+    "scope": "optional_single_copy_release_build_timing_diagnosis_and_preserved_negative_cache_cohort",
+    "tests_total": 1111,
+    "pytest_cases": 1038,
+    "gtest_cases": 67,
+    "ctest_wrappers": 6,
+    "distinct_test_cases": 1105,
+    "runtime_preexecution_checks": 1075,
+    "tests_failed": 0,
+    "tests_skipped": 0,
+    "frozen_single_copy_source_manifests": 13,
+    "single_copy_source_bindings_verified_against_git": 342,
+    "single_copy_attempts": 12,
+    "single_copy_typed_reports": 30,
+    "single_copy_matched_call_pairs": 15,
+    "single_copy_median_metric_duration_reduction": 0.06905893386587603,
+    "single_copy_parity_checks": 106550,
+    "single_copy_parity_failures": 0,
+    "single_copy_mode_task_plans_passed": 3,
+    "reference_mode_task_plans_passed": 3,
+    "attempts_per_mode": 6,
+    "barrier_tasks_passed_each_mode": 0,
+    "single_copy_dataset_valid": true,
+    "single_copy_descriptive_timing_target_passed": true,
+    "cache_attempts": 12,
+    "cache_source_bindings_verified_against_git": 329,
+    "cache_descriptive_target_passed": false,
+    "default_single_copy_enabled": false,
+    "default_metric_cache_enabled": false,
+    "cohorts_pooled": false,
+    "historical_build_elapsed_comparison_performed": false,
+    "general_performance_improvement_demonstrated": false,
+    "obstacle_quality_improvement_demonstrated": false,
+    "physical_execution_verified_by_this_cohort": false,
+    "controlled_framework_comparison_completed": false,
+    "clean_environment_reproduction_completed": false,
+    "formal_physical_safety_cohorts_completed": false,
+    "stable_m2_acceptance_completed": false
+  },
+  "evidence": [
+    "artifacts/baselines/m2_conditioning_single_copy_v1_20261003/README.md",
+    "artifacts/baselines/m2_conditioning_single_copy_v1_20261003/README.zh-CN.md",
+    "artifacts/baselines/m2_conditioning_single_copy_v1_20261003/callback_measurements.csv",
+    "artifacts/baselines/m2_conditioning_single_copy_v1_20261003/capture/study_manifest.json",
+    "artifacts/baselines/m2_conditioning_single_copy_v1_20261003/source_bindings.json",
+    "artifacts/baselines/m2_conditioning_single_copy_v1_20261003/figures/plot_manifest.json",
+    "artifacts/baselines/m2_conditioning_single_copy_v1_20261003/packaging_checks.json",
+    "docs/protocols/conditioning_single_copy_v1-software.json",
+    "artifacts/baselines/m2_conditioning_cache_ablation_v1_20261002/README.md",
+    "artifacts/baselines/m2_conditioning_cache_ablation_v1_20261002/README.zh-CN.md"
+  ],
+  "release_notes": [
+    "docs/releases/v1.1.0-rc.14.md",
+    "docs/releases/v1.1.0-rc.14.zh-CN.md"
+  ],
+  "publication": {
+    "state": "queued_local",
+    "remote": "origin",
+    "target_branch": "main",
+    "requires_explicit_authorization": true
+  },
+  "withheld_historical_files": [
+    {
+      "name": "artifacts/baselines/m2_conditioning_single_copy_v1_20261003/capture/summary.json",
+      "sha256": "6ffdc625060d0032b31bbceb322d91360c20e93fd743812ec6515690dcedb995"
+    }
+  ],
+  "publication_view": "Historical reference. Private logs and raw captures remain outside the public repository."
+}

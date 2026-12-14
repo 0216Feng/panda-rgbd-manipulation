@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "version": "1.1.0-rc.10",
+  "tag": "v1.1.0-rc.10",
+  "status": "release_candidate",
+  "date": "2026-10-01",
+  "base_tag": "v1.1.0-rc.9",
+  "source_boundary_commit": "37a3013cf8deb0ec3c362f844915b52d53b58277",
+  "runtime_evidence_commit": "37a3013cf8deb0ec3c362f844915b52d53b58277",
+  "tagged_commit": "resolved_by_annotated_tag",
+  "manifest_in_tag": true,
+  "validation": {
+    "scope": "measured_grasp_clearance_and_explicit_tcp_branch_regression",
+    "tests_total": 615,
+    "runtime_boundary_tests_total": 613,
+    "packaging_pytest_cases": 600,
+    "tests_failed": 0,
+    "tests_skipped": 0,
+    "python_exact_scene_full_chain_trials": 3,
+    "python_exact_scene_full_chain_successes": 3,
+    "measured_candidate_min_obstacle_clearance_m": 0.005,
+    "selected_approach_clearance_m": [
+      0.030746884404706926,
+      0.006136102225113252,
+      0.028575370546409
+    ],
+    "impossible_margin_expected_rejection_passed": true,
+    "immediate_pruning_regression_trials": 3,
+    "immediate_pruning_regression_successes": 2,
+    "separate_final_source_rgbd_physical_trials": 1,
+    "separate_final_source_rgbd_physical_successes": 1,
+    "physical_timeout_s": 240.0,
+    "physical_lift_delta_m": 0.12866361023066386,
+    "physical_place_error_m": 0.0009866460819019402,
+    "source_manifests_verified_against_git": 16,
+    "source_file_bindings_verified_against_git": 2011,
+    "installed_graph_source_commit": "08125f13bf9ee9a3d5ce79819adbc14c673afb3a",
+    "installed_graph_smoke_passed": true,
+    "installed_graph_clean_shutdown_verified": false,
+    "whole_task_clearance_margin_verified": false,
+    "mtc_physical_execution_verified": false,
+    "exact_scene_physical_execution_verified": false,
+    "controlled_framework_comparison_completed": false,
+    "stable_m2_acceptance_completed": false
+  },
+  "evidence": [
+    "artifacts/baselines/m2_clearance_gate_20261001/README.md",
+    "artifacts/baselines/m2_clearance_gate_20261001/software_validation.json",
+    "artifacts/baselines/m2_clearance_gate_20261001/packaging_validation.json",
+    "artifacts/baselines/m2_clearance_gate_20261001/packaging_test_result.events.txt",
+    "artifacts/baselines/m2_clearance_gate_20261001/source_bindings.json",
+    "artifacts/baselines/m2_clearance_gate_20261001/remeasured_three_scenarios5mm/results.jsonl",
+    "artifacts/baselines/m2_clearance_gate_20261001/remeasured_rejection1m/results.jsonl",
+    "artifacts/baselines/m2_clearance_gate_20261001/remeasured_rgbd5mm/results.csv",
+    "artifacts/baselines/m2_clearance_gate_20261001/early_prune_three_scenarios/results.jsonl",
+    "artifacts/baselines/m2_clearance_gate_20261001/installed_graph/launch.events.txt",
+    "artifacts/baselines/m2_tcp_branch_diagnostic_20260927/README.md"
+  ],
+  "release_notes": [
+    "docs/releases/v1.1.0-rc.10.md",
+    "docs/releases/v1.1.0-rc.10.zh-CN.md"
+  ],
+  "publication": {
+    "state": "queued_local",
+    "remote": "origin",
+    "target_branch": "main",
+    "requires_explicit_authorization": true
+  },
+  "publication_view": "Historical reference. Private logs and raw captures remain outside the public repository."
+}

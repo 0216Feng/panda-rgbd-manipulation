@@ -1,0 +1,19 @@
+Selected event occurrences from the original diagnostic
+Source SHA-256 e2ba1b0e81ed573261f66694adf5ba31a74133e7aeb41e90b7e8cf02f6d6104a
+geometric::RRTConnect
+geometric::RRTConnect
+geometric::RRTConnect
+geometric::RRTConnect
+geometric::RRTConnect
+geometric::RRTConnect
+geometric::RRTConnect
+geometric::RRTConnect
+geometric::RRTConnect
+geometric::RRTConnect
+geometric::RRTConnect
+geometric::RRTConnect
+geometric::RRTConnect
+geometric::RRTConnect
+[ERROR] [trajectory_clearance_server-10]: process has died
+exit code -11
+trajectory_clearance_server process has died

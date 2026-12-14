@@ -90,6 +90,8 @@ def main() -> int:
         action="store_true",
         help="also require every recorded local tag to be annotated and complete",
     )
+    parser.add_argument('--require-current-tag', action='store_true',
+                        help='verify the current annotated public release tag without requiring local RC tags')
     args = parser.parse_args()
     manifests = sorted(
         MANIFEST_DIR.glob("v*.json"),
@@ -103,6 +105,8 @@ def main() -> int:
         raise ValueError(
             f"VERSION={current!r} does not match latest manifest {records[-1]['version']!r}"
         )
+    if args.require_current_tag:
+        validate_manifest(manifests[-1], True)
     print(
         json.dumps(
             {
@@ -110,6 +114,7 @@ def main() -> int:
                 "current_version": current,
                 "release_records": len(records),
                 "tags_verified": args.require_tags,
+                **({"current_tag_verified": True} if args.require_current_tag else {}),
             },
             sort_keys=True,
         )

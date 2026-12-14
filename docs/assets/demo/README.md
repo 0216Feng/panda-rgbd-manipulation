@@ -2,6 +2,10 @@
 
 # Demo Capture Provenance
 
+## [v1.1.0](v1.1.0-showcase.mp4)
+
+Separate demonstration. All 1,516 frames cover 101 seconds of grasp, transfer, placement and return home. The red side of the block remains visible below the gripper.
+
 These screenshots were captured from the live RViz window during one
 fresh-world Gazebo Harmonic run on 2026-09-11. The run used markerless RGB-D
 localization, the `center_tall_barrier` challenge, RRTConnect, physical finger
@@ -19,10 +23,12 @@ barriers between the camera and grasp point. The published H.264 clip is 38.2
 seconds at 960x540 and 15 fps. It is a 2x playback of the complete 76.2-second
 sensor stream; no task phase or failed attempt was removed.
 `gazebo_obstacle_pick_poster.png` is a frame from the lift phase.
-`gazebo_obstacle_pick_preview.webp` is the complete clip resampled to 720x405
-at 7.5 fps for inline GitHub README playback. Its 287 frames preserve the full
-38.2-second timeline while keeping the asset below 700 KiB. The MP4 remains
-the higher-frame-rate source.
+`gazebo_obstacle_pick_preview.gif` is the complete clip resampled to 480x270
+at approximately 4 fps for reliable automatic playback in GitHub READMEs. Its
+144 frames preserve the full 38.2-second timeline while staying below 2.5 MiB.
+The MP4 remains the higher-resolution, higher-frame-rate source. The earlier
+WebP preview is retained as a compact archival derivative but is no longer used
+by the root READMEs because animated WebP rendering is not consistent there.
 
 This is physical-contact simulation evidence, not real-robot footage. Real
 hardware demonstration remains a separate roadmap item requiring a robot,
@@ -33,8 +39,8 @@ stop procedure.
 shows the robot halt after an intentional real Gazebo wrench disturbance during
 Servo descent. The 13.8-second H.264 clip is 2x playback at 960x540 and 15 fps;
 `gazebo_safe_stop_poster.png` shows the stopped loaded state, and
-`gazebo_safe_stop_preview.webp` is the complete 720x405, 7.5 fps inline README
-preview.
+`gazebo_safe_stop_preview.gif` is the complete 480x270, approximately 4 fps
+README preview. The MP4 remains the higher-resolution, higher-frame-rate source.
 
 ## Result
 

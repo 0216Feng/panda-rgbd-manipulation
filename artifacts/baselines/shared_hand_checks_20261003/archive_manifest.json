@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "scope": "development checks, not a paired reliability cohort",
+  "attempts": [
+    {
+      "attempt": "native",
+      "source_commit": "706df8fa05fd505c7a7f621e30074eb617ee3c87",
+      "final_state": "SUCCESS",
+      "planning_only": false,
+      "selected_id": "shared_palm_v1_pitch-20_yaw00",
+      "lift_delta_m": 0.10061625614244274,
+      "place_error_m": 0.0011038382055126035,
+      "final_tilt_deg": 0.00010112443374480283,
+      "clean_exit_node_count": 17,
+      "physical_trace_samples": 550,
+      "home_verified": true,
+      "literal_hand_goals_verified": true,
+      "hand_command_count": 3,
+      "errors": [],
+      "strict_shutdown_verified": true,
+      "captured_build_profile_unchanged": true
+    },
+    {
+      "attempt": "python_initial",
+      "source_commit": "706df8fa05fd505c7a7f621e30074eb617ee3c87",
+      "final_state": "FAILED",
+      "errors": [
+        "pick pipeline failed: tactile_release_check failed after retries: left=recent_target_contact:True,age:0.000s; right=recent_target_contact:False,age:never"
+      ],
+      "selected_id": "shared_palm_v1_pitch-20_yaw00",
+      "hand_command_count": 4,
+      "literal_hand_goals_verified": true,
+      "independent_physical_state": "FAILED",
+      "lift_delta_m": null,
+      "place_error_m": null,
+      "final_tilt_deg": null,
+      "strict_shutdown_verified": false,
+      "captured_build_profile_unchanged": null
+    },
+    {
+      "attempt": "python_place_fix",
+      "source_commit": "ef2745dd448ba4ac3370a68cdb0cc64167116dac",
+      "final_state": "FAILED",
+      "errors": [
+        "Python shared hand evidence: open/close/release ordering missing",
+        "pick pipeline failed: cartesian_place_descent_stage_6_of_6: fraction=0.500, required=0.980, moveit_error_code=1"
+      ],
+      "selected_id": "shared_palm_v1_pitch-20_yaw00",
+      "hand_command_count": 2,
+      "literal_hand_goals_verified": false,
+      "independent_physical_state": "FAILED",
+      "lift_delta_m": null,
+      "place_error_m": null,
+      "final_tilt_deg": null,
+      "strict_shutdown_verified": false,
+      "captured_build_profile_unchanged": null
+    }
+  ],
+  "source_bindings_verified": 525,
+  "paired_comparison_completed": false,
+  "stable_acceptance_completed": false,
+  "framework_ranking_supported": false,
+  "original_sha256": {
+    "shared_hand_native_20261003/cleanup.json": "9e9bab38f63e58bb7ff32bf1765d9632590c4646af3af351b0448f902e8dfe87",
+    "shared_hand_native_20261003/experiment_config.json": "94e3aaa45cd009278f1c559ad036ab7bb6657d3080a3cf43b906a95ec3fc7e24",
+    "shared_hand_native_20261003/launch.log": "4ef95a0b7c7fb006301004dedb86d7952d9fb7d33aea169892f11c3d98f76e77",
+    "shared_hand_native_20261003/model_inputs.json": "95bcea25178de7d58cc4fa371864c94ba6e2f23627baaceb39e5a8ba1ee356e5",
+    "shared_hand_native_20261003/physical_trace.json": "6166c0a4e7fea22dc65af25765556ff35ca414063c43a818f0494fe30eb7f4eb",
+    "shared_hand_native_20261003/result.json": "c674fed36f9be6403dbb3cfa67ab56a403b92986ffa976444d59143798baef6c",
+    "shared_hand_native_20261003/shutdown_health.json": "100072f6e97ab7597991f01382f3972f8488f5b5a022429a59c7dcf53c8a67ad",
+    "shared_hand_native_20261003/source_manifest.json": "2018bd481e379a55cbad5296630482295e282bb44545d11992bff79207fbde4b",
+    "shared_hand_native_20261003/world.sdf": "4ec0d0655175adbd74f6203c230cc47f0ae76a474d40a4589f745496606b3edd",
+    "shared_hand_python_20261003/experiment_config.json": "f3e50ac58f7360717e09a2b45215ec864dac7a7d957a95ab2a7fabdb2cef13e7",
+    "shared_hand_python_20261003/result.json": "3ba46868cf15e4b86a9be995dbc4d2bf2fc4a7c3b0a635a2f5a6e564ce961602",
+    "shared_hand_python_20261003/source_manifest.json": "0763133af65104da3eef4b45392aa41aba76a6a5af9ec421e5c7abd689ab6abd",
+    "shared_hand_python_20261003/trial_001.log": "397b08c46ce5bff151d21a161e05b91881265348b4a2d7366de326a7ca476e8b",
+    "shared_hand_python_20261003/world.sdf": "4ec0d0655175adbd74f6203c230cc47f0ae76a474d40a4589f745496606b3edd",
+    "shared_hand_python_place_fix_20261003/experiment_config.json": "b8cf28abbcff5ebe2683484b0841587a4da47208f25addc1825cb96548b6d65d",
+    "shared_hand_python_place_fix_20261003/result.json": "0f763980b77ea1cacb9793c1ba59ebe48088665c8c8194c158f89b305ad29f7b",
+    "shared_hand_python_place_fix_20261003/source_manifest.json": "ec92d57489879b6811a758feb9fad0af9f7077f9911dfe4ca9ef5e0958dfa508",
+    "shared_hand_python_place_fix_20261003/trial_001.log": "6066f41d122894fcfe94d7282ec2a2d0328b927ec0ae8facb6ffd9f029dd0f93",
+    "shared_hand_python_place_fix_20261003/world.sdf": "4ec0d0655175adbd74f6203c230cc47f0ae76a474d40a4589f745496606b3edd"
+  },
+  "normalization": "machine roots redacted; JSON formatted; trailing log whitespace removed; outcomes unchanged"
+}

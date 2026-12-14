@@ -1,0 +1,19 @@
+trial,task_id,seed,adaptive,plan_passed,quality_clearance_passed,common_cost,minimum_clearance_m,reached_calls,search_cost_evaluations,integration_samples,integration_rejections,reason
+1,baseline_free,42,False,True,False,4.228975,,3,5251050,0,0,MTC multi-stage task planned without execution
+2,baseline_free,42,True,True,False,4.229382,,3,4099936,4099936,357,MTC multi-stage task planned without execution
+3,baseline_free,71,True,True,False,4.228785,,3,4292731,4292731,404,MTC multi-stage task planned without execution
+4,baseline_free,71,False,True,False,4.229349,,3,4843253,0,0,MTC multi-stage task planned without execution
+5,baseline_free,103,False,True,False,4.229001,,3,4794972,0,0,MTC multi-stage task planned without execution
+6,baseline_free,103,True,True,False,4.22894,,3,4121443,4121443,329,MTC multi-stage task planned without execution
+7,baseline_barrier,42,True,False,False,,,2,2737361,2737361,262,"Failing stage(s):
+transfer above place (0/1):"
+8,baseline_barrier,42,False,False,False,,,2,3249558,0,0,"Failing stage(s):
+transfer above place (0/1):"
+9,baseline_barrier,71,False,False,False,,,2,3215350,0,0,"Failing stage(s):
+transfer above place (0/1):"
+10,baseline_barrier,71,True,False,False,,,2,2674610,2674610,343,"Failing stage(s):
+transfer above place (0/1):"
+11,baseline_barrier,103,True,False,False,,,2,2761832,2761832,262,"Failing stage(s):
+transfer above place (0/1):"
+12,baseline_barrier,103,False,False,False,,,2,3552526,0,0,"Failing stage(s):
+transfer above place (0/1):"

@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-01",
+  "scope": "post-cohort typed-mode validation and candidate packaging; native runtime unchanged",
+  "runtime_source_commit": "0eb612e70fe9807fca16ac129fb2009ee8f9de43",
+  "pytest_passed": 913,
+  "pytest_failed": 0,
+  "pytest_skipped": 0,
+  "pytest_duration_s": 44.64,
+  "gtest_passed": 48,
+  "ctest_wrappers_passed": 6,
+  "distinct_test_cases": 961,
+  "checks_including_wrappers": 967,
+  "profile_revalidated_after_typed_mode_check": true,
+  "profile_source_bindings_reverified": 171,
+  "release_records_verified_before_tag": 14,
+  "native_cohorts_pooled": false,
+  "stable_acceptance_completed": false
+}

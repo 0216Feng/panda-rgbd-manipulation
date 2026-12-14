@@ -1,0 +1,75 @@
+{
+  "final_state": "SUCCESS",
+  "physical_execution_verified": false,
+  "scope": "moveit_scene_readback",
+  "expected": {
+    "id": "static_auxiliary_obstacle",
+    "type": "box",
+    "size": [
+      0.12,
+      0.12,
+      0.3
+    ],
+    "pose_xyz": [
+      0.37,
+      -0.24,
+      0.15000000000000002
+    ]
+  },
+  "reason": "MoveIt contains expected auxiliary box",
+  "ros_domain_id": 226,
+  "scene_profile": "simplified",
+  "source_sha256": "d0816ec307141995d328e2ea499efbdc9397d26ab65d48c9115285fd6b5ad5d1",
+  "world_sha256": "8bb02e3c327ce74d21c88778763772ba7c2b4e283252a047726f74136ee96c63",
+  "observed": {
+    "frame": "world",
+    "size": [
+      0.12,
+      0.12,
+      0.3
+    ],
+    "pose_xyz": [
+      0.37,
+      -0.24,
+      0.87
+    ],
+    "axis_aligned": true,
+    "primitive_type": 1
+  },
+  "payload_diff_probe": {
+    "True": {
+      "valid": false,
+      "contacts": [
+        [
+          "static_auxiliary_obstacle",
+          "diagnostic_payload_probe"
+        ],
+        [
+          "panda_hand",
+          "panda_link5"
+        ],
+        [
+          "panda_link5",
+          "panda_link7"
+        ]
+      ],
+      "payload_obstacle_contact": true
+    },
+    "False": {
+      "valid": false,
+      "contacts": [
+        [
+          "panda_hand",
+          "panda_link5"
+        ],
+        [
+          "panda_link5",
+          "panda_link7"
+        ]
+      ],
+      "payload_obstacle_contact": false
+    },
+    "passed": true
+  },
+  "elapsed_s": 10.353186649000008
+}

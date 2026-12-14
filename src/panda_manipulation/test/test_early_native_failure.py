@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 from types import SimpleNamespace as NS
 import pytest
+from archived_inputs import original as private_fixture
 
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT/'scripts'))
@@ -94,7 +95,7 @@ def test_expected_fault_and_debugger_modes_keep_original_observation_path(field,
 
 
 def test_retained_real_startup_failure_matches_without_regrading_the_cohort():
-    base=ROOT/'artifacts/baselines/random_regression_20261018/evidence/cohort/captures/random.negative_y.02.native'
+    base=private_fixture('random_regression_20261018/evidence/cohort/captures/random.negative_y.02.native')
     result=json.loads((base/'result.json').read_text())
     text=gzip.decompress((base/'launch.log.gz').read_bytes()).decode()
     before=deepcopy(result['native_result'])

@@ -1,0 +1,18 @@
+{
+  "arguments": {
+    "challenge_obstacles": true,
+    "challenge_scenario": null,
+    "planner_id": "RRTConnectkConfigDefault",
+    "planner_suite": true,
+    "randomize_target": false,
+    "seed": 42,
+    "target_x_max": 0.56,
+    "target_x_min": 0.48,
+    "target_y_max": 0.06,
+    "target_y_min": -0.06,
+    "timeout_s": 180.0,
+    "trials": 3
+  },
+  "schema_version": 1,
+  "source_sha256": "53dae7e65db8ef71e86bd3bd936b8cb328c000c928a754508ee6bf68def87dde"
+}

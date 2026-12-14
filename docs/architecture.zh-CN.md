@@ -2,6 +2,14 @@
 
 # 系统架构
 
+## v1.1.0
+
+2026 年 12 月 15 日发布。七项仿真门槛已关闭。固定、随机、避障共 140 次抓放通过，另有 20 项运动中停止通过。规划消融 65/90 有解，未证明自定义目标带来性能收益。
+
+[发版说明](releases/v1.1.0.zh-CN.md) · [复现](reproduction.zh-CN.md) · [七项验收](releases/v1.1.0-status.json) · [完整结果](../artifacts/baselines/v1.1.0/README.zh-CN.md)
+
+以下保留版本演进与原实验范围。早期未通过的结果没有计入本次验收。
+
 ## 数据流
 
 ```mermaid
@@ -54,13 +62,16 @@ flowchart LR
 - `depth_obstacle_tracker`：聚类 RGB-D 点云，转换到 `panda_link0`，加入方向性安全余量并更新感知障碍物。
 - `trajectory_safety_monitor`：采样剩余轨迹，通过 `/check_state_validity` 检查状态，在新障碍使路径失效时请求取消。
 - `trajectory_metrics_node`：C++17 只读观察节点，测量每段 `DisplayTrajectory` 的路径长度、关节步长、速度、加速度、平滑度、绕行比、终端状态与关节限位裕度；抓取结果和 fresh-world benchmark 保留其汇总值。
+- `trajectory_clearance_server`：基于 C++17 PlanningSceneMonitor 评估 OMPL 与 Cartesian 拼接后的候选轨迹，返回机器人到世界的有符号最小距离、轨迹点索引、机器人链节和场景物体，并遵守当前 Allowed Collision Matrix；同时返回未过滤的全场景最小值，以及排除 `table` 等配置支撑物后的排序距离。
+- `panda_kinematics` 与 `grasp_scoring`：沿碰撞预检通过的接触路径计算有限差分 Panda 平移 Jacobian，保留最差各向同性与最小奇异值，并通过具名、可复现的评分配置与关节限位裕量、实测障碍间隙和路径代价组合。
+- `analyze_grasp_candidate_ablation.py`：在同一固定候选遥测上重放 `legacy`、`joint_margin` 与 `full` 策略，不把离线重排误报为新的物理实验。
 - `run_dynamic_replanning_benchmark.py`：运行规划器、动态场景与重复次数矩阵，记录感知、停止、重规划、轨迹代价和物理结果。
 
 ## 执行与验证边界
 
 MoveIt2 负责机器人状态、碰撞检查、attached object 语义以及 OMPL/Cartesian 轨迹生成；ros2_control 在 Gazebo 中执行七轴机械臂与两根手指。Gazebo 专用模型移除了物理引擎不支持的 mimic constraint，而 MoveIt 模型仍保留 Panda 的 mimic 语义。
 
-C++ 指标包被刻意放在控制路径之外：它订阅已显示轨迹并发布诊断，但不能规划、取消或执行运动。这样可以在不改变已验证抓取行为的前提下，形成第一步可量化的 Python 到 C++ 迁移。实验源码指纹同时覆盖两个 ROS 包，因此观察节点变化会拒绝继续使用不兼容的 benchmark checkpoint。设计理由见 [ADR 0001](adr/0001-cpp-trajectory-quality-observer.zh-CN.md)。
+C++ 轨迹观察节点仍位于指令路径之外，只发布诊断。间隙服务在候选选择时被查询，可改变排序并拒绝有符号距离为负的候选，但不能规划、取消或执行运动。实验源码指纹同时覆盖两个 ROS 包，因此 C++ 节点变化会拒绝继续使用不兼容的 benchmark checkpoint。设计理由见 [ADR 0001](adr/0001-cpp-trajectory-quality-observer.zh-CN.md) 与 [ADR 0002](adr/0002-planning-scene-clearance-scoring.zh-CN.md)。
 
 流水线报告 `SUCCESS` 并不足以通过验收。独立验证器读取物体真值，检查实际抬升高度、最终放置误差、直立姿态和回原位。障碍实验还对比关闭碰撞与开启碰撞的直线路径，只有“直线路径确实受阻，并由替代轨迹完成物理任务”才计为避障成功。
 

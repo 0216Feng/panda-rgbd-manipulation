@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "protocol_id": "m2-conditioning-barrier-range-v1",
+  "date": "2026-10-03",
+  "scope": "paired native barrier-transfer and planner-range diagnosis, not full-task or physical acceptance",
+  "task": {"id": "baseline_barrier", "joint_fixture": "baseline", "scene_profile": "barrier"},
+  "planner": "RRTstarkConfigDefault",
+  "modes": ["upstream", "control", "objective"],
+  "seeds": [42, 71, 103],
+  "ranges": [0.0, 0.4],
+  "task_profile": "multistage",
+  "planning_budget_s": 3.0,
+  "trial_timeout_s": 40.0,
+  "worker_timeout_s": 100.0,
+  "planner_objective": "path_length",
+  "planner_goal_bias": -1.0,
+  "planner_log_level": "info",
+  "hard_constraints": false,
+  "metric_cache_capacity": 0,
+  "single_copy_evaluation": false,
+  "collision_segment_fraction": 0.001,
+  "minimum_quality_clearance_m": 0.005,
+  "build_profile": {"cmake_build_type": "Release", "optimization_flag": "-O3", "ndebug_flag": "-DNDEBUG", "fast_math_allowed": false},
+  "descriptive_target": {"minimum_tuned_objective_task_plans": 2, "minimum_tuned_objective_quality_plans": 2, "minimum_objective_success_gain": 1},
+  "interpretation": [
+    "Three modes x two ranges x three seeds = eighteen attempts. Rotate mode order; alternate which range starts each seed block (auto first twice, tuned first once).",
+    "Range zero preserves auto configuration; 0.4 is preselected before capture, not inferred from this cohort. Both ranges use the same original three-second stage budget and same barrier.",
+    "Original and wrapper control isolate custom cost overhead; native reported new states/rewire counts are log diagnostics, not independently measured graph vertices or causal attribution.",
+    "Retain all failures, approximate solutions, nonfinite failed-search final-cost tokens and missing stages. Do not assign failed paths zero quality metrics.",
+    "No retries, planner fallback, collision relaxation, default-feature change, historical elapsed comparison or pooling. A range-tuning result is not algorithm-quality, general reliability or stable acceptance."
+  ]
+}
