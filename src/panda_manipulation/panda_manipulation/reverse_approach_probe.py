@@ -37,7 +37,8 @@ class ReverseApproachProbe:
             request = placement_precheck_request(
                 self.candidate, state, n.precheck_target_dimensions,
                 n.group_name, n.end_effector_link, n.gripper_closed_position,
-                n.place_object_clearance_m)
+                n.place_object_clearance_m,
+                shared_contract=getattr(n, "shared_grasp_contract", None))
             request.ik_request.pose_stamped = n.to_pose_stamped(self.candidate["grasp_pose"])
         except (ValueError, KeyError, TypeError) as exc:
             reject(str(exc))

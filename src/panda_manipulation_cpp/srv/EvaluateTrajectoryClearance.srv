@@ -1,0 +1,16 @@
+moveit_msgs/RobotTrajectory trajectory
+string group_name
+string[] excluded_world_objects
+bool include_source_scene
+---
+bool success
+float64 minimum_clearance_m
+uint32 minimum_point_index
+string robot_link
+string world_object
+float64 unfiltered_minimum_clearance_m
+uint32 unfiltered_minimum_point_index
+string unfiltered_robot_link
+string unfiltered_world_object
+string message
+moveit_msgs/PlanningScene source_scene

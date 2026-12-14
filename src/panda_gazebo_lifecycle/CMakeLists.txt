@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.16)
+project(panda_gazebo_lifecycle LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+find_package(ament_cmake REQUIRED)
+find_package(gz-msgs10 REQUIRED)
+find_package(gz-transport13 REQUIRED)
+
+add_executable(panda_sdk_stop_client src/sdk_stop_client.cpp)
+target_link_libraries(panda_sdk_stop_client PRIVATE gz-msgs10::gz-msgs10 gz-transport13::gz-transport13)
+add_executable(panda_sdk_stop_recovery_client src/sdk_stop_recovery_client.cpp)
+target_link_libraries(panda_sdk_stop_recovery_client PRIVATE gz-msgs10::gz-msgs10 gz-transport13::gz-transport13)
+install(TARGETS panda_sdk_stop_client panda_sdk_stop_recovery_client RUNTIME DESTINATION lib/${PROJECT_NAME})
+ament_package()

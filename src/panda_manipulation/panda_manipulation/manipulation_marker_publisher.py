@@ -10,6 +10,7 @@ from .ros_helpers import require_ros2
 
 def main(args: List[str] | None = None) -> None:
     rclpy = require_ros2()
+    from rclpy.executors import ExternalShutdownException
     from geometry_msgs.msg import Pose, PoseStamped
     from rclpy.node import Node
     from std_msgs.msg import String
@@ -278,9 +279,13 @@ def main(args: List[str] | None = None) -> None:
     node = ManipulationMarkerPublisher()
     try:
         rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
     finally:
-        node.destroy_node()
-        rclpy.shutdown()
+        try:
+            node.destroy_node()
+        finally:
+            rclpy.try_shutdown()
 
 
 if __name__ == "__main__":

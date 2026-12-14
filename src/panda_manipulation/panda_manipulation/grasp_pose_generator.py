@@ -5,14 +5,19 @@ from __future__ import annotations
 import json
 from math import pi
 from typing import List
+from types import SimpleNamespace
 
-from .geometry import PoseSpec, Quaternion, Vector3, quaternion_from_euler
+from .geometry import PoseSpec, Quaternion, Vector3, quaternion_from_euler, pose_from_dict
 from .grasp import generate_grasp_sequences, select_best_reachable_candidate
+from .shared_grasp_candidates import POLICY, controlled_shared_payload, shared_payload
+from .shared_nominal_geometry import validate_policy as validate_geometry_policy
+from .controlled_target_snapshot import load_snapshot
 from .ros_helpers import require_ros2
 
 
 def main(args: List[str] | None = None) -> None:
     rclpy = require_ros2()
+    from rclpy.executors import ExternalShutdownException
     from geometry_msgs.msg import PoseArray, PoseStamped
     from rclpy.node import Node
     from std_msgs.msg import String
@@ -23,6 +28,20 @@ def main(args: List[str] | None = None) -> None:
             self.declare_parameter("place_x", 0.35)
             self.declare_parameter("place_y", -0.35)
             self.declare_parameter("place_z", 0.16)
+            self.declare_parameter("grasp_candidate_policy", "legacy")
+            self.declare_parameter("task_geometry_policy", "legacy")
+            self.geometry_policy = str(self.get_parameter("task_geometry_policy").value)
+            validate_geometry_policy(self.geometry_policy)
+            snapshot_file=str(self.declare_parameter('controlled_target_snapshot_file','').value)
+            self.controlled_snapshot=load_snapshot(snapshot_file) if snapshot_file else None
+            if self.controlled_snapshot and self.geometry_policy=='legacy':
+                raise ValueError('controlled input requires explicit shared nominal geometry')
+            self.declare_parameter("shared_place_center_z", 0.041)
+            self.policy = str(self.get_parameter("grasp_candidate_policy").value)
+            if self.policy not in ("legacy", POLICY):
+                raise ValueError("unsupported grasp candidate policy")
+            if self.geometry_policy != 'legacy' and self.policy != POLICY:
+                raise ValueError('shared task geometry requires shared palm candidates')
             self.declare_parameter("approach_distance", 0.12)
             self.declare_parameter("grasp_height_offset", 0.12)
             self.declare_parameter("lift_distance", 0.15)
@@ -61,6 +80,31 @@ def main(args: List[str] | None = None) -> None:
                 ),
                 orientation=quaternion_from_euler(pi, 0.0, -0.785),
             )
+            if self.policy == POLICY:
+                place_center = PoseSpec(
+                    frame_id=message.header.frame_id,
+                    position=Vector3(place_pose.position.x, place_pose.position.y,
+                                     float(self.get_parameter("shared_place_center_z").value)),
+                    orientation=Quaternion(0.0, 0.0, 0.0, 1.0),
+                )
+                try:
+                    if self.controlled_snapshot:
+                        payload = controlled_shared_payload(
+                            message, self.get_clock().now().nanoseconds*1e-9, 0., self.controlled_snapshot,
+                            place_center, self.geometry_policy,
+                        )
+                    else:
+                        payload = shared_payload(target_pose, place_center, self.geometry_policy)
+                except ValueError as error:
+                    self.get_logger().error(str(error))
+                    return
+                output = String()
+                output.data = json.dumps(payload, allow_nan=False)
+                self.publisher.publish(output)
+                self.pose_array_publisher.publish(self._to_pose_array(
+                    message.header.frame_id, [SimpleNamespace(grasp_pose=pose_from_dict(c['grasp_pose']))
+                                              for c in payload['candidates']]))
+                return
             pre_grasp_height_offset = float(
                 self.get_parameter("pre_grasp_height_offset").value
             )
@@ -115,9 +159,13 @@ def main(args: List[str] | None = None) -> None:
     node = GraspPoseGenerator()
     try:
         rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
     finally:
-        node.destroy_node()
-        rclpy.shutdown()
+        try:
+            node.destroy_node()
+        finally:
+            rclpy.try_shutdown()
 
 
 if __name__ == "__main__":

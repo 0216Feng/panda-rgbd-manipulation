@@ -11,6 +11,7 @@
 
 #include "moveit_msgs/msg/display_trajectory.hpp"
 #include "panda_manipulation_cpp/trajectory_quality.hpp"
+#include "panda_manipulation_cpp/panda_quality_margin.hpp"
 #include "rclcpp/rclcpp.hpp"
 #include "std_msgs/msg/string.hpp"
 
@@ -144,10 +145,8 @@ public:
     const std::vector<std::string> default_joint_names = {
       "panda_joint1", "panda_joint2", "panda_joint3", "panda_joint4",
       "panda_joint5", "panda_joint6", "panda_joint7"};
-    const std::vector<double> default_lower = {
-      -2.8973, -1.7628, -2.8973, -3.0718, -2.8973, -0.0175, -2.8973};
-    const std::vector<double> default_upper = {
-      2.8973, 1.7628, 2.8973, -0.0698, 2.8973, 3.7525, 2.8973};
+    const std::vector<double> default_lower(panda_quality_lower.begin(), panda_quality_lower.end());
+    const std::vector<double> default_upper(panda_quality_upper.begin(), panda_quality_upper.end());
     const auto joint_names =
       declare_parameter<std::vector<std::string>>("joint_limit_names", default_joint_names);
     const auto lower =

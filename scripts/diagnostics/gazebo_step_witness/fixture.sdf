@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="panda_table">
+    <physics name="fixture" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-contact-system" name="gz::sim::systems::Contact"/>
+    <model name="support">
+      <static>true</static>
+      <link name="base">
+        <collision name="support_collision">
+          <geometry><box><size>2 2 0.1</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="target_cube">
+      <pose>0 0 0.12 0 0 0</pose>
+      <link name="target_link">
+        <collision name="collision">
+          <geometry><box><size>0.08 0.08 0.08</size></box></geometry>
+        </collision>
+        <sensor name="target_cube_contact" type="contact">
+          <always_on>true</always_on>
+          <contact><collision>collision</collision></contact>
+        </sensor>
+      </link>
+    </model>
+  </world>
+</sdf>

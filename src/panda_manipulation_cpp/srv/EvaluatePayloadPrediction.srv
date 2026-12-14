@@ -1,0 +1,75 @@
+# Read-only nominal prediction. No execution or global scene update is performed.
+uint8 IK=0
+uint8 CARTESIAN=1
+uint8 PLAN=2
+uint8 mode
+string source_phase
+string phase
+moveit_msgs/RobotState start_state
+moveit_msgs/CollisionObject payload
+std_msgs/Header header
+geometry_msgs/Pose[] waypoints
+float64 max_step
+float64 velocity_scaling
+float64 acceleration_scaling
+moveit_msgs/MotionPlanRequest motion_plan_request
+bool measure_palm_goal_clearance
+# Zero preserves legacy behavior. Only the declared ready-to-descent IK uses 0.05.
+float64 ik_joint7_consistency_rad
+# Only the private nominal approach-to-released retreat PLAN may set this.
+bool measure_release_start_clearance
+---
+bool valid
+string reason
+moveit_msgs/MoveItErrorCodes error_code
+float64 fraction
+float64 wall_time_s
+moveit_msgs/RobotState solution
+moveit_msgs/RobotTrajectory trajectory
+moveit_msgs/PlanningScene source_scope
+moveit_msgs/PlanningScene predicted_scope
+string source_acquisition
+bool source_snapshot_received
+bool source_is_diff
+uint32 source_components
+float64 source_acquisition_wall_s
+float64 planning_budget_s
+string failure_stage
+# Observations of the Cartesian IK validity callback only, not full-path proof.
+bool cartesian_diagnostics_available
+uint32 cartesian_validity_checks
+uint32 cartesian_bound_rejections
+uint32 cartesian_collision_rejections
+string first_collision_body_a
+string first_collision_body_b
+string collision_details_error
+string[] first_collision_joint_names
+float64[] first_collision_joint_positions
+# Separate IK callback observations; never Cartesian or full-path evidence.
+bool ik_diagnostics_available
+uint32 ik_validity_checks
+uint32 ik_bound_rejections
+uint32 ik_collision_rejections
+string ik_first_collision_body_a
+string ik_first_collision_body_b
+string ik_collision_details_error
+string[] ik_first_collision_joint_names
+float64[] ik_first_collision_joint_positions
+bool ik_consistency_applied
+float64 ik_consistency_seed_joint7
+float64[] ik_consistency_lower_bounds
+float64[] ik_consistency_upper_bounds
+float64[] ik_consistency_limits
+bool ik_consistency_solution_available
+float64 ik_consistency_solution_joint7
+float64 ik_consistency_solution_delta_rad
+bool ik_consistency_verified
+bool palm_goal_clearance_available
+float64 palm_goal_clearance_m
+string palm_goal_clearance_scope
+string palm_goal_clearance_robot_body
+string palm_goal_clearance_world_object
+bool release_start_clearance_available
+float64 release_start_clearance_m
+string release_start_clearance_robot_body
+string release_start_clearance_world_object

@@ -24,6 +24,7 @@ def main(args: List[str] | None = None) -> None:
     rclpy = require_ros2()
     from geometry_msgs.msg import Pose, PoseStamped
     from rclpy.node import Node
+    from rclpy.executors import ExternalShutdownException
     from rclpy.qos import (
         DurabilityPolicy,
         QoSProfile,
@@ -178,9 +179,13 @@ def main(args: List[str] | None = None) -> None:
     node = ArucoPerceptionValidator()
     try:
         rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
     finally:
-        node.destroy_node()
-        rclpy.shutdown()
+        try:
+            node.destroy_node()
+        finally:
+            rclpy.try_shutdown()
 
 
 if __name__ == "__main__":

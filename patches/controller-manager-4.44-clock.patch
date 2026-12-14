@@ -1,0 +1,21 @@
+diff --git a/controller_manager/src/controller_manager.cpp b/controller_manager/src/controller_manager.cpp
+--- a/controller_manager/src/controller_manager.cpp
++++ b/controller_manager/src/controller_manager.cpp
+@@ -3162,5 +3162,9 @@
+         (*loaded_controller.last_update_cycle_time ==
+          rclcpp::Time(0, 0, this->get_trigger_clock()->get_clock_type()));
+-      const rclcpp::Time current_time = get_clock()->started() ? get_trigger_clock()->now() : time;
++      const bool supplied_sim_time =
++        get_trigger_clock()->get_clock_type() == RCL_ROS_TIME &&
++        time.get_clock_type() == RCL_ROS_TIME && time.nanoseconds() != 0;
++      const rclcpp::Time current_time = supplied_sim_time ? time :
++        (get_clock()->started() ? get_trigger_clock()->now() : time);
+       const auto controller_actual_period =
+         first_update_cycle ? controller_period
+@@ -3189,4 +3193,5 @@
+           const auto trigger_result =
+-            loaded_controller.c->trigger_update(this->now(), controller_actual_period);
++            loaded_controller.c->trigger_update(
++              supplied_sim_time ? time : this->now(), controller_actual_period);
+           trigger_status = trigger_result.successful;
+           controller_ret = trigger_result.result;

@@ -1,4 +1,5 @@
 import os
+import ast
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -14,6 +15,69 @@ class GazeboAssetTests(unittest.TestCase):
             element.text for element in root.findall("exec_depend")
         }
         self.assertIn("panda_manipulation_cpp", dependencies)
+        self.assertIn("pilz_industrial_motion_planner", dependencies)
+        self.assertIn("moveit_planners_stomp", dependencies)
+
+    def test_moveit_gazebo_loads_multiple_planning_families(self):
+        launch_path = os.path.join(
+            PACKAGE_ROOT, "launch", "moveit_gazebo.launch.py"
+        )
+        with open(launch_path, encoding="utf-8") as launch_file:
+            launch_text = launch_file.read()
+        self.assertIn('default_planning_pipeline="ompl"', launch_text)
+        self.assertIn(
+            'pipelines=["ompl", "pilz_industrial_motion_planner", "stomp"]',
+            launch_text,
+        )
+
+    def test_pick_pipeline_forwards_explicit_planning_pipeline(self):
+        launch_path = os.path.join(
+            PACKAGE_ROOT, "launch", "gazebo_pick.launch.py"
+        )
+        pipeline_path = os.path.join(
+            PACKAGE_ROOT,
+            "panda_manipulation",
+            "pick_plan_pipeline.py",
+        )
+        with open(launch_path, encoding="utf-8") as launch_file:
+            launch_text = launch_file.read()
+        with open(pipeline_path, encoding="utf-8") as pipeline_file:
+            pipeline_text = pipeline_file.read()
+        self.assertIn('DeclareLaunchArgument(\n                "planning_pipeline_id"', launch_text)
+        self.assertIn('"planning_pipeline_id": planning_pipeline_id', launch_text)
+        self.assertGreaterEqual(
+            pipeline_text.count("request.pipeline_id = self.planning_pipeline_id"),
+            3,
+        )
+        self.assertIn('"planning_pipeline_id": self.planning_pipeline_id', pipeline_text)
+
+    def test_moveit_gazebo_starts_scene_clearance_service(self):
+        launch_path = os.path.join(
+            PACKAGE_ROOT, "launch", "moveit_gazebo.launch.py"
+        )
+        with open(launch_path, encoding="utf-8") as launch_file:
+            launch_text = launch_file.read()
+        self.assertIn('DeclareLaunchArgument("enable_trajectory_clearance"', launch_text)
+        self.assertIn('executable="trajectory_clearance_server"', launch_text)
+        self.assertIn("moveit_config.robot_description_semantic", launch_text)
+
+    def test_cpp_scene_clearance_uses_planning_scene_distance_query(self):
+        source_path = os.path.abspath(
+            os.path.join(
+                PACKAGE_ROOT,
+                "..",
+                "panda_manipulation_cpp",
+                "src",
+                "trajectory_clearance_server.cpp",
+            )
+        )
+        with open(source_path, encoding="utf-8") as source_file:
+            source_text = source_file.read()
+        self.assertIn("PlanningSceneMonitor", source_text)
+        self.assertIn("distanceRobot", source_text)
+        self.assertIn("getAllowedCollisionMatrix", source_text)
+        self.assertIn("excluded_world_objects", source_text)
+        self.assertIn("unfiltered_minimum_clearance_m", source_text)
 
     def test_gazebo_demo_view_is_installed_and_forwarded(self):
         config_path = os.path.join(
@@ -359,7 +423,8 @@ class GazeboAssetTests(unittest.TestCase):
             '"gripper_closed_position": gripper_closed_position',
             launch_text,
         )
-        self.assertIn('default_value="0.022"', launch_text)
+        self.assertIn('"gripper_command_policy", default_value="legacy"', launch_text)
+        self.assertIn("' == 'shared_hand_goals_v1' else '0.022'", launch_text)
         self.assertIn('"approach_distance": 0.0', launch_text)
         self.assertIn('"pre_grasp_height_offset": 0.08', launch_text)
         self.assertIn('"retreat_height_offset": 0.08', launch_text)
@@ -405,8 +470,32 @@ class GazeboAssetTests(unittest.TestCase):
         self.assertIn('def release_object_motion_is_safe(self)', pipeline_text)
         self.assertIn('"release_object_motion_check"', pipeline_text)
         self.assertIn('"pre_place_height_offset": 0.12', launch_text)
-        self.assertIn('"pre_place_candidate_attempts": 4', launch_text)
-        self.assertIn('"direct_place_candidate_attempts": 4', launch_text)
+        self.assertIn(
+            'DeclareLaunchArgument(\n                "pre_place_candidate_attempts",\n'
+            '                default_value="4"',
+            launch_text,
+        )
+        self.assertIn(
+            '"pre_place_candidate_attempts": ParameterValue(', launch_text
+        )
+        self.assertIn(
+            'DeclareLaunchArgument(\n                "direct_place_candidate_attempts",\n'
+            '                default_value="4"',
+            launch_text,
+        )
+        self.assertIn(
+            '"direct_place_candidate_attempts": ParameterValue(', launch_text
+        )
+        self.assertIn(
+            'DeclareLaunchArgument(\n'
+            '                "grasp_candidate_prevalidation_samples_per_yaw",\n'
+            '                default_value="1"',
+            launch_text,
+        )
+        self.assertIn(
+            '"grasp_candidate_prevalidation_samples_per_yaw": ParameterValue(',
+            launch_text,
+        )
         self.assertIn('"place_transfer_max_joint_path_length": 4.5', launch_text)
         self.assertIn('"payload_transfer_tolerance_m": 0.06', launch_text)
         self.assertIn(
@@ -435,6 +524,9 @@ class GazeboAssetTests(unittest.TestCase):
             launch_text,
         )
         self.assertIn('"approach_scene_settle_s": 0.5', launch_text)
+        self.assertIn('"object_attach_scene_settle_s": 0.5', launch_text)
+        self.assertIn('"require_planning_scene_ready": True', launch_text)
+        self.assertIn('"planning_scene_ready_timeout_s": 5.0', launch_text)
         self.assertIn('"preclose_recenter_max_retries": 2', launch_text)
         self.assertIn('"return_home_max_retries": 3', launch_text)
         self.assertIn('"gripper_free_motion_max_retries": 1', launch_text)
@@ -445,10 +537,18 @@ class GazeboAssetTests(unittest.TestCase):
         self.assertIn('DeclareLaunchArgument("target_y"', launch_text)
         self.assertIn('DeclareLaunchArgument("place_x"', launch_text)
         self.assertIn('DeclareLaunchArgument("place_y"', launch_text)
-        self.assertIn(
-            'parameters=[{"place_x": place_x, "place_y": place_y}]',
-            launch_text,
-        )
+        import ast
+        tree = ast.parse(launch_text)
+        validators = [node for node in ast.walk(tree) if isinstance(node, ast.Call)
+                      and isinstance(node.func, ast.Name) and node.func.id == 'Node'
+                      and any(kw.arg == 'executable' and isinstance(kw.value, ast.Constant)
+                              and kw.value.value == 'gazebo_pick_validator' for kw in node.keywords)]
+        self.assertEqual(len(validators), 1)
+        parameters = next(kw.value for kw in validators[0].keywords if kw.arg == 'parameters')
+        fields = {key.value: value for key, value in zip(parameters.elts[0].keys, parameters.elts[0].values)}
+        self.assertEqual(ast.dump(fields['place_x']), ast.dump(ast.Name(id='place_x', ctx=ast.Load())))
+        self.assertEqual(ast.dump(fields['place_y']), ast.dump(ast.Name(id='place_y', ctx=ast.Load())))
+        self.assertIn("LaunchConfiguration('physical_trace_path')", ast.unparse(fields['physical_trace_path']))
         self.assertIn('DeclareLaunchArgument("obstacle_x"', launch_text)
         self.assertIn('DeclareLaunchArgument("obstacle_size_z"', launch_text)
         self.assertIn('DeclareLaunchArgument("diagnose_direct_path"', launch_text)
@@ -609,6 +709,45 @@ class GazeboAssetTests(unittest.TestCase):
         body = pipeline_text[start:end]
         self.assertIn('"cartesian_place_descent"', body)
 
+    def test_attached_object_scene_settles_before_lift_planning(self):
+        pipeline_path = os.path.join(
+            PACKAGE_ROOT,
+            "panda_manipulation",
+            "pick_plan_pipeline.py",
+        )
+        with open(pipeline_path, encoding="utf-8") as pipeline_file:
+            pipeline_text = pipeline_file.read()
+        start = pipeline_text.index("def continue_after_tactile_grasp")
+        end = pipeline_text.index("def on_physical_target_pose", start)
+        body = pipeline_text[start:end]
+        self.assertIn('publish_demo_state("object_attached"', body)
+        self.assertIn("self.object_attach_scene_settle_s", body)
+        self.assertIn("def after_object_attach_scene_settle", body)
+        self.assertLess(
+            body.index('publish_demo_state("object_attached"'),
+            body.index('plan_cartesian_step("cartesian_lift"'),
+        )
+
+    def test_planning_waits_for_required_scene_objects(self):
+        pipeline_path = os.path.join(
+            PACKAGE_ROOT,
+            "panda_manipulation",
+            "pick_plan_pipeline.py",
+        )
+        with open(pipeline_path, encoding="utf-8") as pipeline_file:
+            pipeline_text = pipeline_file.read()
+        start = pipeline_text.index("def wait_for_planning_scene_ready")
+        end = pipeline_text.index("def prepare_gripper_for_approach", start)
+        body = pipeline_text[start:end]
+        self.assertIn("PlanningSceneComponents.WORLD_OBJECT_GEOMETRY", body)
+        self.assertIn("self.required_planning_scene_object_ids", body)
+        self.assertIn('self.record_step(\n                        "planning_scene_ready"', body)
+        self.assertIn("def retry_planning_scene_ready", body)
+        self.assertLess(
+            body.index("def wait_for_planning_scene_ready"),
+            body.index("self.begin_grasp_candidate_prevalidation()"),
+        )
+
     def test_pre_place_candidate_is_descent_validated_before_execution(self):
         pipeline_path = os.path.join(
             PACKAGE_ROOT,
@@ -622,13 +761,25 @@ class GazeboAssetTests(unittest.TestCase):
         body = pipeline_text[start:end]
         self.assertIn("goal.planning_options = self.make_planning_options()", body)
         self.assertIn("start_state_override=end_state", body)
+        self.assertIn('step_name="cartesian_place_descent"', body)
+        self.assertIn(
+            'self.to_pose(self.candidate["pre_place_pose"])', body
+        )
+        self.assertIn('self.to_pose(self.candidate["place_pose"])', body)
         self.assertIn('"pre_place_descent_validation"', body)
         self.assertIn("self.retry_or_fail_pre_place_candidate", body)
+        self.assertIn("self.diagnose_descent_trajectory_clearance", body)
+        self.assertIn("self.pre_place_candidate_attempt_count == 1", body)
         self.assertIn("self.handle_successful_trajectory", body)
         self.assertIn("path_length > self.place_transfer_max_joint_path_length", body)
+        # Compare admission order inside the actual legacy validator, not
+        # unrelated method definitions such as the private cached-prefix route.
+        tree=ast.parse(pipeline_text)
+        validator=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name=='on_pre_place_descent_validation')
+        validation_body=ast.get_source_segment(pipeline_text,validator)
         self.assertLess(
-            body.index('"pre_place_descent_validation"'),
-            body.index("self.handle_successful_trajectory"),
+            validation_body.index('"pre_place_descent_validation"'),
+            validation_body.index("self.handle_successful_trajectory"),
         )
 
     def test_direct_place_fallback_prevalidates_retreat_and_payload(self):
@@ -791,11 +942,61 @@ class GazeboAssetTests(unittest.TestCase):
         result_end = pipeline_text.index("def retry_cartesian_after_timing_error", result_start)
         result_body = pipeline_text[result_start:result_end]
         self.assertIn("self.execution_start_check(response.solution)", result_body)
+        self.assertIn(
+            "if self.execute_trajectories and not self.visualize_only_execution:",
+            result_body,
+        )
         self.assertIn("cartesian_start_state_replan_counts", result_body)
         self.assertIn("discarding the trajectory and replanning", result_body)
         self.assertLess(
             result_body.index("self.execution_start_check(response.solution)"),
             result_body.index("self.handle_successful_trajectory"),
+        )
+
+    def test_plan_only_place_descent_uses_virtual_planned_state(self):
+        pipeline_path = os.path.join(
+            PACKAGE_ROOT,
+            "panda_manipulation",
+            "pick_plan_pipeline.py",
+        )
+        with open(pipeline_path, encoding="utf-8") as pipeline_file:
+            pipeline_text = pipeline_file.read()
+        readiness_start = pipeline_text.index("def wait_for_place_descent_start")
+        readiness_end = pipeline_text.index(
+            "def wait_for_replayed_place_descent_start",
+            readiness_start,
+        )
+        readiness_body = pipeline_text[readiness_start:readiness_end]
+        self.assertIn(
+            "if not self.execute_trajectories or self.visualize_only_execution:",
+            readiness_body,
+        )
+        self.assertIn(
+            "virtual planned state accepted without measured TF",
+            readiness_body,
+        )
+        descent_start = pipeline_text.index("def begin_staged_place_descent")
+        descent_end = pipeline_text.index("def after_direct_place_transfer", descent_start)
+        descent_body = pipeline_text[descent_start:descent_end]
+        self.assertIn(
+            'float(pre_place_pose["position"][axis])',
+            descent_body,
+        )
+        self.assertIn(
+            'float(target_pose["position"][axis])',
+            descent_body,
+        )
+        pre_place_start = pipeline_text.index("def after_pre_place")
+        pre_place_end = pipeline_text.index(
+            "def wait_for_place_descent_start",
+            pre_place_start,
+        )
+        pre_place_body = pipeline_text[pre_place_start:pre_place_end]
+        self.assertIn("self.prevalidated_place_descent_trajectory", pre_place_body)
+        self.assertIn("cartesian_place_descent_prevalidated", pre_place_body)
+        self.assertIn(
+            "prevalidated virtual trajectory reused without measured TF",
+            pre_place_body,
         )
 
     def test_payload_transfer_execution_replan_is_bounded_and_supervised(self):
@@ -982,6 +1183,27 @@ class GazeboAssetTests(unittest.TestCase):
         self.assertIn("grasp_candidate_prevalidation_round += 1", resample_body)
         self.assertIn("self.schedule_grasp_candidate_prevalidation", resample_body)
 
+    def test_approach_recovery_aligns_exact_pose_before_contact(self):
+        pipeline_path = os.path.join(
+            PACKAGE_ROOT,
+            "panda_manipulation",
+            "pick_plan_pipeline.py",
+        )
+        with open(pipeline_path, encoding="utf-8") as pipeline_file:
+            pipeline_text = pipeline_file.read()
+        recovery_start = pipeline_text.index("def after_approach_recovery(self)")
+        recovery_end = pipeline_text.index(
+            "def make_approach_recovery_pose",
+            recovery_start,
+        )
+        recovery_body = pipeline_text[recovery_start:recovery_end]
+        alignment = '"cartesian_approach_recovery_alignment"'
+        contact = '"cartesian_approach", "grasp_pose"'
+        self.assertIn(alignment, recovery_body)
+        self.assertIn('"approach_recovery_pose"', recovery_body)
+        self.assertIn(contact, recovery_body)
+        self.assertLess(recovery_body.index(alignment), recovery_body.index(contact))
+
     def test_target_collision_is_removed_only_for_contact_approach(self):
         manager_path = os.path.join(
             PACKAGE_ROOT,
@@ -993,6 +1215,15 @@ class GazeboAssetTests(unittest.TestCase):
         self.assertIn('if step == "cartesian_pre_grasp_alignment"', manager_text)
         self.assertIn("self.publish_removed_from_world()", manager_text)
         self.assertIn("elif self.approaching:", manager_text)
+        approaching_start = manager_text.index("elif self.approaching:")
+        release_pending_start = manager_text.index(
+            "elif self.release_pending:",
+            approaching_start,
+        )
+        self.assertIn(
+            "self.publish_removed_from_world()",
+            manager_text[approaching_start:release_pending_start],
+        )
         self.assertIn(
             'elif step in {"cartesian_retreat", "ompl_retreat_fallback"} '
             "and self.release_pending",
@@ -1187,6 +1418,24 @@ class GazeboAssetTests(unittest.TestCase):
             launch_body,
         )
         self.assertIn(
+            'DeclareLaunchArgument(\n                "stop_after_grasp_candidate_prevalidation"',
+            launch_body,
+        )
+        self.assertIn(
+            'DeclareLaunchArgument("run_pick_validator", default_value="true")',
+            launch_body,
+        )
+        self.assertIn("condition=IfCondition(run_pick_validator)", launch_body)
+        self.assertIn("self.stop_after_grasp_candidate_prevalidation", pipeline_body)
+        self.assertIn("self.execute_trajectories = False", pipeline_body)
+        self.assertIn("self.execute_gripper = False", pipeline_body)
+        self.assertIn('"prevalidation_only"', pipeline_body)
+        self.assertIn('"physical_execution_verified": False', pipeline_body)
+        self.assertIn(
+            "no strict-feasible candidate was found",
+            pipeline_body,
+        )
+        self.assertIn(
             '"enable_grasp_candidate_prevalidation",\n                default_value="false"',
             dynamic_launch_body,
         )
@@ -1255,7 +1504,10 @@ class GazeboAssetTests(unittest.TestCase):
         self.assertIn("self.cartesian_timing_retry_max_steps", retry_body)
         self.assertIn("self.make_cartesian_request(", retry_body)
         self.assertIn("step_name=step_name", retry_body)
-        self.assertIn("self.on_cartesian_result(", retry_body)
+        self.assertIn("self.dispatch_cartesian_request(", retry_body)
+        dispatch_body = body[body.index("def dispatch_cartesian_request"):body.index("def make_cartesian_request")]
+        self.assertIn("self.on_cartesian_result(", dispatch_body)
+        self.assertIn("recovery_request_for(self, request)", dispatch_body)
         self.assertNotIn("time_from_start =", retry_body)
 
     def test_contact_prefix_recovery_preserves_collision_and_timing_checks(self):

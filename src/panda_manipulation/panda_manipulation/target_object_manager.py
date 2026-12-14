@@ -20,6 +20,7 @@ def main(args: List[str] | None = None) -> None:
     from geometry_msgs.msg import Pose, PoseStamped
     from moveit_msgs.msg import AttachedCollisionObject, CollisionObject, PlanningScene
     from rclpy.node import Node
+    from rclpy.executors import ExternalShutdownException
     from shape_msgs.msg import SolidPrimitive
     from std_msgs.msg import String
 
@@ -50,6 +51,7 @@ def main(args: List[str] | None = None) -> None:
             )
             self.latest_target_pose: Optional[PoseStamped] = None
             self.latest_candidate: Optional[Dict[str, object]] = None
+            self.active_candidate_seen = False
             self.attached = False
             self.released = False
             self.approaching = False
@@ -75,6 +77,9 @@ def main(args: List[str] | None = None) -> None:
             self.latest_target_pose = message
 
         def on_grasp_candidates(self, message: String) -> None:
+            # Streaming proposals must not overwrite execution-owned geometry.
+            if self.active_candidate_seen:
+                return
             payload = json.loads(message.data)
             selected_id = payload.get("selected_candidate_id")
             self.latest_candidate = None
@@ -86,7 +91,10 @@ def main(args: List[str] | None = None) -> None:
         def on_active_grasp_candidate(self, message: String) -> None:
             candidate = json.loads(message.data)
             if isinstance(candidate, dict):
+                self.active_candidate_seen = True
                 self.latest_candidate = candidate
+                if self.attached:
+                    self.publish_attached()
 
         def on_pick_demo_state(self, message: String) -> None:
             payload = json.loads(message.data)
@@ -150,7 +158,10 @@ def main(args: List[str] | None = None) -> None:
             elif self.released:
                 self.publish_detached_at_place()
             elif self.approaching:
-                return
+                # PlanningScene diffs are idempotent. Repeating REMOVE while the
+                # fingers approach closes the startup/synchronization race where
+                # a single transition message can precede move_group readiness.
+                self.publish_removed_from_world()
             elif self.release_pending:
                 return
             elif self.latest_target_pose is not None:
@@ -342,9 +353,13 @@ def main(args: List[str] | None = None) -> None:
     node = TargetObjectManager()
     try:
         rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
     finally:
-        node.destroy_node()
-        rclpy.shutdown()
+        try:
+            node.destroy_node()
+        finally:
+            rclpy.try_shutdown()
 
 
 if __name__ == "__main__":

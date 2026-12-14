@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import csv
 import json
+import os
+import time
 from math import ceil, floor, isfinite, sqrt
 from pathlib import Path
 from statistics import median
@@ -1494,7 +1496,7 @@ def render_physical_disturbance_safety_markdown(
     return "\n".join(lines)
 
 
-def csv_fields() -> List[str]:
+def csv_fields(include_rotation=False) -> List[str]:
     """Return the stable synchronized telemetry CSV schema."""
     fields = [
         "timestamp_s",
@@ -1535,6 +1537,9 @@ def csv_fields() -> List[str]:
         ("joint_state", FINGER_JOINTS),
     ):
         fields.extend(f"{prefix}_{joint}" for joint in joints)
+    if include_rotation:
+        from .payload_rotation import rotation_fields
+        fields.extend(rotation_fields())
     return fields
 
 
@@ -1544,6 +1549,7 @@ def main(args: List[str] | None = None) -> None:
     from control_msgs.msg import JointTrajectoryControllerState
     from geometry_msgs.msg import Pose
     from rclpy.node import Node
+    from rclpy.executors import ExternalShutdownException
     from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
     from ros_gz_interfaces.msg import Contacts
     from sensor_msgs.msg import JointState
@@ -1567,10 +1573,29 @@ def main(args: List[str] | None = None) -> None:
             self.declare_parameter("contact_max_age_s", 0.25)
             self.declare_parameter("payload_drift_threshold_m", 0.015)
             self.declare_parameter("finalize_delay_s", 0.5)
+            self.declare_parameter("observe_payload_rotation", False)
+            self.declare_parameter("observe_carry_contacts", False)
 
             self.label = str(self.get_parameter("label").value)
             self.target_frame = str(self.get_parameter("target_frame").value)
             self.end_effector_link = str(self.get_parameter("end_effector_link").value)
+            self.rotation_observer = None
+            self.latest_hand_tf_stamp_ns = None
+            if bool(self.get_parameter("observe_payload_rotation").value):
+                from .payload_rotation import PayloadRotationObserver
+                if self.target_frame!='world' or self.end_effector_link!='panda_hand' or not bool(self.get_parameter('use_sim_time').value):
+                    raise ValueError('rotation diagnostics require simulated world/panda_hand frames')
+                self.rotation_observer = PayloadRotationObserver()
+            self.carry_contacts=None
+            self.passive_window=None
+            self.pulse_poses=[] if os.environ.get('PANDA_PASSIVE_JOINT_WINDOW')=='hand-pulse' else None
+            if os.environ.get('PANDA_PASSIVE_JOINT_WINDOW') in ('1','hand-pulse'):
+                from .passive_joint_window import Capture as PassiveCapture
+                self.passive_window=PassiveCapture()
+            if bool(self.get_parameter('observe_carry_contacts').value):
+                from .carry_contact_window import Capture
+                if self.rotation_observer is None:raise ValueError('carry contact capture requires rotation diagnostics')
+                self.carry_contacts=Capture()
             self.left_finger_token = str(self.get_parameter("left_finger_token").value)
             self.right_finger_token = str(self.get_parameter("right_finger_token").value)
             self.contact_max_age_s = max(
@@ -1585,8 +1610,8 @@ def main(args: List[str] | None = None) -> None:
             ).expanduser()
             self.csv_path.parent.mkdir(parents=True, exist_ok=True)
             self.summary_path.parent.mkdir(parents=True, exist_ok=True)
-            self.csv_file = self.csv_path.open("w", newline="", encoding="utf-8")
-            self.writer = csv.DictWriter(self.csv_file, fieldnames=csv_fields())
+            self.csv_file = self.csv_path.open("x" if self.rotation_observer is not None else "w", newline="", encoding="utf-8")
+            self.writer = csv.DictWriter(self.csv_file, fieldnames=csv_fields(self.rotation_observer is not None))
             self.writer.writeheader()
 
             self.rows: List[Dict[str, object]] = []
@@ -1631,7 +1656,7 @@ def main(args: List[str] | None = None) -> None:
                 qos_profile_sensor_data,
             )
             self.create_subscription(
-                JointState, "/joint_states", self.on_joint_state, qos_profile_sensor_data
+                JointState, "/joint_states", self.trace_joint if self.passive_window else self.on_joint_state, qos_profile_sensor_data
             )
             self.create_subscription(
                 Pose,
@@ -1642,7 +1667,7 @@ def main(args: List[str] | None = None) -> None:
             self.create_subscription(
                 Contacts,
                 str(self.get_parameter("contact_topic").value),
-                self.on_contacts,
+                self.trace_contact if self.passive_window else self.on_contacts,
                 qos_profile_sensor_data,
             )
             self.create_subscription(
@@ -1663,6 +1688,16 @@ def main(args: List[str] | None = None) -> None:
         def on_gripper_state(self, message) -> None:
             self.gripper_state = message
 
+        def trace_joint(self,message,info):
+            if not self.finalized:
+                self.passive_window.add('joint',message,info,time.monotonic_ns(),self.get_clock().now().nanoseconds)
+            self.on_joint_state(message)
+
+        def trace_contact(self,message,info):
+            if not self.finalized:
+                self.passive_window.add('contact',message,info,time.monotonic_ns(),self.get_clock().now().nanoseconds)
+            self.on_contacts(message)
+
         def on_joint_state(self, message) -> None:
             self.joint_positions = {
                 str(name): float(position)
@@ -1670,11 +1705,18 @@ def main(args: List[str] | None = None) -> None:
             }
 
         def on_target_pose(self, message) -> None:
+            if self.pulse_poses is not None and len(self.pulse_poses)<20000 and not self.finalized:
+                p,q=message.position,message.orientation
+                self.pulse_poses.append(dict(wall=time.monotonic_ns(),xyz=[p.x,p.y,p.z],xyzw=[q.x,q.y,q.z,q.w]))
             self.target_position = (
                 float(message.position.x),
                 float(message.position.y),
                 float(message.position.z),
             )
+            if self.rotation_observer is not None:
+                q=message.orientation
+                self.rotation_observer.pose(self.target_position,(q.x,q.y,q.z,q.w),
+                    self.get_clock().now().nanoseconds,time.monotonic_ns())
 
         def on_contacts(self, message) -> None:
             left, right, names = contact_sides(
@@ -1683,8 +1725,19 @@ def main(args: List[str] | None = None) -> None:
             self.left_contact = left
             self.right_contact = right
             self.contact_names = names
+            if self.rotation_observer is not None:
+                self.rotation_observer.contact(left,right,self.get_clock().now().nanoseconds,time.monotonic_ns())
             if left or right:
                 self.last_contact_ns = self.get_clock().now().nanoseconds
+            if self.carry_contacts is not None and not self.finalized:
+                now=time.monotonic()
+                buffers=self.carry_contacts.open_buffers(now)
+                if buffers:
+                    from rosidl_runtime_py.convert import message_to_ordereddict
+                    try:
+                        self.carry_contacts.observe(message_to_ordereddict(message),now,self.get_clock().now().nanoseconds)
+                    except (ValueError,TypeError,AttributeError,OverflowError) as error:
+                        for buffer in buffers:buffer['errors'].append('contact message conversion: '+str(error))
 
         def on_demo_state(self, message) -> None:
             try:
@@ -1693,6 +1746,8 @@ def main(args: List[str] | None = None) -> None:
                 return
             self.stage = str(payload.get("step") or "UNSET")
             self.mode = str(payload.get("mode") or "unset")
+            if self.carry_contacts is not None:
+                self.carry_contacts.stage(self.stage,self.mode,time.monotonic())
             event = payload_phase_event(self.stage, self.mode)
             if event == "reset":
                 self.payload_phase = False
@@ -1715,6 +1770,8 @@ def main(args: List[str] | None = None) -> None:
             if payload.get("final_state") not in {"SUCCESS", "FAILED"}:
                 return
             self.terminal_result = payload
+            if self.carry_contacts is not None:
+                self.carry_contacts.stage('terminal','finished',time.monotonic())
             if self.finalize_timer is not None:
                 self.finalize_timer.cancel()
             delay = max(0.0, float(self.get_parameter("finalize_delay_s").value))
@@ -1733,7 +1790,9 @@ def main(args: List[str] | None = None) -> None:
                     self.target_frame, self.end_effector_link, Time()
                 )
             except TransformException:
+                self.latest_hand_tf_stamp_ns = None
                 return
+            self.latest_hand_tf_stamp_ns = transform.header.stamp.sec*1000000000+transform.header.stamp.nanosec
             translation = transform.transform.translation
             rotation = transform.transform.rotation
             self.hand_position = (
@@ -1771,7 +1830,7 @@ def main(args: List[str] | None = None) -> None:
             ):
                 self.baseline_object_in_hand = self.object_in_hand
 
-            row: Dict[str, object] = {field: None for field in csv_fields()}
+            row: Dict[str, object] = {field: None for field in csv_fields(self.rotation_observer is not None)}
             row.update(
                 {
                     "timestamp_s": now_ns / 1e9,
@@ -1815,6 +1874,8 @@ def main(args: List[str] | None = None) -> None:
                     self.object_in_hand,
                 )
             self.add_controller_values(row, "arm", self.arm_state, ARM_JOINTS)
+            if self.rotation_observer is not None:
+                row.update(self.observe_rotation(now_ns))
             self.add_controller_values(
                 row, "gripper", self.gripper_state, FINGER_JOINTS
             )
@@ -1823,6 +1884,21 @@ def main(args: List[str] | None = None) -> None:
             self.rows.append(row)
             self.writer.writerow(row)
             self.csv_file.flush()
+
+        def observe_rotation(self, now_ns):
+            observer=self.rotation_observer
+            pose,rejection=observer.select(self.latest_hand_tf_stamp_ns or 0,now_ns,time.monotonic_ns())
+            if rejection is not None:
+                return rejection
+            try:
+                transform=self.tf_buffer.lookup_transform(self.target_frame,self.end_effector_link,
+                                                          Time(nanoseconds=pose['ros_ns']))
+            except TransformException:
+                return observer.reject('receipt_time_tf_unavailable')
+            q=transform.transform.rotation
+            stamp=transform.header.stamp.sec*1000000000+transform.header.stamp.nanosec
+            return observer.observe(pose,(q.x,q.y,q.z,q.w),stamp,
+                                    self.get_clock().now().nanoseconds,time.monotonic_ns())
 
         @staticmethod
         def add_controller_values(row, prefix, message, joints) -> None:
@@ -1844,6 +1920,28 @@ def main(args: List[str] | None = None) -> None:
             self.sample()
             self.finalized = True
             summary = summarize_rows(self.rows, self.payload_drift_threshold_m)
+            if self.passive_window is not None:
+                from .resumable_experiment import atomic
+                from .passive_joint_window import evaluate
+                if self.pulse_poses is not None:
+                    from .pulse_settling_window import extract
+                    atomic(self.summary_path.with_name('pulse_streams.json'),extract(
+                        self.passive_window,self.pulse_poses,self.terminal_result or {}))
+                else:
+                    window=self.passive_window.select(self.terminal_result or {})
+                    window['outcome']=evaluate(window)
+                    atomic(self.summary_path.with_name('passive_joint_window.json'),window)
+            if self.rotation_observer is not None:
+                summary['payload_rotation_diagnostic']=self.rotation_observer.summary()
+            if self.carry_contacts is not None:
+                from .resumable_experiment import atomic
+                report=self.carry_contacts.report(self.terminal_result,time.monotonic())
+                atomic(self.summary_path.with_name('carry_contacts.json'),report)
+                prefix=self.carry_contacts.prefix.report(self.terminal_result)
+                prefix_path=self.summary_path.with_name('carry_contact_prefix.json')
+                atomic(prefix_path,prefix)
+                summary['carry_contact_prefix_rows_sha256']=prefix['rows_sha256']
+                summary['carry_contact_window_count']=len(report['windows'])
             summary.update(
                 {
                     "label": self.label,
@@ -1860,13 +1958,17 @@ def main(args: List[str] | None = None) -> None:
                     ),
                 }
             )
-            self.summary_path.write_text(
-                json.dumps(summary, indent=2, sort_keys=True), encoding="utf-8"
-            )
+            if self.rotation_observer is not None:
+                with self.summary_path.open('x',encoding='utf-8') as stream:
+                    json.dump(summary,stream,indent=2,sort_keys=True,allow_nan=False)
+                    stream.write('\n')
+            else:
+                self.summary_path.write_text(json.dumps(summary, indent=2, sort_keys=True),encoding="utf-8")
             self.csv_file.flush()
             output = String()
             output.data = json.dumps(summary)
-            self.summary_publisher.publish(output)
+            if rclpy.ok():
+                self.summary_publisher.publish(output)
             self.get_logger().info(json.dumps(summary))
 
         def destroy_node(self) -> bool:
@@ -1880,9 +1982,13 @@ def main(args: List[str] | None = None) -> None:
     node = TransferDiagnosticsRecorder()
     try:
         rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
     finally:
-        node.destroy_node()
-        rclpy.shutdown()
+        try:
+            node.destroy_node()
+        finally:
+            rclpy.try_shutdown()
 
 
 if __name__ == "__main__":

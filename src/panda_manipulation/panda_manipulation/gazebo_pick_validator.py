@@ -3,17 +3,23 @@
 from __future__ import annotations
 
 import json
-from math import acos, degrees, sqrt
+from math import acos, degrees, sqrt, isfinite
+from pathlib import Path
+import time
 from typing import List, Optional, Tuple
 
 from .ros_helpers import require_ros2
+
+DEFAULT_MAXIMUM_TILT_DEG = 20.0
 
 
 def upright_tilt_degrees(quaternion: Tuple[float, float, float, float]) -> float:
     """Return the angle between the object's local and world Z axes."""
     x, y, z, w = quaternion
+    if any(not isfinite(v) for v in quaternion):
+        return 180.0
     norm = sqrt(x * x + y * y + z * z + w * w)
-    if norm <= 1e-9:
+    if not isfinite(norm) or norm <= 1e-9:
         return 180.0
     x /= norm
     y /= norm
@@ -25,6 +31,7 @@ def main(args: List[str] | None = None) -> None:
     rclpy = require_ros2()
     from geometry_msgs.msg import Pose
     from rclpy.node import Node
+    from rclpy.executors import ExternalShutdownException
     from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
     from std_msgs.msg import String
 
@@ -37,8 +44,22 @@ def main(args: List[str] | None = None) -> None:
             self.declare_parameter("place_y", -0.16)
             self.declare_parameter("place_z_world", 0.76)
             self.declare_parameter("place_tolerance_m", 0.08)
-            self.declare_parameter("maximum_tilt_deg", 20.0)
+            self.declare_parameter("maximum_tilt_deg", DEFAULT_MAXIMUM_TILT_DEG)
             self.declare_parameter("settle_time_s", 2.0)
+            self.declare_parameter("physical_trace_path", "")
+            trace_path = str(self.get_parameter("physical_trace_path").value)
+            self.physical_trace_path = Path(trace_path) if trace_path else None
+            self.physical_trace_written = False
+            from .physical_pose_trace import PhysicalPoseTrace
+            self.physical_trace = PhysicalPoseTrace() if trace_path else None
+            self.probe_contacts=None
+            if self.declare_parameter('observe_probe_contacts',False).value:
+                from ros_gz_interfaces.msg import Contacts
+                from .probe_contacts import TOPIC,Trace
+                if not trace_path:raise ValueError('probe contact capture requires the physical pose trace')
+                self.probe_contacts=Trace()
+                self.create_subscription(Contacts,TOPIC,lambda msg:self.probe_contacts.observe(msg,time.monotonic_ns()),
+                                         qos_profile_sensor_data)
 
             self.initial_pose: Optional[Tuple[float, float, float]] = None
             self.latest_pose: Optional[Tuple[float, float, float]] = None
@@ -84,6 +105,9 @@ def main(args: List[str] | None = None) -> None:
                 float(message.orientation.z),
                 float(message.orientation.w),
             )
+            if getattr(self, 'physical_trace', None) is not None:
+                self.physical_trace.observe(pose,self.latest_orientation,self.get_clock().now().nanoseconds,
+                                            time.monotonic_ns(),time.time_ns())
             self.max_z = pose[2] if self.max_z is None else max(self.max_z, pose[2])
 
         def on_pick_result(self, message: String) -> None:
@@ -176,6 +200,8 @@ def main(args: List[str] | None = None) -> None:
             place_error: Optional[float],
             final_tilt_deg: Optional[float],
         ) -> None:
+            if getattr(self, 'physical_trace', None) is not None:
+                self.write_physical_trace()
             payload = {
                 "final_state": "SUCCESS" if success else "FAILED",
                 "pipeline_state": (
@@ -198,6 +224,8 @@ def main(args: List[str] | None = None) -> None:
                     "ompl_joint_path_length_rad",
                     "ompl_metrics",
                     "cpp_trajectory_metrics_summary",
+                    "active_grasp_yaw_offset_deg",
+                    "selected_grasp_candidate_metrics",
                 ):
                     payload[key] = self.pipeline_result.get(key)
             message = String()
@@ -206,13 +234,36 @@ def main(args: List[str] | None = None) -> None:
             log = self.get_logger().info if success else self.get_logger().error
             log(message.data)
 
+        def write_physical_trace(self):
+            if self.physical_trace_path is None or self.physical_trace_written:
+                return
+            with self.physical_trace_path.open('x',encoding='utf-8') as stream:
+                payload = self.physical_trace.as_dict()
+                payload['finalized_from'] = 'validation' if self.validation_published else 'shutdown_without_validation'
+                payload['node_uses_sim_time'] = bool(self.get_parameter('use_sim_time').value)
+                payload['source_topic'] = str(self.get_parameter('target_pose_topic').value)
+                json.dump(payload,stream,allow_nan=False)
+                stream.write('\n')
+            self.physical_trace_written = True
+            if getattr(self,'probe_contacts',None) is not None:
+                with self.physical_trace_path.with_name('validator_probe_contacts.json').open('x',encoding='utf-8') as stream:
+                    json.dump(self.probe_contacts.report(),stream,allow_nan=False)
+
     rclpy.init(args=args)
     node = GazeboPickValidator()
     try:
         rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
     finally:
-        node.destroy_node()
-        rclpy.shutdown()
+        try:
+            if getattr(node, 'physical_trace', None) is not None:
+                node.write_physical_trace()
+        finally:
+            try:
+                node.destroy_node()
+            finally:
+                rclpy.try_shutdown()
 
 
 if __name__ == "__main__":

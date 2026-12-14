@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.16)
+project(panda_gazebo_step_witness LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+find_package(gz-sim8 8.11.0 EXACT REQUIRED)
+find_package(gz-plugin2 REQUIRED COMPONENTS register)
+find_package(gz-transport13 REQUIRED)
+find_package(gz-msgs10 REQUIRED)
+add_library(panda_step_witness SHARED witness.cpp)
+target_link_libraries(panda_step_witness PRIVATE gz-sim8::gz-sim8 gz-plugin2::register
+  gz-transport13::gz-transport13 gz-msgs10::gz-msgs10)

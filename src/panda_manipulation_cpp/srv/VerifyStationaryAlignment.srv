@@ -1,0 +1,14 @@
+moveit_msgs/RobotState measured_state
+geometry_msgs/PoseStamped target
+string command_clearance_policy
+---
+bool valid
+string reason
+geometry_msgs/PoseStamped measured_pose
+moveit_msgs/PlanningScene source_scope
+float64 wall_time_s
+float64 source_acquisition_wall_s
+string command_clearance_policy
+float64 minimum_world_clearance_m
+string clearance_robot_body
+string clearance_world_object

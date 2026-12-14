@@ -8,13 +8,17 @@ from panda_manipulation import reverse_approach_probe as probe
 
 
 @pytest.mark.parametrize("ik_success", [False, True])
-def test_probe_is_bounded_and_never_executes(monkeypatch, ik_success):
+@pytest.mark.parametrize("shared", [False, True])
+def test_probe_is_bounded_and_never_executes(monkeypatch, ik_success, shared):
     seed = RobotState()
     seed.joint_state.name = [f"panda_joint{i}" for i in range(1, 8)]
     seed.joint_state.position = [0.0] * 7
     calls, completed = [], []
-    monkeypatch.setattr(probe, "placement_precheck_request", lambda *args: NS(
-        ik_request=NS(robot_state=seed)))
+    contract = {"policy": "shared_palm_v1"} if shared else None
+    def precheck(*args, shared_contract=None):
+        assert shared_contract is contract
+        return NS(ik_request=NS(robot_state=seed))
+    monkeypatch.setattr(probe, "placement_precheck_request", precheck)
     def call(client, request, success, failure):
         calls.append(client)
         if client == "ik":
@@ -26,7 +30,8 @@ def test_probe_is_bounded_and_never_executes(monkeypatch, ik_success):
             assert client == "cartesian" and request.avoid_collisions
             success(NS(fraction=1.0, error_code=NS(val=1), solution=NS(
                 joint_trajectory=NS(joint_names=seed.joint_state.name, points=[NS(positions=[0.1]*7)]))))
-    node = NS(fixed_home_state=lambda: seed, precheck_target_dimensions=[.05,.05,.08],
+    node = NS(shared_grasp_contract=contract,
+              fixed_home_state=lambda: seed, precheck_target_dimensions=[.05,.05,.08],
               group_name="panda_arm", end_effector_link="panda_hand",
               gripper_closed_position=.024, place_object_clearance_m=.008,
               to_pose_stamped=lambda p:p, to_pose=lambda p:p,
@@ -49,8 +54,10 @@ def test_collect_all_returns_each_bounded_valid_branch(monkeypatch):
     seed.joint_state.name = [f"panda_joint{i}" for i in range(1, 8)]
     seed.joint_state.position = [0.0] * 7
     completed = []
-    monkeypatch.setattr(probe, "placement_precheck_request", lambda *args: NS(
-        ik_request=NS(robot_state=seed)))
+    def precheck(*args, shared_contract=None):
+        assert shared_contract is None
+        return NS(ik_request=NS(robot_state=seed))
+    monkeypatch.setattr(probe, "placement_precheck_request", precheck)
     node = NS(fixed_home_state=lambda: seed, precheck_target_dimensions=[.05,.05,.08],
               group_name="panda_arm", end_effector_link="panda_hand",
               gripper_closed_position=.024, place_object_clearance_m=.008,

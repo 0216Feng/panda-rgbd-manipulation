@@ -35,6 +35,7 @@ def main(args: List[str] | None = None) -> None:
             self.declare_parameter("action_name", "/move_action")
             self.declare_parameter("planning_group", "panda_arm")
             self.declare_parameter("end_effector_link", "panda_hand")
+            self.declare_parameter("planning_pipeline_id", "ompl")
             self.declare_parameter("planner_id", "RRTConnectkConfigDefault")
             self.declare_parameter("allowed_planning_time", 5.0)
             self.declare_parameter("planning_attempts", 10)
@@ -50,6 +51,9 @@ def main(args: List[str] | None = None) -> None:
             self.action_name = str(self.get_parameter("action_name").value)
             self.group_name = str(self.get_parameter("planning_group").value)
             self.end_effector_link = str(self.get_parameter("end_effector_link").value)
+            self.planning_pipeline_id = str(
+                self.get_parameter("planning_pipeline_id").value
+            ).strip() or "ompl"
             self.planner_id = str(self.get_parameter("planner_id").value)
             self.allowed_planning_time = float(self.get_parameter("allowed_planning_time").value)
             self.planning_attempts = int(self.get_parameter("planning_attempts").value)
@@ -173,6 +177,7 @@ def main(args: List[str] | None = None) -> None:
             request.allowed_planning_time = self.allowed_planning_time
             request.max_velocity_scaling_factor = 0.1
             request.max_acceleration_scaling_factor = 0.1
+            request.pipeline_id = self.planning_pipeline_id
             request.planner_id = self.planner_id
             request.goal_constraints = [self.make_pose_constraint(target_pose)]
             return request
@@ -237,6 +242,7 @@ def main(args: List[str] | None = None) -> None:
             output.data = json.dumps(
                 {
                     "final_state": final_state,
+                    "planning_pipeline_id": self.planning_pipeline_id,
                     "planner_id": self.planner_id,
                     "planning_group": self.group_name,
                     "end_effector_link": self.end_effector_link,

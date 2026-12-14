@@ -8,6 +8,7 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 import signal
 import subprocess
 import tempfile
@@ -30,19 +31,42 @@ def valid_task_report(report: object) -> bool:
     )
 
 
-def stop_launch(process: subprocess.Popen) -> None:
+def stop_launch(process: subprocess.Popen) -> bool:
     for sig, grace_s in ((signal.SIGINT, 10), (signal.SIGTERM, 5), (signal.SIGKILL, 5)):
         try:
-            os.killpg(process.pid, sig)
+            if sig == signal.SIGINT:
+                # Noninteractive launch forwards SIGINT; a group signal doubles it.
+                process.send_signal(sig)
+            else:
+                os.killpg(process.pid, sig)
         except ProcessLookupError:
             process.wait(timeout=grace_s)
-            return
+            return sig == signal.SIGINT and process.returncode == 0
         try:
             process.wait(timeout=grace_s)
-            return
+            return sig == signal.SIGINT and process.returncode == 0
         except subprocess.TimeoutExpired:
             continue
     raise RuntimeError("ROS smoke launch did not stop")
+
+
+def shutdown_report(output: str, graceful: bool) -> dict:
+    started = set(re.findall(r"\[INFO\] \[([^\]]+)\]: process started with pid", output))
+    clean = set(re.findall(r"\[INFO\] \[([^\]]+)\]: process has finished cleanly", output))
+    errors = [marker for marker in (
+        "Traceback (most recent call last)", "process has died",
+        "failed to shutdown", "rcl_shutdown already called",
+        "Stack trace (most recent call last)", "Segmentation fault",
+        "SEVERE WARNING!!! Attempting to unload library",
+        "failed to terminate", "received signal SIGSEGV",
+    ) if marker in output]
+    return {
+        "verified": bool(graceful and started and started == clean and not errors),
+        "graceful_launch_exit": graceful,
+        "started_nodes": sorted(started),
+        "clean_exit_nodes": sorted(clean),
+        "error_markers": errors,
+    }
 
 
 def main() -> int:
@@ -163,6 +187,7 @@ def main() -> int:
     environment["ROS_LOG_DIR"] = str(attempt.resolve() / "ros_logs")
     process = None
     success = False
+    graceful_shutdown = False
     reason = (
         "timed out waiting for pose, candidates, task history and C++ trajectory metrics"
     )
@@ -171,7 +196,7 @@ def main() -> int:
     try:
         with (attempt / "launch.log").open("w", encoding="utf-8") as log:
             process = subprocess.Popen(
-                ["ros2", "launch", "panda_manipulation", "demo.launch.py",
+                ["ros2", "launch", "--noninteractive", "panda_manipulation", "demo.launch.py",
                  "use_synthetic_pose:=true", "dry_run:=true"],
                 stdout=log, stderr=subprocess.STDOUT, env=environment,
                 start_new_session=True,
@@ -208,7 +233,7 @@ def main() -> int:
     finally:
         try:
             if process is not None:
-                stop_launch(process)
+                graceful_shutdown = stop_launch(process)
         finally:
             executor.shutdown()
             for subscription in subscriptions:
@@ -216,6 +241,10 @@ def main() -> int:
             node.destroy_publisher(trajectory_publisher)
             node.destroy_node()
             rclpy.shutdown(context=context)
+    shutdown = shutdown_report((attempt / "launch.log").read_text(), graceful_shutdown)
+    if not shutdown["verified"]:
+        success = False
+        reason += "; clean launch/node shutdown was not verified"
     result = {
         "final_state": "SUCCESS" if success else "FAILED",
         "scope": "synthetic_pose_ros_wiring_only",
@@ -223,6 +252,7 @@ def main() -> int:
         "ros_domain_id": domain,
         "elapsed_s": time.monotonic() - started,
         "observed": observed,
+        "shutdown": shutdown,
         "reason": reason,
     }
     (attempt / "result.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")

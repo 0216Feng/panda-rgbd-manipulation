@@ -35,6 +35,7 @@ from panda_manipulation.pick_plan_pipeline import (
     joint_path_length,
     joint_trajectory_quality_metrics,
     interpolated_place_descent_poses,
+    joint_margin_eligible_fallback_candidates,
     measured_arm_endpoint_outcome,
     measured_gripper_endpoint_outcome,
     place_descent_stage_number,
@@ -57,6 +58,12 @@ from panda_manipulation.pick_plan_pipeline import (
     matching_contact_collision_names,
     translation_distance,
     translated_pose_dict,
+)
+from panda_manipulation.panda_kinematics import (
+    ordered_panda_positions,
+    panda_tool_position,
+    panda_translational_jacobian,
+    panda_translational_manipulability,
 )
 from panda_manipulation.scene_manager import configured_scene
 from panda_manipulation.task_state_machine import (
@@ -398,6 +405,50 @@ class GeometryTests(unittest.TestCase):
             )
         )
         self.assertAlmostEqual(abs(dot), 1.0)
+
+    def test_equivalent_yaw_can_rotate_pick_approach_around_object(self):
+        target = PoseSpec(
+            "panda_link0",
+            Vector3(0.55, 0.0, 0.04),
+            quaternion_from_euler(0.0, 0.0, 0.0),
+        )
+        place = PoseSpec(
+            "panda_link0",
+            Vector3(0.45, -0.16, 0.08),
+            quaternion_from_euler(pi, 0.0, -0.785),
+        )
+        original = generate_grasp_sequences(
+            target,
+            place,
+            lateral_offsets=(0.0,),
+        )[0].as_dict()
+        legacy = equivalent_grasp_candidate(original, 90.0)
+        rotated = equivalent_grasp_candidate(
+            original,
+            90.0,
+            rotate_pick_path=True,
+        )
+
+        self.assertEqual(
+            legacy["pre_grasp_pose"]["position"],
+            original["pre_grasp_pose"]["position"],
+        )
+        self.assertAlmostEqual(
+            rotated["grasp_pose"]["position"]["x"],
+            original["grasp_pose"]["position"]["x"],
+        )
+        self.assertAlmostEqual(
+            rotated["grasp_pose"]["position"]["y"],
+            original["grasp_pose"]["position"]["y"],
+        )
+        self.assertAlmostEqual(
+            rotated["pre_grasp_pose"]["position"]["x"],
+            rotated["grasp_pose"]["position"]["x"],
+        )
+        self.assertAlmostEqual(
+            rotated["pre_grasp_pose"]["position"]["y"],
+            rotated["grasp_pose"]["position"]["y"] - 0.12,
+        )
 
     def test_relative_pose_accounts_for_gripper_rotation(self):
         hand = PoseSpec("base", Vector3(0.52, 0.0, 0.22), quaternion_from_euler(pi, 0.0, 0.0))
@@ -965,6 +1016,41 @@ class GraspTests(unittest.TestCase):
         self.assertGreater(safer, near_limit)
         self.assertGreater(safer, longer)
 
+    def test_prevalidation_score_rewards_translational_isotropy(self):
+        isotropic = grasp_candidate_prevalidation_score(
+            1.0, 0.5, 1.5, 0.5, 0.0, 0.7
+        )
+        singular = grasp_candidate_prevalidation_score(
+            1.0, 0.5, 1.5, 0.5, 0.0, 0.1
+        )
+        self.assertGreater(isotropic, singular)
+
+    def test_panda_kinematics_orders_named_joints(self):
+        ordered = ordered_panda_positions(
+            ["panda_joint3", "panda_joint1", "panda_joint7", "panda_joint2",
+             "panda_joint6", "panda_joint5", "panda_joint4"],
+            [3.0, 1.0, 7.0, 2.0, 6.0, 5.0, 4.0],
+        )
+        self.assertEqual(ordered, (1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0))
+
+    def test_panda_translational_jacobian_matches_position_shape(self):
+        home = (0.0, -0.785, 0.0, -2.356, 0.0, 1.571, 0.785)
+        position = panda_tool_position(home)
+        jacobian = panda_translational_jacobian(home)
+        self.assertEqual(position.shape, (3,))
+        self.assertEqual(jacobian.shape, (3, 7))
+        self.assertGreater(float(abs(jacobian).max()), 0.01)
+
+    def test_panda_manipulability_is_finite_and_bounded(self):
+        metrics = panda_translational_manipulability(
+            [f"panda_joint{index}" for index in range(1, 8)],
+            [0.0, -0.785, 0.0, -2.356, 0.0, 1.571, 0.785],
+        )
+        self.assertGreater(metrics["translational_manipulability"], 0.0)
+        self.assertGreater(metrics["minimum_singular_value"], 0.0)
+        self.assertGreaterEqual(metrics["translational_isotropy"], 0.0)
+        self.assertLessEqual(metrics["translational_isotropy"], 1.0)
+
     def test_prevalidation_rejects_contact_path_at_joint_limit(self):
         self.assertFalse(
             grasp_candidate_prevalidation_feasible(
@@ -983,6 +1069,25 @@ class GraspTests(unittest.TestCase):
                 0.05,
                 0.01,
             )
+        )
+
+    def test_bounded_recovery_prefers_candidate_clear_of_joint_limits(self):
+        near_limit = {"score": 100.0, "joint_limit_margin": 0.001}
+        safe = {"score": 90.0, "joint_limit_margin": 0.20}
+        eligible = joint_margin_eligible_fallback_candidates(
+            [near_limit, safe],
+            0.01,
+        )
+        self.assertEqual(eligible, [safe])
+
+    def test_bounded_recovery_rejects_pool_when_all_are_near_limits(self):
+        candidates = [
+            {"score": 100.0, "joint_limit_margin": 0.001},
+            {"score": 90.0, "joint_limit_margin": 0.002},
+        ]
+        self.assertEqual(
+            joint_margin_eligible_fallback_candidates(candidates, 0.01),
+            [],
         )
 
     def test_configured_scene_updates_only_obstacle_geometry(self):

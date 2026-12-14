@@ -48,12 +48,15 @@ def test_reverse_placement_requires_branch_and_rechecks_forward_descent(monkeypa
     from panda_manipulation import reverse_approach_probe
     fixture = Fixture()
     state = RobotState()
+    state.joint_state.name = [f"panda_joint{i}" for i in range(1, 8)]
+    state.joint_state.position = [0.0] * 7
     check = LoadedPathPrecheck(fixture, {"grasp_pitch_offset_deg":-20}, state,
                               lambda *args: fixture.outcomes.append(args))
     check.state = state
     check.place, check.pre_place = pose(.5,-.3,.15), pose(.5,-.3,.27)
     planned = []
-    check.plan = lambda *args, **kwargs: planned.append((args, kwargs))
+    monkeypatch.setattr(LoadedPathPrecheck, "plan",
+                        lambda self, *args, **kwargs: planned.append((self, args, kwargs)))
     class Probe:
         def __init__(self, node, candidate, seed, margin, complete, collect_all=False):
             assert candidate["grasp_pose"] == check.place
@@ -62,19 +65,118 @@ def test_reverse_placement_requires_branch_and_rechecks_forward_descent(monkeypa
             self.complete = complete
             assert collect_all is True
         def start(self):
-            self.complete([dict(reverse_valid=valid, executed=False,
+            self.complete([dict(reverse_valid=valid, executed=False, seed_index=0,
                                 pre_grasp_joint_names=[f"panda_joint{i}" for i in range(1,8)],
                                 pre_grasp_joint_positions=[.1]*7)])
     monkeypatch.setattr(reverse_approach_probe, "ReverseApproachProbe", Probe)
     check.reverse_place_branch()
     if valid:
-        args, kwargs = planned[0]
-        assert args[0] == "transfer" and args[2] == check.descent
+        trial, args, kwargs = planned[0]
+        assert args[0] == "transfer" and args[2] == trial.descent
+        assert trial is not check and trial.state == state and trial.state is not state
         assert kwargs["joint_target"] == [.1]*7
         assert not fixture.outcomes
     else:
         assert not planned
         assert fixture.outcomes[0][0] is False
+
+
+@pytest.mark.parametrize("failure_stage", ["transfer", "descent_1", "retreat", "home"])
+def test_next_loaded_branch_rechecks_whole_chain_from_original_lift(monkeypatch, failure_stage):
+    from panda_manipulation import reverse_approach_probe
+    fixture = Fixture()
+    candidate = fixture.run()
+    fixture.outcomes.clear()
+    fixture.goals.clear()
+    loaded = deepcopy(fixture.cartesian_requests[0].start_state)
+    original = deepcopy(loaded)
+    check = LoadedPathPrecheck(fixture, candidate, loaded,
+                              lambda *args: fixture.outcomes.append(args))
+    check.state = loaded
+    check.place, check.pre_place = pose(.5, -.3, .15), pose(.5, -.3, .27)
+
+    class Probe:
+        def __init__(self, node, data, seed, margin, complete, collect_all=False):
+            self.complete = complete
+            assert seed == original and collect_all
+
+        def start(self):
+            # Unsorted input: proximity must determine order, not seed index.
+            self.complete([dict(reverse_valid=True, executed=False, seed_index=i,
+                                pre_grasp_joint_names=[f"panda_joint{j}" for j in range(1, 8)],
+                                pre_grasp_joint_positions=[q] * 7)
+                           for i, q in ((2, .3), (1, .1), (0, .2))])
+
+    monkeypatch.setattr(reverse_approach_probe, "ReverseApproachProbe", Probe)
+    transfers = []
+    original_plan, original_cartesian = LoadedPathPrecheck.plan, LoadedPathPrecheck.cartesian
+
+    def fail_first(trial, stage, target, next_stage, limit=None, **kwargs):
+        if stage == "transfer":
+            transfers.append(deepcopy(trial.state))
+            assert trial.state == original
+            assert trial.released_object is None
+            assert kwargs["joint_target"] == [len(transfers) * .1] * 7
+        if len(transfers) == 1 and stage == failure_stage:
+            trial.state.joint_state.position[0] = 2.0
+            trial.released_object = CollisionObject()
+            trial.reject(trial.record(stage), "injected branch rejection")
+            return
+        original_plan(trial, stage, target, next_stage, limit, **kwargs)
+
+    def fail_descent(trial, stage, target, next_stage):
+        if len(transfers) == 1 and stage == failure_stage:
+            trial.state.joint_state.position[0] = 2.0
+            trial.reject(trial.record(stage), "injected branch rejection")
+            return
+        original_cartesian(trial, stage, target, next_stage)
+
+    monkeypatch.setattr(LoadedPathPrecheck, "plan", fail_first)
+    monkeypatch.setattr(LoadedPathPrecheck, "cartesian", fail_descent)
+    check.reverse_place_branch()
+    passed, checks, _ = fixture.outcomes[0]
+    assert passed and len(transfers) == 2
+    report = checks[0]
+    assert report["selected_seed_index"] == 0
+    assert [a["success"] for a in report["attempts"]] == [False, True]
+    assert report["attempts"][0]["checks"][-1]["stage"] == failure_stage
+    assert report["attempts"][1]["checks"][-1]["stage"] == "home"
+    assert loaded == original
+    assert len(fixture.outcomes) == 1
+
+
+def test_all_loaded_branch_failures_remain_bounded_and_visible(monkeypatch):
+    from panda_manipulation import reverse_approach_probe
+    fixture = Fixture()
+    candidate = fixture.run()
+    fixture.outcomes.clear()
+    state = deepcopy(fixture.cartesian_requests[0].start_state)
+    check = LoadedPathPrecheck(fixture, candidate, state,
+                              lambda *args: fixture.outcomes.append(args))
+    check.state = state
+    check.place, check.pre_place = pose(.5, -.3, .15), pose(.5, -.3, .27)
+
+    class Probe:
+        def __init__(self, node, data, seed, margin, complete, collect_all=False):
+            self.complete = complete
+
+        def start(self):
+            self.complete([dict(reverse_valid=True, executed=False, seed_index=i,
+                                pre_grasp_joint_names=[f"panda_joint{j}" for j in range(1, 8)],
+                                pre_grasp_joint_positions=[float(i + 1) / 10] * 7)
+                           for i in range(4)])
+
+    monkeypatch.setattr(reverse_approach_probe, "ReverseApproachProbe", Probe)
+    monkeypatch.setattr(LoadedPathPrecheck, "plan",
+                        lambda self, stage, *args, **kwargs:
+                        self.reject(self.record(stage), "path exceeds unchanged limit"))
+    check.reverse_place_branch()
+    passed, checks, reason = fixture.outcomes[0]
+    assert not passed and len(checks[0]["attempts"]) == 3
+    assert "all bounded loaded placement branches failed" in reason
+    assert all(not a["success"] and a["checks"][0]["stage"] == "transfer"
+               for a in checks[0]["attempts"])
+    assert len(fixture.outcomes) == 1
 
 
 class Fixture:
@@ -122,6 +224,9 @@ class Fixture:
         request = MotionPlanRequest()
         request.start_state = state
         return request
+
+    def make_joint_motion_plan_request(self, target, state, *args, **kwargs):
+        return self.make_motion_plan_request(target, state)
 
     def make_cartesian_request(self, target, step, start_state_override, **kwargs):
         request = GetCartesianPath.Request()
@@ -235,6 +340,7 @@ def test_loaded_path_gate_cannot_fall_back_to_endpoint_only_candidate():
                   "score": 100, "candidate": {}, "feasible": True,
                   "place_endpoint_valid": True, "loaded_path_valid": False,
               }], grasp_candidate_prevalidation_min_joint_limit_margin=0.01,
+              grasp_candidate_min_obstacle_clearance_m=0.0,
               finish_failed=failures.append)
     method("select_prevalidated_grasp_candidate")(node)
     assert len(failures) == 1

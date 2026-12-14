@@ -36,6 +36,7 @@ sudo apt-get update
 sudo apt-get install -y \
   build-essential \
   cmake \
+  gdb \
   git \
   python3-colcon-common-extensions \
   python3-opencv \

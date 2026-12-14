@@ -1,0 +1,20 @@
+int64 minimum_joint_stamp_ns
+---
+bool valid
+string reason
+string producer
+uint32 origin_servers
+uint32 standard_servers
+string monitored_topic
+int64 requested_stamp_ns
+int64 ros_start_ns
+int64 ros_end_ns
+int64 monitor_before_ns
+int64 monitor_after_ns
+bool synchronized
+string[] joint_names
+float64[] monitor_before
+float64[] cache_before
+float64[] monitor_after
+float64 wall_s
+moveit_msgs/PlanningScene scene

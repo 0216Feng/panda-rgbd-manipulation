@@ -1,0 +1,8 @@
+<library path="owned_execute_capability">
+  <class name="panda_manipulation_cpp/OwnedExecuteTrajectory" type="panda_manipulation_cpp::OwnedExecuteCapability" base_class_type="move_group::MoveGroupCapability">
+    <description>Isolated sole-manager-owner asynchronous trajectory execution and owned cancellation.</description>
+  </class>
+  <class name="panda_manipulation_cpp/SceneOrigin" type="panda_manipulation_cpp::SceneOriginCapability" base_class_type="move_group::MoveGroupCapability">
+    <description>Timestamp-only current-state synchronization and full snapshot on the authoritative MoveGroup monitor.</description>
+  </class>
+</library>

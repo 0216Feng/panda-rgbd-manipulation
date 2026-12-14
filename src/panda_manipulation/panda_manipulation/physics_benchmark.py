@@ -58,6 +58,22 @@ CSV_FIELDS = [
     "cpp_max_joint_step_rad",
     "cpp_integrated_squared_acceleration",
     "cpp_min_normalized_joint_limit_margin",
+    "selected_grasp_yaw_offset_deg",
+    "selected_grasp_score",
+    "selected_grasp_cartesian_fraction",
+    "selected_grasp_joint_limit_margin",
+    "selected_grasp_translational_manipulability",
+    "selected_grasp_translational_isotropy",
+    "selected_grasp_minimum_singular_value",
+    "selected_grasp_minimum_obstacle_clearance_m",
+    "selected_grasp_minimum_obstacle_clearance_point_index",
+    "selected_grasp_minimum_obstacle_clearance_robot_link",
+    "selected_grasp_minimum_obstacle_clearance_world_object",
+    "selected_grasp_minimum_scene_clearance_m",
+    "selected_grasp_minimum_scene_clearance_point_index",
+    "selected_grasp_minimum_scene_clearance_robot_link",
+    "selected_grasp_minimum_scene_clearance_world_object",
+    "selected_grasp_joint_path_length_rad",
     "elapsed_s",
     "failure_category",
     "reason",
@@ -266,6 +282,7 @@ def validation_to_row(
     initial = payload.get("initial_pose") or [None, None, None]
     final = payload.get("final_pose") or [None, None, None]
     cpp_metrics = payload.get("cpp_trajectory_metrics_summary") or {}
+    grasp_metrics = payload.get("selected_grasp_candidate_metrics") or {}
     return {
         "trial": trial,
         "scenario_index": payload.get("scenario_index"),
@@ -333,6 +350,52 @@ def validation_to_row(
         ),
         "cpp_min_normalized_joint_limit_margin": cpp_metrics.get(
             "min_normalized_joint_limit_margin"
+        ),
+        "selected_grasp_yaw_offset_deg": grasp_metrics.get(
+            "yaw_offset_deg", payload.get("active_grasp_yaw_offset_deg")
+        ),
+        "selected_grasp_score": grasp_metrics.get("score"),
+        "selected_grasp_cartesian_fraction": grasp_metrics.get(
+            "cartesian_fraction"
+        ),
+        "selected_grasp_joint_limit_margin": grasp_metrics.get(
+            "joint_limit_margin"
+        ),
+        "selected_grasp_translational_manipulability": grasp_metrics.get(
+            "translational_manipulability"
+        ),
+        "selected_grasp_translational_isotropy": grasp_metrics.get(
+            "translational_isotropy"
+        ),
+        "selected_grasp_minimum_singular_value": grasp_metrics.get(
+            "minimum_singular_value"
+        ),
+        "selected_grasp_minimum_obstacle_clearance_m": grasp_metrics.get(
+            "minimum_obstacle_clearance_m"
+        ),
+        "selected_grasp_minimum_obstacle_clearance_point_index": grasp_metrics.get(
+            "minimum_obstacle_clearance_point_index"
+        ),
+        "selected_grasp_minimum_obstacle_clearance_robot_link": grasp_metrics.get(
+            "minimum_obstacle_clearance_robot_link"
+        ),
+        "selected_grasp_minimum_obstacle_clearance_world_object": grasp_metrics.get(
+            "minimum_obstacle_clearance_world_object"
+        ),
+        "selected_grasp_minimum_scene_clearance_m": grasp_metrics.get(
+            "minimum_scene_clearance_m"
+        ),
+        "selected_grasp_minimum_scene_clearance_point_index": grasp_metrics.get(
+            "minimum_scene_clearance_point_index"
+        ),
+        "selected_grasp_minimum_scene_clearance_robot_link": grasp_metrics.get(
+            "minimum_scene_clearance_robot_link"
+        ),
+        "selected_grasp_minimum_scene_clearance_world_object": grasp_metrics.get(
+            "minimum_scene_clearance_world_object"
+        ),
+        "selected_grasp_joint_path_length_rad": grasp_metrics.get(
+            "joint_path_length_rad"
         ),
         "elapsed_s": elapsed_s,
         "failure_category": failure_category(
@@ -1371,6 +1434,8 @@ def read_report_rows(csv_path: str | Path) -> List[Dict[str, Any]]:
         for count_key in (
             "cpp_trajectory_message_count",
             "cpp_trajectory_segment_count",
+            "selected_grasp_minimum_obstacle_clearance_point_index",
+            "selected_grasp_minimum_scene_clearance_point_index",
         ):
             count = row.get(count_key)
             if isinstance(count, str):
@@ -1383,6 +1448,16 @@ def read_report_rows(csv_path: str | Path) -> List[Dict[str, Any]]:
             "cpp_max_joint_step_rad",
             "cpp_integrated_squared_acceleration",
             "cpp_min_normalized_joint_limit_margin",
+            "selected_grasp_yaw_offset_deg",
+            "selected_grasp_score",
+            "selected_grasp_cartesian_fraction",
+            "selected_grasp_joint_limit_margin",
+            "selected_grasp_translational_manipulability",
+            "selected_grasp_translational_isotropy",
+            "selected_grasp_minimum_singular_value",
+            "selected_grasp_minimum_obstacle_clearance_m",
+            "selected_grasp_minimum_scene_clearance_m",
+            "selected_grasp_joint_path_length_rad",
         ):
             metric_value = row.get(metric_key)
             if isinstance(metric_value, str):

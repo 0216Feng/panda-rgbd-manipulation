@@ -1,3 +1,4 @@
+import json
 import unittest
 
 import numpy as np
@@ -7,6 +8,7 @@ from panda_manipulation.rgbd_target_pose_estimator import (
     largest_red_region,
     ray_plane_intersection,
     refine_target_from_depth,
+    usable_top_footprint,
 )
 
 
@@ -67,6 +69,20 @@ class RgbdTargetPerceptionTests(unittest.TestCase):
         )
         self.assertEqual(fused[:2], (0.520, 0.001))
         self.assertAlmostEqual(fused[2], 0.041)
+
+
+    def test_top_guard_rejects_partial_or_border_target(self):
+        rotation = ((1.,0.,0.),(0.,-1.,0.),(0.,0.,-1.))
+        k = np.array(((800.,0.,90.),(0.,800.,75.),(0.,0.,1.)))
+        t = (0.,0.,.88)
+        for x,width,expected in ((65,50,True),(65,12,False),(0,50,False)):
+            image = np.zeros((150,180,3),dtype=np.uint8)
+            image[50:100,x:x+width] = (0,0,240)
+            region,_ = largest_red_region(image)
+            center = ray_plane_intersection((region.centroid_u,region.centroid_v),k,t,rotation,.08)
+            value = usable_top_footprint(region,image.shape,k,t,rotation,center,(.05,.05),.5)
+            self.assertEqual(value['accepted'],expected)
+            self.assertEqual(json.loads(json.dumps(value))['accepted'],expected)
 
 
 if __name__ == "__main__":

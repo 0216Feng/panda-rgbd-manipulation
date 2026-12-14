@@ -6,19 +6,21 @@ RGBD_TRIALS="${RGBD_TRIALS:-1}"
 OBSTACLE_TRIALS="${OBSTACLE_TRIALS:-1}"
 RUN_ID="${RELEASE_RUN_ID:-$(date -u +%Y%m%dT%H%M%SZ)}"
 OUTPUT_DIR="${RELEASE_OUTPUT_DIR:-${ROOT_DIR}/artifacts/runs/release_candidate_${RUN_ID}}"
+PACKAGES=(panda_manipulation panda_manipulation_cpp panda_gazebo_sensors)
 
 source /opt/ros/jazzy/setup.bash
 cd "${ROOT_DIR}"
 mkdir -p "${OUTPUT_DIR}/rgbd" "${OUTPUT_DIR}/obstacle"
 
 colcon build --symlink-install --packages-select \
-  panda_manipulation panda_manipulation_cpp
+  "${PACKAGES[@]}"
 source install/setup.bash
 set -u
 colcon test --packages-select \
-  panda_manipulation panda_manipulation_cpp \
+  "${PACKAGES[@]}" \
   --event-handlers console_direct+
 colcon test-result --verbose
+python3 scripts/verify_release_records.py
 
 if [[ "${SKIP_PHYSICAL:-0}" == "1" ]]; then
   echo "Release-candidate software checks passed; physical checks skipped."

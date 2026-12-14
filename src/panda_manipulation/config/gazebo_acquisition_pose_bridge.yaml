@@ -1,0 +1,5 @@
+- ros_topic_name: /gazebo/target_pose_acquired
+  gz_topic_name: /model/target_cube/pose
+  ros_type_name: geometry_msgs/msg/TransformStamped
+  gz_type_name: gz.msgs.Pose
+  direction: GZ_TO_ROS

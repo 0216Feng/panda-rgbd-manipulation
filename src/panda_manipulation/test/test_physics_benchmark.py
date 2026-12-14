@@ -102,6 +102,24 @@ class PhysicsBenchmarkTests(unittest.TestCase):
                     "integrated_squared_acceleration": 7.5,
                     "min_normalized_joint_limit_margin": 0.18,
                 },
+                "selected_grasp_candidate_metrics": {
+                    "yaw_offset_deg": 90.0,
+                    "score": 103.5,
+                    "cartesian_fraction": 1.0,
+                    "joint_limit_margin": 0.24,
+                    "translational_manipulability": 0.018,
+                    "translational_isotropy": 0.31,
+                    "minimum_singular_value": 0.12,
+                    "minimum_obstacle_clearance_m": 0.084,
+                    "minimum_obstacle_clearance_point_index": 7,
+                    "minimum_obstacle_clearance_robot_link": "panda_link5",
+                    "minimum_obstacle_clearance_world_object": "obstacle_block",
+                    "minimum_scene_clearance_m": 0.034,
+                    "minimum_scene_clearance_point_index": 12,
+                    "minimum_scene_clearance_robot_link": "panda_link7",
+                    "minimum_scene_clearance_world_object": "obstacle_block",
+                    "joint_path_length_rad": 1.8,
+                },
             },
             20.0,
         )
@@ -133,6 +151,21 @@ class PhysicsBenchmarkTests(unittest.TestCase):
         self.assertEqual(summary["cpp_telemetry_coverage"], 1.0)
         self.assertAlmostEqual(summary["mean_cpp_joint_path_length_rad"], 3.2)
         self.assertAlmostEqual(summary["mean_cpp_max_joint_step_rad"], 0.31)
+        self.assertEqual(success["selected_grasp_yaw_offset_deg"], 90.0)
+        self.assertAlmostEqual(success["selected_grasp_score"], 103.5)
+        self.assertAlmostEqual(
+            success["selected_grasp_translational_isotropy"], 0.31
+        )
+        self.assertAlmostEqual(
+            success["selected_grasp_minimum_scene_clearance_m"], 0.034
+        )
+        self.assertAlmostEqual(
+            success["selected_grasp_minimum_obstacle_clearance_m"], 0.084
+        )
+        self.assertEqual(
+            success["selected_grasp_minimum_scene_clearance_world_object"],
+            "obstacle_block",
+        )
         self.assertAlmostEqual(
             summary["mean_cpp_integrated_squared_acceleration"], 7.5
         )

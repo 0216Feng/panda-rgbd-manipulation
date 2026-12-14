@@ -1,0 +1,14 @@
+diff --git a/controller_manager/CMakeLists.txt b/controller_manager/CMakeLists.txt
+--- a/controller_manager/CMakeLists.txt
++++ b/controller_manager/CMakeLists.txt
+@@ -78,3 +78,10 @@
+   find_package(example_interfaces REQUIRED)
+ 
++  if(PANDA_CLOCK_REGRESSION_SOURCE)
++    ament_add_gmock(test_panda_controller_clock ${PANDA_CLOCK_REGRESSION_SOURCE} TIMEOUT 60)
++    target_include_directories(test_panda_controller_clock PRIVATE ${PROJECT_SOURCE_DIR}/test)
++    target_link_libraries(test_panda_controller_clock controller_manager test_controller
++      ros2_control_test_assets::ros2_control_test_assets)
++  endif()
++
+   # Plugin Libraries that are built and installed for use in testing

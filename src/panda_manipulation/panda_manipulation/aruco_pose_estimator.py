@@ -50,6 +50,7 @@ def filtered_position(
 
 def main(args: List[str] | None = None) -> None:
     rclpy = require_ros2()
+    from rclpy.executors import ExternalShutdownException
     from geometry_msgs.msg import PoseStamped
     from rclpy.duration import Duration
     from rclpy.node import Node
@@ -357,9 +358,13 @@ def main(args: List[str] | None = None) -> None:
     node = ArucoPoseEstimator()
     try:
         rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
     finally:
-        node.destroy_node()
-        rclpy.shutdown()
+        try:
+            node.destroy_node()
+        finally:
+            rclpy.try_shutdown()
 
 
 if __name__ == "__main__":

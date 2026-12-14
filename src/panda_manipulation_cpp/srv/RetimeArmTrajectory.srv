@@ -1,0 +1,31 @@
+# Read-only final command retiming and actual-scene path validation, no execution.
+string arm_timing_policy
+string phase
+string command_clearance_policy
+moveit_msgs/RobotTrajectory trajectory
+moveit_msgs/Constraints path_constraints
+---
+bool valid
+string reason
+moveit_msgs/RobotTrajectory trajectory
+string arm_timing_policy
+string timing_phase
+bool timing_applied
+float64 timing_velocity_scaling
+float64 timing_acceleration_scaling
+float64 timing_path_tolerance
+float64 timing_resample_dt
+float64 timing_min_angle
+float64[] timing_raw_start_velocities
+float64[] timing_raw_end_velocities
+float64 wall_time_s
+uint32 validated_samples
+bool path_constraints_checked
+moveit_msgs/PlanningScene source_scope
+string command_clearance_policy
+float64 minimum_world_clearance_m
+uint32 clearance_sample_index
+uint32 clearance_samples
+string clearance_robot_body
+string clearance_world_object
+float64 clearance_wall_time_s

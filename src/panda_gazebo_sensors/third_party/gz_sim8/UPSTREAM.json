@@ -1,0 +1,19 @@
+{
+  "repository": "https://github.com/gazebosim/gz-sim",
+  "ref": "gz-sim8_8.11.0",
+  "license": "Apache-2.0",
+  "original_blobs": {
+    "src/systems/sensors/Sensors.cc": "defd28c3cfd452a4099b7391b60985917712adb7",
+    "src/systems/sensors/Sensors.hh": "41a314e7571b0c5c477515395d39fa8d1d3097ca",
+    "LICENSE": "d9a10c0d8e868ebf8da0b3dc95bb0be634c34bfe"
+  },
+  "changes": [
+    "Add a private-implementation stopMutex member immediately before renderMutex",
+    "Hold stopMutex for the entire SensorsPrivate::Stop(), including joinable and join",
+    "Add a prominent local-modification notice after the preserved license header"
+  ],
+  "sensor_update_physics_and_rendering_algorithms_changed": false,
+  "system_sdk_replaced": false,
+  "automatically_activated": false,
+  "full_world_fix_verified": false
+}

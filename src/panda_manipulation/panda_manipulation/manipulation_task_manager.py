@@ -11,6 +11,7 @@ from .task_state_machine import ManipulationTaskStateMachine, StepResult, TaskSt
 
 def main(args: List[str] | None = None) -> None:
     rclpy = require_ros2()
+    from rclpy.executors import ExternalShutdownException
     from rclpy.node import Node
     from std_msgs.msg import String
 
@@ -85,9 +86,13 @@ def main(args: List[str] | None = None) -> None:
     node = ManipulationTaskManager()
     try:
         rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
     finally:
-        node.destroy_node()
-        rclpy.shutdown()
+        try:
+            node.destroy_node()
+        finally:
+            rclpy.try_shutdown()
 
 
 if __name__ == "__main__":
