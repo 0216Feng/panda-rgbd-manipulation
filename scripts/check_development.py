@@ -23,10 +23,18 @@ EXECUTABLES = {
     PY: (
         "rgbd_target_pose_estimator",
         "depth_obstacle_tracker",
+        "dynamic_obstacle_controller",
+        "dynamic_obstacle_perception_validator",
+        "gazebo_pick_validator",
         "trajectory_safety_monitor",
         "pick_plan_pipeline",
     ),
-    CPP: ("check_loaded_endpoint", "mtc_plan_smoke", "mtc_manipulation_smoke"),
+    CPP: (
+        "check_loaded_endpoint",
+        "mtc_plan_smoke",
+        "mtc_manipulation_smoke",
+        "move_group_lifecycle",
+    ),
     SDK: ("panda_sdk_stop_client", "panda_sdk_stop_recovery_client"),
 }
 

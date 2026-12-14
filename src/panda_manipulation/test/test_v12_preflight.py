@@ -9,7 +9,15 @@ import run_v12_preflight as checks
 
 
 @pytest.mark.parametrize(
-    "fault", ["overlay", "paired_plans", "observers", "observer_replay", "installation_replay"]
+    "fault",
+    [
+        "overlay",
+        "paired_plans",
+        "observers",
+        "observer_replay",
+        "moveit_scene",
+        "installation_replay",
+    ],
 )
 def test_first_refusal_stops_at_exact_stage(fault, monkeypatch, tmp_path):
     called = []

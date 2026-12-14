@@ -60,6 +60,7 @@ def commands(out):
         ("paired_plans", [PLANNING, "--output", out / "planning.json"]),
         ("observers", [PROBE, "--output", out / "observers"]),
         ("observer_replay", [PROBE, "--replay", out / "observers"]),
+        ("moveit_scene", [DIAG / "probe_moveit_scene.py", "--output", out / "moveit"]),
         ("installation_replay", [INSTALL, "--replay", out / "installation.json"]),
     ]
 
@@ -85,6 +86,13 @@ def summary(out):
         or study["new_trials"] != 0
     ):
         raise ValueError("observer and study scopes could not be verified")
+    sys.path.insert(0, str(DIAG))
+    from probe_moveit_scene import verify_files
+
+    moveit = verify_files(out / "moveit")
+    executable = "install/panda_manipulation_cpp/lib/panda_manipulation_cpp/move_group_lifecycle"
+    if moveit["move_group_sha256"] != install["files"][executable]:
+        raise ValueError("scene probe used a different MoveIt executable")
     return dict(
         commit=install["commit"],
         source_sha256=install["source_sha256"],
@@ -95,7 +103,9 @@ def summary(out):
         installed_nodes=len(obs["installed_observers"]),
         matched_trios=study["matched_trios"],
         objective_only_failed=study["outcomes"].get("objective_only_failed", 0),
-        simulated_validity_service=True,
+        observer_validity_service_simulated=True,
+        moveit_scene_readback=True,
+        moveit_state_validity=[r["valid"] for r in moveit["scenes"]],
         synthetic_pipeline=True,
         real_cancellation_observed=False,
         motion_commands=0,
