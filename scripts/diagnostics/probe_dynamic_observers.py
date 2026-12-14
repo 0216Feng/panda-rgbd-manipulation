@@ -247,10 +247,6 @@ def run(out):
             require(tracks[i]["cluster_points"] > 0, "no measured cluster")
         wait(lambda: "dynamic_obstacle_perception_validator" in results)
         names = ["panda_joint" + str(i) for i in range(1, 8)]
-        pubs["/pick_demo_state"].publish(
-            String(data=json.dumps(dict(step="ompl_to_pre_grasp", mode="executing")))
-        )
-        spin(0.1)
         pubs["/joint_states"].publish(JointState(name=names, position=[0.0] * 7))
         traj = RobotTrajectory()
         traj.joint_trajectory.joint_names = names
@@ -258,9 +254,19 @@ def run(out):
             point = JointTrajectoryPoint(positions=[i * 0.01] * 7)
             point.time_from_start.nanosec = i * 200000000
             traj.joint_trajectory.points.append(point)
+        from panda_manipulation.shared_arm_timing import trajectory_digest
+
+        binding = dict(goal_uuid=[42] * 16, trajectory_sha256=trajectory_digest(traj))
         pubs["/display_planned_path"].publish(DisplayTrajectory(trajectory=[traj]))
+        spin(0.1)
+        pubs["/pick_demo_state"].publish(
+            String(
+                data=json.dumps(dict(step="ompl_to_pre_grasp", mode="executing", execution=binding))
+            )
+        )
         wait(lambda: "request" in results and "trajectory_safety_monitor" in results)
         event = results.pop("request")
+        require(event["execution"] == binding, "invalidation belongs to another execution")
         require(
             event == results["trajectory_safety_monitor"]
             and event["trajectory_index"] == 1

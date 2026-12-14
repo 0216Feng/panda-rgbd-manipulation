@@ -64,6 +64,9 @@ def events(lines):
             raise Reject("capture", "TRUNCATED_JSON", f"line {line_no}") from error
         if field not in payload:
             continue
+        if kind == "pipeline" and payload.get("final_state") == "WAITING":
+            # The ROS node publishes readiness progress on its terminal topic.
+            continue
         if kind == "hazard":
             hazards.append(payload)
         else:
@@ -202,7 +205,30 @@ def verify(terminals, hazards, *, samples, min_span, skip):
     verify_chain(terminals["pipeline"], hazards)
 
 
-def audit(data, *, samples, min_span, skip):
+def verify_owned(pipeline):
+    from panda_manipulation.dynamic_recovery import verify_event
+
+    observed = set()
+    for row in pipeline["dynamic_replan_events"]:
+        try:
+            need(
+                row.get("recovery_state") == "READY",
+                "stop",
+                "INCOMPLETE_STOP",
+                "recovery was not admitted",
+            )
+            verify_event(row)
+            goal = tuple(row["execution"]["goal_uuid"])
+            need(goal not in observed, "stop", "REUSED_GOAL", "repeated cancel goal")
+            observed.add(goal)
+        except Reject:
+            raise
+        except (KeyError, TypeError, ValueError, IndexError, AttributeError) as error:
+            raise Reject("stop", "INVALID_STOP", str(error)) from error
+    return len(observed)
+
+
+def audit(data, *, samples, min_span, skip, require_owned=False):
     result = dict(
         policy=POLICY,
         log_sha256=sha256(data).hexdigest(),
@@ -220,6 +246,19 @@ def audit(data, *, samples, min_span, skip):
             invalidations=len(hazards),
         )
         verify(terminals, hazards, samples=samples, min_span=min_span, skip=skip)
+        if require_owned or any(
+            "policy" in row or "cancellation" in row
+            for row in terminals["pipeline"]["dynamic_replan_events"]
+        ):
+            count = verify_owned(terminals["pipeline"])
+            return dict(
+                result,
+                state="CONSISTENT",
+                stage="replay",
+                code="OWNED_STOP_VERIFIED",
+                verified_goal_count=count,
+                stop_feedback_replayed=True,
+            )
         return dict(result, state="CONSISTENT", stage="replay", code="EVENT_CHAIN_ONLY")
     except Reject as problem:
         return dict(
@@ -235,6 +274,11 @@ def main(argv=None):
     cli.add_argument("--required-samples", type=int, required=True)
     cli.add_argument("--minimum-span-m", type=float, required=True)
     cli.add_argument("--skip", type=int, required=True)
+    cli.add_argument(
+        "--require-owned",
+        action="store_true",
+        help="require UUID, canceled terminal and measured stop for every replan",
+    )
     args = cli.parse_args(argv)
     try:
         result = audit(
@@ -242,10 +286,11 @@ def main(argv=None):
             samples=args.required_samples,
             min_span=args.minimum_span_m,
             skip=args.skip,
+            require_owned=args.require_owned,
         )
         print(json.dumps(result, sort_keys=True, allow_nan=False))
         return 0 if result["state"] == "CONSISTENT" else 2
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, ImportError) as error:
         print(
             json.dumps(
                 dict(stage="input", code="INVALID_INPUT", state="REFUSED", reason=str(error))

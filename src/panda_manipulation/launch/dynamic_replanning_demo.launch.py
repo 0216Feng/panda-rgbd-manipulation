@@ -71,11 +71,17 @@ def generate_launch_description():
                     "target_y": "0.0",
                     "place_x": "0.50",
                     "place_y": "0.12",
+                    # Shared top-down hand offset keeps the palm above the 80 mm box.
+                    "grasp_height_offset": "0.115",
                     "planner_ids_csv": planner_id,
                     "pre_grasp_orientation_tolerance": "0.12",
                     "use_camera_perception": "true",
                     "use_ompl_for_place": "true",
                     "ompl_execution_backend": "execute_trajectory",
+                    "owned_execute_trajectory": "true",
+                    "move_group_lifecycle_fix": "true",
+                    "gazebo_server_backend": "native",
+                    "observe_home_feedback": "true",
                     "enable_dynamic_replanning": "true",
                     "maximum_dynamic_replans": "3",
                     "enable_grasp_candidate_prevalidation": (

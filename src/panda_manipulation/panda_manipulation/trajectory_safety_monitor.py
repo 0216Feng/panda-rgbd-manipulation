@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+from .dynamic_recovery import valid_identity
+from .shared_arm_timing import trajectory_digest
 from math import sqrt
 from typing import Dict, List, Optional, Sequence
 
@@ -90,8 +92,7 @@ def main(args: List[str] | None = None) -> None:
                 max(0.05, float(self.get_parameter("minimum_check_period_s").value)) * 1e9
             )
             self.monitored_step_prefixes = tuple(
-                str(value)
-                for value in self.get_parameter("monitored_step_prefixes").value
+                str(value) for value in self.get_parameter("monitored_step_prefixes").value
             )
             self.client = self.create_client(
                 GetStateValidity,
@@ -114,6 +115,8 @@ def main(args: List[str] | None = None) -> None:
                 10,
             )
             self.latest_trajectory = None
+            self.displays = {}
+            self.execution = None
             self.latest_joint_state: Optional[JointState] = None
             self.active_step: Optional[str] = None
             self.obstacle_payload: Optional[Dict[str, object]] = None
@@ -130,7 +133,18 @@ def main(args: List[str] | None = None) -> None:
 
         def on_display_trajectory(self, message: DisplayTrajectory) -> None:
             if message.trajectory:
-                self.latest_trajectory = message.trajectory[-1]
+                trajectory = message.trajectory[-1]
+                try:
+                    digest = trajectory_digest(trajectory)
+                except (ValueError, TypeError, AttributeError):
+                    return
+                # Display and state topics have no cross-topic ordering guarantee.
+                self.displays.pop(digest, None)
+                self.displays[digest] = trajectory
+                if len(self.displays) > 4:
+                    del self.displays[next(iter(self.displays))]
+                if self.execution and self.execution["trajectory_sha256"] == digest:
+                    self.latest_trajectory = trajectory
 
         def on_joint_state(self, message: JointState) -> None:
             self.latest_joint_state = message
@@ -140,21 +154,31 @@ def main(args: List[str] | None = None) -> None:
                 payload = json.loads(message.data)
             except json.JSONDecodeError:
                 return
+            if not isinstance(payload, dict):
+                return
             step = payload.get("step")
             mode = payload.get("mode")
+            binding = payload.get("execution")
             monitored = isinstance(step, str) and any(
                 step.startswith(prefix) for prefix in self.monitored_step_prefixes
             )
             if mode == "executing" and monitored:
+                if not valid_identity(binding) or binding == self.execution:
+                    return
                 self.active_step = step
-                self.latest_trajectory = None
+                self.execution = binding
+                self.latest_trajectory = self.displays.get(binding["trajectory_sha256"])
+                self.check_busy = False
                 self.hazard_sent = False
                 self.pending_check_ns = self.get_clock().now().nanoseconds + self.scene_settle_ns
-            elif mode == "executing":
+            elif mode == "executing" or (
+                mode in ("executed", "canceling_for_dynamic_obstacle")
+                and step == self.active_step
+                and self.execution == binding
+            ):
                 self.active_step = None
-                self.pending_check_ns = None
-            elif mode == "executed" and step == self.active_step:
-                self.active_step = None
+                self.execution = None
+                self.check_busy = False
                 self.pending_check_ns = None
 
         def on_obstacle_detection(self, message: String) -> None:
@@ -162,7 +186,7 @@ def main(args: List[str] | None = None) -> None:
                 payload = json.loads(message.data)
             except json.JSONDecodeError:
                 return
-            if payload.get("state") != "TRACKING":
+            if not isinstance(payload, dict) or payload.get("state") != "TRACKING":
                 return
             self.obstacle_payload = payload
             if (
@@ -190,9 +214,7 @@ def main(args: List[str] | None = None) -> None:
             trajectory = self.latest_trajectory.joint_trajectory
             if not trajectory.points:
                 return
-            current_map = dict(
-                zip(self.latest_joint_state.name, self.latest_joint_state.position)
-            )
+            current_map = dict(zip(self.latest_joint_state.name, self.latest_joint_state.position))
             if any(name not in current_map for name in trajectory.joint_names):
                 return
             rows = [list(point.positions) for point in trajectory.points]
@@ -200,8 +222,7 @@ def main(args: List[str] | None = None) -> None:
             start = nearest_trajectory_index(rows, current)
             self.check_start_index = start
             self.check_times_s = [
-                float(point.time_from_start.sec)
-                + float(point.time_from_start.nanosec) / 1e9
+                float(point.time_from_start.sec) + float(point.time_from_start.nanosec) / 1e9
                 for point in trajectory.points
             ]
             self.check_indices = sample_remaining_indices(
@@ -211,6 +232,8 @@ def main(args: List[str] | None = None) -> None:
             )
             self.check_busy = True
             self.check_step = self.active_step
+            self.check_trajectory = trajectory
+            self.check_obstacle = self.obstacle_payload
             self.check_started_ns = now_ns
             self.last_check_ns = now_ns
             self.pending_check_ns = None
@@ -221,7 +244,7 @@ def main(args: List[str] | None = None) -> None:
                 self.check_busy = False
                 return
             index = self.check_indices.pop(0)
-            trajectory = self.latest_trajectory.joint_trajectory
+            trajectory = self.check_trajectory
             point = trajectory.points[index]
             current = self.latest_joint_state
             position_map = dict(zip(current.name, current.position))
@@ -236,11 +259,14 @@ def main(args: List[str] | None = None) -> None:
             request.robot_state = state
             request.group_name = self.group_name
             future = self.client.call_async(request)
+            owner = self.execution
             future.add_done_callback(
-                lambda done_future: self.on_state_validity(done_future, index)
+                lambda done_future: self.on_state_validity(done_future, index, owner)
             )
 
-        def on_state_validity(self, future, index: int) -> None:
+        def on_state_validity(self, future, index: int, owner) -> None:
+            if owner is not self.execution:
+                return
             if self.active_step != self.check_step:
                 self.check_busy = False
                 return
@@ -262,7 +288,8 @@ def main(args: List[str] | None = None) -> None:
                         index,
                     ),
                     "check_latency_s": (now_ns - self.check_started_ns) / 1e9,
-                    "obstacle": self.obstacle_payload,
+                    "obstacle": self.check_obstacle,
+                    "execution": owner,
                 }
                 message = String()
                 message.data = json.dumps(payload)

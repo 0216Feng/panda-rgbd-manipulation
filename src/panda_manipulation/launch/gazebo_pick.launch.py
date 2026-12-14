@@ -811,6 +811,7 @@ def generate_launch_description():
                         "use_sim_time": ParameterValue(PythonExpression([
                             "'", LaunchConfiguration("gripper_execution_policy"),
                             "' in ('shared_hand_execution_v1', 'shared_hand_effort_execution_v2')",
+                            " or '", enable_dynamic_replanning, "'.lower() in ('true', '1')",
                         ]), value_type=bool),
                         "plan_once": True,
                         "payload_contact_policy": LaunchConfiguration('payload_contact_policy'),

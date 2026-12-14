@@ -206,3 +206,16 @@ def test_two_acknowledgements_must_belong_to_ordered_events():
     for k in ("received_time_ns", "cancel_response_time_ns", "replan_started_time_ns"):
         second[k] += 300000000
     assert result()["state"] == "CONSISTENT"
+
+
+def test_controller_waiting_is_not_a_second_terminal():
+    waiting = dict(dynamic_replan_count=0, final_state="WAITING")
+    before = render([("gazebo_pick_pipeline", waiting)] * 3)
+    assert check(before + render(fixture().items()))["state"] == "CONSISTENT"
+    assert check(before)["code"] == "MISSING_TERMINAL"
+
+
+def test_counter_without_terminal_or_feedback_is_not_owned_evidence():
+    raw = render(fixture().items())
+    result = audit(raw, samples=8, min_span=0.08, skip=5, require_owned=True)
+    assert result["state"] == "REFUSED" and result["code"] == "INCOMPLETE_STOP"

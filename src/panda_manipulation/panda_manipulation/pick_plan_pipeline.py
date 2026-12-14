@@ -3481,6 +3481,9 @@ def main(args: List[str] | None = None) -> None:
                 10,
             )
             if self.enable_dynamic_replanning:
+                from .arm_stop_clock import subscribe_clock
+                self.dynamic_clock = Clock(clock_type=ClockType.STEADY_TIME)
+                self.dynamic_clock_subscription = subscribe_clock(self, self.on_dynamic_clock)
                 self.create_subscription(
                     String,
                     self.dynamic_replan_request_topic,
@@ -3593,10 +3596,10 @@ def main(args: List[str] | None = None) -> None:
             self.ompl_metrics: List[Dict[str, object]] = []
             self.active_execute_goal_handle = None
             self.active_execution_step: Optional[str] = None
-            self.dynamic_replan_requested = False
+            self.dynamic_execution = None
+            self.dynamic_controller_readiness = None
             self.dynamic_replan_count = 0
             self.dynamic_replan_events: List[Dict[str, object]] = []
-            self.dynamic_replan_timer = None
             self.payload_transfer_execution_replan_count = 0
             self.payload_transfer_execution_replan_timer = None
             self.cartesian_execution_replan_counts: Dict[str, int] = {}
@@ -3617,6 +3620,9 @@ def main(args: List[str] | None = None) -> None:
             self.latest_joint_state = message
             received_ns = time.monotonic_ns()
             self.latest_joint_state_received_monotonic_s = received_ns / 1e9
+            execution = getattr(self, 'dynamic_execution', None)
+            if execution is not None and execution.current():
+                execution.stop.on_joint(message, received_ns / 1e9)
             if self.enable_held_dispatch:
                 self.held_dispatch_inputs.joint(message,received_ns)
             if self.waiting_for_joint_state and self.pending_candidate is not None:
@@ -3851,12 +3857,11 @@ def main(args: List[str] | None = None) -> None:
             self.ompl_metrics = []
             self.active_execute_goal_handle = None
             self.active_execution_step = None
-            self.dynamic_replan_requested = False
+            if self.dynamic_execution is not None:
+                self.dynamic_execution.retire()
+            self.dynamic_controller_readiness = None
             self.dynamic_replan_count = 0
             self.dynamic_replan_events = []
-            if self.dynamic_replan_timer is not None:
-                self.dynamic_replan_timer.cancel()
-                self.dynamic_replan_timer = None
             self.payload_transfer_execution_replan_count = 0
             self.pre_place_transfer_ompl_fallback_used = False
             if self.payload_transfer_execution_replan_timer is not None:
@@ -4159,6 +4164,20 @@ def main(args: List[str] | None = None) -> None:
             self.begin_grasp_candidate_prevalidation()
 
         def prepare_gripper_for_approach(self) -> None:
+            if (getattr(self, 'enable_dynamic_replanning', False) and self.execute_trajectories
+                    and not self.visualize_only_execution and self.execute_gripper):
+                from controller_manager_msgs.srv import ListControllers
+                from .dynamic_recovery import ControllerReadiness
+                if self.dynamic_controller_readiness is not None:
+                    self.finish_failed('duplicate initial dynamic hand command')
+                    return
+                client = self.create_client(ListControllers, ControllerReadiness.SERVICE)
+                ControllerReadiness(self, client, ListControllers.Request,
+                                    self.open_prepared_gripper).begin()
+                return
+            self.open_prepared_gripper()
+
+        def open_prepared_gripper(self) -> None:
             self.run_gripper_step(
                 "gripper_open",
                 self.gripper_open_position,
@@ -6356,7 +6375,7 @@ def main(args: List[str] | None = None) -> None:
             self.equivalent_grasp_recovery_yaw_offsets_deg = list(
                 self.equivalent_grasp_yaw_offsets_deg
             )
-            self.current_start_state = None
+            # Keep the verified post-cancel seed through candidate re-evaluation.
             self.publish_active_candidate()
             self.record_step(
                 "grasp_candidate_prevalidation_triggered",
@@ -10736,6 +10755,11 @@ def main(args: List[str] | None = None) -> None:
                 and error_code == FollowJointTrajectory.Result.SUCCESSFUL
             )
             if not success:
+                if getattr(self, "enable_dynamic_replanning", False):
+                    failure = f"gripper_status={result_wrapper.status}, follow_joint_trajectory_error={error_code}"
+                    self.record_step(step_name, False, failure)
+                    self.finish_failed(f"{step_name}: {failure}")
+                    return
                 current_by_name = {}
                 if self.latest_joint_state is not None:
                     current_by_name = dict(
@@ -11642,57 +11666,24 @@ def main(args: List[str] | None = None) -> None:
             message.trajectory.append(trajectory)
             self.display_publisher.publish(message)
 
+        def on_dynamic_clock(self, message) -> None:
+            execution = self.dynamic_execution
+            if execution is not None and execution.current():
+                execution.stop.on_clock(message.clock, time.monotonic())
+
         def on_dynamic_replan_request(self, message: String) -> None:
-            if not self.enable_dynamic_replanning or self.active_execute_goal_handle is None:
+            execution = self.dynamic_execution
+            if execution is None or self.active_execute_goal_handle is not execution.handle:
                 return
             try:
                 payload = json.loads(message.data)
             except json.JSONDecodeError:
                 return
-            if (
-                payload.get("event") != "trajectory_invalidated"
-                or payload.get("step") != self.active_execution_step
-                or self.dynamic_replan_requested
-            ):
+            if not execution.request(payload):
                 return
-            self.dynamic_replan_requested = True
-            event = dict(payload)
-            event["received_time_ns"] = self.get_clock().now().nanoseconds
-            self.dynamic_replan_events.append(event)
-            self.get_logger().warn(
-                f"Cancelling unsafe execution {self.active_execution_step}; "
-                f"dynamic replan {self.dynamic_replan_count + 1}/"
-                f"{self.maximum_dynamic_replans}."
-            )
-            self.publish_demo_state(
-                str(self.active_execution_step),
-                None,
-                "canceling_for_dynamic_obstacle",
-            )
-            stop_message = String()
-            stop_message.data = "stop"
-            self.trajectory_execution_event_publisher.publish(stop_message)
-            cancel_future = self.active_execute_goal_handle.cancel_goal_async()
-            cancel_future.add_done_callback(self.on_dynamic_cancel_response)
-
-        def on_dynamic_cancel_response(self, future) -> None:
-            now_ns = self.get_clock().now().nanoseconds
-            try:
-                response = future.result()
-                accepted = bool(response.goals_canceling)
-            except Exception as exc:
-                self.get_logger().warn(f"Dynamic execution cancellation failed: {exc}")
-                return
-            if self.dynamic_replan_events:
-                event = self.dynamic_replan_events[-1]
-                event["cancel_accepted"] = accepted
-                event["cancel_response_time_ns"] = now_ns
-                received_ns = int(event.get("received_time_ns", now_ns))
-                event["cancel_ack_latency_s"] = (now_ns - received_ns) / 1e9
-            self.get_logger().warn(
-                "Dynamic execution cancellation "
-                + ("accepted." if accepted else "was not accepted; stop event published.")
-            )
+            self.publish_demo_state(execution.step, None, "canceling_for_dynamic_obstacle")
+            self.trajectory_execution_event_publisher.publish(String(data="stop"))
+            self.get_logger().warn(f"Canceling {execution.step} for a sensed obstacle.")
 
         def retime_arm_command(self,step_name,pose_key,trajectory,reason,next_callback,display_start_state,replan_callback):
             from panda_manipulation_cpp.srv import RetimeArmTrajectory
@@ -12005,7 +11996,9 @@ def main(args: List[str] | None = None) -> None:
                         self.finish_failed('held dispatch initialization: '+str(error))
                     return
             self.get_logger().info(f"Executing {step_name}.")
-            self.publish_demo_state(step_name, pose_key, "executing")
+            dynamic = getattr(self, 'enable_dynamic_replanning', False) and step_name.startswith('ompl_')
+            if not dynamic:
+                self.publish_demo_state(step_name, pose_key, "executing")
             if display_start_state is not None:
                 self.publish_display_trajectory(display_start_state, trajectory)
             if getattr(self,'arm_action_deadline_policy','none')!='none':
@@ -12087,17 +12080,27 @@ def main(args: List[str] | None = None) -> None:
             self.active_execute_goal_handle = goal_handle
             self.active_execution_step = step_name
             result_future = goal_handle.get_result_async()
-            result_future.add_done_callback(
-                lambda done_future: self.on_execute_result(
-                    done_future,
-                    step_name,
-                    pose_key,
-                    reason,
-                    next_callback,
-                    replan_callback,
-                    trajectory,
-                )
-            )
+            execution = None
+            if self.enable_dynamic_replanning and step_name.startswith("ompl_"):
+                from .dynamic_recovery import DynamicExecution
+                execution = DynamicExecution(self, goal_handle, result_future, step_name, trajectory,
+                                             replan_callback, self.dynamic_clock)
+                self.dynamic_execution = execution
+                self.publish_demo_state(step_name, pose_key, "executing")
+
+            def completed(done_future):
+                if execution is not None:
+                    # The cancel observer owns this exact result future once a hazard is accepted.
+                    if not execution.current() or execution.event is not None:
+                        return
+                try:
+                    self.on_execute_result(done_future, step_name, pose_key, reason, next_callback,
+                                           replan_callback, trajectory)
+                finally:
+                    if execution is not None:
+                        execution.retire()
+
+            result_future.add_done_callback(completed)
 
         def on_execute_result(
             self,
@@ -12136,31 +12139,17 @@ def main(args: List[str] | None = None) -> None:
                     contact_phase=self.payload_contact_session.phase))
             if not success:
                 failure = f"execution_status={result_wrapper.status}, moveit_error_code={error_code}"
+                if getattr(self, "enable_dynamic_replanning", False):
+                    # Explicit dynamic cancellations are consumed by the owned observer.
+                    # An unrelated abort must not become endpoint success or trigger retries.
+                    self.record_step(step_name, False, failure)
+                    self.finish_failed(f"{step_name}: {failure}")
+                    return
                 if (getattr(self, 'payload_recovery_policy', 'none') != 'none'
                         and step_name in ('cartesian_grasp_probe', 'cartesian_grasp_recovery_retreat',
                                           'cartesian_grasp_recovery_reapproach')):
                     self.record_step(step_name, False, failure)
                     self.finish_failed(f'{step_name}: strict shared recovery controller result: {failure}')
-                    return
-                if (
-                    self.dynamic_replan_requested
-                    and replan_callback is not None
-                    and self.dynamic_replan_count < self.maximum_dynamic_replans
-                ):
-                    self.dynamic_replan_count += 1
-                    self.dynamic_replan_requested = False
-                    self.current_start_state = None
-                    retry_reason = (
-                        f"{failure}, cancelled for sensed obstacle, "
-                        f"replan={self.dynamic_replan_count}/"
-                        f"{self.maximum_dynamic_replans}"
-                    )
-                    self.record_step(f"{step_name}_dynamic_replan", False, retry_reason)
-                    self.get_logger().warn(
-                        f"{step_name} stopped at the measured state; replanning "
-                        "against the updated PlanningScene."
-                    )
-                    self.schedule_dynamic_replan(replan_callback)
                     return
                 if self.should_replan_cartesian_execution(
                     step_name,
@@ -12266,27 +12255,6 @@ def main(args: List[str] | None = None) -> None:
                 self.record_step(step_name, False, failure)
                 self.finish_failed(f"{step_name}: {failure}")
                 return
-            if (
-                self.dynamic_replan_requested
-                and replan_callback is not None
-                and self.dynamic_replan_count < self.maximum_dynamic_replans
-            ):
-                self.dynamic_replan_count += 1
-                self.dynamic_replan_requested = False
-                self.current_start_state = None
-                retry_reason = (
-                    "execution completed while obstacle cancellation was in flight, "
-                    f"replan={self.dynamic_replan_count}/"
-                    f"{self.maximum_dynamic_replans}"
-                )
-                self.record_step(f"{step_name}_dynamic_replan", False, retry_reason)
-                self.get_logger().warn(
-                    f"{step_name} completed during cancellation; validating the "
-                    "updated scene with a fresh plan."
-                )
-                self.schedule_dynamic_replan(replan_callback)
-                return
-            self.dynamic_replan_requested = False
             suffix = "executed"
             if reason:
                 suffix = f"{reason}, executed"
@@ -12610,49 +12578,13 @@ def main(args: List[str] | None = None) -> None:
                 invoke,
             )
 
-        def schedule_dynamic_replan(self, replan_callback) -> None:
-            if self.dynamic_replan_settle_s <= 0.0:
-                self.mark_dynamic_replan_started()
-                replan_callback()
-                return
-            if self.dynamic_replan_timer is not None:
-                self.dynamic_replan_timer.cancel()
-
-            def invoke() -> None:
-                if self.dynamic_replan_timer is not None:
-                    self.dynamic_replan_timer.cancel()
-                    self.dynamic_replan_timer = None
-                self.mark_dynamic_replan_started()
-                replan_callback()
-
-            self.get_logger().info(
-                f"Waiting {self.dynamic_replan_settle_s:.2f}s for the sensed "
-                "PlanningScene to settle before replanning."
-            )
-            self.dynamic_replan_timer = self.create_timer(
-                self.dynamic_replan_settle_s,
-                invoke,
-            )
-
-        def mark_dynamic_replan_started(self) -> None:
-            if not self.dynamic_replan_events:
-                return
-            now_ns = self.get_clock().now().nanoseconds
-            event = self.dynamic_replan_events[-1]
-            event["replan_started_time_ns"] = now_ns
-            received_ns = int(event.get("received_time_ns", now_ns))
-            event["replan_trigger_latency_s"] = (now_ns - received_ns) / 1e9
 
         def publish_demo_state(self, step_name: str, pose_key: Optional[str], mode: str) -> None:
-            message = String()
-            message.data = json.dumps(
-                {
-                    "step": step_name,
-                    "pose_key": pose_key,
-                    "mode": mode,
-                }
-            )
-            self.demo_state_publisher.publish(message)
+            payload = dict(step=step_name, pose_key=pose_key, mode=mode)
+            execution = getattr(self, "dynamic_execution", None)
+            if execution is not None and execution.step == step_name:
+                payload["execution"] = execution.binding
+            self.demo_state_publisher.publish(String(data=json.dumps(payload)))
 
         def publish_active_candidate(self) -> None:
             if self.candidate is None:
@@ -12668,6 +12600,9 @@ def main(args: List[str] | None = None) -> None:
             from .payload_settling import contract as payload_settling_contract
             from .grasp_selection_bias import FIRST_COMPLETE, FIXED_YAWS
             self.active = False
+            execution = getattr(self, "dynamic_execution", None)
+            if execution is not None:
+                execution.retire()
             operation=getattr(self,'arm_action_operation',None)
             if operation is not None and not operation.finished:
                 if self.arm_action_deferred_result is None:
@@ -13062,6 +12997,8 @@ def main(args: List[str] | None = None) -> None:
                     "maximum_dynamic_replans": self.maximum_dynamic_replans,
                     "dynamic_replan_count": self.dynamic_replan_count,
                     "dynamic_replan_events": self.dynamic_replan_events,
+                    **({"dynamic_controller_readiness": self.dynamic_controller_readiness}
+                       if getattr(self, 'dynamic_controller_readiness', None) is not None else {}),
                     "execute_gripper": self.execute_gripper,
                     "gripper_group_name": self.gripper_group_name,
                     "gripper_execution_backend": self.gripper_execution_backend,

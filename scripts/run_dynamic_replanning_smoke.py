@@ -28,33 +28,36 @@ def stop_process_group(process: subprocess.Popen[str]) -> None:
     process.wait(timeout=5)
 
 
-def stop_gazebo_world(world_signature: str) -> None:
-    """Stop detached Gazebo servers that still own this project's world."""
-    listing = subprocess.run(
-        ["ps", "-eo", "pid=,args="],
-        check=False,
-        capture_output=True,
-        text=True,
-    ).stdout
-    pids = []
-    for line in listing.splitlines():
-        stripped = line.strip()
-        if not stripped:
-            continue
-        pid_text, _, command = stripped.partition(" ")
-        if world_signature in command and ("gz sim" in command or "ruby " in command):
-            try:
-                pids.append(int(pid_text))
-            except ValueError:
-                continue
-    for sig, wait_s in ((signal.SIGTERM, 2.0), (signal.SIGKILL, 0.0)):
-        for pid in pids:
-            try:
-                os.kill(pid, sig)
-            except ProcessLookupError:
-                pass
-        if wait_s and pids:
-            time.sleep(wait_s)
+def verify_trial(log_path, args, lifecycle, pipeline, home):
+    """Require the original cancellation, feedback, measured home and owned exits."""
+    from diagnostics.check_dynamic_evidence import audit
+    from panda_manipulation.home_feedback import verify_home_feedback
+    from panda_manipulation.fixed_regression import controller_failure
+
+    replay = audit(
+        log_path.read_bytes(),
+        samples=args.perception_required_samples,
+        min_span=args.perception_minimum_span_m,
+        skip=args.perception_skip_initial_samples,
+        require_owned=True,
+    )
+    if replay["state"] != "CONSISTENT":
+        return False, replay, replay["code"] + ": " + replay.get("reason", "")
+    if controller_failure(pipeline, log_path.read_text(encoding="utf-8")):
+        return (
+            False,
+            replay,
+            "CONTROLLER_FAILURE: an aborted motion cannot be recovered into a passing trial",
+        )
+    if lifecycle.get("strict_shutdown_verified") is not True:
+        return False, replay, "unclean launch or simulation shutdown"
+    try:
+        measured = verify_home_feedback(home, pipeline)
+        if measured["final_state"] != "SUCCESS":
+            raise ValueError("home feedback failed")
+    except (TypeError, KeyError, ValueError, AttributeError) as error:
+        return False, replay, "home evidence: " + str(error)
+    return True, replay, "owned cancellation, measured stop, replanning and placement verified"
 
 
 def json_payload(line: str) -> Optional[Dict[str, Any]]:
@@ -85,9 +88,7 @@ def result_reason(
         return "pick pipeline result was not received"
     if pipeline.get("final_state") != "SUCCESS":
         return str(
-            pipeline.get("failure_reason")
-            or pipeline.get("reason")
-            or "pick pipeline failed"
+            pipeline.get("failure_reason") or pipeline.get("reason") or "pick pipeline failed"
         )
     if physical is None:
         return "Gazebo physical validation result was not received"
@@ -128,8 +129,17 @@ def main() -> int:
     parser.add_argument("--prediction-horizon-s", type=float, default=0.65)
     parser.add_argument("--log", default="dynamic_replanning_smoke.log")
     args = parser.parse_args()
-    world_signature = "panda_manipulation/worlds/panda_table.sdf"
-    stop_gazebo_world(world_signature)
+    from run_gazebo_physics_benchmark import isolated_trial_environment, parse_home_feedback
+    from python_execution_lifecycle import finish_launch
+
+    log_path = Path(args.log)
+    receipt_path = log_path.with_suffix(".receipt.json")
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    if log_path.exists() or receipt_path.exists():
+        parser.error("use a fresh log path; earlier attempts are immutable")
+    env = isolated_trial_environment(1)
+    env["ROS_AUTOMATIC_DISCOVERY_RANGE"] = "LOCALHOST"
+    env["RCUTILS_COLORIZED_OUTPUT"] = "0"
     command = [
         "ros2",
         "launch",
@@ -148,14 +158,21 @@ def main() -> int:
         f"enable_motion_prediction:={'true' if args.enable_motion_prediction else 'false'}",
         f"prediction_horizon_s:={args.prediction_horizon_s}",
     ]
-    process = subprocess.Popen(
-        command,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        text=True,
-        bufsize=1,
-        start_new_session=True,
-    )
+    log_file = log_path.open("x", encoding="utf-8")
+    try:
+        process = subprocess.Popen(
+            command,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            env=env,
+            text=True,
+            bufsize=1,
+            start_new_session=True,
+        )
+    except BaseException:
+        log_file.close()
+        raise
+    home = None
     pipeline = None
     physical = None
     perception = None
@@ -164,9 +181,8 @@ def main() -> int:
     assert process.stdout is not None
     selector.register(process.stdout, selectors.EVENT_READ)
     started = time.monotonic()
-    log_path = Path(args.log)
     try:
-        with log_path.open("w", encoding="utf-8") as log_file:
+        with log_file:
             while time.monotonic() - started < args.timeout_s:
                 events = selector.select(timeout=0.5)
                 for key, _ in events:
@@ -175,12 +191,18 @@ def main() -> int:
                         continue
                     log_file.write(line)
                     log_file.flush()
+                    if "Home feedback: " in line:
+                        home = parse_home_feedback(line)
                     payload = json_payload(line)
-                    if payload is None:
+                    if not isinstance(payload, dict):
                         continue
                     if "trajectory_safety_monitor" in line and payload.get("event"):
                         safety_events.append(payload)
-                    elif "gazebo_pick_pipeline" in line and "dynamic_replan_count" in payload:
+                    elif (
+                        "gazebo_pick_pipeline" in line
+                        and "dynamic_replan_count" in payload
+                        and payload.get("final_state") in ("SUCCESS", "FAILED")
+                    ):
                         pipeline = payload
                     elif "gazebo_pick_validator" in line and "lift_delta_m" in payload:
                         physical = payload
@@ -189,7 +211,7 @@ def main() -> int:
                         and "mean_error_m" in payload
                     ):
                         perception = payload
-                if physical is not None and perception is not None:
+                if all(x is not None for x in (pipeline, physical, perception, home)):
                     break
                 if (
                     pipeline is not None
@@ -201,19 +223,13 @@ def main() -> int:
                     break
     finally:
         selector.close()
-        stop_process_group(process)
-        stop_gazebo_world(world_signature)
+        if args.gui:
+            stop_process_group(process)
+            lifecycle = dict(strict_shutdown_verified=False, reason="GUI run has no SDK exit proof")
+        else:
+            lifecycle = finish_launch(process, env, log_path)
     elapsed_s = time.monotonic() - started
-    success = (
-        pipeline is not None
-        and pipeline.get("final_state") == "SUCCESS"
-        and int(pipeline.get("dynamic_replan_count", 0)) >= 1
-        and physical is not None
-        and physical.get("final_state") == "SUCCESS"
-        and perception is not None
-        and perception.get("final_state") == "SUCCESS"
-        and bool(safety_events)
-    )
+    success, audit, decision = verify_trial(log_path, args, lifecycle, pipeline, home)
     dynamic_events = list((pipeline or {}).get("dynamic_replan_events", []))
     output = {
         "final_state": "SUCCESS" if success else "FAILED",
@@ -241,24 +257,27 @@ def main() -> int:
             "collision_lead_time_s",
         ),
         "cancel_ack_latency_s": mean_event_metric(dynamic_events, "cancel_ack_latency_s"),
+        "cancel_ack_wall_s": mean_event_metric(
+            [e["cancellation"] for e in dynamic_events if isinstance(e.get("cancellation"), dict)],
+            "ack_elapsed_s",
+        ),
         "replan_trigger_latency_s": mean_event_metric(
             dynamic_events,
             "replan_trigger_latency_s",
         ),
         "ompl_planning_time_s": (pipeline or {}).get("ompl_planning_time_s"),
-        "ompl_joint_path_length_rad": (pipeline or {}).get(
-            "ompl_joint_path_length_rad"
-        ),
+        "ompl_joint_path_length_rad": (pipeline or {}).get("ompl_joint_path_length_rad"),
         "lift_delta_m": (physical or {}).get("lift_delta_m"),
         "place_error_m": (physical or {}).get("place_error_m"),
-        "reason": result_reason(
-            success,
-            pipeline,
-            physical,
-            perception,
-            safety_events,
-        ),
+        "reason": decision,
+        "event_replay": audit,
+        "home_state": (home or {}).get("final_state"),
+        "clean_shutdown": lifecycle["strict_shutdown_verified"],
     }
+    with receipt_path.open("x", encoding="utf-8") as stream:
+        json.dump(
+            dict(outcome=output, lifecycle=lifecycle, home=home), stream, indent=2, allow_nan=False
+        )
     print(json.dumps(output, indent=2))
     print(f"Log: {log_path}")
     return 0 if success else 1
