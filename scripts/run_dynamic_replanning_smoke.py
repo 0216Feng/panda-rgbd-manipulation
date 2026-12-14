@@ -164,6 +164,9 @@ def main() -> int:
         f"enable_motion_prediction:={'true' if args.enable_motion_prediction else 'false'}",
         f"prediction_horizon_s:={args.prediction_horizon_s}",
     ]
+    # Reserve one common timeout across all child callbacks.
+    started = time.monotonic()
+    env["PANDA_DYNAMIC_DEADLINE"] = str(started + args.timeout_s)
     log_file = log_path.open("x", encoding="utf-8")
     try:
         process = subprocess.Popen(
@@ -186,7 +189,6 @@ def main() -> int:
     selector = selectors.DefaultSelector()
     assert process.stdout is not None
     selector.register(process.stdout, selectors.EVENT_READ)
-    started = time.monotonic()
     try:
         with log_file:
             while time.monotonic() - started < args.timeout_s:

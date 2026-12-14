@@ -105,6 +105,7 @@ def generate_launch_description():
                     {
                         "use_sim_time": True,
                     "collision_padding_m": 0.06,
+                    "moving_lateral_padding_m": 0.04,
                     # Publish each new 10 Hz depth observation without a 150 ms backlog.
                     "publish_period_s": 0.05,
                     "use_visible_side": True,

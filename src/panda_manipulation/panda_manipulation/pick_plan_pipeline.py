@@ -6020,6 +6020,13 @@ def main(args: List[str] | None = None) -> None:
             )
             goal.planning_options = self.make_ompl_planning_options()
 
+            if getattr(self, "enable_dynamic_replanning", False):
+                from .dynamic_recovery import admit_dynamic_plan
+                if not admit_dynamic_plan(
+                    self, step_name, goal.request.allowed_planning_time,
+                    os.environ.get("PANDA_DYNAMIC_DEADLINE"), time.monotonic(),
+                ):
+                    return
             self.get_logger().info(
                 f"Planning {step_name} -> {pose_key} with {active_planner_id}."
             )
@@ -6065,6 +6072,13 @@ def main(args: List[str] | None = None) -> None:
                 orientation_tolerance=orientation_tolerance,
             )
             goal.planning_options = self.make_ompl_planning_options()
+            if getattr(self, "enable_dynamic_replanning", False):
+                from .dynamic_recovery import admit_dynamic_plan
+                if not admit_dynamic_plan(
+                    self, step_name, goal.request.allowed_planning_time,
+                    os.environ.get("PANDA_DYNAMIC_DEADLINE"), time.monotonic(),
+                ):
+                    return
             self.get_logger().warn(f"Retrying {step_name} -> {pose_key} with {planner_id}.")
             future = self.move_client.send_goal_async(goal)
             future.add_done_callback(

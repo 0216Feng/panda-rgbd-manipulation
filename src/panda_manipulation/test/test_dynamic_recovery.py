@@ -281,6 +281,24 @@ def test_feedback_at_later_callback_time_cannot_start_the_window(monkeypatch, re
         recovery.verify_event(event)
 
 
+@pytest.mark.parametrize(
+    "remaining", [1.908, 2.47, 8.0, 9.999, 10.0, 14.0, None, "bad", float("inf")]
+)
+def test_do_not_launch_into_simulator_shutdown(remaining):
+    failures, steps = [], []
+    node = NS(finish_failed=failures.append, record_step=lambda *args: steps.append(args))
+    deadline = str(100 + remaining) if isinstance(remaining, float) else remaining
+    ok = recovery.admit_dynamic_plan(node, "ompl_to_approach_recovery", 8.0, deadline, 100.0)
+    if remaining in (None, 10.0, 14.0):
+        assert ok and not failures and not steps
+    else:
+        assert (
+            not ok
+            and len(failures) == 1
+            and steps == [("dynamic_plan_budget_refused", False, failures[0])]
+        )
+
+
 def test_stuck_boundary_cannot_authorize_motion(monkeypatch):
     f = fixture(monkeypatch)
     f.owned.request(f.payload)
@@ -688,3 +706,50 @@ def test_exhausted_dynamic_alignment_has_bounded_yaw_fallback(case):
         assert calls == ["intermediate"] and not failures
     else:
         assert not calls and len(failures) == 1
+
+
+@pytest.mark.parametrize("speed", [-0.18, 0.1, 0.18, 0.0, 0.01])
+def test_lateral_prediction_covers_observed_occlusion_without_shrinking_any_axis(speed):
+    from panda_manipulation.depth_obstacle_tracker import predicted_swept_box
+
+    # Matrix 01 measured x=0.403885 for a 0.37 m box center.
+    args = ((0.403885, -0.066478, 0.15), (0.0, speed, 0.0), (0.12, 0.12, 0.3), 0.65, 0.06)
+    before = predicted_swept_box(*args)
+    after = predicted_swept_box(*args, moving_lateral_padding_m=0.04)
+    assert before[0] == after[0] and before[2] == after[2] and before[1][1:] == after[1][1:]
+    if abs(speed) < 0.03:
+        assert after == before
+    else:
+        assert after[1][0] == pytest.approx(0.20)
+        assert after[0][0] - after[1][0] / 2 <= 0.37 - 0.06
+        assert after[0][0] + after[1][0] / 2 >= 0.37 + 0.06
+
+
+@pytest.mark.parametrize("method_name", ["plan_ompl_step", "retry_ompl_step"])
+def test_expiring_simulator_refuses_before_ompl_dispatch(method_name):
+    from test_placement_precheck import method
+
+    steps, failures = [], []
+    node = NS(
+        candidate={"goal": {}},
+        planner_ids=["RRTConnectkConfigDefault"],
+        current_start_state=object(),
+        to_pose_stamped=lambda target: object(),
+        make_motion_plan_request=lambda *a, **kw: NS(allowed_planning_time=8.0),
+        make_ompl_planning_options=lambda: NS(),
+        enable_dynamic_replanning=True,
+        record_step=lambda *a: steps.append(a),
+        finish_failed=failures.append,
+        move_client=NS(send_goal_async=lambda *a: pytest.fail("late dispatch")),
+    )
+    callback = method(
+        method_name,
+        MoveGroup=NS(Goal=NS),
+        Optional=Optional,
+        os=NS(environ={"PANDA_DYNAMIC_DEADLINE": "240.0"}),
+        time=NS(monotonic=lambda: 238.092),
+    )
+    extra = (True, 0) if method_name == "retry_ompl_step" else ()
+    callback(node, "ompl_to_approach_recovery", "goal", None, *extra)
+    assert steps == [("dynamic_plan_budget_refused", False, failures[0])]
+    assert "remaining=1.908s" in failures[0]

@@ -180,6 +180,7 @@ def predicted_swept_box(
     collision_padding_m: float = 0.0,
     minimum_speed_mps: float = 0.03,
     maximum_displacement_m: float = 0.20,
+    moving_lateral_padding_m: float = 0.0,
 ) -> Tuple[Point3, Point3, Point3]:
     """Return center, dimensions and displacement of a bounded swept AABB."""
     horizon_s = max(0.0, horizon_s)
@@ -197,8 +198,11 @@ def predicted_swept_box(
         float(value) + 0.5 * delta for value, delta in zip(center, displacement)
     )
     padding = max(0.0, collision_padding_m)
+    # Side occlusion can shift the measured X center during a Y crossing.
+    # Enlarge the moving envelope only. Keep the original latched box intact.
+    lateral = max(0.0, moving_lateral_padding_m) if any(displacement) else 0.0
     swept_size = (
-        float(obstacle_size[0]) + abs(displacement[0]),
+        float(obstacle_size[0]) + abs(displacement[0]) + 2.0 * lateral,
         float(obstacle_size[1]) + 2.0 * padding + abs(displacement[1]),
         float(obstacle_size[2]) + abs(displacement[2]),
     )
@@ -227,6 +231,8 @@ def main(args: List[str] | None = None) -> None:
             self.declare_parameter("collision_object_id", "dynamic_obstacle_depth")
             self.declare_parameter("obstacle_size", [0.12, 0.12, 0.30])
             self.declare_parameter("collision_padding_m", 0.0)
+            self.declare_parameter("moving_lateral_padding_m", 0.0)
+            self.moving_lateral_padding = float(self.get_parameter("moving_lateral_padding_m").value)
             self.declare_parameter("roi_min", [0.25, -0.55, 0.21])
             self.declare_parameter("roi_max", [0.49, 0.55, 0.38])
             self.declare_parameter("point_stride", 6)
@@ -553,6 +559,7 @@ def main(args: List[str] | None = None) -> None:
                 self.collision_padding_m,
                 self.minimum_prediction_speed_mps,
                 self.maximum_prediction_displacement_m,
+                self.moving_lateral_padding,
             )
 
         def make_scene(self, center: Point3, size: Point3) -> PlanningScene:

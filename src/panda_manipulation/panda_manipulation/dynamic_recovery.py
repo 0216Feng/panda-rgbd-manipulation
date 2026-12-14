@@ -64,6 +64,28 @@ def verify_cancel(record, binding, step):
     )
 
 
+def admit_dynamic_plan(node, step_name, budget_s, deadline, now):
+    """Leave time for a pending MoveGroup response and terminal publication."""
+    if deadline is None:
+        return True
+    try:
+        end = float(deadline)
+        remaining = end - now
+        valid = isfinite(remaining) and isfinite(budget_s) and budget_s > 0
+    except (TypeError, ValueError, OverflowError):
+        valid = False
+    if valid and remaining >= budget_s + 2.0:
+        return True
+    reason = (
+        f"{step_name}: remaining={remaining:.3f}s, planning={budget_s:.3f}s, terminal=2.000s"
+        if valid
+        else f"{step_name}: invalid planning deadline"
+    )
+    node.record_step("dynamic_plan_budget_refused", False, reason)
+    node.finish_failed(reason)
+    return False
+
+
 def tracked_contact(pairs):
     """An invalid state alone does not identify the tracked obstacle."""
     return (
