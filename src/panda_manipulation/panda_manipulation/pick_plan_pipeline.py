@@ -7335,11 +7335,24 @@ def main(args: List[str] | None = None) -> None:
                     self.record_step("cartesian_approach_recovery_triggered", False, reason)
                     self.plan_approach_recovery()
                     return
-                if self.should_try_equivalent_grasp_orientation(step_name):
+                # After the last intermediate pose, a short alignment can still
+                # use an untried cube orientation. Never execute its partial path.
+                exhausted_alignment = (
+                    step_name == "cartesian_approach_recovery_alignment"
+                    and getattr(self, "enable_dynamic_replanning", False)
+                    and self.dynamic_replan_count > 0
+                    and self.execute_trajectories and not self.visualize_only_execution
+                    and error_code == 1 and isfinite(fraction)
+                    and 0.0 <= fraction < required_fraction
+                    and not self.has_approach_recovery_candidate()
+                    and self.base_candidate is not None
+                    and self.has_equivalent_grasp_orientation()
+                )
+                if exhausted_alignment or self.should_try_equivalent_grasp_orientation(step_name):
                     self.record_step(
                         "equivalent_grasp_orientation_triggered",
                         False,
-                        reason,
+                        f"{step_name}: {reason}" if exhausted_alignment else reason,
                     )
                     self.plan_equivalent_grasp_orientation()
                     return

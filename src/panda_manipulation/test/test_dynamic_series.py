@@ -133,3 +133,32 @@ def test_controller_admission_is_rechecked(fault):
     else:
         with pytest.raises(ValueError):
             check_startup(record)
+
+
+def test_review_import_keeps_active_overlay(tmp_path):
+    import subprocess
+
+    overlay = tmp_path / "overlay"
+    overlay.mkdir()
+    (overlay / "panda_manipulation").symlink_to(
+        ROOT / "src/panda_manipulation/panda_manipulation", target_is_directory=True
+    )
+    subprocess.run(
+        [
+            sys.executable,
+            "-B",
+            "-c",
+            """import sys, importlib.util
+sys.path[:0] = sys.argv[1:]
+import run_dynamic_series
+before = importlib.util.find_spec("panda_manipulation").origin
+assert before.startswith(sys.argv[1])
+import diagnostics.replay_dynamic_trial
+assert importlib.util.find_spec("panda_manipulation").origin == before
+""",
+            str(overlay),
+            str(ROOT / "scripts"),
+        ],
+        check=True,
+        cwd=tmp_path,
+    )

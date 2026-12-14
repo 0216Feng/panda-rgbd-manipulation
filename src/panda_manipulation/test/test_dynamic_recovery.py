@@ -493,3 +493,69 @@ def test_uncertain_controller_start_cannot_open_gripper(fault):
     controllers = [f.arm, f.hand] + ([f.arm] if fault == "duplicate" else [])
     f.queries[0].set_result(NS(controller=controllers))
     assert f.gate.finished and "opened" not in f.outcomes
+
+
+@pytest.mark.parametrize(
+    "case",
+    (
+        "short",
+        "same_yaw_left",
+        "yaw_exhausted",
+        "static",
+        "no_replan",
+        "no_base",
+        "visual",
+        "planning",
+        "nan",
+        "error",
+        "negative",
+    ),
+)
+def test_exhausted_dynamic_alignment_has_bounded_yaw_fallback(case):
+    from math import isfinite
+    from test_placement_precheck import fraction_failure_node, method
+
+    node, _, calls, failures = fraction_failure_node()
+    step = "cartesian_approach_recovery_alignment"
+    node.enable_dynamic_replanning = case != "static"
+    node.dynamic_replan_count = int(case != "no_replan")
+    node.visualize_only_execution = case == "visual"
+    node.execute_trajectories = case != "planning"
+    node.required_cartesian_fraction = lambda name: 0.98
+    node.candidate.update(pre_grasp_pose={}, grasp_pose={})
+    node.base_candidate = None if case == "no_base" else node.candidate
+    node.enable_cartesian_approach_recovery = True
+    node.approach_recovery_ratios = [0.25, 0.5, 0.75, 0.9]
+    node.approach_recovery_attempt_count = 3 if case == "same_yaw_left" else 4
+    node.equivalent_grasp_recovery_yaw_offsets_deg = [90.0, -90.0, 180.0]
+    node.equivalent_grasp_attempt_count = 3 if case == "yaw_exhausted" else 0
+    for name in (
+        "has_approach_recovery_candidate",
+        "has_equivalent_grasp_orientation",
+        "should_try_equivalent_grasp_orientation",
+        "should_try_approach_recovery",
+    ):
+        setattr(node, name, method(name).__get__(node))
+    node.plan_approach_recovery = lambda: calls.append("intermediate")
+    node.plan_equivalent_grasp_orientation = lambda: calls.append("rotate")
+    callback = method("on_cartesian_result", isfinite=isfinite)
+    response = NS(
+        fraction={"nan": float("nan"), "negative": -0.1}.get(case, 0.125),
+        error_code=NS(val=-1 if case == "error" else 1),
+    )
+    future = NS(result=lambda: response)
+
+    def forbidden():
+        pytest.fail("short path advanced the task")
+
+    if case == "short":
+        callback(node, future, step, "goal", forbidden)
+        assert calls.pop() == ("retry", None)
+    node.cartesian_retry_used[step] = True
+    callback(node, future, step, "goal", forbidden)
+    if case == "short":
+        assert calls == ["rotate"] and not failures
+    elif case == "same_yaw_left":
+        assert calls == ["intermediate"] and not failures
+    else:
+        assert not calls and len(failures) == 1

@@ -8,7 +8,10 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "src/panda_manipulation")]
+# Keep a sourced installation ahead of the offline source fallback. Otherwise
+# reviewing a prior slot changes the package identity seen by the next one.
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.append(str(ROOT / "src/panda_manipulation"))
 from check_ros_graph_smoke import shutdown_report
 from diagnostics.check_dynamic_evidence import audit, events
 from panda_manipulation.fixed_regression import controller_failure
