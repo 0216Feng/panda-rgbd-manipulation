@@ -41,6 +41,27 @@ def transform_point(
     )
 
 
+def visible_side_center_y(cluster: Sequence[Point3], width: float) -> Optional[float]:
+    """Recover a clipped, axis-aligned box from the vertical face nearest camera Y=0."""
+    if len(cluster) < 10 or width <= 0:
+        return None
+    low = min(p[1] for p in cluster)
+    high = max(p[1] for p in cluster)
+    # Keep the footprint estimate for full-width and camera-centred observations.
+    if low <= 0.0 <= high or high - low >= width - 0.01:
+        return None
+    near = high if high < 0 else low
+    side = [p for p in cluster if abs(p[1] - near) <= 0.001]
+    if (
+        len(side) < 6
+        or max(p[2] for p in side) - min(p[2] for p in side) < 0.01
+        or max(p[0] for p in side) - min(p[0] for p in side) < width * 0.25
+    ):
+        return None
+    plane = sum(p[1] for p in side) / len(side)
+    return plane + (-0.5 if near < 0.0 else 0.5) * width
+
+
 def obstacle_cluster_center(
     points: Iterable[Point3],
     roi_min: Point3,
@@ -48,7 +69,30 @@ def obstacle_cluster_center(
     expected_width_m: float,
     grid_size_m: float = 0.02,
     minimum_points: int = 12,
+    *,
+    use_visible_side: bool = False,
 ) -> Optional[Tuple[Point3, int]]:
+    match = select_obstacle_cluster(
+        points, roi_min, roi_max, expected_width_m, grid_size_m, minimum_points
+    )
+    if match is None:
+        return None
+    center, cluster = match
+    if use_visible_side:
+        corrected = visible_side_center_y(cluster, expected_width_m)
+        if corrected is not None and roi_min[1] <= corrected <= roi_max[1]:
+            center = (center[0], corrected, center[2])
+    return center, len(cluster)
+
+
+def select_obstacle_cluster(
+    points: Iterable[Point3],
+    roi_min: Point3,
+    roi_max: Point3,
+    expected_width_m: float,
+    grid_size_m: float = 0.02,
+    minimum_points: int = 12,
+) -> Optional[Tuple[Point3, List[Point3]]]:
     """Find the box-like connected XY cluster closest to the expected footprint."""
     cells: Dict[Tuple[int, int], List[Point3]] = {}
     for point in points:
@@ -63,7 +107,7 @@ def obstacle_cluster_center(
         return None
 
     remaining = set(cells)
-    candidates: List[Tuple[float, Point3, int]] = []
+    candidates: List[Tuple[float, Point3, List[Point3]]] = []
     while remaining:
         start = remaining.pop()
         queue = deque([start])
@@ -93,11 +137,11 @@ def obstacle_cluster_center(
         )
         footprint_error = abs(span_x - expected_width_m) + abs(span_y - expected_width_m)
         score = footprint_error - min(len(cluster), 500) * 1e-4
-        candidates.append((score, center, len(cluster)))
+        candidates.append((score, center, cluster))
     if not candidates:
         return None
-    _, center, count = min(candidates, key=lambda item: item[0])
-    return center, count
+    _, center, cluster = min(candidates, key=lambda item: item[0])
+    return center, cluster
 
 
 def estimate_velocity(
@@ -189,6 +233,7 @@ def main(args: List[str] | None = None) -> None:
             self.declare_parameter("grid_size_m", 0.02)
             self.declare_parameter("minimum_points", 10)
             self.declare_parameter("smoothing_alpha", 0.80)
+            self.declare_parameter("use_visible_side", False)
             self.declare_parameter("enable_motion_prediction", False)
             self.declare_parameter("prediction_horizon_s", 0.65)
             self.declare_parameter("velocity_smoothing_alpha", 0.45)
@@ -210,6 +255,7 @@ def main(args: List[str] | None = None) -> None:
             self.grid_size_m = max(0.005, float(self.get_parameter("grid_size_m").value))
             self.minimum_points = max(3, int(self.get_parameter("minimum_points").value))
             self.alpha = min(1.0, max(0.01, float(self.get_parameter("smoothing_alpha").value)))
+            self.use_visible_side = bool(self.get_parameter("use_visible_side").value)
             self.enable_motion_prediction = bool(
                 self.get_parameter("enable_motion_prediction").value
             )
@@ -322,6 +368,7 @@ def main(args: List[str] | None = None) -> None:
                 self.obstacle_size[0],
                 self.grid_size_m,
                 self.minimum_points,
+                use_visible_side=self.use_visible_side,
             )
             if detection is None:
                 self.missing_detection_count += 1

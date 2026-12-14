@@ -107,6 +107,7 @@ def generate_launch_description():
                     "collision_padding_m": 0.06,
                     # Publish each new 10 Hz depth observation without a 150 ms backlog.
                     "publish_period_s": 0.05,
+                    "use_visible_side": True,
                         "missing_detection_limit": 8,
                         "enable_motion_prediction": enable_motion_prediction,
                         "prediction_horizon_s": prediction_horizon_s,

@@ -30,7 +30,19 @@ def validate_cloud(data):
     return int(stamp.get("sec", 0)) * 10**9 + int(stamp.get("nsec", 0))
 
 
-def probe(folder, index):
+def stream_stamps(data, frames):
+    messages = data.splitlines()
+    require(len(messages) == frames, "wrong number of depth messages")
+    stamps = [validate_cloud(m) for m in messages]
+    require(
+        stamps[0] > 0 and all(b > a for a, b in zip(stamps, stamps[1:])),
+        "depth timestamps did not advance",
+    )
+    return stamps
+
+
+def probe(folder, index, *, template_transform=None, frames=1):
+    require(frames in (1, 3), "unexpected stream length")
     folder.mkdir()
     log = folder / "launch.log"
     env = isolated_trial_environment(index)
@@ -39,7 +51,7 @@ def probe(folder, index):
     )
     runtime = selected_runtime()
     observer = SensorRuntimeObserver(runtime)
-    world, token = prepare(log, env, runtime)
+    world, token = prepare(log, env, runtime, template_transform=template_transform)
     command = [
         "ros2",
         "launch",
@@ -56,9 +68,10 @@ def probe(folder, index):
             world_sha256=digest(world),
             runtime=runtime,
             motion_commands=0,
+            frames=frames,
         ),
     )
-    cloud = folder / "cloud.json"
+    cloud = folder / ("cloud.json" if frames == 1 else "stream.jsonl")
     subscriber = None
     process = subprocess.Popen(
         command,
@@ -89,7 +102,7 @@ def probe(folder, index):
                             "topic",
                             "-e",
                             "-n",
-                            "1",
+                            str(frames),
                             "-t",
                             "/depth_camera/points",
                             "--json-output",
@@ -120,12 +133,17 @@ def probe(folder, index):
         "launcher did not exit on its own",
     )
     require(receipt["client_result"] == 0, "no depth message")
-    stamp = validate_cloud(cloud.read_bytes())
+    stamps = stream_stamps(cloud.read_bytes(), frames)
+    stamp = stamps[-1]
+    if frames > 1:
+        with (folder / "cloud.json").open("xb") as first:
+            first.write(cloud.read_bytes().splitlines(keepends=True)[0])
     stream = grade(log.with_suffix(".steps").read_bytes(), token, stamp)
     require(stream["state"] == "CLEAR", "missing coverage or contact")
     result = dict(
         steps=stream["steps"],
         cloud_stamp_ns=stamp,
+        observed_stamps_ns=stamps,
         trial=token,
         shutdown_verified=True,
         artifacts={p.name: digest(p) for p in folder.iterdir() if p.is_file()},

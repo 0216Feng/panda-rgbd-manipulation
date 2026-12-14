@@ -93,8 +93,10 @@ def bound_world(template, plugin, token, runtime):
     return bind_sensor_world(source, runtime["selected_sensor"])[0]
 
 
-def prepare(log, env, runtime=None):
+def prepare(log, env, runtime=None, *, template_transform=None):
     template, plugin = overlay()
+    if template_transform is not None:
+        template = template_transform(template)
     token = secrets.token_hex(16)
     world = log.with_suffix(".sdf").absolute()
     trace = log.with_suffix(".steps").absolute()
