@@ -2,6 +2,10 @@
 
 # Delivery scope and future verification
 
+## v1.2 development
+
+The [milestones and exit criteria](releases/v1.2.0-plan.md) cover installed checks, dynamic scene replay, recovery and planner comparisons.
+
 ## v1.1.0
 
 Released 15 December 2026. All seven simulation gates closed. Both workflows passed 140 pick-and-place tasks and 20 independent moving-stop checks in total. The planning ablation returned 65/90 successful plans and did not demonstrate an advantage for the custom cost.

@@ -18,6 +18,7 @@ def linear_position(start: float, end: float, speed: float, elapsed_s: float) ->
 def main(args: List[str] | None = None) -> None:
     rclpy = require_ros2()
     from geometry_msgs.msg import Pose
+    from rclpy.executors import ExternalShutdownException
     from rclpy.node import Node
     from ros_gz_interfaces.msg import Entity
     from ros_gz_interfaces.srv import SetEntityPose
@@ -166,9 +167,13 @@ def main(args: List[str] | None = None) -> None:
     node = DynamicObstacleController()
     try:
         rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
     finally:
-        node.destroy_node()
-        rclpy.shutdown()
+        try:
+            node.destroy_node()
+        finally:
+            rclpy.try_shutdown()
 
 
 if __name__ == "__main__":

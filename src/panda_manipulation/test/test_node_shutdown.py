@@ -15,7 +15,9 @@ ROOT = Path(__file__).resolve().parents[1] / "panda_manipulation"
 NODES = ("scene_manager", "aruco_pose_estimator", "grasp_pose_generator",
          "manipulation_marker_publisher", "manipulation_task_manager",
          "rgbd_target_pose_estimator", "gazebo_pick_validator", "aruco_perception_validator",
-         "target_object_manager", "pick_plan_pipeline", "attachment_readback", "home_feedback", "transfer_diagnostics")
+         "target_object_manager", "pick_plan_pipeline", "attachment_readback", "home_feedback", "transfer_diagnostics",
+         "depth_obstacle_tracker", "dynamic_obstacle_controller",
+         "dynamic_obstacle_perception_validator", "trajectory_safety_monitor")
 
 
 class ExternalShutdown(Exception):

@@ -64,6 +64,7 @@ def main(args: List[str] | None = None) -> None:
     rclpy = require_ros2()
     from moveit_msgs.msg import DisplayTrajectory, RobotState
     from moveit_msgs.srv import GetStateValidity
+    from rclpy.executors import ExternalShutdownException
     from rclpy.node import Node
     from sensor_msgs.msg import JointState
     from std_msgs.msg import String
@@ -277,9 +278,13 @@ def main(args: List[str] | None = None) -> None:
     node = TrajectorySafetyMonitor()
     try:
         rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
     finally:
-        node.destroy_node()
-        rclpy.shutdown()
+        try:
+            node.destroy_node()
+        finally:
+            rclpy.try_shutdown()
 
 
 if __name__ == "__main__":
