@@ -521,8 +521,14 @@ def test_exhausted_dynamic_alignment_has_bounded_yaw_fallback(case):
     node.dynamic_replan_count = int(case != "no_replan")
     node.visualize_only_execution = case == "visual"
     node.execute_trajectories = case != "planning"
-    node.required_cartesian_fraction = lambda name: 0.98
-    node.candidate.update(pre_grasp_pose={}, grasp_pose={})
+    node.cartesian_min_fraction = 0.98
+    node.required_cartesian_fraction = method("required_cartesian_fraction").__get__(node)
+    pose = dict(
+        frame_id="panda_link0",
+        position=dict(x=0.52, y=0.0, z=0.3),
+        orientation=dict(x=1.0, y=0.0, z=0.0, w=0.0),
+    )
+    node.candidate.update(pre_grasp_pose=pose, grasp_pose=pose)
     node.base_candidate = None if case == "no_base" else node.candidate
     node.enable_cartesian_approach_recovery = True
     node.approach_recovery_ratios = [0.25, 0.5, 0.75, 0.9]
@@ -537,7 +543,24 @@ def test_exhausted_dynamic_alignment_has_bounded_yaw_fallback(case):
     ):
         setattr(node, name, method(name).__get__(node))
     node.plan_approach_recovery = lambda: calls.append("intermediate")
-    node.plan_equivalent_grasp_orientation = lambda: calls.append("rotate")
+    from panda_manipulation import pick_plan_pipeline as pipeline
+
+    node.plan_equivalent_grasp_orientation = method(
+        "plan_equivalent_grasp_orientation",
+        translated_pose_dict=pipeline.translated_pose_dict,
+        equivalent_grasp_candidate=pipeline.equivalent_grasp_candidate,
+    ).__get__(node)
+    node.pre_grasp_alignment_staging_height = 0.2
+    node.recovery_planner_id = "RRTConnectkConfigDefault"
+    node.recovery_orientation_tolerance = 0.04
+    node.cartesian_timing_retry_counts = {}
+    node.contact_prefix_attempt_counts = {}
+    node.measured_robot_state = lambda: "measured"
+    node.publish_active_candidate = lambda: None
+    node.after_equivalent_grasp_staging = lambda: None
+    node.plan_ompl_step = lambda name, key, *a, **kw: calls.append(
+        (name, node.candidate[key]["position"]["z"], node.current_start_state)
+    )
     callback = method("on_cartesian_result", isfinite=isfinite)
     response = NS(
         fraction={"nan": float("nan"), "negative": -0.1}.get(case, 0.125),
@@ -554,7 +577,12 @@ def test_exhausted_dynamic_alignment_has_bounded_yaw_fallback(case):
     node.cartesian_retry_used[step] = True
     callback(node, future, step, "goal", forbidden)
     if case == "short":
-        assert calls == ["rotate"] and not failures
+        assert not failures
+        assert calls == [("ompl_to_equivalent_grasp_staging", 0.5, "measured")]
+        assert node.active_grasp_yaw_offset_deg == 90.0
+        assert node.equivalent_grasp_attempt_count == 1
+        assert node.approach_recovery_attempt_count == 0
+        assert "equivalent_grasp_staging_pose" not in node.base_candidate
     elif case == "same_yaw_left":
         assert calls == ["intermediate"] and not failures
     else:

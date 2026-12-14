@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Read-only, per-scenario summary of one registered Gazebo development series."""
+import argparse
+import json
+from math import isfinite
+from pathlib import Path
+from statistics import mean, stdev
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.append(str(ROOT / "src/panda_manipulation"))
+
+import run_dynamic_series as series
+from diagnostics.check_dynamic_evidence import audit, events
+from panda_manipulation.physics_benchmark import wilson_interval
+
+
+def stats(values):
+    series.require(all(type(v) in (int, float) and isfinite(v) for v in values), "invalid metric")
+    return dict(
+        n=len(values),
+        mean=mean(values) if values else None,
+        sample_sd=stdev(values) if len(values) > 1 else None,
+    )
+
+
+def summarize(proof):
+    slots = series.schedule({3: 1, 30: 10}[proof["planned"]])
+    successes = proof["results"]
+    failure = proof["refusal"]
+    done = len(successes) + int(failure is not None)
+    series.require(
+        len(successes) == proof["passed"]
+        and done + proof["unrun"] == len(slots)
+        and proof["state"]
+        == ("REFUSED" if failure is not None else "COMPLETED" if done == len(slots) else "READY")
+        and all(row["scenario"] == slot["scenario"]["name"] for row, slot in zip(successes, slots)),
+        "invalid outcome prefix",
+    )
+    if failure is not None:
+        series.require(
+            0 < done <= len(slots)
+            and failure["slot"] == done
+            and failure["scenario"] == slots[done - 1]["scenario"]["name"],
+            "wrong refused slot",
+        )
+    groups = {}
+    for scene in series.ORDER:
+        rows = [r for r in successes if r["scenario"] == scene]
+        n = len(rows)
+        attempted = n + int(failure is not None and failure["scenario"] == scene)
+        cycles = [c for r in rows for c in r["cycles"]]
+        groups[scene] = dict(
+            planned=len(slots) // 3,
+            attempted=attempted,
+            passed=n,
+            unrun=len(slots) // 3 - attempted,
+            observed_rate=n / attempted if attempted else None,
+            # A stopped series is a diagnostic, not a fixed-sample reliability estimate.
+            wilson95=list(wilson_interval(n, attempted)) if proof["state"] == "COMPLETED" else None,
+            passed_trials={
+                k: stats([r[k] for r in rows])
+                for k in ("lift_mm", "placement_mm", "tilt_deg", "depth_error_mm")
+            },
+            passed_cycles={
+                k: stats([r[k] for r in cycles])
+                for k in (
+                    "cancel_ack_wall_ms",
+                    "cancel_ack_sim_ms",
+                    "replan_sim_ms",
+                    "observation_wall_s",
+                    "stationary_tail_s",
+                )
+            },
+        )
+    return dict(
+        state=proof["state"],
+        inputs=proof["inputs"],
+        plan_sha256=proof["plan_sha256"],
+        head=proof["head"],
+        scenarios=groups,
+        refusal=failure,
+        formal_credit=0,
+    )
+
+
+def report(folder):
+    proof = series.review(folder)
+    result = summarize(proof)
+    if proof["refusal"] is not None:
+        index = proof["refusal"]["slot"]
+        path = folder / f"slot-{index:03d}" / "launch.log"
+        if path.is_file():
+            scene = series.read(folder / "plan.json")["slots"][index - 1]["scenario"]
+            data = path.read_bytes()
+            check = audit(
+                data,
+                samples=scene["perception_samples"],
+                min_span=scene["perception_span_m"],
+                skip=5,
+                require_owned=True,
+            )
+            result["refused_log"] = check
+            if "terminal_states" in check:
+                records, _ = events(data.decode("utf8").splitlines())
+                pipe = records.get("pipeline", {})
+                result["last_step"] = (pipe.get("steps") or [None])[-1]
+                result["pipeline_reason"] = pipe.get("failure_reason") or pipe.get("reason")
+    return result
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("folder", type=Path)
+    try:
+        output = report(cli.parse_args().folder.resolve())
+        print(json.dumps(output, sort_keys=True, allow_nan=False, indent=2))
+        sys.exit(0 if output["state"] == "COMPLETED" else 2)
+    except (ValueError, OSError, RuntimeError, IndexError, TypeError, KeyError) as error:
+        sys.exit(f"Invalid evidence: {error}")
