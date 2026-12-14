@@ -118,6 +118,17 @@ def replay(path, *, require_startup=False):
         and verify_home_feedback(homes[0], pipeline)["final_state"] == "SUCCESS",
         "measured home missing or duplicated",
     )
+    contacts = {}
+    if "obstacle_witness" in row:
+        from diagnostics.obstacle_witness import evidence
+
+        declared = row["obstacle_witness"]
+        measured = evidence(path, declared["trial"], homes[0])
+        require(
+            measured == declared and measured["state"] == "CLEAR",
+            "obstacle witness conflict or contact",
+        )
+        contacts["obstacle_witness"] = measured
     clean = prove_exit(text, receipt["lifecycle"])
     require(
         row["final_state"] == row["home_state"] == "SUCCESS" and row["clean_shutdown"] is True,
@@ -178,6 +189,7 @@ def replay(path, *, require_startup=False):
         physical_credit=0,
         depth_error_mm=terminals["perception"]["mean_error_m"] * 1000,
         **check_placement(terminals["placement"]),
+        **contacts,
     )
 
 

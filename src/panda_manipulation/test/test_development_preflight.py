@@ -39,6 +39,7 @@ def setup(tmp_path, monkeypatch):
         create(root / "src" / package / name)
         create(prefixes[package] / "share" / package / name)
     create(prefixes[dev.SENSORS] / "lib" / dev.SENSORS / "libgz-sim-sensors-system.so")
+    create(prefixes[dev.SENSORS] / "lib" / dev.SENSORS / "libpanda_obstacle_witness.so")
     for name in ("libconditioned_ompl_planner.so", "libowned_execute_capability.so"):
         create(prefixes[dev.CPP] / "lib" / name)
     monkeypatch.setattr(dev, "ROOT", root)

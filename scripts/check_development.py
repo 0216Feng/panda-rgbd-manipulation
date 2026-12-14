@@ -161,6 +161,7 @@ def inspect(root, prefixes, module):
         compare(item, install / CPP / "share" / CPP / "srv" / item.name, CPP)
     for pkg, rel in (
         (SENSORS, "lib/panda_gazebo_sensors/libgz-sim-sensors-system.so"),
+        (SENSORS, "lib/panda_gazebo_sensors/libpanda_obstacle_witness.so"),
         (CPP, "lib/libconditioned_ompl_planner.so"),
         (CPP, "lib/libowned_execute_capability.so"),
     ):

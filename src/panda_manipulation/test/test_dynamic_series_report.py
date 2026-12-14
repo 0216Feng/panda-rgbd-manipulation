@@ -44,6 +44,25 @@ def dataset(n=3, fail=False, rounds=1):
     )
 
 
+def test_obstacle_rate_requires_coverage_and_excludes_legacy():
+    proof = dataset(1, True)
+    first, second, third = series.ORDER
+    assert "obstacle_observation" not in summarize(proof)["scenarios"][first]
+    proof["policy"] = series.POLICY
+    row = proof["results"][0]
+    row["obstacle_witness"] = dict(
+        state="CLEAR", steps=900, covered=900, missing=0, contact_steps=0
+    )
+    groups = summarize(proof)["scenarios"]
+    assert groups[first]["obstacle_observation"]["verified_steps"] == 900
+    assert groups[first]["obstacle_observation"]["clear_rate"] == 1
+    assert groups[second]["obstacle_observation"]["clear_rate"] is None
+    assert groups[third]["obstacle_observation"]["clear_rate"] is None
+    row["obstacle_witness"]["covered"] = 899
+    with pytest.raises(ValueError):
+        summarize(proof)
+
+
 def test_refusal_counts_only_attempts_and_hides_fixed_sample_interval():
     groups = summarize(dataset(1, True))["scenarios"]
     first, second, third = [groups[name] for name in series.ORDER]

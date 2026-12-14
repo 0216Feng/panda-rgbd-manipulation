@@ -52,6 +52,12 @@ target_link_libraries(panda_sensors_serialized PRIVATE ${sensor_dependencies})
 set_target_properties(panda_sensors_serialized PROPERTIES OUTPUT_NAME gz-sim-sensors-system)
 # Not in a default plugin search directory: selection must be process-scoped and explicit.
 install(TARGETS panda_sensors_serialized LIBRARY DESTINATION lib/${PROJECT_NAME})
+
+# Loaded by absolute path only in the instrumented dynamic simulation world.
+find_package(gz-plugin2 REQUIRED COMPONENTS register)
+add_library(panda_obstacle_witness SHARED obstacle_witness.cc)
+target_link_libraries(panda_obstacle_witness PRIVATE gz-sim8::gz-sim8 gz-plugin2::register)
+install(TARGETS panda_obstacle_witness LIBRARY DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY third_party DESTINATION share/${PROJECT_NAME})
 
 if(BUILD_TESTING)

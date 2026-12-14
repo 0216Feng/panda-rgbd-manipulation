@@ -16,7 +16,9 @@ from diagnostics.replay_dynamic_trial import check_placement, check_startup, pro
 @pytest.fixture
 def folder(tmp_path, monkeypatch):
     monkeypatch.setattr(series, "inputs", lambda: {"commit": "a" * 40})
-    monkeypatch.setattr(series, "check_outputs", lambda directory, slot: dict(trial=slot["slot"]))
+    monkeypatch.setattr(
+        series, "check_outputs", lambda directory, slot, policy: dict(trial=slot["slot"])
+    )
     target = tmp_path / "screen"
     series.register(target, 1)
     return target

@@ -39,6 +39,9 @@ def generate_launch_description():
     return LaunchDescription(
         [
             DeclareLaunchArgument("gui", default_value="true"),
+            DeclareLaunchArgument(
+                "world", default_value=os.path.join(package_share, "worlds", "panda_table.sdf")
+            ),
             DeclareLaunchArgument("rviz", default_value="true"),
             DeclareLaunchArgument(
                 "planner_id",
@@ -65,6 +68,7 @@ def generate_launch_description():
                 PythonLaunchDescriptionSource(pick_launch),
                 launch_arguments={
                     "gui": gui,
+                    "world": LaunchConfiguration("world"),
                     "rviz": rviz,
                     "rviz_config": rgbd_rviz_config,
                     "target_x": "0.52",

@@ -74,6 +74,26 @@ def summarize(proof):
                 )
             },
         )
+        if proof.get("policy") == series.POLICY:
+            traces = [r["obstacle_witness"] for r in rows]
+            series.require(
+                all(
+                    t["state"] == "CLEAR"
+                    and t["covered"] == t["steps"] > 0
+                    and t["missing"] == t["contact_steps"] == 0
+                    for t in traces
+                ),
+                "incomplete obstacle coverage",
+            )
+            groups[scene]["obstacle_observation"] = dict(
+                clear_trials=len(traces),
+                verified_steps=sum(t["steps"] for t in traces),
+                unknown_trials=attempted - len(traces),
+                # Never infer clearance for an incomplete run from passing slots.
+                clear_rate=(
+                    len(traces) / attempted if attempted and len(traces) == attempted else None
+                ),
+            )
     return dict(
         state=proof["state"],
         inputs=proof["inputs"],

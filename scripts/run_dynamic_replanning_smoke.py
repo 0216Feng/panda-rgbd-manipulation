@@ -131,6 +131,7 @@ def main() -> int:
     args = parser.parse_args()
     from run_gazebo_physics_benchmark import isolated_trial_environment, parse_home_feedback
     from python_execution_lifecycle import finish_launch
+    from diagnostics.obstacle_witness import prepare, evidence
 
     log_path = Path(args.log)
     receipt_path = log_path.with_suffix(".receipt.json")
@@ -138,6 +139,7 @@ def main() -> int:
     if log_path.exists() or receipt_path.exists():
         parser.error("use a fresh log path; earlier attempts are immutable")
     env = isolated_trial_environment(1)
+    world, token = prepare(log_path, env)
     env["ROS_AUTOMATIC_DISCOVERY_RANGE"] = "LOCALHOST"
     env["RCUTILS_COLORIZED_OUTPUT"] = "0"
     command = [
@@ -145,6 +147,7 @@ def main() -> int:
         "launch",
         "panda_manipulation",
         "dynamic_replanning_demo.launch.py",
+        f"world:={world}",
         f"gui:={'true' if args.gui else 'false'}",
         f"rviz:={'true' if args.rviz else 'false'}",
         f"planner_id:={args.planner_id}",
@@ -230,6 +233,17 @@ def main() -> int:
             lifecycle = finish_launch(process, env, log_path)
     elapsed_s = time.monotonic() - started
     success, audit, decision = verify_trial(log_path, args, lifecycle, pipeline, home)
+    try:
+        contacts = evidence(log_path, token, home)
+        if contacts["state"] != "CLEAR":
+            if success:
+                decision = "obstacle witness: " + contacts["state"]
+            success = False
+    except (OSError, KeyError, IndexError, TypeError, ValueError) as error:
+        contacts = dict(state="INVALID", trial=token, reason=str(error))
+        if success:
+            decision = "obstacle witness: " + str(error)
+        success = False
     dynamic_events = list((pipeline or {}).get("dynamic_replan_events", []))
     output = {
         "final_state": "SUCCESS" if success else "FAILED",
@@ -271,6 +285,7 @@ def main() -> int:
         "place_error_m": (physical or {}).get("place_error_m"),
         "reason": decision,
         "event_replay": audit,
+        "obstacle_witness": contacts,
         "home_state": (home or {}).get("final_state"),
         "clean_shutdown": lifecycle["strict_shutdown_verified"],
     }

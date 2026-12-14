@@ -18,7 +18,8 @@ from run_dynamic_replanning_benchmark import SCENARIOS
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "artifacts/runs"
-POLICY = "dynamic_crossing_series_v1"
+LEGACY = "dynamic_crossing_series_v1"
+POLICY = "dynamic_crossing_series_v2"
 PLANNER = "RRTConnectkConfigDefault"
 ORDER = ("fast_crossing", "delayed_crossing", "slow_crossing")
 
@@ -100,10 +101,15 @@ def command(slot, folder):
     ]
 
 
-def check_outputs(folder, slot):
+def check_outputs(folder, slot, policy=POLICY):
     from diagnostics.replay_dynamic_trial import replay
 
     result = replay(folder / "launch.log", require_startup=True)
+    if policy == POLICY:
+        require(
+            result.get("obstacle_witness", {}).get("state") == "CLEAR",
+            "full physics-step coverage without obstacle contact required",
+        )
     outcome = read(folder / "launch.receipt.json")["outcome"]
     s = slot["scenario"]
     require(
@@ -138,7 +144,8 @@ def register(folder, repeat, screen=None):
         require(screen is not None, "an independent screen is required")
         verified = review(screen)
         require(
-            verified["state"] == "COMPLETED"
+            verified["policy"] == POLICY
+            and verified["state"] == "COMPLETED"
             and verified["planned"] == verified["passed"] == 3
             and verified["inputs"] == source,
             "screen not complete on this installation",
@@ -168,7 +175,7 @@ def review(folder):
     seal = digest(folder / "plan.json")
     require(
         read(folder / "registration.json") == dict(plan_sha256=seal, attempts=0)
-        and plan["policy"] == POLICY
+        and plan["policy"] in (POLICY, LEGACY)
         and plan["planner"] == PLANNER
         and plan["slots"] == schedule(plan["repeats"])
         and plan["formal_credit"] == 0,
@@ -184,7 +191,8 @@ def review(folder):
         )
         proof = review(screen)
         require(
-            proof["state"] == "COMPLETED"
+            proof["policy"] == plan["policy"]
+            and proof["state"] == "COMPLETED"
             and proof["head"] == ref["chain"]
             and proof["inputs"] == plan["inputs"],
             "qualification proof changed",
@@ -217,7 +225,7 @@ def review(folder):
                 == dict(previous=previous, slot=slot, argv=command(slot, directory)),
                 "wrong original command",
             )
-            record = check_outputs(directory, slot)
+            record = check_outputs(directory, slot, plan["policy"])
             require(terminal["result"] == record, "independent replay differs")
             rows.append(record)
         else:
@@ -229,7 +237,7 @@ def review(folder):
     count = len(rows)
     total = len(plan["slots"])
     return dict(
-        policy=POLICY,
+        policy=plan["policy"],
         inputs=plan["inputs"],
         plan_sha256=seal,
         head=previous,
@@ -260,7 +268,7 @@ def next_slot(folder, proof):
     )
 
     require(
-        proof["state"] == "READY" and inputs() == proof["inputs"],
+        proof["policy"] == POLICY and proof["state"] == "READY" and inputs() == proof["inputs"],
         "unready series or installation drift",
     )
     require(os.geteuid() != 0, "run the simulator as an ordinary user")
