@@ -39,19 +39,30 @@ def v13_case(index):
     return name, base, scene, 1301001 + 37 * index
 
 
-def _held_out_fixture(index):
+def split_case(index):
+    """Two disjoint blocks of 40. Only the first is initially eligible."""
+    if type(index) is not int or not 0 <= index < 80:
+        raise ValueError("v1.3 stratified case index")
+    base, scene = V13_FAMILIES[index % len(V13_FAMILIES)]
+    name = f"v13s_{index + 1:02d}_{base}_{scene}"
+    return name, base, scene, 1303001 + 41 * index
+
+
+def _held_out_fixture(index, split=False):
     from hashlib import sha256
-    name, base, _, _ = v13_case(index)
+    name, base, _, _ = split_case(index) if split else v13_case(index)
+    domain = "v13-layout-split-01" if split else "v13-layout-01"
     result = deepcopy(JOINT_FIXTURES[base])
     for key, values in result.items():
         for joint, angle in enumerate(values):
-            identity = f"v13-layout-01/{name}/{key}/{joint}"
+            identity = f"{domain}/{name}/{key}/{joint}"
             draw = int.from_bytes(sha256(identity.encode("ascii")).digest()[:4], "big")
             values[joint] = round(angle + 0.08 * (draw / 2**31 - 1.0), 5)
     return name, result
 
 
 JOINT_FIXTURES.update(_held_out_fixture(index) for index in range(40))
+JOINT_FIXTURES.update(_held_out_fixture(index, split=True) for index in range(80))
 
 
 def joint_fixture(name):

@@ -11,6 +11,7 @@ ROOT = Path.cwd().resolve()
 sys.path.insert(0, str(ROOT / "scripts"))
 from diagnostics.run_feasibility_screen import (
     design,
+    review as review_screen,
     audit_rows,
     ablation,
     read,
@@ -18,14 +19,14 @@ from diagnostics.run_feasibility_screen import (
     require,
     METHODS,
 )
-from panda_manipulation.conditioning_fixtures import v13_case, joint_fixture
+from panda_manipulation.conditioning_fixtures import v13_case, joint_fixture, split_case
 
 
-def cases():
+def cases(generator=v13_case, offset=0):
     rows = []
     modes = [METHODS[0], METHODS[1], METHODS[3]]
     for i in range(40):
-        key, base, scene, seed = v13_case(i)
+        key, base, scene, seed = generator(offset + i)
         task = dict(id=key, joint_fixture=key, scene_profile=scene)
         rotate = i % 3
         for mode, planner in modes[rotate:] + modes[:rotate]:
@@ -58,6 +59,76 @@ def registration(folder):
     )
 
 
+def screen_receipts(root):
+    # Rebuild the two development screens from original files, not a hand-edited verdict.
+    proofs = {}
+    for order in ("forward", "reverse"):
+        path = root / order
+        report = review_screen(path)
+        require(
+            report == read(path / "review.json") and report["order"] == order,
+            "unverified development screen",
+        )
+        staged = [
+            r
+            for r in report["entries"]
+            if r["planner"] == METHODS[3][1] and r["mode"] == METHODS[3][0]
+        ]
+        require(
+            len(staged) == 2
+            and {r["task"] for r in staged} == {"baseline_free", "wide_barrier"}
+            and all(r["solved"] and len(r["stages"]) == 3 for r in staged)
+            and all(r["quality"] for r in staged if r["task"] == "wide_barrier"),
+            "development counterexamples not closed",
+        )
+        proofs[order] = ablation.digest(path / "review.json")
+    return proofs
+
+
+def complete_split(folder):
+    plan, _, rows = verify(folder)
+    require(
+        plan["screen"] == "v13_split_01"
+        and len(rows) == 120
+        and read(folder / "review.json") == dict(entries=rows, formal_credit=0),
+        "incomplete or mismatched split evidence",
+    )
+    return rows
+
+
+def split_registration(folder):
+    from diagnostics.report_v13_split import CRITERIA, summarize_split
+
+    require(folder.name in ("primary", "reserve"), "expected primary or reserve directory")
+    proofs = screen_receipts(folder.parent)
+    block = int(folder.name == "reserve")
+    if block:
+        primary = folder.parent / "primary"
+        require(
+            summarize_split(complete_split(primary))["overall"]["extension_eligible"],
+            "reserve block not eligible",
+        )
+        proofs["primary"] = ablation.digest(primary / "review.json")
+    rows = cases(split_case, 40 * block)
+    targets = {r["task"]["id"]: joint_fixture(r["task"]["id"]) for r in rows}
+    require(len(targets) == 40 and len(rows) == 120, "incomplete split design")
+    return dict(
+        design(folder, "forward"),
+        order="rotating",
+        screen="v13_split_01",
+        block=block,
+        prerequisites=proofs,
+        matrix=rows,
+        targets=targets,
+        mode_order="upstream, accelerated, staged",
+        selected_trials=len(rows),
+        holdout_driver_sha256=ablation.digest(Path(__file__)),
+        decision_sha256=ablation.digest(Path(__file__).with_name("report_v13_split.py")),
+        statistics_sha256=ablation.digest(Path(__file__).with_name("report_v13_holdout.py")),
+        criteria=CRITERIA,
+    )
+
+
 def verify(folder):
     plan = read(folder / "study_manifest.json")
     require(
@@ -67,7 +138,9 @@ def verify(folder):
     )
     require(
         {k: v for k, v in plan.items() if k not in ("run_id", "visibility")}
-        == registration(folder),
+        == (
+            split_registration(folder) if plan["screen"] == "v13_split_01" else registration(folder)
+        ),
         "registration drift",
     )
     receipts, pending = ablation.existing_slots(folder, plan)
@@ -126,6 +199,9 @@ def main():
     cli.add_argument("action", choices=["register", "next", "review"])
     cli.add_argument("--directory", type=Path, required=True)
     cli.add_argument("--lock", type=Path)
+    cli.add_argument(
+        "--split", action="store_true", help="register the independent stratified protocol"
+    )
     cli.add_argument("--batch-size", type=int, default=3)
     args = cli.parse_args()
     folder = args.directory.resolve()
@@ -148,7 +224,9 @@ def main():
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if args.action == "register":
             plan = dict(
-                registration(folder), run_id=uuid4().hex, visibility=ablation.visibility_proof()
+                split_registration(folder) if args.split else registration(folder),
+                run_id=uuid4().hex,
+                visibility=ablation.visibility_proof(),
             )
             folder.mkdir(parents=True)
             write(folder / "study_manifest.json", plan)
