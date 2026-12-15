@@ -135,6 +135,20 @@ TEST_F(FeasibleTest, FreeChordPreservesEndpoints)
   EXPECT_TRUE(si->equalStates(before.getState(2), path.getState(1)));
 }
 
+TEST_F(FeasibleTest, SmoothBypassHasIndependentEdgeValidation)
+{
+  blocked = true;
+  auto path = seed();
+  Refinement stats;
+  ArchStats arch;
+  ASSERT_TRUE(shorten(path, objective, ob::plannerNonTerminatingCondition(), stats, &arch));
+  ASSERT_EQ(arch.selected, 1u);
+  EXPECT_TRUE(path.check());
+  EXPECT_GT(path.length(), 2.);
+  EXPECT_LT(stats.final_cost, stats.first_cost);
+  EXPECT_EQ(path.getStateCount(), 17u);
+}
+
 TEST_F(FeasibleTest, RejectsCutAcrossBarrier)
 {
   blocked = true;

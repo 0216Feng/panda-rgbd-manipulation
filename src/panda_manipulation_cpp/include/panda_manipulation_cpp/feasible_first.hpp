@@ -64,10 +64,75 @@ struct Refinement
   double first_cost{0}, final_cost{0};
 };
 
+struct ArchStats
+{
+  unsigned screened{0}, checked{0}, selected{0};
+};
+
+// Prefer a low-cost, smoothly varying bypass before shortening a jagged seed.
+// These checks only reject candidates. The full motion validator remains mandatory.
+inline void try_arch(og::PathGeometric & path, const ob::OptimizationObjectivePtr & objective,
+  const ob::PlannerTerminationCondition & stop, Refinement & stats, ArchStats & arch)
+{
+  const auto si = path.getSpaceInformation();
+  const auto space = si->getStateSpace();
+  std::vector<double> a, b;
+  space->copyToReals(a, path.getState(0));
+  space->copyToReals(b, path.getState(path.getStateCount() - 1));
+  if (a.empty() || a.size() != b.size()) {return;}
+  struct Option
+  {
+    std::shared_ptr<og::PathGeometric> path;
+    double cost;
+  };
+  std::vector<Option> options;
+  for (double displacement : {0.08, -0.08, 0.16, -0.16, 0.32, -0.32, 0.5, -0.5}) {
+    for (std::size_t axis = 0; axis < a.size(); ++axis) {
+      if (stop) {return;}
+      ++arch.screened;
+      auto trial = std::make_shared<og::PathGeometric>(si);
+      trial->append(path.getState(0));
+      for (unsigned k = 1; k < 16; ++k) {
+        auto q = a;
+        const double t = k / 16.;
+        for (std::size_t j = 0; j < q.size(); ++j) {
+          q[j] += t * (b[j] - a[j]);
+        }
+        q[axis] += displacement * 4 * t * (1 - t);
+        ob::ScopedState<> point(space);
+        space->copyFromReals(point.get(), q);
+        if (!si->satisfiesBounds(point.get()) || !si->isValid(point.get()) || stop) {break;}
+        trial->append(point.get());
+      }
+      if (trial->getStateCount() != 16) {continue;}
+      trial->append(path.getState(path.getStateCount() - 1));
+      const auto cost = trial->cost(objective);
+      if (std::isfinite(cost.value()) && cost.value() > 0 &&
+        cost.value() < stats.final_cost - 1e-10)
+      {
+        options.push_back({trial, cost.value()});
+      }
+    }
+  }
+  std::stable_sort(options.begin(), options.end(), [](const Option & x, const Option & y) {
+      return x.cost < y.cost;
+    });
+  for (const auto & item : options) {
+    if (stop || arch.checked == 4) {break;}
+    ++arch.checked;
+    if (item.path->check() && !stop) {
+      path = *item.path;
+      stats.final_cost = item.cost;
+      arch.selected = 1;
+      break;
+    }
+  }
+}
+
 // Replacing a subpath must preserve both endpoints and pass the same motion
 // validator and objective as the seed. A deadline leaves the incumbent intact.
 inline bool shorten(og::PathGeometric & path, const ob::OptimizationObjectivePtr & objective,
-  const ob::PlannerTerminationCondition & stop, Refinement & stats)
+  const ob::PlannerTerminationCondition & stop, Refinement & stats, ArchStats * arch = nullptr)
 {
   const auto si = path.getSpaceInformation();
   if (!objective || path.getStateCount() < 2 || stop || !path.check()) {return false;}
@@ -107,9 +172,15 @@ inline bool shorten(og::PathGeometric & path, const ob::OptimizationObjectivePtr
         if (stop) {return true;}
         const auto cost = trial.cost(objective);
         // Only spend collision queries on proposals that improve the incumbent.
+        const bool direct = arch && stats.attempts == 1;
+        if (direct && !stop && !trial.check()) {
+          try_arch(path, objective, stop, stats, *arch);
+          if (arch->selected || stop) {return true;}
+          continue;
+        }
         if (!stop && std::isfinite(cost.value()) && cost.value() >= 0 &&
           cost.value() < best.value() - 1e-10 && objective->isCostBetterThan(cost, best) &&
-          trial.check() && !stop)
+          (direct || trial.check()) && !stop)
         {
           path = trial;
           best = cost;
@@ -155,9 +226,13 @@ public:
     if (refine_) {
       // shorten validates the seed once before considering any modification.
       ShortcutDeadline::Window window(*deadline_, limit);
-      if (!shorten(*path, pdef_->getOptimizationObjective(), stop, stats)) {
+      ArchStats arch;
+      if (!shorten(*path, pdef_->getOptimizationObjective(), stop, stats, &arch)) {
         return ob::PlannerStatus::TIMEOUT;
       }
+      RCLCPP_INFO(rclcpp::get_logger("feasible_first"),
+        "STAGED_ARCH_V1 screened=%u checked=%u selected=%u",
+        arch.screened, arch.checked, arch.selected);
       bend_direct(*path, pdef_->getOptimizationObjective(), stop, bend);
       if (bend.checked) {stats.final_cost = bend.final;}
       RCLCPP_INFO(rclcpp::get_logger("feasible_first"),
