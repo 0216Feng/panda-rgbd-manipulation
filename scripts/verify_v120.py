@@ -206,6 +206,49 @@ def verify():
             and item["seed"] == (71 if i < 3 else 42),
             f"planning input {expected}",
         )
+    install = load(DATA / "installation.json")
+    demo = install["demonstration"]
+    require(
+        install["inputs"]["commit"] == record["source_boundary_commit"]
+        and install["state"] == "COMPLETED"
+        and install["passed"] == install["planned"] == 3
+        and install["negative_checks"] == 102
+        and install["unrun"] == 0 and install["refusal"] is None
+        and install["clean_shutdown_probes"] == 3
+        and install["holdout_planned"] == install["holdout_detected"] == 16
+        and install["contact_controls"] == ["CLEAR", "CONTACT", "UNOBSERVED"]
+        and [r["scenario"] for r in install["results"]] == list(SCENES),
+        "release installation evidence",
+    )
+    seen = {r["log_sha256"] for r in rows} | {c["log_sha256"] for c in faults["cases"]}
+    for run in install["results"] + [demo]:
+        obs = run["obstacle_witness"]
+        require(
+            run["state"] == "REPLAY_VERIFIED" and run["clean_exit_nodes"] == 26
+            and run["log_sha256"] not in seen
+            and obs["state"] == "CLEAR" and obs["steps"] == obs["covered"] > 0
+            and obs["contact_steps"] == obs["missing"] == 0
+            and run["lift_mm"] >= 50 and 0 <= run["placement_mm"] <= 80
+            and 0 <= run["depth_error_mm"] <= 30 and 0 <= run["tilt_deg"] <= 20
+            and len(run["cycles"]) == 1
+            and 1 <= run["cycles"][0]["observation_wall_s"] <= 2,
+            "release screen or recording",
+        )
+        seen.add(run["log_sha256"])
+    clip = "docs/assets/demo/v1.2.0-crossing.mp4"
+    preview = "docs/assets/demo/v1.2.0-crossing-preview.gif"
+    require(
+        set(demo["sha256"]) == {clip, preview}
+        and all(record["sha256"][p] == digest(ROOT / p) == h for p, h in demo["sha256"].items())
+        and (ROOT / preview).read_bytes()[:6] in (b"GIF87a", b"GIF89a")
+        and (ROOT / clip).read_bytes()[4:8] == b"ftyp"
+        and 0 < demo["cancel_frame_index"] < demo["replan_frame_index"]
+        < demo["final_home_frame_index"] < demo["frame_count"],
+        "demonstration",
+    )
+    for page in ("README.md", "README.zh-CN.md"):
+        text = (ROOT / page).read_text(encoding="utf8")
+        require(preview in text and clip + "?raw=1" in text, page)
     gates = record["validation"]
     require(
         gates["crossings_passed"] == len(rows)

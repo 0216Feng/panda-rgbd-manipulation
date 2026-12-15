@@ -7,9 +7,9 @@ Franka Panda picks and places a workpiece in Gazebo. When a moving obstacle inte
 
 **v1.2.0 · 30/30 crossings completed** · **6.89 mm mean placement error** · **Zero contacts with the crossing obstacle**
 
-[![Panda lifts the red block, moves past the central barrier and places it upright, 2× preview](docs/assets/demo/v1.1.0-showcase-preview.gif)](docs/assets/demo/v1.1.0-showcase.mp4?raw=1)
+[![Panda stops for the yellow obstacle, replans and moves the red block](docs/assets/demo/v1.2.0-crossing-preview.gif)](docs/assets/demo/v1.2.0-crossing.mp4?raw=1)
 
-[Watch the 101-second static obstacle demo](docs/assets/demo/v1.1.0-showcase.mp4?raw=1) · ROS 2 Jazzy · MoveIt 2 · Gazebo Harmonic
+[Watch the full 79-second recovery](docs/assets/demo/v1.2.0-crossing.mp4?raw=1) · ROS 2 Jazzy · MoveIt 2 · Gazebo Harmonic
 
 ## From perception to placement
 
@@ -43,6 +43,10 @@ A depth camera tracks the obstacle. MoveIt checks the remaining path against the
 | Slow crossing | 10/10 | 7.90 mm |
 
 ## Static layouts and in-motion stops
+
+[![Panda lifts the red block, moves past the central barrier and places it upright, 2× preview](docs/assets/demo/v1.1.0-showcase-preview.gif)](docs/assets/demo/v1.1.0-showcase.mp4?raw=1)
+
+[Watch the 101-second static obstacle demo](docs/assets/demo/v1.1.0-showcase.mp4?raw=1)
 
 In v1.1 the two workflows shared 80 RGB-D inputs, completing **140/140 picks** and **20/20 in-motion stops**. Maximum placement error across the static layouts was **3.22 mm**.
 

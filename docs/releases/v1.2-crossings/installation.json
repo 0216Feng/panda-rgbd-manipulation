@@ -1,0 +1,259 @@
+{
+  "scope": "Separate release installation screen and recording. Excluded from the 30-trial development series.",
+  "formal_credit": 0,
+  "head": "350c6e47c2e2976d04facb5730e7914caa91cbb48e63e561df462d31b2b6de23",
+  "inputs": {
+    "commit": "9e31168bf6524dbe4d4d7c5344b223907a55b9c6",
+    "dirty": false,
+    "installation_sha256": "ef1fa200bbfe37c5d3903f63f971e0d2bf120d85efafee76e8a8a89cdeb8da23",
+    "source_sha256": "94f90d340d0ba95b18d368aea04dfca66afad14a90231a9bc787611dd38e8908"
+  },
+  "passed": 3,
+  "plan_sha256": "94d31954c030b64142e79d38474e24d23772488983719ae0c262e7f84121d2df",
+  "planned": 3,
+  "policy": "dynamic_crossing_series_v2",
+  "refusal": null,
+  "results": [
+    {
+      "clean_exit_nodes": 26,
+      "cycles": [
+        {
+          "cancel_ack_sim_ms": 1,
+          "cancel_ack_wall_ms": 1.5093190000001755,
+          "collision_contacts": [
+            [
+              "panda_link6",
+              "dynamic_obstacle_depth"
+            ]
+          ],
+          "collision_lead_time_s": 3.9799999999999995,
+          "detected_center": [
+            0.3731477772836899,
+            -0.305878022892938,
+            0.15
+          ],
+          "maximum_motion_rad": 0.22965222057153012,
+          "observation_wall_s": 1.0202565610000036,
+          "replan_sim_ms": 913,
+          "sample_count": 10,
+          "stationary_tail_s": 0.23208839699999828,
+          "step": "ompl_to_pre_grasp"
+        }
+      ],
+      "delay_s": 0.1,
+      "depth_error_mm": 6.225435983487386,
+      "lift_mm": 121.77657239530426,
+      "log_sha256": "cdd8839f69e33c9377f053dd1abdc14d28cd203b5de5807a73c465660aa65025",
+      "obstacle_witness": {
+        "contact_pairs": [],
+        "contact_steps": 0,
+        "covered": 83264,
+        "first_contact": null,
+        "first_iteration": 2,
+        "last_sim_ns": 83264000000,
+        "missing": 0,
+        "missing_ranges": [],
+        "plugin_sha256": "b0788f83c4b958ca742889f39cec0d9552284a9f2edcdb6e67981f27ad0d1591",
+        "state": "CLEAR",
+        "steps": 83264,
+        "trace_sha256": "febd805e06daddc19b438b5b0c2a7bb1a54ad4dad6b001d064403ec40664e441",
+        "trial": "75c5889734e2594f418eb1293d9e80d1",
+        "world_sha256": "f22b6ed76c104ca76800a3f6f792ee561d5422d8c231b6e74da43e7890fa491f"
+      },
+      "physical_credit": 0,
+      "placement_mm": 0.5753687451581082,
+      "planner": "RRTConnectkConfigDefault",
+      "scenario": "fast_crossing",
+      "sensor_sha256": "f7380b47d56d673ef091c3b7ae98bd41f335199703db4c371035852ec60900d4",
+      "speed_mps": 0.18,
+      "state": "REPLAY_VERIFIED",
+      "tilt_deg": 0.000019599638118362943
+    },
+    {
+      "clean_exit_nodes": 26,
+      "cycles": [
+        {
+          "cancel_ack_sim_ms": 2,
+          "cancel_ack_wall_ms": 1.4741699999945013,
+          "collision_contacts": [
+            [
+              "panda_link6",
+              "dynamic_obstacle_depth"
+            ]
+          ],
+          "collision_lead_time_s": 2.5199999999999996,
+          "detected_center": [
+            0.37340714357969906,
+            -0.2772296843873813,
+            0.15
+          ],
+          "maximum_motion_rad": 0.5560760081313292,
+          "observation_wall_s": 1.0202758740000206,
+          "replan_sim_ms": 851,
+          "sample_count": 10,
+          "stationary_tail_s": 0.20332271700002025,
+          "step": "ompl_to_pre_grasp"
+        }
+      ],
+      "delay_s": 1.5,
+      "depth_error_mm": 4.821094524211959,
+      "lift_mm": 130.6062911294682,
+      "log_sha256": "a937872aed4dce05cd1cce46445277e4ac14b27c800584679c94ed2a93d1ebcd",
+      "obstacle_witness": {
+        "contact_pairs": [],
+        "contact_steps": 0,
+        "covered": 81337,
+        "first_contact": null,
+        "first_iteration": 2,
+        "last_sim_ns": 81337000000,
+        "missing": 0,
+        "missing_ranges": [],
+        "plugin_sha256": "b0788f83c4b958ca742889f39cec0d9552284a9f2edcdb6e67981f27ad0d1591",
+        "state": "CLEAR",
+        "steps": 81337,
+        "trace_sha256": "6cf4deefa9ef7eca47fd0ad4014323f44000c4def628b9caa9a597a50904775d",
+        "trial": "918af18ca8ae71563e622e03abdc6689",
+        "world_sha256": "35bf2e1f801287758e160d3ea034af64dd78589c2c37491eec27bdf98fe5087c"
+      },
+      "physical_credit": 0,
+      "placement_mm": 7.8672011065455925,
+      "planner": "RRTConnectkConfigDefault",
+      "scenario": "delayed_crossing",
+      "sensor_sha256": "f7380b47d56d673ef091c3b7ae98bd41f335199703db4c371035852ec60900d4",
+      "speed_mps": 0.18,
+      "state": "REPLAY_VERIFIED",
+      "tilt_deg": 0.000015603282751949065
+    },
+    {
+      "clean_exit_nodes": 26,
+      "cycles": [
+        {
+          "cancel_ack_sim_ms": 2,
+          "cancel_ack_wall_ms": 1.436926999986099,
+          "collision_contacts": [
+            [
+              "panda_hand",
+              "dynamic_obstacle_depth"
+            ]
+          ],
+          "collision_lead_time_s": 1.1,
+          "detected_center": [
+            0.37164472671136844,
+            -0.2718017161071481,
+            0.15
+          ],
+          "maximum_motion_rad": 0.5262621719517353,
+          "observation_wall_s": 1.0202350319999596,
+          "replan_sim_ms": 879,
+          "sample_count": 10,
+          "stationary_tail_s": 0.20523340599999074,
+          "step": "ompl_to_pre_grasp"
+        }
+      ],
+      "delay_s": 0,
+      "depth_error_mm": 3.055944287743634,
+      "lift_mm": 133.4160100453432,
+      "log_sha256": "ba935d4a6b8d946c54892602788b40801ed6eb027ec3ba16f136aeb200b0675d",
+      "obstacle_witness": {
+        "contact_pairs": [],
+        "contact_steps": 0,
+        "covered": 79865,
+        "first_contact": null,
+        "first_iteration": 2,
+        "last_sim_ns": 79865000000,
+        "missing": 0,
+        "missing_ranges": [],
+        "plugin_sha256": "b0788f83c4b958ca742889f39cec0d9552284a9f2edcdb6e67981f27ad0d1591",
+        "state": "CLEAR",
+        "steps": 79865,
+        "trace_sha256": "bd5ea52ac933d49d5ccbced2243d4a79a6e4db586717f96f33b88ca424264b7e",
+        "trial": "4ead8c151efda73341942aaf08d81b84",
+        "world_sha256": "9058117112a7df789dd03387c4bd09ab6b33a89e75d8045d0fe6331f21e9d884"
+      },
+      "physical_credit": 0,
+      "placement_mm": 6.4152329743115315,
+      "planner": "RRTConnectkConfigDefault",
+      "scenario": "slow_crossing",
+      "sensor_sha256": "f7380b47d56d673ef091c3b7ae98bd41f335199703db4c371035852ec60900d4",
+      "speed_mps": 0.1,
+      "state": "REPLAY_VERIFIED",
+      "tilt_deg": 0.00008022292700487784
+    }
+  ],
+  "state": "COMPLETED",
+  "unrun": 0,
+  "negative_checks": 102,
+  "holdout_detected": 16,
+  "holdout_planned": 16,
+  "contact_controls": [
+    "CLEAR",
+    "CONTACT",
+    "UNOBSERVED"
+  ],
+  "clean_shutdown_probes": 3,
+  "demonstration": {
+    "state": "REPLAY_VERIFIED",
+    "log_sha256": "b51fc52b350181c50c3ccffc4c36f014788a0a48b83f64785f0ef3bb58b9d00a",
+    "scenario": "delayed_crossing",
+    "planner": "RRTConnectkConfigDefault",
+    "speed_mps": 0.18,
+    "delay_s": 1.5,
+    "cycles": [
+      {
+        "step": "ompl_to_pre_grasp",
+        "cancel_ack_wall_ms": 1.7982030000212035,
+        "cancel_ack_sim_ms": 1,
+        "replan_sim_ms": 773,
+        "observation_wall_s": 1.4402349740000204,
+        "sample_count": 12,
+        "maximum_motion_rad": 0.5200821480067165,
+        "stationary_tail_s": 0.27744933299999275,
+        "collision_contacts": [
+          [
+            "panda_hand",
+            "dynamic_obstacle_depth"
+          ]
+        ],
+        "collision_lead_time_s": 0.7999999999999998,
+        "detected_center": [
+          0.37085041361997984,
+          -0.32372025884707945,
+          0.15
+        ]
+      }
+    ],
+    "clean_exit_nodes": 26,
+    "physical_credit": 0,
+    "depth_error_mm": 3.976715613066708,
+    "lift_mm": 128.32765213764364,
+    "placement_mm": 8.034158682376086,
+    "tilt_deg": 0.00004663042479581085,
+    "sensor_sha256": "f7380b47d56d673ef091c3b7ae98bd41f335199703db4c371035852ec60900d4",
+    "obstacle_witness": {
+      "state": "CLEAR",
+      "steps": 78120,
+      "first_iteration": 2,
+      "missing_ranges": [],
+      "covered": 78120,
+      "missing": 0,
+      "contact_steps": 0,
+      "first_contact": null,
+      "contact_pairs": [],
+      "last_sim_ns": 78120000000,
+      "trace_sha256": "3a6601d6c636c8b7a7be4f81cac8eb872434942c76639a61ea3c227ad6fdcde8",
+      "trial": "79c6ade48b63089552e94055bc11ed5b",
+      "world_sha256": "53e4715e292b2d5acc3764d3520d3cfcc96a54027c978de180fb76833dae51bb",
+      "plugin_sha256": "b0788f83c4b958ca742889f39cec0d9552284a9f2edcdb6e67981f27ad0d1591"
+    },
+    "sha256": {
+      "docs/assets/demo/v1.2.0-crossing.mp4": "9d4ae2f1e61189a4b98bf00481aede78767ca7b2644fdedc8653daa25e799e2a",
+      "docs/assets/demo/v1.2.0-crossing-preview.gif": "d427cd4fdf4236eaa9b5a6a038371d32c9146ed217a6b51c38dcaab4c31cd886"
+    },
+    "frame_count": 1184,
+    "frames_per_second": 15,
+    "raw_rgb_sha256": "80333dbeeed177b726b5a586579f99fd9c5bc592eae26b68f63174e05e5ae2de",
+    "cancel_frame_index": 147,
+    "replan_frame_index": 158,
+    "final_home_frame_index": 1173
+  }
+}
