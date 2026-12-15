@@ -1,0 +1,136 @@
+{
+  "below_five_percent": 16,
+  "cases": [
+    {
+      "case": "v13_01_baseline_none",
+      "lower_micro": 4241704,
+      "reduction_upper_ppm": 32184,
+      "upstream": "4.382757"
+    },
+    {
+      "case": "v13_04_wide_none",
+      "lower_micro": 6793422,
+      "reduction_upper_ppm": 37851,
+      "upstream": "7.060673"
+    },
+    {
+      "case": "v13_06_baseline_none",
+      "lower_micro": 4388287,
+      "reduction_upper_ppm": 32395,
+      "upstream": "4.535203"
+    },
+    {
+      "case": "v13_07_wide_barrier",
+      "lower_micro": 7281834,
+      "reduction_upper_ppm": 176274,
+      "upstream": "8.840111"
+    },
+    {
+      "case": "v13_09_wide_none",
+      "lower_micro": 7497085,
+      "reduction_upper_ppm": 40732,
+      "upstream": "7.815417"
+    },
+    {
+      "case": "v13_11_baseline_none",
+      "lower_micro": 4477757,
+      "reduction_upper_ppm": 31849,
+      "upstream": "4.625059"
+    },
+    {
+      "case": "v13_14_wide_none",
+      "lower_micro": 7373709,
+      "reduction_upper_ppm": 41023,
+      "upstream": "7.689139"
+    },
+    {
+      "case": "v13_16_baseline_none",
+      "lower_micro": 4430169,
+      "reduction_upper_ppm": 32322,
+      "upstream": "4.57814"
+    },
+    {
+      "case": "v13_19_wide_none",
+      "lower_micro": 6754364,
+      "reduction_upper_ppm": 38608,
+      "upstream": "7.025607"
+    },
+    {
+      "case": "v13_21_baseline_none",
+      "lower_micro": 4128126,
+      "reduction_upper_ppm": 31483,
+      "upstream": "4.262312"
+    },
+    {
+      "case": "v13_22_wide_barrier",
+      "lower_micro": 6880840,
+      "reduction_upper_ppm": 110736,
+      "upstream": "7.737675"
+    },
+    {
+      "case": "v13_24_wide_none",
+      "lower_micro": 7226454,
+      "reduction_upper_ppm": 39866,
+      "upstream": "7.526502"
+    },
+    {
+      "case": "v13_26_baseline_none",
+      "lower_micro": 4038701,
+      "reduction_upper_ppm": 31279,
+      "upstream": "4.169104"
+    },
+    {
+      "case": "v13_29_wide_none",
+      "lower_micro": 6764737,
+      "reduction_upper_ppm": 39646,
+      "upstream": "7.044002"
+    },
+    {
+      "case": "v13_31_baseline_none",
+      "lower_micro": 4045478,
+      "reduction_upper_ppm": 30815,
+      "upstream": "4.174098"
+    },
+    {
+      "case": "v13_32_wide_barrier",
+      "lower_micro": 7488936,
+      "reduction_upper_ppm": 187690,
+      "upstream": "9.219302"
+    },
+    {
+      "case": "v13_34_wide_none",
+      "lower_micro": 6486631,
+      "reduction_upper_ppm": 38713,
+      "upstream": "6.747856"
+    },
+    {
+      "case": "v13_36_baseline_none",
+      "lower_micro": 4361540,
+      "reduction_upper_ppm": 31965,
+      "upstream": "4.505557"
+    },
+    {
+      "case": "v13_37_wide_barrier",
+      "lower_micro": 6789438,
+      "reduction_upper_ppm": 247154,
+      "upstream": "9.018356"
+    },
+    {
+      "case": "v13_39_wide_none",
+      "lower_micro": 7162215,
+      "reduction_upper_ppm": 39200,
+      "upstream": "7.454426"
+    }
+  ],
+  "certificate": {
+    "allowance": 0.0002,
+    "cells": 262144,
+    "corner_max": 0.0728925214920227,
+    "curvature": 0.00550018310546875,
+    "sigma_upper": 0.285
+  },
+  "median_upper_ppm": 38660.5,
+  "original_sha256": "32d743e3d5016bbfe01eaab49be13c9368abfb218e154c79e8bd49d434c1119b",
+  "scope": "fixed upstream costs and nominal Panda kinematics only",
+  "targets_sha256": "907a56738ea89328dbe0b1d06989e6411c7ff45c2cfa4649ef1828c8405adb03"
+}

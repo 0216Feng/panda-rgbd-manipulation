@@ -37,6 +37,8 @@ Case 32 showed a cost regression. A separate numerical probe on the original bas
 
 The point estimate failed, so sampling only to narrow the interval is unwarranted. Preserve the 5% criterion, free-space cases and failures. Next isolate differences between the shared evaluation cost and the search objective on training templates. Any tuned method needs new, independent confirmation.
 
+Against the 20 fixed upstream successes, all 16 free-space cases have individual cost reduction caps below 5%. The median reduction is bounded above by **3.86605%** under nominal kinematics. This post-study analysis leaves the failed verdict unchanged. See the [derivation, per-case bounds and model checks](ceiling.md).
+
 ## Replay
 
 Commit `ee658cb9`, registration digest `85e3f7e9f33b5fd27db8637c071e07737d5beccb1986880c18df170ca73c8645`. The first registration at `210bd89c` failed an empty-prefix check with 0 trials run. The two plans matched on layouts, seeds, budgets, criteria and planner source. Raw records remain in separate directories. Each CSV slot corresponds to `trial_NNN/launch.log` and `slots/NNN.terminal.json`.

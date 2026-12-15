@@ -1,0 +1,29 @@
+{
+  "case_32": {
+    "final_total_length_rad": 5.83309,
+    "nominal_chords_rad": [
+      0.9734847689101251,
+      2.105005286525428,
+      1.385009535851649
+    ],
+    "plugin_lengths_rad": [
+      0.9734975663032748,
+      2.124925085782973,
+      2.734924157623698
+    ],
+    "result_sha256": "9dd35837afaa3d4f787fcba520ceb2a7dcc82a467abfd9381e7c70861a3ac2bf",
+    "return_share_of_excess": 0.9854490366643621,
+    "slot": 95
+  },
+  "collision_urdf_sha256": "32acbc234d106752b8e7ae8e3b74692e799aed8607df2f1de51c1d412b10a144",
+  "manifests": 120,
+  "max_sampled_sigma": 0.26866685015531755,
+  "model_sha256": {
+    "accelerated": "bbd816b7d9c941fbe28f0c3568fc58d0d86e6a70c5b8a04a17a7bd1c0d10a1c4",
+    "staged": "22bb2a082a2e942580310b1f00ae56b7a415a71fbaa8333e5d0dca1473a8d507",
+    "upstream": "9d4769f0bb37d84deba205975d167a2a2acf36a13f0061ba4f503ffd543b81c3"
+  },
+  "native_samples": 10000,
+  "registration_sha256": "85e3f7e9f33b5fd27db8637c071e07737d5beccb1986880c18df170ca73c8645",
+  "targets_sha256": "907a56738ea89328dbe0b1d06989e6411c7ff45c2cfa4649ef1828c8405adb03"
+}
