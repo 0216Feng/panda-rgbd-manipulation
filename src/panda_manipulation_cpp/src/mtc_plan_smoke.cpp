@@ -524,6 +524,12 @@ private:
       throw std::runtime_error("MTC solution has an incomplete motion-stage sequence");
     }
     std::vector<double> previous_endpoint = start_positions_;
+#ifdef PANDA_STAGE_AUDIT
+    // Publish only complete solutions. Reuse the final, post-adapter samples
+    // so all planners share the same length, density and clearance definition.
+    std::ostringstream stages;
+    stages << std::setprecision(17);
+#endif
     for (std::size_t stage_index = 0; stage_index < trajectories.size(); ++stage_index) {
       const auto & segment = *trajectories[stage_index];
       const auto & trajectory = *segment.trajectory();
@@ -561,6 +567,9 @@ private:
         }
       }
       moveit::core::RobotState sample(trajectory.getFirstWayPoint());
+#ifdef PANDA_STAGE_AUDIT
+      double stage_clearance = std::numeric_limits<double>::infinity();
+#endif
       for (std::size_t waypoint = 0; waypoint < trajectory.getWayPointCount(); ++waypoint) {
         const auto & current = trajectory.getWayPoint(waypoint);
         const auto & previous = trajectory.getWayPoint(waypoint == 0 ? 0 : waypoint - 1);
@@ -586,8 +595,11 @@ private:
             throw std::runtime_error("MTC trajectory validation failed in stage: " + expected.first);
           }
           if (scene_object_count_ > 0) {
-            minimum_clearance_m_ = std::min(
-              minimum_clearance_m_, world_clearance(scene, sample, scene.getAllowedCollisionMatrix()));
+            const double clearance = world_clearance(scene, sample, scene.getAllowedCollisionMatrix());
+            minimum_clearance_m_ = std::min(minimum_clearance_m_, clearance);
+#ifdef PANDA_STAGE_AUDIT
+            stage_clearance = std::min(stage_clearance, clearance);
+#endif
           }
         }
         ++validated_waypoint_count_;
@@ -598,8 +610,19 @@ private:
           throw std::runtime_error("MTC trajectory misses its joint goal: " + expected.first);
         }
       }
+#ifdef PANDA_STAGE_AUDIT
+      if (stage_index > 0) {stages << ",";}
+      stages << "{\"name\":\"" << json_escape(expected.first) << "\",\"length_rad\":"
+             << conditioning.joint_path_length_l2 << ",\"cost\":" << conditioning.integrated_cost
+             << ",\"clearance_m\":";
+      if (std::isfinite(stage_clearance)) {stages << stage_clearance;} else {stages << "null";}
+      stages << "}";
+#endif
       ++validated_motion_stage_count_;
     }
+#ifdef PANDA_STAGE_AUDIT
+    RCLCPP_INFO(get_logger(), "FINAL_STAGES_V1 [%s]", stages.str().c_str());
+#endif
     trajectory_validation_passed_ = true;
     conditioning_metrics_valid_ = true;
   }

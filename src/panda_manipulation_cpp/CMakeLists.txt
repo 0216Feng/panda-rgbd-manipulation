@@ -179,6 +179,9 @@ pluginlib_export_plugin_description_file(moveit_ros_move_group owned_execute_plu
 install(TARGETS owned_execute_capability LIBRARY DESTINATION lib)
 
 add_executable(mtc_plan_smoke src/mtc_plan_smoke.cpp)
+if(PANDA_FEASIBLE_FIRST)
+  target_compile_definitions(mtc_plan_smoke PRIVATE PANDA_STAGE_AUDIT)
+endif()
 target_include_directories(mtc_plan_smoke PRIVATE include)
 target_link_libraries(mtc_plan_smoke trajectory_quality)
 ament_target_dependencies(

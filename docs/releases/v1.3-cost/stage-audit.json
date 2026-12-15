@@ -1,0 +1,104 @@
+{
+  "scope": "training fixtures for post-adapter stage telemetry only",
+  "formal_credit": 0,
+  "base_plugins": "08d6c2aa",
+  "node_sha256": "257005f0977e4bd6118e12f4222c42e368b6a95320c4290905ac84c0a724cff4",
+  "trials": [
+    {
+      "method": "upstream",
+      "fixture": "baseline",
+      "seed": 71,
+      "scene": "none",
+      "terminal": "SUCCESS",
+      "stages": [
+        {
+          "name": "move to pre-grasp",
+          "length_rad": 0.4354266381291901,
+          "cost": 0.7736584459338188,
+          "clearance_m": null
+        },
+        {
+          "name": "transfer above place",
+          "length_rad": 1.0641614545814269,
+          "cost": 1.78715189958459,
+          "clearance_m": null
+        },
+        {
+          "name": "return home",
+          "length_rad": 0.9470452146301787,
+          "cost": 1.6682229184367285,
+          "clearance_m": null
+        }
+      ],
+      "cost": 4.229033,
+      "length": 2.446633,
+      "clearance": null,
+      "sha256": "b59b0d82236551a5c2210164b3ddd34de10965260b656a5b3c1f9617e9b16795",
+      "exit": 0
+    },
+    {
+      "method": "staged",
+      "fixture": "wide",
+      "seed": 42,
+      "scene": "barrier",
+      "terminal": "SUCCESS",
+      "stages": [
+        {
+          "name": "move to pre-grasp",
+          "length_rad": 0.8783340997659792,
+          "cost": 1.4736008808382866,
+          "clearance_m": 0.019967507224937436
+        },
+        {
+          "name": "transfer above place",
+          "length_rad": 2.11592867445727,
+          "cost": 3.86069303745122,
+          "clearance_m": 0.010276265194392752
+        },
+        {
+          "name": "return home",
+          "length_rad": 1.3316369521417957,
+          "cost": 2.3438576191794867,
+          "clearance_m": 0.00835283057818688
+        }
+      ],
+      "cost": 7.678152,
+      "length": 4.3259,
+      "clearance": 0.008353,
+      "sha256": "54e84ed6ac6d1d2b38046bb1d0e44d7b96df4a03db09c120e0f70e1b7134b108",
+      "exit": 0
+    },
+    {
+      "method": "accelerated",
+      "fixture": "baseline",
+      "seed": 71,
+      "scene": "none",
+      "terminal": "SUCCESS",
+      "stages": [
+        {
+          "name": "move to pre-grasp",
+          "length_rad": 0.4354926315893092,
+          "cost": 0.7737848573458457,
+          "clearance_m": null
+        },
+        {
+          "name": "transfer above place",
+          "length_rad": 1.0642135334882346,
+          "cost": 1.7872595394105688,
+          "clearance_m": null
+        },
+        {
+          "name": "return home",
+          "length_rad": 0.9470011874304868,
+          "cost": 1.66812745715245,
+          "clearance_m": null
+        }
+      ],
+      "cost": 4.229172,
+      "length": 2.446707,
+      "clearance": null,
+      "sha256": "1dcf0657a071cefb78e0c3e21b4275b0d365d1694b12115a5c82c4c07e740872",
+      "exit": 0
+    }
+  ]
+}

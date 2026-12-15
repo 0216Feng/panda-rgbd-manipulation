@@ -13,6 +13,7 @@ ROOT = Path.cwd().resolve()
 sys.path.insert(0, str(ROOT / "scripts"))
 from diagnostics.run_paired_planning_subset import snapshot, ablation, read, write, require
 from diagnostics.compare_conditioning_chain import TRACE
+from diagnostics.final_stage_metrics import final_stages
 
 CONNECT = "RRTConnectkConfigDefault"
 STAR = "RRTstarkConfigDefault"
@@ -48,6 +49,7 @@ def design(folder, order):
         screen="feasible_first_v1",
         order=order,
         screen_driver_sha256=ablation.digest(Path(__file__)),
+        stage_reader_sha256=ablation.digest(Path(__file__).with_name("final_stage_metrics.py")),
     )
 
 
@@ -176,6 +178,7 @@ def audit_rows(folder, plan, receipts):
             solve_s=[r["solve_wall_time_s"] for r in reports],
             planning_interface_s=row["planner_interface_total_s"],
             cost=row["conditioning_integrated_cost"],
+            final_stages=final_stages(log, task),
             length=row["conditioning_joint_path_length_l2_rad"],
             clearance=row["minimum_clearance_m"],
             quality=row["quality_clearance_passed"],
