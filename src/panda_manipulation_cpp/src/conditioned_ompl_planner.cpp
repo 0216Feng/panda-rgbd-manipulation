@@ -149,6 +149,28 @@ public:
   }
 #endif
 
+#ifdef PANDA_FEASIBLE_FIRST
+  planning_scene::PlanningSceneConstPtr clearance_scene;
+  std::atomic<std::uint64_t> clearance_queries{0}, clearance_rejections{0};
+
+  bool has_clearance(const ob::State * state)
+  {
+    if (!clearance_scene || clearance_scene->getWorld()->size() == 0) {return true;}
+    ++clearance_queries;
+    auto robot = initial;
+    space->copyToRobotState(robot, state);
+    robot.update();
+    collision_detection::DistanceRequest req;
+    req.enable_signed_distance = true;
+    req.acm = &clearance_scene->getAllowedCollisionMatrix();
+    collision_detection::DistanceResult result;
+    clearance_scene->getCollisionEnv()->distanceRobot(req, result, robot);
+    if (staged::enough_clearance(result.minimum_distance.distance)) {return true;}
+    ++clearance_rejections;
+    return false;
+  }
+#endif
+
   ompl_interface::ModelBasedStateSpacePtr space;
   moveit::core::RobotState initial;
   const moveit::core::JointModelGroup * group;
@@ -204,7 +226,10 @@ private:
   bool allowed(const ob::State * state) const
   {
     const ConditioningCallbackTiming::Scope timing(evaluator_->validity_profile);
-    const bool valid = conditioning_allowed(evaluator_->evaluate(state), evaluator_->policy);
+    bool valid = conditioning_allowed(evaluator_->evaluate(state), evaluator_->policy);
+#ifdef PANDA_FEASIBLE_FIRST
+    valid = valid && evaluator_->has_clearance(state);
+#endif
     if (!valid) {
       ++evaluator_->rejected;
       // Keep MoveIt's state cache consistent with the additional rejection.
@@ -395,6 +420,13 @@ private:
     report.hard_constraints = evaluator_->policy.hard_constraints;
     report.search_cost_evaluations = evaluator_->cost_evaluations.load();
     report.rejected_states = evaluator_->rejected.load();
+#ifdef PANDA_FEASIBLE_FIRST
+    if (evaluator_->clearance_scene) {
+      RCLCPP_INFO(rclcpp::get_logger("feasible_first"), "WORLD_MARGIN_V1 checks=%llu rejected=%llu",
+        static_cast<unsigned long long>(evaluator_->clearance_queries.load()),
+        static_cast<unsigned long long>(evaluator_->clearance_rejections.load()));
+    }
+#endif
     report.profiling_schema_version = 1;
     report.search_metric_evaluations = evaluator_->metric_profile.calls.load();
     report.search_metric_elapsed_ns = evaluator_->metric_profile.elapsed_ns.load();
@@ -626,6 +658,8 @@ public:
       if (req.planner_id == "RRTConnectkConfigDefault" && evaluator->chain &&
         req.group_name == "panda_arm" && req.allowed_planning_time > 0.05)
       {
+        if (!scene) {throw std::runtime_error("missing clearance scene");}
+        evaluator->clearance_scene = scene;
         auto original_planner = std::dynamic_pointer_cast<ompl::geometric::RRTConnect>(
           setup->getPlanner());
         if (!original_planner) {throw std::runtime_error("expected RRTConnect");}

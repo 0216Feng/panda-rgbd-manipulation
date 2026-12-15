@@ -1,0 +1,214 @@
+#!/usr/bin/env python3
+"""Matched plan-only diagnostic for the two historical RRT* failures."""
+import argparse
+import fcntl
+from math import isfinite
+import os
+from pathlib import Path
+import re
+import sys
+from uuid import uuid4
+
+ROOT = Path.cwd().resolve()
+sys.path.insert(0, str(ROOT / "scripts"))
+from diagnostics.run_paired_planning_subset import snapshot, ablation, read, write, require
+from diagnostics.compare_conditioning_chain import TRACE
+
+CONNECT = "RRTConnectkConfigDefault"
+STAR = "RRTstarkConfigDefault"
+METHODS = [("upstream", STAR), ("objective", STAR), ("control", CONNECT), ("objective", CONNECT)]
+STAGE = re.compile(
+    r"FEASIBLE_FIRST_V1 refine=(\d) first_s=([\d.]+) total_s=([\d.]+) attempts=(\d+) accepted=(\d+) initial=([\deE+.-]+) final=([\deE+.-]+)"
+)
+
+
+def design(folder, order):
+    cfg = (ROOT / "build/panda_manipulation_cpp/CMakeCache.txt").read_text().splitlines()
+    for flag in (
+        "PANDA_FEASIBLE_FIRST:BOOL=ON",
+        "PANDA_FAST_SOFT_COST:BOOL=ON",
+        "CMAKE_BUILD_TYPE:STRING=Release",
+    ):
+        require(flag in cfg, "wrong build: " + flag)
+    base = snapshot(folder)
+    require(base["protocol"]["planning_budget_s"] == 3.0, "stage budget changed")
+    trials = []
+    for idx in [0, 3]:
+        for mode, planner in METHODS:
+            if order == "pilot" and (idx != 3 or (mode, planner) != METHODS[-1]):
+                continue
+            trials.append(dict(base["matrix"][idx], planner=planner, mode=mode))
+    if order == "reverse":
+        trials.reverse()
+    base.pop("original_indices")
+    return dict(
+        base,
+        matrix=trials,
+        selected_trials=len(trials),
+        screen="feasible_first_v1",
+        order=order,
+        screen_driver_sha256=ablation.digest(Path(__file__)),
+    )
+
+
+def check_trace(text, reports, refine, solved):
+    found = STAGE.findall(text)
+    require(text.count("FEASIBLE_FIRST_V1") == len(found), "malformed stage marker")
+    require(
+        len(found) == len(reports) == 3 if solved else len(found) <= len(reports) <= 3,
+        "missing planner diagnostics",
+    )
+    rows = []
+    for fields, report in zip(found, reports):
+        flag, first, total, attempts, accepted, initial, final = fields
+        first, total, initial, final = map(float, (first, total, initial, final))
+        attempts, accepted = map(int, (attempts, accepted))
+        require(
+            int(flag) == int(refine)
+            and 0 <= first <= total <= 3.0
+            and 0 <= accepted <= attempts <= 256
+            and 0 <= final <= initial
+            and isfinite(initial),
+            "stage budget or cost",
+        )
+        require(
+            (
+                (initial > 0 and final > 0)
+                if refine
+                else (attempts == accepted == initial == final == 0)
+            ),
+            "wrong refinement mode",
+        )
+        if solved:
+            require(
+                report["success"]
+                and report["solution_available"]
+                and not report["approximate_solution"]
+                and total <= report["solve_wall_time_s"] + 1e-6 <= 3.000001,
+                "unverified exact result or stage overrun",
+            )
+        rows.append(
+            dict(
+                first_s=first,
+                search_s=total,
+                attempts=attempts,
+                accepted=accepted,
+                initial=initial,
+                final=final,
+            )
+        )
+    return rows
+
+
+def review(folder):
+    plan = read(folder / "study_manifest.json")
+    require(
+        {k: v for k, v in plan.items() if k not in ("visibility", "run_id")}
+        == design(folder, plan["order"]),
+        "runtime or inputs changed",
+    )
+    receipts, pending = ablation.existing_slots(folder, plan)
+    require(pending is None and len(receipts) == plan["selected_trials"], "incomplete screen")
+    rows = ablation.study_rows(folder, plan, receipts)
+    entries = []
+    identities = {}
+    for n, (trial, row) in enumerate(zip(plan["matrix"], rows, strict=True), 1):
+        path = folder / f"trial_{n:03d}"
+        require(
+            not row["evidence_errors"] and not row["native_fault"] and not row["worker_timeout"],
+            f"capture fault at {n}",
+        )
+        data = read(path / "result.json")
+        manifest = read(path / "manifest.json")
+        task = data["task_result"]
+        fingerprint = ablation.paired_fingerprint(manifest, data)
+        key = trial["task"]["id"]
+        require(
+            identities.setdefault(key, fingerprint) == fingerprint, "non-identical problem inputs"
+        )
+        solved = row["plan_passed"]
+        require(
+            task["final_state"] == ("SUCCESS" if solved else "FAILED")
+            and task["planner_id"] == trial["planner"],
+            "terminal or planner mismatch",
+        )
+        log = (path / "launch.log").read_text()
+        reports = data["reports"]
+        objective = trial["mode"] == "objective"
+        connect = trial["planner"] == CONNECT
+        if objective:
+            markers = TRACE.findall(log)
+            require(
+                len(markers) == log.count("SOFT_COST_V1") == len(reports) > 0,
+                "no acceleration witness",
+            )
+            for m, r in zip(markers, reports, strict=True):
+                count, checks, failures = map(int, m[:3])
+                require(
+                    0 < count <= r["search_cost_evaluations"]
+                    and checks == count // 256 + 1
+                    and failures == 0
+                    and 0 <= float(m[3]) <= 1e-8,
+                    "numerical parity failure",
+                )
+        if not connect:
+            require("FEASIBLE_FIRST_V1" not in log, "unexpected solver")
+        entry = dict(
+            planner=trial["planner"],
+            mode=trial["mode"],
+            task=key,
+            seed=trial["seed"],
+            solved=solved,
+            reason=row["reason"].strip(),
+            log_sha256=ablation.digest(path / "launch.log"),
+            solve_s=[r["solve_wall_time_s"] for r in reports],
+            planning_interface_s=row["planner_interface_total_s"],
+            cost=row["conditioning_integrated_cost"],
+            length=row["conditioning_joint_path_length_l2_rad"],
+            clearance=row["minimum_clearance_m"],
+            quality=row["quality_clearance_passed"],
+        )
+        if connect:
+            entry["stages"] = check_trace(log, reports, objective, solved)
+        entries.append(entry)
+    return dict(
+        commit=plan["source_commit"],
+        order=plan["order"],
+        formal_credit=0,
+        plan_sha256=ablation.digest(folder / "study_manifest.json"),
+        entries=entries,
+    )
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--directory", type=Path, required=True)
+    cli.add_argument("--execute", choices=["pilot", "forward", "reverse"])
+    cli.add_argument("--lock", type=Path)
+    args = cli.parse_args()
+    folder = args.directory.resolve()
+    require(
+        (ROOT / "artifacts/runs") in folder.parents, "independent development directory required"
+    )
+    if args.execute:
+        require(os.geteuid() != 0 and args.lock, "ordinary user and shared lock required")
+        with args.lock.open("a+b") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            os.environ["ROS_AUTOMATIC_DISCOVERY_RANGE"] = "LOCALHOST"
+            plan = dict(
+                design(folder, args.execute),
+                run_id=uuid4().hex,
+                visibility=ablation.visibility_proof(),
+            )
+            folder.mkdir(parents=True)
+            write(folder / "study_manifest.json", plan)
+            ablation.execute_study(folder, plan, None)
+            write(folder / "review.json", review(folder))
+    result = review(folder)
+    require(result == read(folder / "review.json"), "replay differs")
+    for r in result["entries"]:
+        print(r["task"], r["planner"], r["mode"], r["solved"], r["cost"], r["clearance"])
+
+
+if __name__ == "__main__":
+    main()

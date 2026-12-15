@@ -41,6 +41,16 @@ protected:
   bool blocked{false};
 };
 
+TEST(FeasibleMargin, RequiresFiniteDistanceAndRejectsTheFirstPilot)
+{
+  EXPECT_FALSE(enough_clearance(0.000936));
+  EXPECT_FALSE(enough_clearance(0.005));
+  EXPECT_FALSE(enough_clearance(-0.001));
+  EXPECT_FALSE(enough_clearance(std::numeric_limits<double>::quiet_NaN()));
+  EXPECT_TRUE(enough_clearance(0.007));
+  EXPECT_TRUE(enough_clearance(0.015));
+}
+
 TEST_F(FeasibleTest, FreeChordPreservesEndpoints)
 {
   auto path = seed();

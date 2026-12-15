@@ -18,6 +18,12 @@ namespace ob = ompl::base;
 namespace og = ompl::geometric;
 using Clock = std::chrono::steady_clock;
 
+// Keep 2 mm planning headroom above the 5 mm independent path-quality gate.
+inline bool enough_clearance(double distance)
+{
+  return std::isfinite(distance) && distance >= 0.007;
+}
+
 struct Refinement
 {
   unsigned attempts{0}, accepted{0};
