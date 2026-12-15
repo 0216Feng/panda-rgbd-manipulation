@@ -1,0 +1,118 @@
+{
+  "attempts": 6,
+  "commit": "9551591f4f720cd01a9a8efc91a79769dae6298a",
+  "driver_sha256": "61c5b352506b4be74f0180fb5613ad394158ccf6f981fe2bfe07d2bf7255dcea",
+  "formal_credit": 0,
+  "outcomes": [
+    {
+      "log_sha256": "3f4180d0a8b77f2fb4eaa4b7e3cd71a06d5860860895c35b65ea8770a0080a53",
+      "metrics": {
+        "approximate": true,
+        "cost_calls": 1486176,
+        "goal_states": 0,
+        "invalid_metrics": 0,
+        "new_states": 30,
+        "objective_s": 2.529607069,
+        "objective_share": 0.840562094756231,
+        "planner_error": "TIMED_OUT",
+        "rejected_states": 0,
+        "solve_wall_s": 3.0094232
+      },
+      "mode": "objective",
+      "original": 10,
+      "reason": "Failing stage(s):\nreturn home (0/1):",
+      "seed": 71,
+      "solved": false,
+      "stage": "return home",
+      "task": "baseline_free"
+    },
+    {
+      "log_sha256": "cc8d4624dd02def5afd1f54d21f2e1cc90bfd8f83a3515016ea9f75cc8585acc",
+      "mode": "upstream",
+      "original": 11,
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 71,
+      "solved": true,
+      "task": "baseline_free"
+    },
+    {
+      "log_sha256": "c6b7ad509e7ea45b32afc37476a798a9d61d7addce53fddf48cabb1619c946d6",
+      "metrics": {
+        "approximate": false,
+        "cost_calls": 0,
+        "goal_states": 3,
+        "invalid_metrics": 0,
+        "new_states": 141,
+        "objective_s": 0.0,
+        "objective_share": 0.0,
+        "planner_error": null,
+        "rejected_states": 0,
+        "solve_wall_s": 3.014243325
+      },
+      "mode": "control",
+      "original": 12,
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 71,
+      "solved": true,
+      "stage": "return home",
+      "task": "baseline_free"
+    },
+    {
+      "log_sha256": "df923284dd8a3d2ea5664624fba681f8f083aa9807cc92f147a1764a6484604e",
+      "metrics": {
+        "approximate": true,
+        "cost_calls": 1546565,
+        "goal_states": 0,
+        "invalid_metrics": 0,
+        "new_states": 31,
+        "objective_s": 2.591218438,
+        "objective_share": 0.8233441147897739,
+        "planner_error": "TIMED_OUT",
+        "rejected_states": 0,
+        "solve_wall_s": 3.14718766
+      },
+      "mode": "objective",
+      "original": 76,
+      "reason": "Failing stage(s):\ntransfer above place (0/1):",
+      "seed": 42,
+      "solved": false,
+      "stage": "transfer above place",
+      "task": "wide_barrier"
+    },
+    {
+      "log_sha256": "2be88afb101011d144cf210cb3a48c1743a3a1ab84574fb89fbafc16caef0d0a",
+      "mode": "upstream",
+      "original": 77,
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 42,
+      "solved": true,
+      "task": "wide_barrier"
+    },
+    {
+      "log_sha256": "009876b576213871b4775ef972210cc98a1cfc68678fb48099d1ab60ad8ae036",
+      "metrics": {
+        "approximate": false,
+        "cost_calls": 0,
+        "goal_states": 6,
+        "invalid_metrics": 0,
+        "new_states": 147,
+        "objective_s": 0.0,
+        "objective_share": 0.0,
+        "planner_error": null,
+        "rejected_states": 0,
+        "solve_wall_s": 3.108136887
+      },
+      "mode": "control",
+      "original": 78,
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 42,
+      "solved": true,
+      "stage": "transfer above place",
+      "task": "wide_barrier"
+    }
+  ],
+  "plan_only": true,
+  "plan_sha256": "953a1d76f37b4920a51164ee35ca5a42dc57475a17db125845217b570cff0c2e",
+  "policy": "matched_rrtstar_development_v1",
+  "solved": 4
+}
