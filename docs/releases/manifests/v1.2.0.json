@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "version": "1.2.0",
+  "tag": "v1.2.0",
+  "status": "stable",
+  "date": "2026-12-15",
+  "source_boundary_commit": "b8911292587f6775127047ee564c0984483a64a0",
+  "runtime_evidence_commit": "9551591f4f720cd01a9a8efc91a79769dae6298a",
+  "tagged_commit": "resolved_by_annotated_tag",
+  "manifest_in_tag": true,
+  "validation": {
+    "tests_total": 8980,
+    "tests_failed": 0,
+    "tests_skipped": 0,
+    "simulation_only": true,
+    "crossing_plan_sha256": "ed781207527a83a422dcb7952085a3f6114c2f9340a332b1d336e8be46fccf0d",
+    "crossings_passed": 30,
+    "observed_physics_steps": 2486795,
+    "obstacle_contact_steps": 0,
+    "negative_controls": 102,
+    "planning_only_attempts": 6,
+    "planning_only_solved": 4,
+    "scope": "Independent development matrix from the tested runtime. Release installation checks and earlier v1.1 results have separate denominators."
+  },
+  "evidence": [
+    "docs/releases/v1.2.0-status.json",
+    "docs/releases/v1.2-crossings/trials.csv",
+    "docs/releases/v1.2-crossings/statistics.json",
+    "docs/releases/v1.2-crossings/planning-trios.json",
+    "docs/releases/v1.2-crossings/negative-controls.json",
+    "docs/releases/v1.2-crossings/trials.svg",
+    "docs/releases/v1.2-crossings/trials.zh-CN.svg",
+    "docs/releases/v1.2-crossings/README.md",
+    "docs/releases/v1.2-crossings/README.zh-CN.md"
+  ],
+  "release_notes": [
+    "docs/releases/v1.2.0.zh-CN.md",
+    "docs/releases/v1.2.0.md",
+    "docs/releases/v1.2.0-acceptance.zh-CN.md",
+    "docs/releases/v1.2.0-acceptance.md"
+  ],
+  "sha256": {
+    "docs/releases/v1.2.0-status.json": "97f3e1727182c653a831817d69cefb2877b8dff740ed42f057b24f0258680626",
+    "docs/releases/v1.2-crossings/trials.csv": "2098f61b9f6e681592b7fd05a0e8c6b05017b5433d5ada8c3449373340226949",
+    "docs/releases/v1.2-crossings/statistics.json": "532670a5a104fbd61640a143d488a98a71cd76e420443c278d67ca912139a077",
+    "docs/releases/v1.2-crossings/planning-trios.json": "bad45e5a9f3f7bbd3859402f44e7da50c2f5a9eb19fadab105e95210ac2ee9c2",
+    "docs/releases/v1.2-crossings/negative-controls.json": "f13eeead66ba1c20890ac2fdfe7d6535a1e8be276c5688c5a4f4985f4bf287fa",
+    "docs/releases/v1.2-crossings/trials.svg": "aeef4e9d1ca7edfac9a7f609da505484ed201a4959fd3491874eb6959c1bc708",
+    "docs/releases/v1.2-crossings/trials.zh-CN.svg": "6fa21a84f44435c2fd2e41413ed8b541ae49e204d61bf20ecb9ad71e9427d1bd",
+    "docs/releases/v1.2-crossings/README.md": "47e0c1d59b1c59af37b5d26c88fe038f0bd4bc046a03983be128aac775659ad3",
+    "docs/releases/v1.2-crossings/README.zh-CN.md": "76f922d923261ca35f7dfae98bbce278f637f51f2bb847ca256a6ca516c721d9"
+  }
+}

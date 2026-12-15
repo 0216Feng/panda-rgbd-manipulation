@@ -254,6 +254,8 @@ def test_root_readmes_embed_lightweight_animated_gazebo_previews():
         page = (ROOT/name).read_text(encoding='utf-8')
         assert preview in page and 'v1.1.0-showcase.mp4?raw=1' in page
         assert '140/140' in page and '20/20' in page
+        assert '30/30' in page and '6.89 mm' in page and 'v1.2.0' in page
+        assert 'flowchart LR' in page and 'PRM' in page and 'RRT*' in page
         assert 'v1.1.0-rc.' not in page and 'recovered_cohort_' not in page
     previews = (
         "gazebo_obstacle_pick_preview.gif",
@@ -935,6 +937,12 @@ def test_public_m2_mtc_collision_smoke_retains_audits_and_source_binding():
 
 
 def test_release_records_are_machine_verifiable_without_git_tags():
+    latest = subprocess.run(
+        [sys.executable, str(ROOT / "scripts/verify_v120.py")], cwd=ROOT,
+        capture_output=True, text=True, timeout=10,
+    )
+    assert latest.returncode == 0, latest.stderr
+    assert json.loads(latest.stdout)["crossings"] == 30
     result = subprocess.run(
         [sys.executable, str(RELEASE_RECORDS)],
         cwd=ROOT,

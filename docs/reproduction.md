@@ -2,15 +2,16 @@
 
 # Reproduction and Software CI
 
-## v1.1.0
+## v1.2.0
 
 The tested stack used Ubuntu 24.04.5, ROS 2 Jazzy, Gazebo Sim 8.11.0, MoveIt 2.12.4, MTC 0.1.4 and OMPL 1.7.0. Current ROS packages can differ. Prefer the signed 2026-04-13 snapshot in the Dockerfile. Native setup below assumes compatible versions.
 
 ```bash
 python3 scripts/verify_release_records.py
 python3 scripts/verify_v110.py
-docker build -t panda-v110 .
-docker run --rm -v "$PWD/.git:/workspace/.git:ro" panda-v110 bash -lc 'SKIP_PHYSICAL=1 bash scripts/run_release_candidate_validation.sh'
+python3 scripts/verify_v120.py
+docker build -t panda-v120 .
+docker run --rm -v "$PWD/.git:/workspace/.git:ro" panda-v120 bash -lc 'SKIP_PHYSICAL=1 bash scripts/run_release_candidate_validation.sh'
 ```
 
 For a release-profile build in the pinned environment, use these options. Demonstrations and software checks add no formal credit.
@@ -24,9 +25,32 @@ source install/local_setup.bash
 python3 scripts/check_ros_graph_smoke.py --timeout-s 45
 ```
 
+## Run the three crossings
+
+Use the native build above as an ordinary user in a clean checkout. Start from unused output directories. The first two Python commands verify the installed stack without arm motion. Each `next` runs one headless simulation. Stop on refusal and retain the directory. The final commands replay results and check 102 in-memory faults.
+
+```bash
+set -e
+mkdir -p artifacts/runs
+lock=artifacts/runs/dynamic-simulation.lock
+screen=artifacts/runs/v120-screen
+python3 -B scripts/run_v12_preflight.py --output artifacts/runs/v120-preflight
+python3 -B scripts/run_v12_preflight.py --replay artifacts/runs/v120-preflight
+python3 -B scripts/diagnostics/probe_obstacle_witness.py --directory artifacts/runs/v120-contacts
+python3 -B scripts/diagnostics/probe_crossing_shutdown.py --directory artifacts/runs/v120-shutdown --lock "$lock"
+python3 -B scripts/run_dynamic_series.py register --directory "$screen" --lock "$lock"
+for trial in 1 2 3; do
+  python3 -B scripts/run_dynamic_series.py next --directory "$screen" --lock "$lock" || break
+done
+python3 -B scripts/diagnostics/report_dynamic_series.py "$screen"
+python3 -B scripts/diagnostics/challenge_dynamic_screen.py "$screen"
+```
+
+[Release notes](releases/v1.2.0.md) · [Acceptance](releases/v1.2.0-acceptance.md) · [Results](releases/v1.2-crossings/README.md)
+
 ## Public tests and archive replay
 
-The formal and independent environments each ran all 8,682 software checks. The public checkout omits private raw captures. Unit tests use simulation geometry fixtures, selected event summaries and synthetic inputs. The 341 historical replays that require private originals explicitly report skips. Set `PANDA_REPLAY_BASELINES` to a complete local baseline store to require those replays. Missing inputs then fail. Git identity tests require a Git checkout. GitHub's generated ZIP does not contain commit objects.
+The v1.2 runtime passed 8,980 software checks with the complete local archives. The public checkout omits private raw captures. Unit tests use simulation geometry fixtures, selected event summaries and synthetic inputs. The 341 historical replays that require private originals explicitly report skips. Set `PANDA_REPLAY_BASELINES` to a complete local baseline store to require those replays. Missing inputs then fail. Git identity tests require a Git checkout. GitHub's generated ZIP does not contain commit objects.
 
 `python3 scripts/verify_v110.py` checks the public inventory, denominators, group thresholds, planning failures and media digests offline. It cannot reconstruct private trajectories or substitute for the formal run.
 
@@ -65,7 +89,7 @@ The devcontainer binds the current checkout at `/workspace`, so edits target the
 
 ## CI scope
 
-The workflow uses read-only repository permissions. The image uses the signed Jazzy snapshot. CI checks the public v1.1.0 inventory, historical summaries, software for all four packages, the installed six-node synthetic graph and the read-only workcell verifier. Mount the Git metadata from a clean, credential-free public checkout read-only for source identity tests. CI retains diagnostics on failure. The local independent Ubuntu run and GitHub Actions are separate results.
+The workflow uses read-only repository permissions. The image uses the signed Jazzy snapshot. CI checks the v1.2.0 crossing results, the public v1.1.0 inventory, historical summaries, software for all four packages, the installed six-node synthetic graph and the read-only workcell verifier. Mount the Git metadata from a clean, credential-free public checkout read-only for source identity tests. CI retains diagnostics on failure. The local independent Ubuntu run and GitHub Actions are separate results.
 
 ## Simulation acceptance and planning
 

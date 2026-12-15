@@ -2,15 +2,16 @@
 
 # 复现与软件 CI
 
-## v1.1.0
+## v1.2.0
 
 发布验证使用 Ubuntu 24.04.5、ROS 2 Jazzy、Gazebo Sim 8.11.0、MoveIt 2.12.4、MTC 0.1.4、OMPL 1.7.0。ROS 滚动更新可能改变 SDK 版本。优先使用 Dockerfile 中的 2026-04-13 签名快照。以下原生安装步骤要求已有匹配版本。
 
 ```bash
 python3 scripts/verify_release_records.py
 python3 scripts/verify_v110.py
-docker build -t panda-v110 .
-docker run --rm -v "$PWD/.git:/workspace/.git:ro" panda-v110 bash -lc 'SKIP_PHYSICAL=1 bash scripts/run_release_candidate_validation.sh'
+python3 scripts/verify_v120.py
+docker build -t panda-v120 .
+docker run --rm -v "$PWD/.git:/workspace/.git:ro" panda-v120 bash -lc 'SKIP_PHYSICAL=1 bash scripts/run_release_candidate_validation.sh'
 ```
 
 在锁定环境中完整构建时使用以下选项。演示和软件检查不计入正式批次。
@@ -24,9 +25,32 @@ source install/local_setup.bash
 python3 scripts/check_ros_graph_smoke.py --timeout-s 45
 ```
 
+## 运行三种动态横穿
+
+使用上面原生构建的干净检出和普通用户账户，选择未使用的输出目录。前两条 Python 命令只做无动作预检和回放。每次 `next` 执行一项无界面仿真。出现拒绝即停并保留目录。最后两条命令复算结果并检查 102 个内存反例。
+
+```bash
+set -e
+mkdir -p artifacts/runs
+lock=artifacts/runs/dynamic-simulation.lock
+screen=artifacts/runs/v120-screen
+python3 -B scripts/run_v12_preflight.py --output artifacts/runs/v120-preflight
+python3 -B scripts/run_v12_preflight.py --replay artifacts/runs/v120-preflight
+python3 -B scripts/diagnostics/probe_obstacle_witness.py --directory artifacts/runs/v120-contacts
+python3 -B scripts/diagnostics/probe_crossing_shutdown.py --directory artifacts/runs/v120-shutdown --lock "$lock"
+python3 -B scripts/run_dynamic_series.py register --directory "$screen" --lock "$lock"
+for trial in 1 2 3; do
+  python3 -B scripts/run_dynamic_series.py next --directory "$screen" --lock "$lock" || break
+done
+python3 -B scripts/diagnostics/report_dynamic_series.py "$screen"
+python3 -B scripts/diagnostics/challenge_dynamic_screen.py "$screen"
+```
+
+[发版说明](releases/v1.2.0.zh-CN.md) · [验收规则](releases/v1.2.0-acceptance.zh-CN.md) · [横穿结果](releases/v1.2-crossings/README.zh-CN.md)
+
 ## 公开测试与本地回放
 
-正式环境与独立环境均完整执行了 8,682 项软件检查。公开检出不包含未经整理的历史原始采集。单元测试使用仿真几何夹具、事件签名摘要及合成输入，依赖私有原件的 341 项历史回放会明确报告跳过。验证历史原件时将 `PANDA_REPLAY_BASELINES` 指向完整的本地基线目录。指定后若缺文件会报错。Git 身份校验需要 Git 检出，GitHub 自动生成的 ZIP 不含提交对象。
+v1.2 运行版本使用完整本地归档通过 8,980 项软件检查。公开检出不包含未经整理的历史原始采集。单元测试使用仿真几何夹具、事件签名摘要及合成输入，依赖私有原件的 341 项历史回放会明确报告跳过。验证历史原件时将 `PANDA_REPLAY_BASELINES` 指向完整的本地基线目录。指定后若缺文件会报错。Git 身份校验需要 Git 检出，GitHub 自动生成的 ZIP 不含提交对象。
 
 `python3 scripts/verify_v110.py` 独立核对公开发布文件、全部试验分母、分组门槛、规划失败及媒体摘要。它不启动 ROS，不能代替原始轨迹回放或 160 项执行。
 
@@ -63,7 +87,7 @@ docker run --rm -it panda-manipulation:dev bash
 
 ## CI 范围
 
-工作流使用只读仓库权限。构建环境采用 Jazzy 签名快照，检查 v1.1.0 公开清单、历史回放摘要、四包软件测试、安装后的六节点合成 ROS 图和工作站只读验证器。Git 身份测试需要完整公开工作区，将不含凭据的公开检出的 Git 元数据只读挂载到容器。测试失败仍保留诊断。独立 Ubuntu 的本地结果与 GitHub Actions 分别报告。
+工作流使用只读仓库权限。构建环境采用 Jazzy 签名快照，检查 v1.2.0 横穿数据、v1.1.0 公开清单、历史回放摘要、四包软件测试、安装后的六节点合成 ROS 图和工作站只读验证器。Git 身份测试需要完整公开工作区，将不含凭据的公开检出的 Git 元数据只读挂载到容器。测试失败仍保留诊断。独立 Ubuntu 的本地结果与 GitHub Actions 分别报告。
 
 ## 仿真验收与规划
 

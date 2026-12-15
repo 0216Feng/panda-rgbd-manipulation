@@ -40,10 +40,11 @@ def verify():
     status = read(RELEASE/'v1.1.0-status.json')
     record = read(RELEASE/'manifests/v1.1.0.json')
     summary = read(BASE/'release_summary.json')
-    require(record['version'] == (ROOT/'VERSION').read_text().strip() == status['version'] == '1.1.0'
+    require(record['version'] == status['version'] == '1.1.0'
             and record['status'] == 'stable' and record['tag'] == 'v1.1.0', 'release metadata')
     packages = list((ROOT/'src').glob('*/package.xml'))
-    require(len(packages) == 4 and all(ET.parse(p).findtext('version') == '1.1.0' for p in packages),
+    current = (ROOT/'VERSION').read_text().strip()
+    require(len(packages) == 4 and all(ET.parse(p).findtext('version') == current for p in packages),
             'package versions')
     require(summary['validation_source_commit'] == status['latest_physical_source']
             == record['runtime_evidence_commit'] == SOURCE and

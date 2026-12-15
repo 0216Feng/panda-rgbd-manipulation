@@ -2,6 +2,12 @@
 
 # Changelog
 
+## [1.2.0](docs/releases/v1.2.0.md) · 2026-12-15
+
+Panda completed 30/30 pick-and-place tasks with moving obstacles in Gazebo, including return home. Ten fast, ten delayed and ten slow crossings yielded 6.89 mm mean placement error. No contact with the crossing obstacle was detected across 2,486,795 observed physics steps.
+
+Added depth-based obstacle prediction, measured-stop replanning, per-step obstacle monitoring and independent replay of 102 fault cases.
+
 ## [1.1.0](docs/releases/v1.1.0.md) · 2026-12-15
 
 Released 15 December 2026. All seven simulation gates closed. Both workflows passed 140 pick-and-place tasks and 20 independent moving-stop checks in total. The planning ablation returned 65/90 successful plans and did not demonstrate an advantage for the custom cost.

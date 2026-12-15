@@ -3,36 +3,48 @@
 
 # Panda RGB-D 机械臂抓取系统
 
-Franka Panda 通过 RGB-D 自主定位工件，在 Gazebo 中完成避障抓放。Python 和 C++ 两条流程都能从实测关节状态出发，独立完成整轮任务。
+Franka Panda 在 Gazebo 中自主抓放工件。移动障碍进入预计路径时，系统取消当前轨迹，通过关节反馈确认停稳，再从实测姿态重新规划，完成抓取、放置与回零。
 
-**140/140 次抓放成功** · **20/20 次运动中停止通过** · **最大放置误差 3.22 mm**
+**v1.2.0 · 30/30 次动态避障抓放成功** · **平均落点误差 6.89 mm** · **横穿障碍接触 0 次**
 
 [![Panda 抓起红色工件，经过中央高障碍并放稳，二倍速预览](docs/assets/demo/v1.1.0-showcase-preview.gif)](docs/assets/demo/v1.1.0-showcase.mp4?raw=1)
 
-[观看 101 秒完整演示](docs/assets/demo/v1.1.0-showcase.mp4?raw=1) · ROS 2 Jazzy · MoveIt 2 · Gazebo Harmonic
+[观看 101 秒静态避障演示](docs/assets/demo/v1.1.0-showcase.mp4?raw=1) · ROS 2 Jazzy · MoveIt 2 · Gazebo Harmonic
 
 ## 从识别到放置
 
-相机先用彩色图像找出工件，再用深度点云确定三维位置。机械臂接近目标、闭合双指、抬升工件，带载绕过障碍，下降放稳后松爪、撤离并回零。转运期间持续检查工件与周围物体的间隙。
+静态布局支持无标记 RGB-D 定位。动态横穿场景用 ArUco 定位工件，用深度点云跟踪障碍物。机械臂接近目标、闭合双指、抬升工件，带载绕过障碍，下降放稳后松爪、撤离并回零。转运期间持续检查工件与周围物体的间隙。
 
 ```mermaid
 flowchart LR
     A["RGB-D 相机"] --> B["无标记定位"]
     B --> C["目标位姿与碰撞场景"]
+    A --> I["ArUco 定位与障碍预测"] --> C
     C --> D["Python 任务编排"]
     C --> E["C++ / MTC 分阶段规划"]
     D --> F["ros2_control 臂与夹爪"]
     E --> F
     F --> G["Gazebo 仿真"]
     G --> H["独立位姿与关节反馈"]
+    H --> D
 ```
 
 - **Python** 根据几何条件筛选抓取候选并评分，结合 OMPL 全局规划和笛卡尔直线运动完成精细接近与放置。
 - **C++ / MoveIt Task Constructor** 按抓取、转运、释放和回零组织任务阶段，生成候选分支并检查带载轨迹能否在时限内执行。
 
-## 各场景表现
+## 移动障碍横穿
 
-两个后端共用 80 份 RGB-D 输入。下表列出两端各自的完成次数，以及每种布局中两端记录到的最大放置误差。
+跟踪器用深度点云估计障碍物的运动方向和速度，预测未来 0.65 秒内它可能占据的空间。MoveIt 检查剩余轨迹，Python 流程在停稳后调用 RRTConnect 重新规划。三种场景的平均抬升高度为 **129.54 mm**。
+
+| 场景 | 完成抓放并回零 | 平均落点误差 |
+| --- | ---: | ---: |
+| 快速横穿 | 10/10 | 5.66 mm |
+| 延迟横穿 | 10/10 | 7.12 mm |
+| 慢速横穿 | 10/10 | 7.90 mm |
+
+## 静态布局与运动中停止
+
+v1.1 的两条流程共用 80 份 RGB-D 输入，完成 **140/140 次抓放**和 **20/20 次运动中停止**。静态布局最大放置误差为 **3.22 mm**。
 
 | 场景 | Python | C++ / MTC | 最大放置误差 |
 | --- | ---: | ---: | ---: |
@@ -56,4 +68,4 @@ flowchart LR
 
 PRM 三种配置全部有解。在本组实验中，RRT* 采用自定义代价时求解成功的任务较少。
 
-[快速上手](docs/reproduction.zh-CN.md) · [完整结果](artifacts/baselines/v1.1.0/README.zh-CN.md) · [规划数据](artifacts/baselines/v1.1.0/planning/README.zh-CN.md) · [v1.1.0 发版说明](docs/releases/v1.1.0.zh-CN.md)
+[快速上手](docs/reproduction.zh-CN.md) · [横穿结果与图表](docs/releases/v1.2-crossings/README.zh-CN.md) · [双后端数据](artifacts/baselines/v1.1.0/README.zh-CN.md) · [规划数据](artifacts/baselines/v1.1.0/planning/README.zh-CN.md) · [v1.2.0 发版说明](docs/releases/v1.2.0.zh-CN.md)

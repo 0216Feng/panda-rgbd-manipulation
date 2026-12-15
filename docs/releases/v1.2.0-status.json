@@ -1,0 +1,64 @@
+{
+  "version": "1.2.0",
+  "scope": "Gazebo moving-obstacle recovery, Python and RRTConnect",
+  "runtime_evidence_commit": "9551591f4f720cd01a9a8efc91a79769dae6298a",
+  "previous_release": "v1.1.0",
+  "simulation_only": true,
+  "screen": {
+    "passed": 3,
+    "planned": 3,
+    "credit_in_matrix": 0,
+    "plan_sha256": "6780268814700088245a29ab5fdc28b57b7244afb2ef4df86f036ad83897de69",
+    "chain_head": "0152d861e1a113feb2cd14c99ea9e19ffb3679a65ac936203531698e088905ce",
+    "negative_controls": 102
+  },
+  "matrix": {
+    "attempts": 30,
+    "passed": 30,
+    "unrun": 0,
+    "attempts_per_scene": 10,
+    "policy": "dynamic_crossing_series_v2",
+    "plan_sha256": "ed781207527a83a422dcb7952085a3f6114c2f9340a332b1d336e8be46fccf0d",
+    "chain_head": "3bdb1c367be2030c3329a826ce8bbfb8564ca7c032fee600cd324fb3080c63a5",
+    "observed_steps": 2486795,
+    "obstacle_contact_steps": 0
+  },
+  "retained_previous_series": {
+    "commit": "9e23c45ed5277090dbbbb7d80d281cc1a4f8a90a",
+    "plan_sha256": "720954196b1e6a778bce26b9ec1096484c6046e20f0feff8ab5c55c61320f480",
+    "passed": 0,
+    "refused": 1,
+    "unrun": 29,
+    "stage": "fast_crossing / approach recovery timeout",
+    "moveit_exit": -11,
+    "pooled": false
+  },
+  "planning": {
+    "ids": [
+      10,
+      11,
+      12,
+      76,
+      77,
+      78
+    ],
+    "execution_enabled": false,
+    "solved": 4,
+    "unsolved": [
+      10,
+      76
+    ]
+  },
+  "follow_up": {
+    "short_lead_slots": [
+      20,
+      30
+    ],
+    "max_placement_error_slot": 27,
+    "issues": [
+      "MoveIt shutdown during active planning",
+      "Gazebo shutdown after first cloud",
+      "RRTstar objective cost at fixed three-second budget"
+    ]
+  }
+}

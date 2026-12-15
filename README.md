@@ -3,36 +3,48 @@
 
 # Panda RGB-D Manipulation
 
-Franka Panda locates a workpiece with RGB-D and moves it past obstacles in Gazebo. The Python and C++ workflows each complete the task from measured joint states through release and return home.
+Franka Panda picks and places a workpiece in Gazebo. When a moving obstacle intersects the predicted path, the arm cancels its trajectory, confirms standstill from joint feedback and replans from the measured pose to finish the task.
 
-**140/140 successful picks** · **20/20 in-motion stops** · **3.22 mm maximum placement error**
+**v1.2.0 · 30/30 crossings completed** · **6.89 mm mean placement error** · **Zero contacts with the crossing obstacle**
 
 [![Panda lifts the red block, moves past the central barrier and places it upright, 2× preview](docs/assets/demo/v1.1.0-showcase-preview.gif)](docs/assets/demo/v1.1.0-showcase.mp4?raw=1)
 
-[Watch the full 101-second demo](docs/assets/demo/v1.1.0-showcase.mp4?raw=1) · ROS 2 Jazzy · MoveIt 2 · Gazebo Harmonic
+[Watch the 101-second static obstacle demo](docs/assets/demo/v1.1.0-showcase.mp4?raw=1) · ROS 2 Jazzy · MoveIt 2 · Gazebo Harmonic
 
 ## From perception to placement
 
-Color segmentation locates the workpiece in the image. Depth points refine its 3D position. The arm approaches, closes both fingers, lifts the load and moves past the barrier while checking clearance. It then lowers the block, releases it, retreats and returns home.
+Static layouts support markerless RGB-D localization. The crossing demo uses ArUco for the workpiece and depth points for the moving obstacle. The arm approaches, closes both fingers, lifts the load and moves past the barrier while checking clearance. It then lowers the block, releases it, retreats and returns home.
 
 ```mermaid
 flowchart LR
     A["RGB-D camera"] --> B["Markerless localization"]
     B --> C["Target pose and collision scene"]
+    A --> I["ArUco and obstacle prediction"] --> C
     C --> D["Python orchestration"]
     C --> E["C++ / MTC stages"]
     D --> F["ros2_control arm and gripper"]
     E --> F
     F --> G["Gazebo"]
     G --> H["Independent pose and joint feedback"]
+    H --> D
 ```
 
 - **Python** filters and scores candidate grasps, combining global OMPL planning with straight Cartesian motions for approach and placement.
 - **C++ / MoveIt Task Constructor** organizes grasp, transfer, release and return into stages, generates candidate branches and checks loaded trajectories against the available execution time.
 
-## Results by scene
+## Moving obstacles
 
-Both workflows used the same 80 RGB-D inputs. Each row shows outcomes by backend and the largest placement error observed across both.
+A depth camera tracks the obstacle. MoveIt checks the remaining path against the space the obstacle is predicted to occupy over the next 0.65 seconds. The Python workflow uses RRTConnect to replan after the arm stops. Mean lift across all crossings was **129.54 mm**.
+
+| Scene | Placed and returned home | Mean placement error |
+| --- | ---: | ---: |
+| Fast crossing | 10/10 | 5.66 mm |
+| Delayed crossing | 10/10 | 7.12 mm |
+| Slow crossing | 10/10 | 7.90 mm |
+
+## Static layouts and in-motion stops
+
+In v1.1 the two workflows shared 80 RGB-D inputs, completing **140/140 picks** and **20/20 in-motion stops**. Maximum placement error across the static layouts was **3.22 mm**.
 
 | Scene | Python | C++ / MTC | Max placement error |
 | --- | ---: | ---: | ---: |
@@ -56,4 +68,4 @@ A custom OMPL objective integrates Jacobian conditioning and joint-limit margins
 
 PRM solved every case in all three configurations. With the same planning budget, RRT* solved fewer cases with the custom cost.
 
-[Quick start](docs/reproduction.md) · [Full results](artifacts/baselines/v1.1.0/README.md) · [Planning data](artifacts/baselines/v1.1.0/planning/README.md) · [v1.1.0 release notes](docs/releases/v1.1.0.md)
+[Quick start](docs/reproduction.md) · [Crossing results and plots](docs/releases/v1.2-crossings/README.md) · [Two-backend results](artifacts/baselines/v1.1.0/README.md) · [Planning data](artifacts/baselines/v1.1.0/planning/README.md) · [v1.2.0 release notes](docs/releases/v1.2.0.md)
