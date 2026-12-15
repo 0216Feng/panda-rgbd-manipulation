@@ -170,6 +170,21 @@ def review(folder):
         )
         if connect:
             entry["stages"] = check_trace(log, reports, objective, solved)
+            ranges = re.findall(r"BOUNDED_SEED_V1 range=([\d.]+)", log)
+            require(
+                len(ranges) == len(reports) > 0 and all(float(v) == 0.35 for v in ranges),
+                "unconfirmed RRTConnect range",
+            )
+            entry["extension_range"] = 0.35
+            margins = re.findall(r"WORLD_MARGIN_V1 checks=(\d+) rejected=(\d+)", log)
+            require(
+                len(margins) == len(reports)
+                and all(0 <= int(rejected) <= int(count) for count, rejected in margins),
+                "missing clearance counters",
+            )
+            if solved and trial["task"]["scene_profile"] == "barrier":
+                require(all(int(count) > 0 for count, _ in margins), "missing world checks")
+            entry["clearance_checks"] = [int(count) for count, _ in margins]
         entries.append(entry)
     return dict(
         commit=plan["source_commit"],

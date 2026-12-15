@@ -47,6 +47,16 @@ struct ShortcutDeadline
   };
 };
 
+// Limit extensions in the planning space, not joint velocity or resolution.
+// A shorter seed leaves the shared budget available for local improvements.
+inline double extension_range(double configured)
+{
+  if (!std::isfinite(configured) || configured < 0.0) {
+    throw std::invalid_argument("invalid RRTConnect extension range");
+  }
+  return configured == 0.0 ? 0.35 : std::min(configured, 0.35);
+}
+
 struct Refinement
 {
   unsigned attempts{0}, accepted{0};
@@ -125,6 +135,8 @@ public:
   ob::PlannerStatus solve(const ob::PlannerTerminationCondition & external) override
   {
     const auto begin = Clock::now();
+    RCLCPP_INFO(rclcpp::get_logger("feasible_first"),
+      "BOUNDED_SEED_V1 range=%.9f", getRange());
     const auto elapsed = [&]() {return std::chrono::duration<double>(Clock::now() - begin).count();};
     const auto limit = begin + std::chrono::duration_cast<Clock::duration>(
       std::chrono::duration<double>(budget_ - 0.10));

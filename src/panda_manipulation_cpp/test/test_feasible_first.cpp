@@ -62,6 +62,15 @@ TEST(FeasibleDeadline, ExpiredWindowCannotPoisonFutureChecks)
   EXPECT_FALSE(guard.expired());
 }
 
+TEST(FeasibleRange, CapOnlyAffectsLongOrAutomaticExtensions)
+{
+  EXPECT_DOUBLE_EQ(extension_range(0.0), 0.35);
+  EXPECT_DOUBLE_EQ(extension_range(0.12), 0.12);
+  EXPECT_DOUBLE_EQ(extension_range(4.5), 0.35);
+  EXPECT_THROW(extension_range(-0.1), std::invalid_argument);
+  EXPECT_THROW(extension_range(std::numeric_limits<double>::infinity()), std::invalid_argument);
+}
+
 TEST_F(FeasibleTest, FreeChordPreservesEndpoints)
 {
   auto path = seed();

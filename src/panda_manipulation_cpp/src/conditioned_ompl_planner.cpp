@@ -671,7 +671,7 @@ public:
         evaluator->deadline = std::make_shared<staged::ShortcutDeadline>();
         auto planner = std::make_shared<staged::FeasibleFirst>(
           si, req.allowed_planning_time, objective_enabled_, evaluator->deadline);
-        planner->setRange(original_planner->getRange());
+        planner->setRange(staged::extension_range(original_planner->getRange()));
         setup->setPlanner(planner);
         context->simplifySolutions(false);
       }
