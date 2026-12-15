@@ -51,6 +51,17 @@ TEST(FeasibleMargin, RequiresFiniteDistanceAndRejectsTheFirstPilot)
   EXPECT_TRUE(enough_clearance(0.015));
 }
 
+TEST(FeasibleDeadline, ExpiredWindowCannotPoisonFutureChecks)
+{
+  ShortcutDeadline guard;
+  EXPECT_FALSE(guard.expired());
+  {
+    ShortcutDeadline::Window window(guard, Clock::now() - std::chrono::seconds(1));
+    EXPECT_TRUE(guard.expired());
+  }
+  EXPECT_FALSE(guard.expired());
+}
+
 TEST_F(FeasibleTest, FreeChordPreservesEndpoints)
 {
   auto path = seed();

@@ -151,6 +151,7 @@ public:
 
 #ifdef PANDA_FEASIBLE_FIRST
   planning_scene::PlanningSceneConstPtr clearance_scene;
+  std::shared_ptr<staged::ShortcutDeadline> deadline;
   std::atomic<std::uint64_t> clearance_queries{0}, clearance_rejections{0};
 
   bool has_clearance(const ob::State * state)
@@ -162,6 +163,7 @@ public:
     robot.update();
     collision_detection::DistanceRequest req;
     req.enable_signed_distance = true;
+    req.distance_threshold = 0.008;
     req.acm = &clearance_scene->getAllowedCollisionMatrix();
     collision_detection::DistanceResult result;
     clearance_scene->getCollisionEnv()->distanceRobot(req, result, robot);
@@ -225,6 +227,9 @@ public:
 private:
   bool allowed(const ob::State * state) const
   {
+#ifdef PANDA_FEASIBLE_FIRST
+    if (evaluator_->deadline && evaluator_->deadline->expired()) {return false;}
+#endif
     const ConditioningCallbackTiming::Scope timing(evaluator_->validity_profile);
     bool valid = conditioning_allowed(evaluator_->evaluate(state), evaluator_->policy);
 #ifdef PANDA_FEASIBLE_FIRST
@@ -663,8 +668,9 @@ public:
         auto original_planner = std::dynamic_pointer_cast<ompl::geometric::RRTConnect>(
           setup->getPlanner());
         if (!original_planner) {throw std::runtime_error("expected RRTConnect");}
+        evaluator->deadline = std::make_shared<staged::ShortcutDeadline>();
         auto planner = std::make_shared<staged::FeasibleFirst>(
-          si, req.allowed_planning_time, objective_enabled_);
+          si, req.allowed_planning_time, objective_enabled_, evaluator->deadline);
         planner->setRange(original_planner->getRange());
         setup->setPlanner(planner);
         context->simplifySolutions(false);

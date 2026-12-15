@@ -7,6 +7,7 @@
 #include <ompl/geometric/planners/rrt/RRTConnect.h>
 #include <rclcpp/logger.hpp>
 #include <rclcpp/logging.hpp>
+#include <atomic>
 #include <chrono>
 #include <cmath>
 
@@ -23,6 +24,28 @@ inline bool enough_clearance(double distance)
 {
   return std::isfinite(distance) && distance >= 0.007;
 }
+
+// Only provisional shortcuts may be interrupted. No state is marked invalid
+// just because the optimizer has run out of time.
+struct ShortcutDeadline
+{
+  std::atomic<Clock::duration::rep> until{Clock::duration::max().count()};
+
+  bool expired() const
+  {
+    return Clock::now().time_since_epoch().count() >= until.load();
+  }
+
+  struct Window
+  {
+    ShortcutDeadline & clock;
+    Window(ShortcutDeadline & clock, Clock::time_point limit) : clock(clock)
+    {
+      clock.until.store(limit.time_since_epoch().count());
+    }
+    ~Window() {clock.until.store(Clock::duration::max().count());}
+  };
+};
 
 struct Refinement
 {
@@ -70,10 +93,12 @@ inline bool shorten(og::PathGeometric & path, const ob::OptimizationObjectivePtr
           if (next <= a || next >= b || i + 1 == states.size()) {trial.append(states[i]);}
           offset = next;
         }
-        if (stop || !trial.check() || stop) {continue;}
+        if (stop) {return true;}
         const auto cost = trial.cost(objective);
+        // Only spend collision queries on proposals that improve the incumbent.
         if (!stop && std::isfinite(cost.value()) && cost.value() >= 0 &&
-          cost.value() < best.value() - 1e-10 && objective->isCostBetterThan(cost, best))
+          cost.value() < best.value() - 1e-10 && objective->isCostBetterThan(cost, best) &&
+          trial.check() && !stop)
         {
           path = trial;
           best = cost;
@@ -90,8 +115,9 @@ inline bool shorten(og::PathGeometric & path, const ob::OptimizationObjectivePtr
 class FeasibleFirst final : public og::RRTConnect
 {
 public:
-  FeasibleFirst(const ob::SpaceInformationPtr & si, double budget, bool refine)
-  : og::RRTConnect(si), budget_(budget), refine_(refine)
+  FeasibleFirst(const ob::SpaceInformationPtr & si, double budget, bool refine,
+    std::shared_ptr<ShortcutDeadline> deadline)
+  : og::RRTConnect(si), budget_(budget), refine_(refine), deadline_(std::move(deadline))
   {
     setName(refine ? "ConnectThenRefine" : "ConnectSeed");
   }
@@ -100,7 +126,9 @@ public:
   {
     const auto begin = Clock::now();
     const auto elapsed = [&]() {return std::chrono::duration<double>(Clock::now() - begin).count();};
-    const ob::PlannerTerminationCondition cutoff([&]() {return elapsed() >= budget_ - 0.05;});
+    const auto limit = begin + std::chrono::duration_cast<Clock::duration>(
+      std::chrono::duration<double>(budget_ - 0.10));
+    const ob::PlannerTerminationCondition cutoff([&]() {return Clock::now() >= limit;});
     const auto stop = ob::plannerOrTerminationCondition(external, cutoff);
     const auto status = og::RRTConnect::solve(stop);
     const double first = elapsed();
@@ -108,10 +136,14 @@ public:
       return ob::PlannerStatus::TIMEOUT;
     }
     auto path = std::dynamic_pointer_cast<og::PathGeometric>(pdef_->getSolutionPath());
-    if (!path || !path->check()) {return ob::PlannerStatus::INVALID_GOAL;}
+    if (!path || (!refine_ && !path->check())) {return ob::PlannerStatus::INVALID_GOAL;}
     Refinement stats;
-    if (refine_ && !shorten(*path, pdef_->getOptimizationObjective(), stop, stats)) {
-      return ob::PlannerStatus::TIMEOUT;
+    if (refine_) {
+      // shorten validates the seed once before considering any modification.
+      ShortcutDeadline::Window window(*deadline_, limit);
+      if (!shorten(*path, pdef_->getOptimizationObjective(), stop, stats)) {
+        return ob::PlannerStatus::TIMEOUT;
+      }
     }
     if (external || elapsed() > budget_) {return ob::PlannerStatus::TIMEOUT;}
     RCLCPP_INFO(rclcpp::get_logger("feasible_first"),
@@ -123,6 +155,7 @@ public:
 private:
   double budget_;
   bool refine_;
+  std::shared_ptr<ShortcutDeadline> deadline_;
 };
 }  // namespace staged
 }  // namespace panda_manipulation_cpp
