@@ -18,7 +18,9 @@ def test_fixture_copies_are_finite_and_not_shared(name):
 
 
 def test_fixture_names_are_distinct_and_preserve_original_default():
-    assert len({tuple(joint_fixture(name)['goal_positions']) for name in JOINT_FIXTURES}) == 3
+    original = ('baseline', 'mirrored', 'wide')
+    assert len({tuple(joint_fixture(name)['goal_positions']) for name in original}) == 3
+    assert len({tuple(joint_fixture(name)['goal_positions']) for name in JOINT_FIXTURES}) == 43
     assert joint_fixture('baseline')['start_positions'] == [0, -.785, 0, -2.356, 0, 1.571, .785]
     with pytest.raises(ValueError):
         joint_fixture('unknown')

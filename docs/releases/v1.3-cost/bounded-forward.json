@@ -1,0 +1,267 @@
+{
+  "commit": "2d33b43c52eaf9046e1ece1ef31117dcf26a4c1c",
+  "entries": [
+    {
+      "clearance": null,
+      "closure": true,
+      "cost": 4.229034,
+      "length": 2.446585,
+      "log_sha256": "1172822ea35fd04676428fc825b2a4cc3d9afc195583e5de386063f48e8ac556",
+      "margin_log": [],
+      "mode": "upstream",
+      "planner": "RRTstarkConfigDefault",
+      "planning_interface_s": 9.134163000000001,
+      "quality": null,
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 71,
+      "solve_s": [],
+      "solved": true,
+      "task": "baseline_free"
+    },
+    {
+      "clearance": null,
+      "closure": true,
+      "cost": null,
+      "length": null,
+      "log_sha256": "3bb47201833e885bcc520ade5ba917b8f63b43aeffcd74d12de6e6fa2aa68f9d",
+      "margin_log": [],
+      "mode": "objective",
+      "planner": "RRTstarkConfigDefault",
+      "planning_interface_s": 9.164335000000001,
+      "quality": null,
+      "reason": "Failing stage(s):\nreturn home (0/1):",
+      "seed": 71,
+      "solve_s": [
+        3.020142615,
+        3.039883927,
+        3.041538746
+      ],
+      "solved": false,
+      "task": "baseline_free"
+    },
+    {
+      "clearance": null,
+      "closure": true,
+      "cost": null,
+      "length": null,
+      "log_sha256": "b8cf18057731e1fd38acbe9b6165084b805f44ec90416d4e20a7d77be4429a4e",
+      "margin_log": [
+        "checks=0 rejected=0"
+      ],
+      "mode": "control",
+      "planner": "RRTConnectkConfigDefault",
+      "planning_interface_s": 0.40853,
+      "quality": null,
+      "reason": "Failing stage(s):\nmove to pre-grasp (0/1):",
+      "seed": 71,
+      "solve_s": [
+        0.06209976
+      ],
+      "solved": false,
+      "stages": [
+        {
+          "accepted": 0,
+          "attempts": 0,
+          "final": 0,
+          "first_s": 0.024399011,
+          "initial": 0,
+          "search_s": 0.048967434
+        }
+      ],
+      "task": "baseline_free"
+    },
+    {
+      "clearance": null,
+      "closure": true,
+      "cost": 4.229555,
+      "length": 2.446905,
+      "log_sha256": "3f81d1bdb4c253c04ca062afc6c6ceff6a2f8ddc6b079235c48d54c5d59eb2e2",
+      "margin_log": [
+        "checks=0 rejected=0",
+        "checks=0 rejected=0",
+        "checks=0 rejected=0"
+      ],
+      "mode": "objective",
+      "planner": "RRTConnectkConfigDefault",
+      "planning_interface_s": 0.258089,
+      "quality": null,
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 71,
+      "solve_s": [
+        0.055162804,
+        0.059735807,
+        0.060048396
+      ],
+      "solved": true,
+      "stages": [
+        {
+          "accepted": 1,
+          "attempts": 1,
+          "final": 1.92805694942,
+          "first_s": 0.02515666,
+          "initial": 23.7036137491,
+          "search_s": 0.053884908
+        },
+        {
+          "accepted": 1,
+          "attempts": 1,
+          "final": 3.10595335998,
+          "first_s": 0.026363546,
+          "initial": 25.7153808752,
+          "search_s": 0.058884934
+        },
+        {
+          "accepted": 1,
+          "attempts": 1,
+          "final": 3.70751130135,
+          "first_s": 0.031974579,
+          "initial": 23.3030968949,
+          "search_s": 0.059542951
+        }
+      ],
+      "task": "baseline_free"
+    },
+    {
+      "clearance": 0.002779,
+      "closure": true,
+      "cost": 10.224707,
+      "length": 5.660458,
+      "log_sha256": "a15203d6d549e1e10fda2e975229e83cf261d2ef1d2c66cf87b78ea216148975",
+      "margin_log": [],
+      "mode": "upstream",
+      "planner": "RRTstarkConfigDefault",
+      "planning_interface_s": 9.286456,
+      "quality": false,
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 42,
+      "solve_s": [],
+      "solved": true,
+      "task": "wide_barrier"
+    },
+    {
+      "clearance": null,
+      "closure": true,
+      "cost": null,
+      "length": null,
+      "log_sha256": "c5a7bc4994596d27bd0fa7c36431ccf1650e80b72da5543b9cdc127105bf80a1",
+      "margin_log": [],
+      "mode": "objective",
+      "planner": "RRTstarkConfigDefault",
+      "planning_interface_s": 6.093014,
+      "quality": false,
+      "reason": "Failing stage(s):\ntransfer above place (0/1):",
+      "seed": 42,
+      "solve_s": [
+        3.01388631,
+        3.034030798
+      ],
+      "solved": false,
+      "task": "wide_barrier"
+    },
+    {
+      "clearance": null,
+      "closure": true,
+      "cost": null,
+      "length": null,
+      "log_sha256": "a0c5cc3751e5de64541326e958d2199ec5731730012055d39bd8e687b4722ba1",
+      "margin_log": [
+        "checks=6464 rejected=0",
+        "checks=13587 rejected=0",
+        "checks=7400 rejected=0"
+      ],
+      "mode": "control",
+      "planner": "RRTConnectkConfigDefault",
+      "planning_interface_s": 5.757034,
+      "quality": false,
+      "reason": "Failing stage(s):\nreturn home (0/1):",
+      "seed": 42,
+      "solve_s": [
+        0.536177617,
+        0.962904982,
+        0.53331913
+      ],
+      "solved": false,
+      "stages": [
+        {
+          "accepted": 0,
+          "attempts": 0,
+          "final": 0,
+          "first_s": 0.26762145,
+          "initial": 0,
+          "search_s": 0.525073953
+        },
+        {
+          "accepted": 0,
+          "attempts": 0,
+          "final": 0,
+          "first_s": 0.484426703,
+          "initial": 0,
+          "search_s": 0.951715698
+        },
+        {
+          "accepted": 0,
+          "attempts": 0,
+          "final": 0,
+          "first_s": 0.278560002,
+          "initial": 0,
+          "search_s": 0.531345412
+        }
+      ],
+      "task": "wide_barrier"
+    },
+    {
+      "clearance": 0.007018,
+      "closure": true,
+      "cost": 7.50728,
+      "length": 4.310977,
+      "log_sha256": "3ff0872c1593ba74efb97b291401d0f14a8631d3af38be3d52fabe1554f8ddf6",
+      "margin_log": [
+        "checks=7705 rejected=0",
+        "checks=34100 rejected=3",
+        "checks=32998 rejected=42"
+      ],
+      "mode": "objective",
+      "planner": "RRTConnectkConfigDefault",
+      "planning_interface_s": 6.221981,
+      "quality": true,
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 42,
+      "solve_s": [
+        0.541069723,
+        2.902857923,
+        2.584267924
+      ],
+      "solved": true,
+      "stages": [
+        {
+          "accepted": 1,
+          "attempts": 1,
+          "final": 3.69638194639,
+          "first_s": 0.249372115,
+          "initial": 22.1270480782,
+          "search_s": 0.53858142
+        },
+        {
+          "accepted": 15,
+          "attempts": 26,
+          "final": 8.49807199873,
+          "first_s": 0.269079611,
+          "initial": 24.5094093229,
+          "search_s": 2.90004282
+        },
+        {
+          "accepted": 9,
+          "attempts": 99,
+          "final": 4.88060430259,
+          "first_s": 0.28200316,
+          "initial": 26.631453772,
+          "search_s": 2.583605116
+        }
+      ],
+      "task": "wide_barrier"
+    }
+  ],
+  "formal_credit": 0,
+  "order": "forward",
+  "plan_sha256": "cb05d52ded58a838df4db592d265ab9f22b28b0d51f47258120322f1f12d9ca8"
+}

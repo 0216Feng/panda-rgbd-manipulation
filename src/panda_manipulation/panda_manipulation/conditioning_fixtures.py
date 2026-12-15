@@ -23,6 +23,37 @@ JOINT_FIXTURES = {
 }
 
 
+# The first 40 held-out problems vary all three joint vectors independently.
+# Keep the named v1 fixtures and the original matrix/seed order unchanged.
+V13_FAMILIES = (
+    ("baseline", "none"), ("wide", "barrier"), ("mirrored", "barrier"),
+    ("wide", "none"), ("baseline", "barrier"),
+)
+
+
+def v13_case(index):
+    if type(index) is not int or not 0 <= index < 40:
+        raise ValueError("v1.3 held-out case index")
+    base, scene = V13_FAMILIES[index % len(V13_FAMILIES)]
+    name = f"v13_{index + 1:02d}_{base}_{scene}"
+    return name, base, scene, 1301001 + 37 * index
+
+
+def _held_out_fixture(index):
+    from hashlib import sha256
+    name, base, _, _ = v13_case(index)
+    result = deepcopy(JOINT_FIXTURES[base])
+    for key, values in result.items():
+        for joint, angle in enumerate(values):
+            identity = f"v13-layout-01/{name}/{key}/{joint}"
+            draw = int.from_bytes(sha256(identity.encode("ascii")).digest()[:4], "big")
+            values[joint] = round(angle + 0.08 * (draw / 2**31 - 1.0), 5)
+    return name, result
+
+
+JOINT_FIXTURES.update(_held_out_fixture(index) for index in range(40))
+
+
 def joint_fixture(name):
     """Return a defensive copy; actual bounds/collision checks use the robot model."""
     if name not in JOINT_FIXTURES:

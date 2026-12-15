@@ -11,7 +11,7 @@ The primary audience is manipulation and motion planning engineers. Use C++ for 
 - The [v1.1 two-backend baseline](../artifacts/baselines/v1.1.0/README.md) covers 140 static-layout pick-and-place tasks and 20 in-motion stops. Preserve that evidence.
 - The [v1.2 recovery](releases/v1.2-crossings/README.md) completed 30/30 Gazebo trials across three speed and delay combinations with 6.89 mm mean placement error. All 30 interruptions occurred before grasping. The obstacle stopped on path invalidation and the tracker latched its position. No crossing obstacle contact was observed in 2,486,795 physics steps. Continuous motion and loaded disturbances need separate experiments.
 - Recomputing the [same trial data](releases/v1.2-crossings/trials.csv) gives 29/30 placements within 10 mm and 10/30 within 5 mm. Predicted lead in trials 20 and 30 was 0.10 s along the planned trajectory. Measure observation-to-standstill latency and minimum clearance separately.
-- [v1.2.0 shipped](https://github.com/0216Feng/panda-rgbd-manipulation/releases/tag/v1.2.0) at `09728d12`. The unpublished v1.3 experiment branched from `9e31168`. See the [retrospective and proposed next objective](releases/v1.2.0-review.md). Retrieve the old roadmap with `git show 9e31168:docs/roadmap.md`.
+- [v1.2.0 shipped](https://github.com/0216Feng/panda-rgbd-manipulation/releases/tag/v1.2.0) at `09728d12`. The unpublished v1.3 experiment branched from `9e31168`. See the [retrospective and confirmed v1.3 objective](releases/v1.2.0-review.md). Retrieve the old roadmap with `git show 9e31168:docs/roadmap.md`.
 
 ## Version plan
 

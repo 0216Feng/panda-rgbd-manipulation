@@ -11,7 +11,7 @@
 - [v1.1 双后端基线](../artifacts/baselines/v1.1.0/README.zh-CN.md)完成 140 次静态布局抓放与 20 次运动中停止。保留原版证据。
 - [v1.2 动态恢复](releases/v1.2-crossings/README.zh-CN.md)在三种速度和延迟组合下完成 30/30 次 Gazebo 任务，平均落点误差 6.89 mm。30 次中断都发生在抓取前，障碍收到路径失效事件后停止，跟踪器锁定位置。2,486,795 个物理步均未检出动态障碍接触。该批次覆盖受控恢复，持续移动与带载干扰另行验证。
 - 按[同一批数据](releases/v1.2-crossings/trials.csv)复算，误差 ≤10 mm 有 29/30，≤5 mm 有 10/30。第 20、30 项预测提前量为 0.10 s，该值沿规划轨迹计算。另测从观测到实测静止的延迟及其间的最小净空。
-- [v1.2.0 已发布](https://github.com/0216Feng/panda-rgbd-manipulation/releases/tag/v1.2.0)，提交 `09728d12`。v1.3 预研从 `9e31168` 独立分出，尚未发布。见[发版复盘与待确认的下一版目标](releases/v1.2.0-review.zh-CN.md)。旧路线图可用 `git show 9e31168:docs/roadmap.zh-CN.md` 查看。
+- [v1.2.0 已发布](https://github.com/0216Feng/panda-rgbd-manipulation/releases/tag/v1.2.0)，提交 `09728d12`。v1.3 预研从 `9e31168` 独立分出，尚未发布。见[发版复盘与已确认的 v1.3 目标](releases/v1.2.0-review.zh-CN.md)。旧路线图可用 `git show 9e31168:docs/roadmap.zh-CN.md` 查看。
 
 ## 版本规划
 

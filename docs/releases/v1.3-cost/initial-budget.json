@@ -1,0 +1,41 @@
+{
+  "commit": "11d8dbfb80da82626cb8a2b3f0769e9b2c6a4304",
+  "entries": [
+    {
+      "clearance": null,
+      "closure": true,
+      "cost": null,
+      "length": null,
+      "log_sha256": "6250b8750351e2f2dc02688ba9e0b01b6d29c4680783addccc3637b1cb824c7b",
+      "margin_log": [
+        "checks=12532 rejected=0",
+        "checks=45721 rejected=2"
+      ],
+      "mode": "objective",
+      "planner": "RRTConnectkConfigDefault",
+      "planning_interface_s": 4.210491,
+      "quality": false,
+      "reason": "Failing stage(s):\ntransfer above place (0/1):",
+      "seed": 42,
+      "solve_s": [
+        0.921988229,
+        3.243297294
+      ],
+      "solved": false,
+      "stages": [
+        {
+          "accepted": 1,
+          "attempts": 1,
+          "final": 3.69613266638,
+          "first_s": 0.300407771,
+          "initial": 22.7115396436,
+          "search_s": 0.919199119
+        }
+      ],
+      "task": "wide_barrier"
+    }
+  ],
+  "formal_credit": 0,
+  "order": "pilot",
+  "plan_sha256": "ab73a2e5fa9284146430c7fa4954a164831e257aff94f9a55fe15f5634aa0841"
+}

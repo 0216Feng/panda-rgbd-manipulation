@@ -1,0 +1,59 @@
+{
+  "commit": "2d33b43c52eaf9046e1ece1ef31117dcf26a4c1c",
+  "entries": [
+    {
+      "clearance": 0.007109,
+      "closure": true,
+      "cost": 12.862136,
+      "length": 7.203598,
+      "log_sha256": "54cb195c6314758284ea642b49ba05bdb250b958d11b7cc551c575ee811a8e9a",
+      "margin_log": [
+        "checks=9402 rejected=1",
+        "checks=37000 rejected=2",
+        "checks=37455 rejected=28"
+      ],
+      "mode": "objective",
+      "planner": "RRTConnectkConfigDefault",
+      "planning_interface_s": 7.317146,
+      "quality": true,
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 42,
+      "solve_s": [
+        0.662357603,
+        2.910450793,
+        2.90062586
+      ],
+      "solved": true,
+      "stages": [
+        {
+          "accepted": 1,
+          "attempts": 1,
+          "final": 3.69607602357,
+          "first_s": 0.309984971,
+          "initial": 28.5455641589,
+          "search_s": 0.659825833
+        },
+        {
+          "accepted": 4,
+          "attempts": 18,
+          "final": 20.6533912358,
+          "first_s": 0.526900613,
+          "initial": 46.9685920243,
+          "search_s": 2.900078121
+        },
+        {
+          "accepted": 19,
+          "attempts": 56,
+          "final": 4.55270545848,
+          "first_s": 0.317634107,
+          "initial": 27.8589103962,
+          "search_s": 2.900040815
+        }
+      ],
+      "task": "wide_barrier"
+    }
+  ],
+  "formal_credit": 0,
+  "order": "pilot",
+  "plan_sha256": "a3bc949ad8eddcff37c96bffc4c9184dfcbf8edbb0f274f6276b4ecb02f5a94b"
+}

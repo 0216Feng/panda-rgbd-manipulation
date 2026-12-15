@@ -1,0 +1,311 @@
+{
+  "commit": "66b798606d443fb5ba1f10dd33d787c6cfd8c606",
+  "entries": [
+    {
+      "clearance": 0.007094,
+      "clearance_checks": [
+        2263,
+        36041,
+        32873
+      ],
+      "closure": true,
+      "cost": 7.643785,
+      "extension_range": 0.35,
+      "length": 4.407018,
+      "log_sha256": "471b3f4d60f97e1b479ebf391818a29d9acfb505dbfcfa79046f986ac19a095d",
+      "margin_log": [
+        "checks=2263 rejected=0",
+        "checks=36041 rejected=14",
+        "checks=32873 rejected=77"
+      ],
+      "mode": "objective",
+      "planner": "RRTConnectkConfigDefault",
+      "planning_interface_s": 6.227908,
+      "quality": true,
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 42,
+      "solve_s": [
+        0.20336862,
+        2.902692626,
+        2.900670323
+      ],
+      "solved": true,
+      "stages": [
+        {
+          "accepted": 1,
+          "attempts": 1,
+          "final": 3.69653893653,
+          "first_s": 0.082564015,
+          "initial": 4.4306754666,
+          "search_s": 0.200879168
+        },
+        {
+          "accepted": 8,
+          "attempts": 76,
+          "final": 8.21570267411,
+          "first_s": 0.559375752,
+          "initial": 11.7967949275,
+          "search_s": 2.900064179
+        },
+        {
+          "accepted": 18,
+          "attempts": 82,
+          "final": 4.89818883598,
+          "first_s": 0.48405835,
+          "initial": 7.84396279649,
+          "search_s": 2.900031045
+        }
+      ],
+      "task": "wide_barrier"
+    },
+    {
+      "clearance": 0.007052,
+      "clearance_checks": [
+        1654,
+        16288,
+        2452
+      ],
+      "closure": true,
+      "cost": 14.021701,
+      "extension_range": 0.35,
+      "length": 8.227756,
+      "log_sha256": "ebd221e355b2d1564514050d95a46d2648103799c59de0dda89808faf9f58d2c",
+      "margin_log": [
+        "checks=1654 rejected=0",
+        "checks=16288 rejected=11",
+        "checks=2452 rejected=2"
+      ],
+      "mode": "control",
+      "planner": "RRTConnectkConfigDefault",
+      "planning_interface_s": 3.766969,
+      "quality": true,
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 42,
+      "solve_s": [
+        0.147621014,
+        1.404194288,
+        0.238481405
+      ],
+      "solved": true,
+      "stages": [
+        {
+          "accepted": 0,
+          "attempts": 0,
+          "final": 0,
+          "first_s": 0.083496732,
+          "initial": 0,
+          "search_s": 0.144396934
+        },
+        {
+          "accepted": 0,
+          "attempts": 0,
+          "final": 0,
+          "first_s": 1.107076517,
+          "initial": 0,
+          "search_s": 1.395158822
+        },
+        {
+          "accepted": 0,
+          "attempts": 0,
+          "final": 0,
+          "first_s": 0.133542734,
+          "initial": 0,
+          "search_s": 0.237636759
+        }
+      ],
+      "task": "wide_barrier"
+    },
+    {
+      "clearance": null,
+      "closure": true,
+      "cost": null,
+      "length": null,
+      "log_sha256": "e64e10f9ece4b00e1fc8c53ffa42299af6a1c5ad3b7badae1861ac94bfc93567",
+      "margin_log": [],
+      "mode": "objective",
+      "planner": "RRTstarkConfigDefault",
+      "planning_interface_s": 6.193172000000001,
+      "quality": false,
+      "reason": "Failing stage(s):\ntransfer above place (0/1):",
+      "seed": 42,
+      "solve_s": [
+        3.01190562,
+        3.135526753
+      ],
+      "solved": false,
+      "task": "wide_barrier"
+    },
+    {
+      "clearance": null,
+      "closure": true,
+      "cost": null,
+      "length": null,
+      "log_sha256": "45f664acebd1615e017d13b9e90bb63e77d3107ed3571bd53d82ab5c17b46bd3",
+      "margin_log": [],
+      "mode": "upstream",
+      "planner": "RRTstarkConfigDefault",
+      "planning_interface_s": 6.0278279999999995,
+      "quality": false,
+      "reason": "Failing stage(s):\ntransfer above place (0/1):",
+      "seed": 42,
+      "solve_s": [],
+      "solved": false,
+      "task": "wide_barrier"
+    },
+    {
+      "clearance": null,
+      "clearance_checks": [
+        0,
+        0,
+        0
+      ],
+      "closure": true,
+      "cost": 4.229042,
+      "extension_range": 0.35,
+      "length": 2.446623,
+      "log_sha256": "6f2182f041008ba467278f359687b775e8c55993587d01f594095b73f3978a3f",
+      "margin_log": [
+        "checks=0 rejected=0",
+        "checks=0 rejected=0",
+        "checks=0 rejected=0"
+      ],
+      "mode": "objective",
+      "planner": "RRTConnectkConfigDefault",
+      "planning_interface_s": 0.124028,
+      "quality": null,
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 71,
+      "solve_s": [
+        0.009862889,
+        0.012789677,
+        0.015679982
+      ],
+      "solved": true,
+      "stages": [
+        {
+          "accepted": 1,
+          "attempts": 1,
+          "final": 1.9274942712,
+          "first_s": 0.003054412,
+          "initial": 2.64963287226,
+          "search_s": 0.008425196
+        },
+        {
+          "accepted": 1,
+          "attempts": 1,
+          "final": 3.1067356093,
+          "first_s": 0.004061588,
+          "initial": 3.44164174063,
+          "search_s": 0.011971307
+        },
+        {
+          "accepted": 1,
+          "attempts": 1,
+          "final": 3.70813449767,
+          "first_s": 0.004993462,
+          "initial": 4.25510238555,
+          "search_s": 0.015240867
+        }
+      ],
+      "task": "baseline_free"
+    },
+    {
+      "clearance": null,
+      "clearance_checks": [
+        0,
+        0,
+        0
+      ],
+      "closure": true,
+      "cost": 4.525984,
+      "extension_range": 0.35,
+      "length": 2.636027,
+      "log_sha256": "71f761d1de75ae647c43783e402d99bb351a3c49edd59cc499da434fc279ce12",
+      "margin_log": [
+        "checks=0 rejected=0",
+        "checks=0 rejected=0",
+        "checks=0 rejected=0"
+      ],
+      "mode": "control",
+      "planner": "RRTConnectkConfigDefault",
+      "planning_interface_s": 0.128074,
+      "quality": null,
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 71,
+      "solve_s": [
+        0.006699843,
+        0.008438033,
+        0.009830939
+      ],
+      "solved": true,
+      "stages": [
+        {
+          "accepted": 0,
+          "attempts": 0,
+          "final": 0,
+          "first_s": 0.002559235,
+          "initial": 0,
+          "search_s": 0.004838147
+        },
+        {
+          "accepted": 0,
+          "attempts": 0,
+          "final": 0,
+          "first_s": 0.003866107,
+          "initial": 0,
+          "search_s": 0.007376456
+        },
+        {
+          "accepted": 0,
+          "attempts": 0,
+          "final": 0,
+          "first_s": 0.004775068,
+          "initial": 0,
+          "search_s": 0.009361799
+        }
+      ],
+      "task": "baseline_free"
+    },
+    {
+      "clearance": null,
+      "closure": true,
+      "cost": 4.229257,
+      "length": 2.446782,
+      "log_sha256": "476c46637396974d47af20c683ad22d3c825d45ebcb8cda17124590bb84f9e47",
+      "margin_log": [],
+      "mode": "objective",
+      "planner": "RRTstarkConfigDefault",
+      "planning_interface_s": 9.217243,
+      "quality": null,
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 71,
+      "solve_s": [
+        3.049286601,
+        3.07374082,
+        3.007020577
+      ],
+      "solved": true,
+      "task": "baseline_free"
+    },
+    {
+      "clearance": null,
+      "closure": true,
+      "cost": 4.228694,
+      "length": 2.446438,
+      "log_sha256": "b601b337aa55c53334e7d0daa80250f4b14bce479062f34988a7ece7fce9563d",
+      "margin_log": [],
+      "mode": "upstream",
+      "planner": "RRTstarkConfigDefault",
+      "planning_interface_s": 9.139012000000001,
+      "quality": null,
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 71,
+      "solve_s": [],
+      "solved": true,
+      "task": "baseline_free"
+    }
+  ],
+  "formal_credit": 0,
+  "order": "reverse",
+  "plan_sha256": "5ed6cc4b934bda195f175a84ba2b489d46673dc7050d9792df7c3901a7412e97"
+}

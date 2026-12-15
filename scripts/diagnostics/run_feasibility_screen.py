@@ -109,6 +109,17 @@ def review(folder):
     )
     receipts, pending = ablation.existing_slots(folder, plan)
     require(pending is None and len(receipts) == plan["selected_trials"], "incomplete screen")
+    entries = audit_rows(folder, plan, receipts)
+    return dict(
+        commit=plan["source_commit"],
+        order=plan["order"],
+        formal_credit=0,
+        plan_sha256=ablation.digest(folder / "study_manifest.json"),
+        entries=entries,
+    )
+
+
+def audit_rows(folder, plan, receipts):
     rows = ablation.study_rows(folder, plan, receipts)
     entries = []
     identities = {}
@@ -185,14 +196,12 @@ def review(folder):
             if solved and trial["task"]["scene_profile"] == "barrier":
                 require(all(int(count) > 0 for count, _ in margins), "missing world checks")
             entry["clearance_checks"] = [int(count) for count, _ in margins]
+        entry["timeout_codes"] = log.count("failed with error code TIMED_OUT")
+        entry["margin"] = row["conditioning_min_joint_margin"]
+        entry["squared_acceleration"] = row["integrated_squared_acceleration_rad2_s3"]
+        entry["max_joint_step"] = row["conditioning_max_joint_step_rad"]
         entries.append(entry)
-    return dict(
-        commit=plan["source_commit"],
-        order=plan["order"],
-        formal_credit=0,
-        plan_sha256=ablation.digest(folder / "study_manifest.json"),
-        entries=entries,
-    )
+    return entries
 
 
 def main():
