@@ -9,9 +9,9 @@ The primary audience is manipulation and motion planning engineers. Use C++ for 
 ## Starting point and scope
 
 - The [v1.1 two-backend baseline](../artifacts/baselines/v1.1.0/README.md) covers 140 static-layout pick-and-place tasks and 20 in-motion stops. Preserve that evidence.
-- The [v1.2 recovery candidate](releases/v1.2-crossings/README.md) completed 30/30 Gazebo trials across three speed and delay combinations with 6.89 mm mean placement error. All 30 interruptions occurred before grasping. The obstacle stopped on path invalidation and the tracker latched its position. No crossing obstacle contact was observed in 2,486,795 physics steps. Continuous motion and loaded disturbances need separate experiments.
+- The [v1.2 recovery](releases/v1.2-crossings/README.md) completed 30/30 Gazebo trials across three speed and delay combinations with 6.89 mm mean placement error. All 30 interruptions occurred before grasping. The obstacle stopped on path invalidation and the tracker latched its position. No crossing obstacle contact was observed in 2,486,795 physics steps. Continuous motion and loaded disturbances need separate experiments.
 - Recomputing the [same trial data](releases/v1.2-crossings/trials.csv) gives 29/30 placements within 10 mm and 10/30 within 5 mm. Predicted lead in trials 20 and 30 was 0.10 s along the planned trajectory. Measure observation-to-standstill latency and minimum clearance separately.
-- Publication of v1.2 remains paused. Work branched from `9e31168` and retains the candidate package version. Identify results by commit and installation digest. See the [development record](releases/v1.2.0-plan.md) and [release ledger](releases/README.md). Retrieve the old roadmap with `git show 9e31168:docs/roadmap.md`.
+- [v1.2.0 shipped](https://github.com/0216Feng/panda-rgbd-manipulation/releases/tag/v1.2.0) at `09728d12`. The unpublished v1.3 experiment branched from `9e31168`. See the [retrospective and proposed next objective](releases/v1.2.0-review.md). Retrieve the old roadmap with `git show 9e31168:docs/roadmap.md`.
 
 ## Version plan
 
@@ -19,7 +19,7 @@ Durations are estimates. Evidence determines progression. Research targets leave
 
 | Version | Question and deliverable | Comparison and exit criteria | Estimate |
 | --- | --- | --- | --- |
-| v1.2 | Can the arm cancel, verify standstill and finish after interruption? | Preserve 30 trials, 102 fault challenges and the [candidate criteria](releases/v1.2.0-acceptance.md). Decide publication separately. | Frozen candidate |
+| v1.2 | Can the arm cancel, verify standstill and finish after interruption? | 30 trials, 102 fault challenges and [acceptance rules](releases/v1.2.0-acceptance.md). | Released |
 | [v1.3](releases/v1.3.0-plan.md) | Can Jacobian conditioning consume less search time? Deliver an opt-in C++ implementation and profile. | Match inputs and budgets. Target ≥50% less time per cost call, ≤5 percentage points solve-rate loss versus upstream on held-out cases and verify path quality. | 3–4 weeks |
 | v1.4 | Can the arm predict simultaneous occupancy when the obstacle keeps moving? | Compare fixed swept boxes with arrival-time checks during approach, loaded transfer and placement. Include speed changes, reversals, brief occlusions and clear controls. Report missed conflicts, false stops, minimum clearance, latency percentiles and contacts. | 4–6 weeks |
 | v1.5 | Which recovery costs least under the same disturbance? | Compare waiting, unconditional global replanning and online selection. Filter infeasible candidates before comparing retiming, local repair and global search. Target ≥20% lower task time and ≥30% fewer avoidable global replans. | 4–6 weeks |
