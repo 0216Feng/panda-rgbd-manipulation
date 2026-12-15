@@ -2,6 +2,12 @@
 
 # Demo Capture Provenance
 
+## [v1.2.0](v1.2.0-crossing.mp4)
+
+The yellow obstacle starts moving 1.5 seconds after approach begins and stops on invalidation. The arm confirms standstill, replans, places the red block and returns home. This separate Gazebo run recorded 128.33 mm lift, 8.03 mm placement error and 78,120 physics steps with zero obstacle contact.
+
+The H.264 video preserves all 1,184 frames at 15 fps. Phase captions follow the recorded events. The GIF starts at approach, then runs at 3× after replanning. See the [recording and installation evidence](../../releases/v1.2-crossings/installation.json).
+
 ## [v1.1.0](v1.1.0-showcase.mp4)
 
 Separate demonstration. All 1,516 frames cover 101 seconds of grasp, transfer, placement and return home. The red side of the block remains visible below the gripper.

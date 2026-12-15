@@ -7,9 +7,9 @@ Franka Panda 在 Gazebo 中自主抓放工件。移动障碍进入预计路径�
 
 **v1.2.0 · 30/30 次动态避障抓放成功** · **平均落点误差 6.89 mm** · **横穿障碍接触 0 次**
 
-[![Panda 抓起红色工件，经过中央高障碍并放稳，二倍速预览](docs/assets/demo/v1.1.0-showcase-preview.gif)](docs/assets/demo/v1.1.0-showcase.mp4?raw=1)
+[![Panda 遇到黄色障碍后停稳，重新规划并搬运红色工件](docs/assets/demo/v1.2.0-crossing-preview.gif)](docs/assets/demo/v1.2.0-crossing.mp4?raw=1)
 
-[观看 101 秒静态避障演示](docs/assets/demo/v1.1.0-showcase.mp4?raw=1) · ROS 2 Jazzy · MoveIt 2 · Gazebo Harmonic
+[观看 79 秒完整动态恢复演示](docs/assets/demo/v1.2.0-crossing.mp4?raw=1) · ROS 2 Jazzy · MoveIt 2 · Gazebo Harmonic
 
 ## 从识别到放置
 
@@ -43,6 +43,10 @@ flowchart LR
 | 慢速横穿 | 10/10 | 7.90 mm |
 
 ## 静态布局与运动中停止
+
+[![Panda 抓起红色工件，经过中央高障碍并放稳，二倍速预览](docs/assets/demo/v1.1.0-showcase-preview.gif)](docs/assets/demo/v1.1.0-showcase.mp4?raw=1)
+
+[观看 101 秒静态避障演示](docs/assets/demo/v1.1.0-showcase.mp4?raw=1)
 
 v1.1 的两条流程共用 80 份 RGB-D 输入，完成 **140/140 次抓放**和 **20/20 次运动中停止**。静态布局最大放置误差为 **3.22 mm**。
 
