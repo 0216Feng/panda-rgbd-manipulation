@@ -8,7 +8,7 @@
 
 ## Three methods on 40 inputs
 
-Eight new joint layouts per family were shared across methods with matched seeds and rotating order. Each planning stage had three seconds. Upstream and accelerated objective runs use RRT*. The latter adds the custom soft cost. Staged search uses RRTConnect, a clearance check and limited-time shortcuts. The comparison changes search strategy as well as computation.
+Each family used 8 new joint layouts with matched seeds and rotating method order. Each planning stage had a 3-second budget. Upstream and accelerated objective runs use RRT*. The latter adds the custom soft cost. Staged search uses RRTConnect, a clearance check and limited-time shortcuts. The comparison changes search strategy as well as computation.
 
 | Task | Upstream | Accelerated objective | Staged |
 | --- | ---: | ---: | ---: |
@@ -39,11 +39,31 @@ The point estimate failed, so sampling only to narrow the interval is unwarrante
 
 ## Replay
 
-Commit `ee658cb9`, registration digest `85e3f7e9f33b5fd27db8637c071e07737d5beccb1986880c18df170ca73c8645`. The first registration at `210bd89c` failed an empty-prefix check before any attempt. The two plans matched on layouts, seeds, budgets, criteria and planner source. Raw records remain in separate directories. Each CSV slot corresponds to `trial_NNN/launch.log` and `slots/NNN.terminal.json`.
+Commit `ee658cb9`, registration digest `85e3f7e9f33b5fd27db8637c071e07737d5beccb1986880c18df170ca73c8645`. The first registration at `210bd89c` failed an empty-prefix check with 0 trials run. The two plans matched on layouts, seeds, budgets, criteria and planner source. Raw records remain in separate directories. Each CSV slot corresponds to `trial_NNN/launch.log` and `slots/NNN.terminal.json`.
 
 ```bash
 # From the original clean installation, with the ROS environment sourced
 study=artifacts/runs/v13-holdout-ee658cb9
 python3 -B scripts/diagnostics/run_v13_holdout.py review --directory "$study"
+python3 -B scripts/diagnostics/report_v13_holdout.py "$study"
+```
+
+Use a clean checkout of the tested commit. For fresh collection use a new directory separate from the original replay. Each input runs once per method with a batch limit of 24. Stop on errors and retain partial records.
+
+```bash
+set -e
+source /opt/ros/jazzy/setup.bash
+colcon build --base-paths src --parallel-workers 2 --cmake-args \
+  -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DPANDA_FAST_SOFT_COST=ON \
+  -DPANDA_FEASIBLE_FIRST=ON -DPANDA_SERIALIZED_SENSOR_BOUNDED_RENDER_DEFERRAL=ON \
+  -DPANDA_BUILD_MOVE_GROUP_LIFECYCLE_FIX=ON -DPANDA_NATIVE_CLOCK_RECOVERY_PROBE=OFF
+source install/local_setup.bash
+mkdir -p artifacts/runs
+study=artifacts/runs/holdout-local
+lock=artifacts/runs/plan.lock
+python3 -B scripts/diagnostics/run_v13_holdout.py register --directory "$study" --lock "$lock"
+for size in 3 12 21 24 24 18 18; do
+  python3 -B scripts/diagnostics/run_v13_holdout.py next --directory "$study" --lock "$lock" --batch-size "$size"
+done
 python3 -B scripts/diagnostics/report_v13_holdout.py "$study"
 ```

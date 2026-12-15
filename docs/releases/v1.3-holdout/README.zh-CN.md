@@ -47,3 +47,23 @@ study=artifacts/runs/v13-holdout-ee658cb9
 python3 -B scripts/diagnostics/run_v13_holdout.py review --directory "$study"
 python3 -B scripts/diagnostics/report_v13_holdout.py "$study"
 ```
+
+从受测提交的独立干净工作区运行。与原批次复核分开，新采集必须用新目录。每个输入只运行三种方法各一次，24 项为单次派发上限。异常时停止，保留现场。
+
+```bash
+set -e
+source /opt/ros/jazzy/setup.bash
+colcon build --base-paths src --parallel-workers 2 --cmake-args \
+  -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DPANDA_FAST_SOFT_COST=ON \
+  -DPANDA_FEASIBLE_FIRST=ON -DPANDA_SERIALIZED_SENSOR_BOUNDED_RENDER_DEFERRAL=ON \
+  -DPANDA_BUILD_MOVE_GROUP_LIFECYCLE_FIX=ON -DPANDA_NATIVE_CLOCK_RECOVERY_PROBE=OFF
+source install/local_setup.bash
+mkdir -p artifacts/runs
+study=artifacts/runs/holdout-local
+lock=artifacts/runs/plan.lock
+python3 -B scripts/diagnostics/run_v13_holdout.py register --directory "$study" --lock "$lock"
+for size in 3 12 21 24 24 18 18; do
+  python3 -B scripts/diagnostics/run_v13_holdout.py next --directory "$study" --lock "$lock" --batch-size "$size"
+done
+python3 -B scripts/diagnostics/report_v13_holdout.py "$study"
+```
