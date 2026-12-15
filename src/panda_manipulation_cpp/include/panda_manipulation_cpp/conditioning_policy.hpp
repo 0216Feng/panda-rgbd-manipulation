@@ -70,6 +70,15 @@ struct ConditioningMetrics
   double density{0};
 };
 
+inline double conditioning_density(
+  double sigma_min, double joint_margin, const ConditioningPolicy & policy)
+{
+  const double singularity_penalty = policy.sigma_reference / (policy.sigma_reference + sigma_min);
+  const double limit_penalty = 1.0 - 2.0 * joint_margin;
+  return 1.0 + policy.singularity_weight * singularity_penalty +
+         policy.joint_limit_weight * limit_penalty;
+}
+
 inline ConditioningMetrics evaluate_conditioning(
   const Eigen::MatrixXd & translation_jacobian, const std::vector<double> & positions,
   const std::vector<double> & lower, const std::vector<double> & upper,
@@ -102,11 +111,7 @@ inline ConditioningMetrics evaluate_conditioning(
   if (metrics.sigma_min <= 1e-12) {
     metrics.condition = 1e12;
   }
-  const double singularity_penalty =
-    policy.sigma_reference / (policy.sigma_reference + metrics.sigma_min);
-  const double limit_penalty = 1.0 - 2.0 * metrics.joint_margin;
-  metrics.density = 1.0 + policy.singularity_weight * singularity_penalty +
-    policy.joint_limit_weight * limit_penalty;
+  metrics.density = conditioning_density(metrics.sigma_min, metrics.joint_margin, policy);
   metrics.finite = std::isfinite(metrics.density) && std::isfinite(metrics.condition);
   return metrics;
 }

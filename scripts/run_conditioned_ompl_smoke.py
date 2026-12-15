@@ -24,6 +24,8 @@ SOURCES = [
     'src/panda_manipulation/panda_manipulation/conditioning_fixtures.py',
     'src/panda_manipulation_cpp/src/conditioned_ompl_planner.cpp',
     'src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_policy.hpp',
+    'src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_chain.hpp',
+    'src/panda_manipulation_cpp/src/conditioning_chain.cpp',
     'src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_cache.hpp',
     'src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_robot_state.hpp',
     'src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_quadrature.hpp',

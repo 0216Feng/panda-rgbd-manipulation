@@ -1,4 +1,9 @@
 #include "panda_manipulation_cpp/conditioning_policy.hpp"
+#ifdef PANDA_FAST_SOFT_COST
+#include "panda_manipulation_cpp/conditioning_chain.hpp"
+#include <rclcpp/logging.hpp>
+#include <rclcpp/logger.hpp>
+#endif
 #include "panda_manipulation_cpp/conditioning_cache.hpp"
 #include "panda_manipulation_cpp/conditioning_robot_state.hpp"
 #include "panda_manipulation_cpp/msg/conditioned_plan_report.hpp"
@@ -60,6 +65,14 @@ public:
       lower.push_back(bounds.min_position_);
       upper.push_back(bounds.max_position_);
     }
+#ifdef PANDA_FAST_SOFT_COST
+    if (!this->policy.hard_constraints && !single_copy && !adaptive_cost &&
+      !reference_audit && !cache_capacity && space->getDimension() == 7 &&
+      std::dynamic_pointer_cast<ompl_interface::JointModelStateSpace>(space))
+    {
+      chain = ConditioningChain::make(group, link);
+    }
+#endif
   }
 
   ConditioningMetrics evaluate(moveit::core::RobotState state) const
@@ -100,6 +113,38 @@ public:
     }
     return cache.get_or_compute(positions, compute);
   }
+
+#ifdef PANDA_FAST_SOFT_COST
+  std::optional<ConditioningChain> chain;
+  std::atomic<std::uint64_t> accelerated{0}, checks{0}, mismatches{0};
+  std::atomic<double> max_error{0};
+
+  std::optional<double> fast_cost(const ob::State * state)
+  {
+    if (!chain) {return std::nullopt;}
+    ConditioningChain::Joints q;
+    for (std::size_t i = 0; i < q.size(); ++i) {
+      const auto * value = space->getValueAddressAtIndex(const_cast<ob::State *>(state), i);
+      if (!value) {return std::nullopt;}
+      q[i] = *value;
+    }
+    const auto estimate = chain->density(q, policy);
+    if (!estimate) {return std::nullopt;}
+    const auto n = ++accelerated;
+    if (n == 1 || n % 256 == 0) {
+      auto robot = initial;
+      space->copyToRobotState(robot, state);
+      const auto reference = evaluate(std::move(robot));
+      const double error = reference.finite ?
+        std::abs(*estimate - reference.density) / reference.density : 1.0;
+      ++checks;
+      auto previous = max_error.load();
+      while (previous < error && !max_error.compare_exchange_weak(previous, error)) {}
+      if (!(error <= 1e-8)) {++mismatches;}
+    }
+    return estimate;
+  }
+#endif
 
   ompl_interface::ModelBasedStateSpacePtr space;
   moveit::core::RobotState initial;
@@ -182,6 +227,24 @@ public:
   {
     const ConditioningCallbackTiming::Scope timing(evaluator_->objective_profile);
     ++evaluator_->cost_evaluations;
+#ifdef PANDA_FAST_SOFT_COST
+    if (evaluator_->chain) {
+      const ConditioningCallbackTiming::Scope metric(evaluator_->metric_profile);
+      const auto result = evaluator_->cache.compute_uncached([&]() {
+        const auto value = evaluator_->fast_cost(state);
+        if (value) {
+          ConditioningMetrics result;
+          result.finite = true;
+          result.density = *value;
+          return result;
+        }
+        auto robot = evaluator_->initial;
+        evaluator_->space->copyToRobotState(robot, state);
+        return evaluator_->evaluate(std::move(robot));
+      });
+      return ob::Cost(result.finite ? result.density : 201.0);
+    }
+#endif
     const auto metrics = evaluator_->evaluate(state);
     return ob::Cost(metrics.finite ? metrics.density :
       (evaluator_->adaptive_cost ? std::numeric_limits<double>::infinity() : 201.0));
@@ -374,6 +437,19 @@ private:
       report.solution_available && !report.approximate_solution &&
       std::isfinite(report.solution_difference) && report.solution_difference >= 0 && trajectory &&
       trajectory->getWayPointCount() > 0;
+#ifdef PANDA_FAST_SOFT_COST
+    if (objective_enabled_) {
+      RCLCPP_INFO(rclcpp::get_logger("conditioning_chain"),
+        "SOFT_COST_V1 accelerated=%llu checks=%llu mismatches=%llu max_relative_error=%.17g",
+        static_cast<unsigned long long>(evaluator_->accelerated.load()),
+        static_cast<unsigned long long>(evaluator_->checks.load()),
+        static_cast<unsigned long long>(evaluator_->mismatches.load()), evaluator_->max_error.load());
+      if (evaluator_->mismatches.load()) {
+        valid = false;
+        report.reason = "fast soft cost parity violation";
+      }
+    }
+#endif
     if (valid) {
       report.reason.clear();
       report.reference_audit_performed = evaluator_->reference_audit;
