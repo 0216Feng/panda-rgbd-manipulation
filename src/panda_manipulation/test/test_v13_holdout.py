@@ -8,6 +8,21 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
 from diagnostics.run_v13_holdout import cases, joint_fixture, v13_case
 
 
+@pytest.mark.parametrize("count", [0, 1, 2, 3, 119, 120])
+def test_only_the_retained_prefix_is_compared(count, monkeypatch, tmp_path):
+    from diagnostics import run_feasibility_screen as screen
+
+    plan = dict(matrix=cases())
+    receipts = [{}] * count
+    monkeypatch.setattr(screen.ablation, "study_rows", lambda folder, plan, items: list(items))
+    if count == 0:
+        assert screen.audit_rows(tmp_path, plan, receipts) == []
+    else:
+        # First incomplete row must be rejected even if there are unrun slots.
+        with pytest.raises(KeyError, match="evidence_errors"):
+            screen.audit_rows(tmp_path, plan, receipts)
+
+
 def test_distinct_inputs_balanced_families_and_rotating_order():
     rows = cases()
     assert len(rows) == 120 and rows == cases()

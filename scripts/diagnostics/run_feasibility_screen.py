@@ -123,7 +123,8 @@ def audit_rows(folder, plan, receipts):
     rows = ablation.study_rows(folder, plan, receipts)
     entries = []
     identities = {}
-    for n, (trial, row) in enumerate(zip(plan["matrix"], rows, strict=True), 1):
+    require(len(rows) == len(receipts) <= len(plan["matrix"]), "wrong prefix length")
+    for n, (trial, row) in enumerate(zip(plan["matrix"][: len(rows)], rows, strict=True), 1):
         path = folder / f"trial_{n:03d}"
         require(
             not row["evidence_errors"] and not row["native_fault"] and not row["worker_timeout"],
