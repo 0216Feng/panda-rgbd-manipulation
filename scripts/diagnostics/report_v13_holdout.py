@@ -70,6 +70,58 @@ def paired(rows):
     )
 
 
+def first_solution_statistics(rows):
+    # Sample whole tasks. An unsolved stage contributes no artificial first time.
+    clusters = []
+    searches = []
+    for row in rows:
+        stages = row.get("stages", [])
+        first = []
+        for stage in stages:
+            total = stage["search_s"]
+            value = stage["first_s"]
+            require(
+                type(total) in (float, int) and 0 <= total and math.isfinite(total), "search time"
+            )
+            if value is not None:
+                require(
+                    type(value) in (float, int)
+                    and 0 <= value <= total
+                    and not stage.get("approximate", False),
+                    "first exact time",
+                )
+                first.append(value)
+            searches.append(stage)
+        clusters.append(first)
+
+    untimed = [u for r in rows for u in r.get("untimed_calls", [])]
+    times = [t for group in clusters for t in group]
+    interval = None
+    # A bootstrap sample with no exact stages has no defined median.
+    if sum(bool(group) for group in clusters) >= 2:
+        rng = Random(13013)
+        draws = []
+        for _ in range(10000):
+            sample = [t for group in rng.choices(clusters, k=len(clusters)) for t in group]
+            if not sample:
+                break
+            draws.append(median(sample))
+        if len(draws) == 10000:
+            draws.sort()
+            interval = [draws[249], draws[9749]]
+    return dict(
+        first_exact_s=describe(times),
+        first_exact_median_task_bootstrap95=interval,
+        observed_searches=len(searches),
+        searches_without_exact=len(searches) - len(times),
+        calls_without_clock=len(untimed),
+        approximate_searches=sum(s.get("approximate", False) for s in searches + untimed),
+        first_after_budget=sum(v > 3.0 for v in times),
+        search_over_budget=sum(s["search_s"] > 3.0 for s in searches),
+        search_s=describe([s["search_s"] for s in searches]),
+    )
+
+
 def summarize(entries):
     require(len(entries) == 120, "40 complete trios required")
     seen = set()
@@ -99,7 +151,6 @@ def summarize(entries):
                 and r["quality"] is (r["clearance"] >= 0.005),
                 "inconsistent clearance",
             )
-        stages = [s for r in rows for s in r.get("stages", [])]
         groups[name] = dict(
             solved=len(success),
             attempts=len(rows),
@@ -108,7 +159,7 @@ def summarize(entries):
             failures=dict(Counter(r["reason"] for r in rows if not r["solved"])),
             solved_barriers=len(completed_barriers),
             low_clearance=sum(not r["quality"] for r in completed_barriers),
-            first_exact_s=describe([s["first_s"] for s in stages]),
+            **first_solution_statistics(rows),
             planning_interface_s=describe(
                 [r["planning_interface_s"] for r in rows if r["planning_interface_s"] is not None]
             ),

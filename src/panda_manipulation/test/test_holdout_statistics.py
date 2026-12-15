@@ -4,7 +4,7 @@ import sys
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
-from diagnostics.report_v13_holdout import ARMS, summarize
+from diagnostics.report_v13_holdout import ARMS, summarize, first_solution_statistics
 
 
 def sample():
@@ -75,3 +75,31 @@ def test_low_clearance_and_no_matched_cases_cannot_pass():
     assert not check["passed"] and not check["gates"]["clearance"]
     assert check["paired"]["gain"]["n"] == 0
     assert check["paired"]["paired_median_bootstrap95"] is None
+
+
+def test_clock_statistics_are_conditional_and_resample_tasks():
+    rows = [
+        {
+            "stages": [
+                dict(first_s=0.1, search_s=3.2),
+                dict(first_s=None, search_s=3.1, approximate=True),
+            ]
+        },
+        {"stages": [dict(first_s=0.4, search_s=1), dict(first_s=0.5, search_s=2)]},
+    ]
+    result = first_solution_statistics(rows)
+    assert result["first_exact_s"]["n"] == 3
+    assert result["first_exact_s"]["median"] == 0.4
+    assert result["first_exact_median_task_bootstrap95"] == pytest.approx([0.1, 0.45])
+    assert result["searches_without_exact"] == result["approximate_searches"] == 1
+    assert result["search_over_budget"] == 2
+    assert result["first_after_budget"] == 0
+    assert result["observed_searches"] == 4
+    rows[1]["untimed_calls"] = [dict(approximate=True, available=True, solver_wall_s=3.0)]
+    revised = first_solution_statistics(rows)
+    assert revised["calls_without_clock"] == 1 and revised["approximate_searches"] == 2
+    assert revised["first_exact_s"] == result["first_exact_s"]
+    assert first_solution_statistics([{}])["first_exact_median_task_bootstrap95"] is None
+    rows[0]["stages"][1]["first_s"] = 0.12
+    with pytest.raises(ValueError):
+        first_solution_statistics(rows)

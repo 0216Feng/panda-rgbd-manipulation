@@ -13,7 +13,7 @@ ROOT = Path.cwd().resolve()
 sys.path.insert(0, str(ROOT / "scripts"))
 from diagnostics.run_paired_planning_subset import snapshot, ablation, read, write, require
 from diagnostics.compare_conditioning_chain import TRACE
-from diagnostics.final_stage_metrics import final_stages
+from diagnostics.final_stage_metrics import final_stages, rrtstar_stages
 
 CONNECT = "RRTConnectkConfigDefault"
 STAR = "RRTstarkConfigDefault"
@@ -49,6 +49,9 @@ def design(folder, order):
         screen="feasible_first_v1",
         order=order,
         screen_driver_sha256=ablation.digest(Path(__file__)),
+        clock_sha256=ablation.digest(
+            ROOT / "src/panda_manipulation_cpp/include/panda_manipulation_cpp/rrtstar_clock.hpp"
+        ),
         stage_reader_sha256=ablation.digest(Path(__file__).with_name("final_stage_metrics.py")),
     )
 
@@ -184,7 +187,18 @@ def audit_rows(folder, plan, receipts):
             quality=row["quality_clearance_passed"],
         )
         if connect:
+            require("RRTSTAR_CLOCK_V1" not in log, "unexpected RRT* events")
             entry["stages"] = check_trace(log, reports, objective, solved)
+            # A failed call can return before the successful seed marker.
+            # Retain its report without fabricating either timing endpoint.
+            entry["untimed_calls"] = [
+                dict(
+                    approximate=r["approximate_solution"],
+                    available=r["solution_available"],
+                    solver_wall_s=r["solve_wall_time_s"],
+                )
+                for r in reports[len(entry["stages"]) :]
+            ]
             ranges = re.findall(r"BOUNDED_SEED_V1 range=([\d.]+)", log)
             require(
                 len(ranges) == len(reports) > 0 and all(float(v) == 0.35 for v in ranges),
@@ -200,6 +214,8 @@ def audit_rows(folder, plan, receipts):
             if solved and trial["task"]["scene_profile"] == "barrier":
                 require(all(int(count) > 0 for count, _ in margins), "missing world checks")
             entry["clearance_checks"] = [int(count) for count, _ in margins]
+        else:
+            entry["stages"] = rrtstar_stages(log, task, reports)
         entry["timeout_codes"] = log.count("failed with error code TIMED_OUT")
         entry["margin"] = row["conditioning_min_joint_margin"]
         entry["squared_acceleration"] = row["integrated_squared_acceleration_rad2_s3"]

@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from final_stage_metrics import MARKER, ORDER, final_stages
+from final_stage_metrics import MARKER, ORDER, final_stages, rrtstar_stages
 
 
 def make_case():
@@ -66,3 +66,52 @@ def test_missing_or_duplicate_record():
     for count in [0, 2]:
         with pytest.raises(ValueError):
             final_stages((MARKER + json.dumps(rows) + "\n") * count, task)
+
+
+def test_rrtstar_stage_timer_keeps_approximate_and_overrun():
+    task = dict(
+        final_state="FAILED",
+        planner_interface_wall_time_s=[3.01, 3.15],
+        planner_interface_call_success=[True, False],
+    )
+    records = [
+        dict(valid=True, first_s=0.3, search_s=3.0, approximate=False),
+        dict(valid=True, first_s=None, search_s=3.1, approximate=True),
+    ]
+    reports = [dict(solution_available=True, approximate_solution=x) for x in (False, True)]
+    log = "".join("[INFO] RRTSTAR_CLOCK_V1 " + json.dumps(r) + "\n" for r in records)
+    stages = rrtstar_stages(log, task, reports)
+    assert stages[0]["first_s"] == 0.3
+    assert stages[1]["approximate"] and stages[1]["first_s"] is None
+    assert stages[1]["search_s"] == 3.1
+    reports[1]["approximate_solution"] = False
+    with pytest.raises(ValueError, match="disagrees"):
+        rrtstar_stages(log, task, reports)
+    for bad in ("", log + log):
+        with pytest.raises(ValueError, match="clock"):
+            rrtstar_stages(bad, task, [])
+
+
+@pytest.mark.parametrize(
+    "mutant",
+    [
+        dict(valid=False),
+        dict(first_s=None),
+        dict(first_s=3.1),
+        dict(search_s=-1),
+        dict(search_s=3.2),
+        dict(first_s=float("nan")),
+        dict(approximate=True),
+        dict(first_s=True),
+    ],
+)
+def test_rrtstar_rejects_ambiguous_record(mutant):
+    task = dict(
+        final_state="SUCCESS",
+        planner_interface_wall_time_s=[3.01] * 3,
+        planner_interface_call_success=[True] * 3,
+    )
+    r = dict(valid=True, first_s=0.3, search_s=3.0, approximate=False)
+    log = "".join("RRTSTAR_CLOCK_V1 " + json.dumps(x) + "\n" for x in [r, r | mutant, r])
+    with pytest.raises(ValueError):
+        rrtstar_stages(log, task, [])

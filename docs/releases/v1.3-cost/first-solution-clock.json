@@ -1,0 +1,240 @@
+{
+  "scope": "Training inputs only. Instrumentation checks across different fixtures, no matched comparison.",
+  "formal_credit": 0,
+  "base_plugins": "08d6c2aa",
+  "budget_s": 3,
+  "initial_probe": [
+    {
+      "pilot": true,
+      "method": "upstream",
+      "fixture": "baseline",
+      "seed": 71,
+      "scene": "none",
+      "task_state": "SUCCESS",
+      "interface_s": [
+        3.00901,
+        3.034696,
+        3.022546
+      ],
+      "searches": [
+        {
+          "valid": true,
+          "search_s": 3.000919769,
+          "first_s": 0.132622269
+        },
+        {
+          "valid": true,
+          "search_s": 3.021874726,
+          "first_s": 0.009613167
+        },
+        {
+          "valid": true,
+          "search_s": 3.009172552,
+          "first_s": 0.668354715
+        }
+      ],
+      "approximate_messages": 0,
+      "timeouts": 0,
+      "log_sha256": "5565db107e76b1fff5699a48603069c57e6a4fa321801807bfbb269eb000aa56"
+    },
+    {
+      "pilot": true,
+      "method": "accelerated",
+      "fixture": "baseline",
+      "seed": 71,
+      "scene": "none",
+      "task_state": "FAILED",
+      "interface_s": [
+        3.025159,
+        3.081109,
+        3.112404
+      ],
+      "searches": [
+        {
+          "valid": true,
+          "search_s": 3.002171753,
+          "first_s": 0.289960538
+        },
+        {
+          "valid": true,
+          "search_s": 3.049317991,
+          "first_s": 0.004113865
+        },
+        {
+          "valid": true,
+          "search_s": 3.101220765,
+          "first_s": null
+        }
+      ],
+      "approximate_messages": 1,
+      "timeouts": 1,
+      "log_sha256": "18f358e2faf4acfc55f8970967acc6c3da7d815b7162a46dda1b746f44c1fd2c"
+    }
+  ],
+  "clock_check": [
+    {
+      "pilot": false,
+      "method": "upstream",
+      "fixture": "baseline",
+      "seed": 71,
+      "scene": "none",
+      "task_state": "SUCCESS",
+      "interface_s": [
+        3.545756,
+        3.051414,
+        3.012533
+      ],
+      "searches": [
+        {
+          "name": "move to pre-grasp",
+          "first_s": 0.126493881,
+          "search_s": 3.538765493,
+          "approximate": false,
+          "interface_success": true
+        },
+        {
+          "name": "transfer above place",
+          "first_s": 0.027056535,
+          "search_s": 3.039411315,
+          "approximate": false,
+          "interface_success": true
+        },
+        {
+          "name": "return home",
+          "first_s": 0.624688047,
+          "search_s": 3.000243835,
+          "approximate": false,
+          "interface_success": true
+        }
+      ],
+      "approximate_messages": 0,
+      "timeouts": 0,
+      "log_sha256": "969a102e3ab638dcdcc73ffde37c2820e83b74b5c60247a5d266106b39ebb646"
+    },
+    {
+      "pilot": false,
+      "method": "accelerated",
+      "fixture": "wide",
+      "seed": 42,
+      "scene": "barrier",
+      "task_state": "FAILED",
+      "interface_s": [
+        3.093304,
+        3.052225
+      ],
+      "searches": [
+        {
+          "name": "move to pre-grasp",
+          "first_s": 0.135629786,
+          "search_s": 3.054141268,
+          "approximate": false,
+          "interface_success": true
+        },
+        {
+          "name": "transfer above place",
+          "first_s": null,
+          "search_s": 3.040773333,
+          "approximate": true,
+          "interface_success": false
+        }
+      ],
+      "approximate_messages": 1,
+      "timeouts": 1,
+      "log_sha256": "69b932b2f55b212530454fb2e0cf6fb603569438991797c2c66eeef1e00b0ebf"
+    },
+    {
+      "pilot": false,
+      "method": "staged",
+      "fixture": "wide",
+      "seed": 42,
+      "scene": "barrier",
+      "task_state": "SUCCESS",
+      "interface_s": [
+        0.276401,
+        0.887523,
+        0.352234
+      ],
+      "searches": [
+        {
+          "first_s": 0.077477114,
+          "search_s": 0.235177083
+        },
+        {
+          "first_s": 0.279342215,
+          "search_s": 0.714609517
+        },
+        {
+          "first_s": 0.074849328,
+          "search_s": 0.298239317
+        }
+      ],
+      "approximate_messages": 0,
+      "timeouts": 0,
+      "log_sha256": "092196bbf03e06fde11f2b561722a3787999b884679f2a9bd91ca111807715dc"
+    }
+  ],
+  "ros_report_check": {
+    "method": "accelerated",
+    "fixture": "wide",
+    "seed": 42,
+    "scene": "barrier",
+    "task_state": "SUCCESS",
+    "interface_s": [
+      3.045747,
+      3.274531,
+      3.149056
+    ],
+    "searches": [
+      {
+        "name": "move to pre-grasp",
+        "first_s": 0.16130325,
+        "search_s": 3.009322865,
+        "approximate": false,
+        "interface_success": true
+      },
+      {
+        "name": "transfer above place",
+        "first_s": 0.213299364,
+        "search_s": 3.013265526,
+        "approximate": false,
+        "interface_success": true
+      },
+      {
+        "name": "return home",
+        "first_s": 0.00734102,
+        "search_s": 3.098267201,
+        "approximate": false,
+        "interface_success": true
+      }
+    ],
+    "final_stages": [
+      {
+        "name": "move to pre-grasp",
+        "length_rad": 0.8773754194812466,
+        "cost": 1.4740535298058983,
+        "clearance_m": 0.019967507224937436
+      },
+      {
+        "name": "transfer above place",
+        "length_rad": 2.6431986289269567,
+        "cost": 4.629936460241817,
+        "clearance_m": 0.003598910393874741
+      },
+      {
+        "name": "return home",
+        "length_rad": 1.3181740326921585,
+        "cost": 2.3321129576318094,
+        "clearance_m": 0.0027621849621377896
+      }
+    ],
+    "approximate_messages": 0,
+    "timeouts": 0,
+    "log_sha256": "b34071237cba070cddc9f3c19f3e1354fe795dec3a144a7ac57a7c7424f69a4f",
+    "report_sha256": "a635c1019f2dd5afea07c05cf52ece17bf9c3b88f8f153d0f11a15924e6a0311",
+    "installed_sha256": {
+      "mtc_plan_smoke": "7e0b8c10d973df1e0ee6ba14e032b580d37c68373024b1ec4cba972c8411ba0b",
+      "conditioned_ompl_planner": "ab7b4533a2357403bc5d47ec7ba612487acad927238ea5e44123563bf59c0e42",
+      "report_python_interface": "349d5beac43f7f8e434f6c6125fa6aa8fef3e35409dfd219a7de997abbdb3d6d"
+    }
+  }
+}

@@ -17,6 +17,58 @@ def _number(v):
     return type(v) in (float, int) and isfinite(v) and v >= 0
 
 
+def rrtstar_stages(log, task, reports):
+    """Read first-exact events from the original and conditioned RRT* in call order."""
+    marker = "RRTSTAR_CLOCK_V1 "
+    calls = task["planner_interface_wall_time_s"]
+    successes = task["planner_interface_call_success"]
+    lines = [line.partition(marker)[2] for line in log.splitlines() if marker in line]
+    _check(
+        len(calls) == len(successes) == len(lines) == log.count(marker.strip())
+        and 1 <= len(calls) <= 3
+        and (not reports or len(reports) == len(calls))
+        and (task["final_state"] != "SUCCESS" or (len(calls) == 3 and all(successes))),
+        "missing or duplicate RRT* clock",
+    )
+    stages = []
+    for i, (line, elapsed, success) in enumerate(zip(lines, calls, successes, strict=True)):
+        row = json.loads(re.sub(r"\x1b\[[0-9;]*m", "", line))
+        _check(
+            type(row) is dict
+            and set(row) == {"valid", "first_s", "search_s", "approximate"}
+            and row["valid"] is True
+            and type(row["approximate"]) is bool
+            and _number(elapsed)
+            and _number(row["search_s"])
+            and row["search_s"] <= elapsed + 1e-6
+            and type(success) is bool,
+            "invalid RRT* clock",
+        )
+        first = row["first_s"]
+        approx = row["approximate"]
+        _check(
+            (first is None and not success)
+            or (_number(first) and first <= row["search_s"] and not approx),
+            "unverified RRT* first solution",
+        )
+        if reports:
+            _check(
+                reports[i]["approximate_solution"] is approx
+                and reports[i]["solution_available"] is (first is not None or approx),
+                "RRT* clock disagrees with planner",
+            )
+        stages.append(
+            dict(
+                name=ORDER[i],
+                first_s=first,
+                search_s=row["search_s"],
+                approximate=approx,
+                interface_success=success,
+            )
+        )
+    return stages
+
+
 def final_stages(log, task):
     solved = task["final_state"] == "SUCCESS"
     _check(task["final_state"] in ("SUCCESS", "FAILED"), "unknown terminal")

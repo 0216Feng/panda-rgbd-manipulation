@@ -11,6 +11,9 @@
 #include <shape_msgs/msg/solid_primitive.hpp>
 #include <std_msgs/msg/string.hpp>
 #include <ompl/util/RandomNumbers.h>
+#ifdef PANDA_STAGE_AUDIT
+#include "panda_manipulation_cpp/rrtstar_clock.hpp"
+#endif
 #include "panda_manipulation_cpp/conditioning_trajectory_metrics.hpp"
 #include "panda_manipulation_cpp/trajectory_quality.hpp"
 
@@ -44,7 +47,11 @@ class TimedPipelinePlanner : public mtc::solvers::PipelinePlanner
 public:
   TimedPipelinePlanner(const rclcpp::Node::SharedPtr & node, const std::string & pipeline,
     const std::string & planner, std::shared_ptr<PlannerTiming> timing)
-  : PipelinePlanner(node, pipeline, planner), timing_(std::move(timing)) {}
+  : PipelinePlanner(node, pipeline, planner), timing_(std::move(timing))
+#ifdef PANDA_STAGE_AUDIT
+    , observe_star_(planner == "RRTstarkConfigDefault")
+#endif
+  {}
 
   using PipelinePlanner::plan;
   Result plan(const planning_scene::PlanningSceneConstPtr & from,
@@ -54,8 +61,16 @@ public:
   {
     const auto started = std::chrono::steady_clock::now();
     try {
+#ifdef PANDA_STAGE_AUDIT
+      panda_manipulation_cpp::RrtStarClock clock(observe_star_);
+#endif
       auto result = PipelinePlanner::plan(from, to, group, timeout, trajectory, constraints);
       record(started, result.success);
+#ifdef PANDA_STAGE_AUDIT
+      if (observe_star_) {
+        RCLCPP_INFO(rclcpp::get_logger("rrtstar_clock"), "RRTSTAR_CLOCK_V1 %s", clock.result().c_str());
+      }
+#endif
       return result;
     } catch (...) {
       record(started, false);
@@ -72,6 +87,9 @@ private:
     timing_->call_success.push_back(success);
   }
   std::shared_ptr<PlannerTiming> timing_;
+#ifdef PANDA_STAGE_AUDIT
+  bool observe_star_;
+#endif
 };
 
 class MtcPlanSmoke : public rclcpp::Node
