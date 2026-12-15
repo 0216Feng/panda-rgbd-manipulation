@@ -1,0 +1,310 @@
+{
+  "budget_s": 3,
+  "commit": "2af96315bd064f4d164e3211fd59bd992505dec1",
+  "default": [
+    {
+      "log_sha256": "13f1e746a8e59b97984175d7dbd0cd4310e262ec6a1a2551853383fb0c6e0f5f",
+      "mode": "objective",
+      "model_sha256": "e74a11d03cf54b199aec4607c5393f4e1db5bf3a2af3d68bb1d70b16edbe1d35",
+      "original": 10,
+      "reason": "Failing stage(s):\nreturn home (0/1):",
+      "seed": 71,
+      "slot_sha256": "81ebbeebc6b9381685c487b1bf3e4e96415180e298250d14e60aec8927631e4b",
+      "solved": false,
+      "stages": [
+        {
+          "accelerated": 0,
+          "calls": 1582156,
+          "checks": 0,
+          "exact": true,
+          "goal_states": 2,
+          "max_relative_error": null,
+          "new_states": 31,
+          "ns_per_call": 1605.0143197004593,
+          "objective_ns": 2539383036,
+          "solve_s": 3.015398982,
+          "stage": 1
+        },
+        {
+          "accelerated": 0,
+          "calls": 1497964,
+          "checks": 0,
+          "exact": true,
+          "goal_states": 3,
+          "max_relative_error": null,
+          "new_states": 31,
+          "ns_per_call": 1708.0421251779082,
+          "objective_ns": 2558585614,
+          "solve_s": 3.110701653,
+          "stage": 2
+        },
+        {
+          "accelerated": 0,
+          "calls": 1566449,
+          "checks": 0,
+          "exact": false,
+          "goal_states": 0,
+          "max_relative_error": null,
+          "new_states": 31,
+          "ns_per_call": 1670.948595836826,
+          "objective_ns": 2617455757,
+          "solve_s": 3.143049419,
+          "stage": 3
+        }
+      ],
+      "task": "baseline_free"
+    },
+    {
+      "log_sha256": "b0ff616d46a5063e2dc8bf7149e9d9b82dcfd0f35a443421917c7e580eaf7ea8",
+      "mode": "upstream",
+      "model_sha256": "47aef712d2a429d2881b4458557581f8748e01af3810e8626da22157becbad6b",
+      "original": 11,
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 71,
+      "slot_sha256": "5de2e539ec421350b7b3f23475e742bec2c6fdeb15f5cd34f596b783b7ded6a2",
+      "solved": true,
+      "task": "baseline_free"
+    },
+    {
+      "log_sha256": "b45cdd6722ddf48a6967df07f85a2bfeb426fef1ec920254aea2dafb0ed4db80",
+      "mode": "control",
+      "model_sha256": "e72f4d85e995eacfd58d1876fc4ac4b86254c4268bc7ed0a95a399ca9989bb46",
+      "original": 12,
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 71,
+      "slot_sha256": "6b4e3a6c5c14a3e0af3adc6b43c6d141a4b0c7b7d49d0f052f68f4258ccd99f7",
+      "solved": true,
+      "task": "baseline_free"
+    },
+    {
+      "log_sha256": "0484a7c8dabbdb8c1a516730a45d0ac326178a29c8706f68657de11f66ca3bb5",
+      "mode": "objective",
+      "model_sha256": "e74a11d03cf54b199aec4607c5393f4e1db5bf3a2af3d68bb1d70b16edbe1d35",
+      "original": 76,
+      "reason": "Failing stage(s):\ntransfer above place (0/1):",
+      "seed": 42,
+      "slot_sha256": "bf3b6b8489bc699f45dab01f67c39c850a1deac5050072d45862ab4d4b606af5",
+      "solved": false,
+      "stages": [
+        {
+          "accelerated": 0,
+          "calls": 1559396,
+          "checks": 0,
+          "exact": true,
+          "goal_states": 4,
+          "max_relative_error": null,
+          "new_states": 32,
+          "ns_per_call": 1656.0022374047387,
+          "objective_ns": 2582363265,
+          "solve_s": 3.106727017,
+          "stage": 1
+        },
+        {
+          "accelerated": 0,
+          "calls": 1507057,
+          "checks": 0,
+          "exact": false,
+          "goal_states": 0,
+          "max_relative_error": null,
+          "new_states": 31,
+          "ns_per_call": 1669.7496710476114,
+          "objective_ns": 2516407930,
+          "solve_s": 3.112705784,
+          "stage": 2
+        }
+      ],
+      "task": "wide_barrier"
+    },
+    {
+      "log_sha256": "e281161d6e831763d7616aa16a79ac551f80cca0858cac7b042f22ada64f29f0",
+      "mode": "upstream",
+      "model_sha256": "47aef712d2a429d2881b4458557581f8748e01af3810e8626da22157becbad6b",
+      "original": 77,
+      "reason": "Failing stage(s):\ntransfer above place (0/1):",
+      "seed": 42,
+      "slot_sha256": "d63a523e36c165358a9e508d64da9fe0624ef1802453d9d2722c8a348ee885ca",
+      "solved": false,
+      "task": "wide_barrier"
+    },
+    {
+      "log_sha256": "be619a4ceae418b35c5a279d566efc6218929f63e182642659b0b8fca019a83e",
+      "mode": "control",
+      "model_sha256": "e72f4d85e995eacfd58d1876fc4ac4b86254c4268bc7ed0a95a399ca9989bb46",
+      "original": 78,
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 42,
+      "slot_sha256": "3f87eb47078a4e139dcc366731138350709298d7985e63f874d477140b8d0060",
+      "solved": true,
+      "task": "wide_barrier"
+    }
+  ],
+  "fast": [
+    {
+      "log_sha256": "33357e86c75f4df847f86fc27298066d14f0d3a7aed0acef82fd0d9d2187b8e3",
+      "mode": "objective",
+      "model_sha256": "e74a11d03cf54b199aec4607c5393f4e1db5bf3a2af3d68bb1d70b16edbe1d35",
+      "original": 10,
+      "path_quality": {
+        "conditioning_integrated_cost": 4.228837,
+        "conditioning_joint_path_length_l2_rad": 2.446477,
+        "conditioning_min_joint_margin": 0.231703,
+        "integrated_squared_acceleration_rad2_s3": 48.048245,
+        "minimum_clearance_m": null
+      },
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 71,
+      "slot_sha256": "8256284fde0f2d51de56a9e1de4935d72c83af3ec5d5ea442b47a1c46def6915",
+      "solved": true,
+      "stages": [
+        {
+          "accelerated": 4256488,
+          "calls": 4256488,
+          "checks": 16627,
+          "exact": true,
+          "goal_states": 3,
+          "max_relative_error": 3.7706177383795813e-13,
+          "new_states": 52,
+          "ns_per_call": 459.06862629472937,
+          "objective_ns": 1954020099,
+          "solve_s": 3.041211314,
+          "stage": 1
+        },
+        {
+          "accelerated": 4502244,
+          "calls": 4502244,
+          "checks": 17587,
+          "exact": true,
+          "goal_states": 4,
+          "max_relative_error": 5.863634668836374e-14,
+          "new_states": 52,
+          "ns_per_call": 466.1272583182964,
+          "objective_ns": 2098618652,
+          "solve_s": 3.088078698,
+          "stage": 2
+        },
+        {
+          "accelerated": 4241351,
+          "calls": 4241351,
+          "checks": 16568,
+          "exact": true,
+          "goal_states": 1,
+          "max_relative_error": 6.899082570658554e-14,
+          "new_states": 52,
+          "ns_per_call": 459.3189219661377,
+          "objective_ns": 1948132769,
+          "solve_s": 3.072370011,
+          "stage": 3
+        }
+      ],
+      "task": "baseline_free"
+    },
+    {
+      "log_sha256": "77c30df5b417d4174b1bdd0d2b9b198383dee9d03d7adf52591d827b536ab7d1",
+      "mode": "upstream",
+      "model_sha256": "47aef712d2a429d2881b4458557581f8748e01af3810e8626da22157becbad6b",
+      "original": 11,
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 71,
+      "slot_sha256": "5a773dca368358e64cf2cde0e9f8ce9888c8f1e0d103388f441d398da29e6043",
+      "solved": true,
+      "task": "baseline_free"
+    },
+    {
+      "log_sha256": "980039f8f2ae3a6cde1a444d23adaabbe0a7e5a92cb253d69a1cf283cd7b15ec",
+      "mode": "control",
+      "model_sha256": "e72f4d85e995eacfd58d1876fc4ac4b86254c4268bc7ed0a95a399ca9989bb46",
+      "original": 12,
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 71,
+      "slot_sha256": "6e42b9d61867b36bb21423227b116b2765954df04afdae7feac02446f2ca5d01",
+      "solved": true,
+      "task": "baseline_free"
+    },
+    {
+      "log_sha256": "db510ab4e71e8192bbf3187373723a715731ec899405812d97b207d35ec85cb9",
+      "mode": "objective",
+      "model_sha256": "e74a11d03cf54b199aec4607c5393f4e1db5bf3a2af3d68bb1d70b16edbe1d35",
+      "original": 76,
+      "reason": "Failing stage(s):\ntransfer above place (0/1):",
+      "seed": 42,
+      "slot_sha256": "a143266ed7e20de142c82cc369d91583ce8fae2e46873cdafffac3a5726f08b5",
+      "solved": false,
+      "stages": [
+        {
+          "accelerated": 4309554,
+          "calls": 4309554,
+          "checks": 16835,
+          "exact": true,
+          "goal_states": 7,
+          "max_relative_error": 1.157537269448047e-13,
+          "new_states": 53,
+          "ns_per_call": 462.11921558472176,
+          "objective_ns": 1991527714,
+          "solve_s": 3.065212198,
+          "stage": 1
+        },
+        {
+          "accelerated": 4153807,
+          "calls": 4153816,
+          "checks": 16226,
+          "exact": false,
+          "goal_states": 0,
+          "max_relative_error": 2.3206491964081522e-14,
+          "new_states": 51,
+          "ns_per_call": 460.4234549628583,
+          "objective_ns": 1912514314,
+          "solve_s": 3.034534891,
+          "stage": 2
+        }
+      ],
+      "task": "wide_barrier"
+    },
+    {
+      "log_sha256": "0ed31dcfd17d9f3839a15819ff2245f15ecce6c8ae8ffca85db376565fb4235f",
+      "mode": "upstream",
+      "model_sha256": "47aef712d2a429d2881b4458557581f8748e01af3810e8626da22157becbad6b",
+      "original": 77,
+      "reason": "Failing stage(s):\ntransfer above place (0/1):",
+      "seed": 42,
+      "slot_sha256": "0651d1981cfd150dd12e21b94c8a707fead5493a18d126a13def4b305140d5b9",
+      "solved": false,
+      "task": "wide_barrier"
+    },
+    {
+      "log_sha256": "d8ae61a7cdda7075954379e2f81ddc17b84a9cd371538bbc1463459a3e282f65",
+      "mode": "control",
+      "model_sha256": "e72f4d85e995eacfd58d1876fc4ac4b86254c4268bc7ed0a95a399ca9989bb46",
+      "original": 78,
+      "reason": "Failing stage(s):\ntransfer above place (0/1):",
+      "seed": 42,
+      "slot_sha256": "6ff22c6af6402798bf41977518e2be91945d1014f04e54101897fc980c8fb0f9",
+      "solved": false,
+      "task": "wide_barrier"
+    }
+  ],
+  "formal_credit": 0,
+  "paired_stages": [
+    {
+      "call_time_reduction": 0.7251148700142349,
+      "new_states": [
+        31,
+        52
+      ],
+      "original": 10,
+      "stage": 3
+    },
+    {
+      "call_time_reduction": 0.724255999000146,
+      "new_states": [
+        31,
+        51
+      ],
+      "original": 76,
+      "stage": 2
+    }
+  ],
+  "plugin_sha256": [
+    "93cb051fcaefd81dc1e6782576aa5b22ef04bf7b3f1c6d42152725d121236202",
+    "4329517dc88f085c3dd4f392b31e4a77ea2ab1b038c31270d81c3d496e2ddd8d"
+  ]
+}
