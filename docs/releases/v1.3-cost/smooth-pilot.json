@@ -1,0 +1,93 @@
+{
+  "commit": "08d6c2aa0e5bf60ec622e0e6f9aa7fe12bb87c3e",
+  "entries": [
+    {
+      "clearance": 0.008342,
+      "clearance_checks": [
+        2886,
+        22284,
+        12234
+      ],
+      "cost": 7.678162,
+      "extension_range": 0.35,
+      "length": 4.325884,
+      "log_sha256": "2581ac0995b922f8bbaf4be344e13616f72446a2f85f1aa6d6c0f7e189db9cb8",
+      "margin": 0.211031,
+      "max_joint_step": 0.019472,
+      "mode": "objective",
+      "planner": "RRTConnectkConfigDefault",
+      "planning_interface_s": 3.359672,
+      "quality": true,
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 42,
+      "solve_s": [
+        0.25513129,
+        1.82087954,
+        1.019799091
+      ],
+      "solved": true,
+      "squared_acceleration": 139.080062,
+      "stages": [
+        {
+          "accepted": 1,
+          "arch": {
+            "checked": 0,
+            "screened": 0,
+            "selected": 0
+          },
+          "attempts": 1,
+          "bend": {
+            "checked": 1,
+            "chord": 1.47425750323,
+            "curve": 1.47348232613
+          },
+          "final": 1.47348232613,
+          "first_s": 0.083702435,
+          "initial": 1.78661968792,
+          "search_s": 0.251619394
+        },
+        {
+          "accepted": 0,
+          "arch": {
+            "checked": 2,
+            "screened": 56,
+            "selected": 1
+          },
+          "attempts": 1,
+          "bend": {
+            "checked": 0,
+            "chord": 0,
+            "curve": 0
+          },
+          "final": 3.8606387871,
+          "first_s": 1.334378499,
+          "initial": 6.20107335904,
+          "search_s": 1.816999484
+        },
+        {
+          "accepted": 0,
+          "arch": {
+            "checked": 2,
+            "screened": 56,
+            "selected": 1
+          },
+          "attempts": 1,
+          "bend": {
+            "checked": 0,
+            "chord": 0,
+            "curve": 0
+          },
+          "final": 2.34413575609,
+          "first_s": 0.710221976,
+          "initial": 4.6229404889,
+          "search_s": 1.019234428
+        }
+      ],
+      "task": "wide_barrier",
+      "timeout_codes": 0
+    }
+  ],
+  "formal_credit": 0,
+  "order": "pilot",
+  "plan_sha256": "4e97027e5ce627510ce0e1aadca2f6940df6f7112c57d27d8fdc1fdeb2acf1aa"
+}

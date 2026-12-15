@@ -1,0 +1,58 @@
+{
+  "commit": "c843b9dbd201755c42702122dcf59570aeb899e4",
+  "entries": [
+    {
+      "clearance": null,
+      "clearance_checks": [
+        2703,
+        32171
+      ],
+      "closure": true,
+      "cost": null,
+      "extension_range": 0.35,
+      "length": null,
+      "log_sha256": "125c7b55e158b9ba38e1c0392085107defa8cd015b5467c96d80d98ad898e640",
+      "margin": null,
+      "margin_log": [
+        "checks=2703 rejected=0",
+        "checks=32171 rejected=22"
+      ],
+      "max_joint_step": null,
+      "mode": "objective",
+      "planner": "RRTConnectkConfigDefault",
+      "planning_interface_s": 3.3126029999999997,
+      "quality": false,
+      "reason": "Failing stage(s):\ntransfer above place (0/1):",
+      "seed": 42,
+      "solve_s": [
+        0.209460872,
+        2.905489023
+      ],
+      "solved": false,
+      "squared_acceleration": null,
+      "stages": [
+        {
+          "accepted": 1,
+          "attempts": 1,
+          "final": 1.4735669816,
+          "first_s": 0.060764015,
+          "initial": 1.54863542016,
+          "search_s": 0.206130212
+        },
+        {
+          "accepted": 6,
+          "attempts": 23,
+          "final": 4.57282124001,
+          "first_s": 1.013593801,
+          "initial": 7.08659736473,
+          "search_s": 2.900089673
+        }
+      ],
+      "task": "wide_barrier",
+      "timeout_codes": 0
+    }
+  ],
+  "formal_credit": 0,
+  "order": "pilot",
+  "plan_sha256": "8103bb8267ce40782cb9f59e0360958d44d7455c9a0c5419081bc0bf9a30a993"
+}
