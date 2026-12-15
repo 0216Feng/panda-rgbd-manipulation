@@ -8,6 +8,9 @@
 #include "panda_manipulation_cpp/conditioning_robot_state.hpp"
 #include "panda_manipulation_cpp/msg/conditioned_plan_report.hpp"
 
+#ifdef PANDA_FEASIBLE_FIRST
+#include "panda_manipulation_cpp/feasible_first.hpp"
+#endif
 #include <moveit/ompl_interface/ompl_interface.hpp>
 #include <moveit/ompl_interface/detail/state_validity_checker.hpp>
 #include <moveit/ompl_interface/parameterization/joint_space/joint_model_state_space.hpp>
@@ -619,6 +622,20 @@ public:
         planner->setup();
         setup->setPlanner(planner);
       }
+#ifdef PANDA_FEASIBLE_FIRST
+      if (req.planner_id == "RRTConnectkConfigDefault" && evaluator->chain &&
+        req.group_name == "panda_arm" && req.allowed_planning_time > 0.05)
+      {
+        auto original_planner = std::dynamic_pointer_cast<ompl::geometric::RRTConnect>(
+          setup->getPlanner());
+        if (!original_planner) {throw std::runtime_error("expected RRTConnect");}
+        auto planner = std::make_shared<staged::FeasibleFirst>(
+          si, req.allowed_planning_time, objective_enabled_);
+        planner->setRange(original_planner->getRange());
+        setup->setPlanner(planner);
+        context->simplifySolutions(false);
+      }
+#endif
       return std::make_shared<AuditedContext>(context, evaluator, publisher_, objective_enabled_);
     } catch (const std::exception &) {
       error.val = moveit_msgs::msg::MoveItErrorCodes::INVALID_MOTION_PLAN;

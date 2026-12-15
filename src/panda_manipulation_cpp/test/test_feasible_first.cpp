@@ -1,0 +1,81 @@
+#include <gtest/gtest.h>
+#include <ompl/base/spaces/RealVectorStateSpace.h>
+#include <ompl/base/objectives/PathLengthOptimizationObjective.h>
+#include "panda_manipulation_cpp/feasible_first.hpp"
+
+using namespace panda_manipulation_cpp::staged;
+
+namespace
+{
+class FeasibleTest : public ::testing::Test
+{
+protected:
+  void SetUp() override
+  {
+    auto space = std::make_shared<ob::RealVectorStateSpace>(2);
+    space->setBounds(-2., 2.);
+    si = std::make_shared<ob::SpaceInformation>(space);
+    si->setStateValidityCheckingResolution(0.001);
+    si->setStateValidityChecker([this](const ob::State * state) {
+      const auto * q = state->as<ob::RealVectorStateSpace::StateType>()->values;
+      return !blocked || std::hypot(q[0], q[1]) >= 0.4;
+    });
+    si->setup();
+    objective = std::make_shared<ob::PathLengthOptimizationObjective>(si);
+  }
+
+  og::PathGeometric seed()
+  {
+    og::PathGeometric path(si);
+    for (double x : {-1., 0., 1.}) {
+      ob::ScopedState<> state(si->getStateSpace());
+      state[0] = x;
+      state[1] = x == 0. ? 1. : 0.;
+      path.append(state.get());
+    }
+    return path;
+  }
+
+  ob::SpaceInformationPtr si;
+  ob::OptimizationObjectivePtr objective;
+  bool blocked{false};
+};
+
+TEST_F(FeasibleTest, FreeChordPreservesEndpoints)
+{
+  auto path = seed();
+  const auto before = seed();
+  Refinement r;
+  ASSERT_TRUE(shorten(path, objective, ob::plannerNonTerminatingCondition(), r));
+  ASSERT_EQ(path.getStateCount(), 2u);
+  EXPECT_DOUBLE_EQ(path.length(), 2.);
+  EXPECT_LT(r.final_cost, r.first_cost);
+  EXPECT_TRUE(si->equalStates(before.getState(0), path.getState(0)));
+  EXPECT_TRUE(si->equalStates(before.getState(2), path.getState(1)));
+}
+
+TEST_F(FeasibleTest, RejectsCutAcrossBarrier)
+{
+  blocked = true;
+  auto path = seed();
+  ASSERT_TRUE(path.check());
+  Refinement r;
+  ASSERT_TRUE(shorten(path, objective, ob::plannerNonTerminatingCondition(), r));
+  EXPECT_TRUE(path.check());
+  EXPECT_GT(path.length(), 2.);
+  EXPECT_LE(r.final_cost, r.first_cost);
+  EXPECT_LE(r.attempts, 256u);
+}
+
+TEST_F(FeasibleTest, ExpiredOrInvalidSeedDoesNotStartOptimization)
+{
+  auto path = seed();
+  Refinement r;
+  EXPECT_FALSE(shorten(path, objective, ob::plannerAlwaysTerminatingCondition(), r));
+  EXPECT_EQ(r.attempts, 0u);
+  path.getState(1)->as<ob::RealVectorStateSpace::StateType>()->values[1] = 0.;
+  blocked = true;
+  EXPECT_FALSE(shorten(path, objective, ob::plannerNonTerminatingCondition(), r));
+  EXPECT_EQ(r.attempts, 0u);
+}
+}  // namespace
