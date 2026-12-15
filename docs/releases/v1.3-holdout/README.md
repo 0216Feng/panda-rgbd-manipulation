@@ -24,6 +24,23 @@ Each family used 8 new joint layouts with matched seeds and rotating method orde
 
 Failed tasks can end early. Times cover calls actually made. Across 120 stages of staged search, time to first solution averaged 209 ms with median 52 ms. Maximum stage solve time was 2.909 seconds. Neither RRT* reference reported a comparable first-solution clock. Across 24 staged barrier tasks the minimum sampled clearance was 7.008 mm. Of two barrier tasks solved by accelerated RRT*, one missed the 5 mm clearance target.
 
+## Timing and path quality with 95% intervals
+
+The [additional statistics](intervals.json) come from a [read-only replay](../../../scripts/diagnostics/replay_holdout_intervals.py) that checks the original table and decision summary. These descriptive results leave the registered criteria unchanged.
+
+| Metric | Sample | Estimate | 95% interval |
+| --- | ---: | ---: | ---: |
+| Upstream timeout rate | 20/40 | 50% | 35.2%–64.8% |
+| Accelerated objective timeout rate | 24/40 | 60% | 44.6%–73.7% |
+| Staged timeout rate | 0/40 | 0% | 0%–8.8% |
+| Staged median time to first exact solution | 120 stages | 52 ms | 9–72 ms |
+| Staged median of minimum sampled barrier clearance | 24 tasks | 7.307 mm | 7.139–9.396 mm |
+| Median paired difference in cumulative planning interface time per task | 20 pairs | −8.901 s | −8.938 to −8.878 s |
+
+Staged median first solution times for pre-grasp, transfer and return were 39, 343 and 69 ms. Both RRT* arms lack historical first solution times. Interface differences subtract upstream from staged on jointly solved tasks only. RRT* typically searches until the time budget expires, so these savings include earlier termination and cannot be attributed to the cost kernel alone. Only 4 matched clearance pairs were available, too few for a finite two-sided median interval.
+
+Timeout rates use Wilson intervals. Overall first solution time uses 10,000 whole-task bootstrap draws with seed 13013. Other supplemental medians use conservative two-sided sign-test intervals, left empty for fewer than 6 observations. Intervals assume independent inputs and generalization is limited by the 5 template families.
+
 ## Decision
 
 - Staged search alone solved 20 inputs. Upstream alone solved 0. The paired difference was +50 percentage points. Subtracting the bounds of 97.5% Wilson intervals on the two discordance probabilities gives a conservative approximate 95% interval from +22.1 to +66.7 percentage points.

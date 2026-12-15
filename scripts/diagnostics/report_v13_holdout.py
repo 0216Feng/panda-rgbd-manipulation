@@ -122,6 +122,72 @@ def first_solution_statistics(rows):
     )
 
 
+def median_interval(values):
+    """Two-sided sign interval. Return no finite interval when n is too small."""
+    require(
+        all(type(x) in (float, int) and math.isfinite(x) for x in values), "invalid measurement"
+    )
+    ordered = sorted(values)
+    n = len(ordered)
+    tail = 0
+    ci = None
+    for j in range(n // 2):
+        tail += math.comb(n, j)
+        if 40 * tail > 2**n:
+            break
+        ci = [ordered[j], ordered[-1 - j]]
+    return dict(n=n, median=median(ordered) if n else None, median_sign95=ci)
+
+
+def trial_intervals(trios):
+    """Additional descriptive intervals. No effect on the registered decision."""
+    quality = ("cost", "length", "margin", "squared_acceleration", "clearance")
+    methods = {}
+    for name in ARMS.values():
+        rows = [t[name] for t in trios]
+        n = len(rows)
+        k = sum(r["timeout_codes"] > 0 for r in rows)
+        timeout_bounds = score(k, n)
+        if k == 0:
+            timeout_bounds[0] = 0.0
+        if k == n:
+            timeout_bounds[1] = 1.0
+        methods[name] = dict(
+            timeout_trials=k,
+            attempts=n,
+            timeout_wilson95=timeout_bounds,
+            stage_first_exact_s={
+                stage_name: median_interval(
+                    [
+                        r["stages"][i]["first_s"]
+                        for r in rows
+                        if i < len(r.get("stages", [])) and r["stages"][i]["first_s"] is not None
+                    ]
+                )
+                for i, stage_name in enumerate(("pre_grasp", "transfer", "return_home"))
+            },
+            interface_s=median_interval(
+                [r["planning_interface_s"] for r in rows if r["planning_interface_s"] is not None]
+            ),
+            solved_quality={
+                key: median_interval([r[key] for r in rows if r["solved"] and r[key] is not None])
+                for key in quality
+            },
+        )
+    paired_deltas = {}
+    for name in ("accelerated", "staged"):
+        pairs = [
+            (t["upstream"], t[name]) for t in trios if t["upstream"]["solved"] and t[name]["solved"]
+        ]
+        paired_deltas[name] = {
+            key: median_interval(
+                [b[key] - a[key] for a, b in pairs if a[key] is not None and b[key] is not None]
+            )
+            for key in (*quality, "planning_interface_s")
+        }
+    return dict(arms=methods, candidate_minus_upstream=paired_deltas)
+
+
 def summarize(entries):
     require(len(entries) == 120, "40 complete trios required")
     seen = set()
@@ -179,7 +245,13 @@ def summarize(entries):
         and diff["paired_median_bootstrap95"] is not None
         and diff["paired_median_bootstrap95"][0] >= 0.05,
     )
-    return dict(arms=groups, paired=diff, gates=gates, passed=all(gates.values()))
+    return dict(
+        arms=groups,
+        paired=diff,
+        gates=gates,
+        passed=all(gates.values()),
+        descriptive_intervals=trial_intervals(list(by_case.values())),
+    )
 
 
 if __name__ == "__main__":
