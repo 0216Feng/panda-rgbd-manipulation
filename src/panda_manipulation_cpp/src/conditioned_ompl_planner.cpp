@@ -285,6 +285,11 @@ public:
 
   ob::Cost motionCost(const ob::State * from, const ob::State * to) const override
   {
+#ifdef PANDA_FEASIBLE_FIRST
+    if (evaluator_->deadline) {
+      return ob::Cost(staged::fine_cost(si_, from, to, *this));
+    }
+#endif
     if (!evaluator_->adaptive_cost) {
       return StateCostIntegralObjective::motionCost(from, to);
     }

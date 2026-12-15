@@ -71,6 +71,57 @@ TEST(FeasibleRange, CapOnlyAffectsLongOrAutomaticExtensions)
   EXPECT_THROW(extension_range(std::numeric_limits<double>::infinity()), std::invalid_argument);
 }
 
+class VaryingCost : public ob::OptimizationObjective
+{
+public:
+  explicit VaryingCost(const ob::SpaceInformationPtr & si) : ob::OptimizationObjective(si) {}
+  ob::Cost stateCost(const ob::State * state) const override
+  {
+    return ob::Cost(2. + 0.4 * state->as<ob::RealVectorStateSpace::StateType>()->values[1]);
+  }
+  ob::Cost motionCost(const ob::State * a, const ob::State * b) const override
+  {
+    return ob::Cost(fine_cost(si_, a, b, *this));
+  }
+};
+
+TEST_F(FeasibleTest, BendPreservesEndpointsAndLowersTheEvaluatedIntegral)
+{
+  auto source = seed();
+  og::PathGeometric line(si);
+  line.append(source.getState(0));
+  line.append(source.getState(2));
+  auto metric = std::make_shared<VaryingCost>(si);
+  EXPECT_NEAR(line.cost(metric).value(), 4., 1e-12);
+  Bend r;
+  bend_direct(line, metric, ob::plannerNonTerminatingCondition(), r);
+  EXPECT_GT(r.checked, 0u);
+  EXPECT_LT(r.final, r.initial);
+  EXPECT_TRUE(line.check());
+  EXPECT_TRUE(si->equalStates(line.getState(0), source.getState(0)));
+  EXPECT_TRUE(si->equalStates(line.getState(line.getStateCount() - 1), source.getState(2)));
+  EXPECT_NEAR(line.cost(metric).value(), r.final, 1e-12);
+}
+
+TEST_F(FeasibleTest, BlockedOrExpiredCurvePreservesTheIncumbent)
+{
+  auto source = seed();
+  og::PathGeometric line(si);
+  line.append(source.getState(0));
+  line.append(source.getState(2));
+  si->setStateValidityChecker([](const ob::State * s) {
+    return s->as<ob::RealVectorStateSpace::StateType>()->values[1] >= 0;
+  });
+  auto metric = std::make_shared<VaryingCost>(si);
+  Bend expired, blocked_curve;
+  bend_direct(line, metric, ob::plannerAlwaysTerminatingCondition(), expired);
+  EXPECT_EQ(expired.checked, 0u);
+  bend_direct(line, metric, ob::plannerNonTerminatingCondition(), blocked_curve);
+  EXPECT_GT(blocked_curve.checked, 0u);
+  EXPECT_EQ(line.getStateCount(), 2u);
+  EXPECT_DOUBLE_EQ(blocked_curve.initial, blocked_curve.final);
+}
+
 TEST_F(FeasibleTest, FreeChordPreservesEndpoints)
 {
   auto path = seed();

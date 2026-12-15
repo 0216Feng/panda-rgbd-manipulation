@@ -1,5 +1,6 @@
 #pragma once
 
+#include "panda_manipulation_cpp/staged_metric.hpp"
 #include <ompl/base/PlannerTerminationCondition.h>
 #include <ompl/base/ScopedState.h>
 #include <ompl/base/OptimizationObjective.h>
@@ -150,12 +151,17 @@ public:
     auto path = std::dynamic_pointer_cast<og::PathGeometric>(pdef_->getSolutionPath());
     if (!path || (!refine_ && !path->check())) {return ob::PlannerStatus::INVALID_GOAL;}
     Refinement stats;
+    Bend bend;
     if (refine_) {
       // shorten validates the seed once before considering any modification.
       ShortcutDeadline::Window window(*deadline_, limit);
       if (!shorten(*path, pdef_->getOptimizationObjective(), stop, stats)) {
         return ob::PlannerStatus::TIMEOUT;
       }
+      bend_direct(*path, pdef_->getOptimizationObjective(), stop, bend);
+      if (bend.checked) {stats.final_cost = bend.final;}
+      RCLCPP_INFO(rclcpp::get_logger("feasible_first"),
+        "STAGED_L2_V1 checked=%u chord=%.12g curve=%.12g", bend.checked, bend.initial, bend.final);
     }
     if (external || elapsed() > budget_) {return ob::PlannerStatus::TIMEOUT;}
     RCLCPP_INFO(rclcpp::get_logger("feasible_first"),

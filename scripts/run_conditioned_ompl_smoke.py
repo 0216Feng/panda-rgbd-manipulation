@@ -27,6 +27,7 @@ SOURCES = [
     'src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_chain.hpp',
     'src/panda_manipulation_cpp/src/conditioning_chain.cpp',
     'src/panda_manipulation_cpp/include/panda_manipulation_cpp/feasible_first.hpp',
+    'src/panda_manipulation_cpp/include/panda_manipulation_cpp/staged_metric.hpp',
     'src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_cache.hpp',
     'src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_robot_state.hpp',
     'src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_quadrature.hpp',
