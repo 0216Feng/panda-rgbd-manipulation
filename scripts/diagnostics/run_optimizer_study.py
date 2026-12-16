@@ -127,8 +127,7 @@ def audit(root, plan, i, receipt, identities):
         "world model changed",
     )
     model = data["model_inputs"]["sha256"]
-    expected = "_staged" if trial["method"] == "staged" else "_reference"
-    require(identities.setdefault(expected, model) == model, "OMPL inputs changed")
+    require(model == PROTOCOL["model_hashes"][trial["method"]], "OMPL inputs changed")
     ok = task["final_state"] == "SUCCESS"
     require(
         task["planner_id"] == trial["planner"]

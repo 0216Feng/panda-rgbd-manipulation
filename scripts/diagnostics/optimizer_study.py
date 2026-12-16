@@ -27,6 +27,12 @@ PROTOCOL = dict(
     eligibility="supplement to the frozen dual-reference study, never replaces its decision",
     coverage="40 original layouts per budget, all three methods remeasured in rotating order",
     primary_budget=3,
+    # MoveIt adds optimization_objective to the requested planner's own config entry.
+    model_hashes={
+        "InformedRRTstar": "3ca5b6e4cd32fcda0226c4492c1cd156e88b1f86e5846e38c3bc6cbe343fe058",
+        "BITstar": "8a6f2bd3bcde73968e312e7da10844a08aac03901a6148dbdde343d1403f8f1b",
+        "staged": "22bb2a082a2e942580310b1f00ae56b7a415a71fbaa8333e5d0dca1473a8d507",
+    },
     goal="exact task, final post-adapter cost and minimum clearance",
     resolution=0.0001,
     step_rad=0.01,
