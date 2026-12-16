@@ -1,0 +1,509 @@
+{
+  "commit": "3e5db052e101d8b56dd3fb48592670d90c813911",
+  "entries": [
+    {
+      "clearance": null,
+      "cost": 4.228552,
+      "final_stages": [
+        {
+          "clearance_m": null,
+          "cost": 0.7735982032341308,
+          "length_rad": 0.4353853032487089,
+          "name": "move to pre-grasp"
+        },
+        {
+          "clearance_m": null,
+          "cost": 1.7868869551991498,
+          "length_rad": 1.064004864963145,
+          "name": "transfer above place"
+        },
+        {
+          "clearance_m": null,
+          "cost": 1.668067006147504,
+          "length_rad": 0.9469732075130712,
+          "name": "return home"
+        }
+      ],
+      "length": 2.446363,
+      "log_sha256": "7d3b901aba348137fd2d1623dab5bbf549244180c68edfccbba80f8a89688b0b",
+      "margin": 0.231703,
+      "max_joint_step": 0.037205,
+      "mode": "upstream",
+      "planner": "RRTstarkConfigDefault",
+      "planning_interface_s": 9.119876999999999,
+      "quality": null,
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 71,
+      "solve_s": [],
+      "solved": true,
+      "squared_acceleration": 48.051602,
+      "stages": [
+        {
+          "approximate": false,
+          "first_s": 0.15880923,
+          "interface_success": true,
+          "name": "move to pre-grasp",
+          "search_s": 3.084785859
+        },
+        {
+          "approximate": false,
+          "first_s": 0.026647872,
+          "interface_success": true,
+          "name": "transfer above place",
+          "search_s": 3.00335408
+        },
+        {
+          "approximate": false,
+          "first_s": 0.651659253,
+          "interface_success": true,
+          "name": "return home",
+          "search_s": 3.000742113
+        }
+      ],
+      "task": "baseline_free",
+      "timeout_codes": 0
+    },
+    {
+      "clearance": null,
+      "cost": 4.22899,
+      "final_stages": [
+        {
+          "clearance_m": null,
+          "cost": 0.7736645193597794,
+          "length_rad": 0.4354242554275177,
+          "name": "move to pre-grasp"
+        },
+        {
+          "clearance_m": null,
+          "cost": 1.7870750971171667,
+          "length_rad": 1.0641055595022977,
+          "name": "transfer above place"
+        },
+        {
+          "clearance_m": null,
+          "cost": 1.66825000797149,
+          "length_rad": 0.9470723890639121,
+          "name": "return home"
+        }
+      ],
+      "length": 2.446602,
+      "log_sha256": "33d8c1e479b7683f1e9ef8bff941215a319b1b4e1b45f7200c8502008ba62db3",
+      "margin": 0.231703,
+      "max_joint_step": 0.037206,
+      "mode": "objective",
+      "planner": "RRTstarkConfigDefault",
+      "planning_interface_s": 9.242877,
+      "quality": null,
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 71,
+      "solve_s": [
+        3.065194749,
+        3.058001579,
+        3.034090913
+      ],
+      "solved": true,
+      "squared_acceleration": 48.058564,
+      "stages": [
+        {
+          "approximate": false,
+          "first_s": 0.404369849,
+          "interface_success": true,
+          "name": "move to pre-grasp",
+          "search_s": 3.063715693
+        },
+        {
+          "approximate": false,
+          "first_s": 0.01931238,
+          "interface_success": true,
+          "name": "transfer above place",
+          "search_s": 3.057026604
+        },
+        {
+          "approximate": false,
+          "first_s": 2.942740066,
+          "interface_success": true,
+          "name": "return home",
+          "search_s": 3.033487885
+        }
+      ],
+      "task": "baseline_free",
+      "timeout_codes": 0
+    },
+    {
+      "clearance": null,
+      "cost": 4.229289,
+      "final_stages": [
+        {
+          "clearance_m": null,
+          "cost": 0.7736923761873847,
+          "length_rad": 0.4354324422797022,
+          "name": "move to pre-grasp"
+        },
+        {
+          "clearance_m": null,
+          "cost": 1.7871439903228479,
+          "length_rad": 1.0641306825231465,
+          "name": "transfer above place"
+        },
+        {
+          "clearance_m": null,
+          "cost": 1.6684526743707588,
+          "length_rad": 0.9471799043854499,
+          "name": "return home"
+        }
+      ],
+      "length": 2.446743,
+      "log_sha256": "9e1134621b83f8ebd21d4297f96427d0a596e5a4224e4e43238d191382aaa4f9",
+      "margin": 0.231703,
+      "max_joint_step": 0.03721,
+      "mode": "upstream",
+      "native_model_sha256": "5f1585c238c8950dea7c216544d749fef6b7d6e35c097fde4a7fb092a000de4c",
+      "planner": "RRTConnectkConfigDefault",
+      "planning_interface_s": 0.31409,
+      "quality": null,
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 71,
+      "solve_s": [],
+      "solved": true,
+      "squared_acceleration": 48.047679,
+      "stages": [
+        {
+          "approximate": false,
+          "first_s": 0.023274039,
+          "interface_success": true,
+          "search_s": 0.023274039
+        },
+        {
+          "approximate": false,
+          "first_s": 0.023449502,
+          "interface_success": true,
+          "search_s": 0.023449502
+        },
+        {
+          "approximate": false,
+          "first_s": 0.023298014,
+          "interface_success": true,
+          "search_s": 0.023298014
+        }
+      ],
+      "task": "baseline_free",
+      "timeout_codes": 0
+    },
+    {
+      "clearance": null,
+      "clearance_checks": [
+        0,
+        0,
+        0
+      ],
+      "cost": 4.210686,
+      "extension_range": 0.35,
+      "final_stages": [
+        {
+          "clearance_m": null,
+          "cost": 0.7730844125132239,
+          "length_rad": 0.43575949508932643,
+          "name": "move to pre-grasp"
+        },
+        {
+          "clearance_m": null,
+          "cost": 1.7770228505890704,
+          "length_rad": 1.0712059664715585,
+          "name": "transfer above place"
+        },
+        {
+          "clearance_m": null,
+          "cost": 1.6605783731591863,
+          "length_rad": 0.9518458388398203,
+          "name": "return home"
+        }
+      ],
+      "length": 2.458811,
+      "log_sha256": "de0c002f2cc72e89cadba9b701beed353f320c32cfaec69827813b308a51e844",
+      "margin": 0.231703,
+      "max_joint_step": 0.014125,
+      "mode": "objective",
+      "planner": "RRTConnectkConfigDefault",
+      "planning_interface_s": 0.162451,
+      "quality": null,
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 71,
+      "solve_s": [
+        0.021366848,
+        0.01513083,
+        0.018908866
+      ],
+      "solved": true,
+      "squared_acceleration": 72.404986,
+      "stages": [
+        {
+          "accepted": 1,
+          "attempts": 1,
+          "final": 0.773088396066,
+          "first_s": 0.013219333,
+          "initial": 1.19204058651,
+          "search_s": 0.020190384
+        },
+        {
+          "accepted": 1,
+          "attempts": 1,
+          "final": 1.77703731964,
+          "first_s": 0.003808664,
+          "initial": 1.97904043929,
+          "search_s": 0.014268567
+        },
+        {
+          "accepted": 1,
+          "attempts": 1,
+          "final": 1.66059083911,
+          "first_s": 0.005182655,
+          "initial": 1.95189227494,
+          "search_s": 0.018471283
+        }
+      ],
+      "task": "baseline_free",
+      "timeout_codes": 0,
+      "untimed_calls": []
+    },
+    {
+      "clearance": 0.002781,
+      "cost": 10.095609,
+      "final_stages": [
+        {
+          "clearance_m": 0.019967507224937436,
+          "cost": 1.4740547702846045,
+          "length_rad": 0.8773843431190597,
+          "name": "move to pre-grasp"
+        },
+        {
+          "clearance_m": 0.009105747008193582,
+          "cost": 6.2893420092859875,
+          "length_rad": 3.584808186115169,
+          "name": "transfer above place"
+        },
+        {
+          "clearance_m": 0.0027808849213819533,
+          "cost": 2.3322126571167514,
+          "length_rad": 1.3182079824056478,
+          "name": "return home"
+        }
+      ],
+      "length": 5.780401,
+      "log_sha256": "77a6c9085814bd59c6e0ece38d8aee1d423d0825ce9a61a28c1f22ce02662fa8",
+      "margin": 0.244698,
+      "max_joint_step": 0.0435,
+      "mode": "upstream",
+      "planner": "RRTstarkConfigDefault",
+      "planning_interface_s": 9.364098,
+      "quality": false,
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 42,
+      "solve_s": [],
+      "solved": true,
+      "squared_acceleration": 111.953887,
+      "stages": [
+        {
+          "approximate": false,
+          "first_s": 0.091102048,
+          "interface_success": true,
+          "name": "move to pre-grasp",
+          "search_s": 3.048165714
+        },
+        {
+          "approximate": false,
+          "first_s": 0.86086433,
+          "interface_success": true,
+          "name": "transfer above place",
+          "search_s": 3.004406405
+        },
+        {
+          "approximate": false,
+          "first_s": 0.037191611,
+          "interface_success": true,
+          "name": "return home",
+          "search_s": 3.044712122
+        }
+      ],
+      "task": "wide_barrier",
+      "timeout_codes": 0
+    },
+    {
+      "clearance": null,
+      "cost": null,
+      "final_stages": [],
+      "length": null,
+      "log_sha256": "93d226f063931bb70b917374715e1bcee0d81917e8d63977c1d7baaa9f73f09c",
+      "margin": null,
+      "max_joint_step": null,
+      "mode": "objective",
+      "planner": "RRTstarkConfigDefault",
+      "planning_interface_s": 6.124188,
+      "quality": false,
+      "reason": "Failing stage(s):\ntransfer above place (0/1):",
+      "seed": 42,
+      "solve_s": [
+        3.01076499,
+        3.067812608
+      ],
+      "solved": false,
+      "squared_acceleration": null,
+      "stages": [
+        {
+          "approximate": false,
+          "first_s": 0.347728895,
+          "interface_success": true,
+          "name": "move to pre-grasp",
+          "search_s": 3.008038163
+        },
+        {
+          "approximate": true,
+          "first_s": null,
+          "interface_success": false,
+          "name": "transfer above place",
+          "search_s": 3.067584331
+        }
+      ],
+      "task": "wide_barrier",
+      "timeout_codes": 1
+    },
+    {
+      "clearance": 0.002746,
+      "cost": 9.119311,
+      "final_stages": [
+        {
+          "clearance_m": 0.019967507224937436,
+          "cost": 1.4741314017586367,
+          "length_rad": 0.8774288538481058,
+          "name": "move to pre-grasp"
+        },
+        {
+          "clearance_m": 0.01772652245158218,
+          "cost": 5.313243294024476,
+          "length_rad": 3.079804815791047,
+          "name": "transfer above place"
+        },
+        {
+          "clearance_m": 0.002746461018115436,
+          "cost": 2.3319362576651184,
+          "length_rad": 1.3181114077476122,
+          "name": "return home"
+        }
+      ],
+      "length": 5.275345,
+      "log_sha256": "4f1960a0d06f6955526a34034024239c46887141210c5295c4c1137360c1697d",
+      "margin": 0.244742,
+      "max_joint_step": 0.0435,
+      "mode": "upstream",
+      "native_model_sha256": "5f1585c238c8950dea7c216544d749fef6b7d6e35c097fde4a7fb092a000de4c",
+      "planner": "RRTConnectkConfigDefault",
+      "planning_interface_s": 0.61449,
+      "quality": false,
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 42,
+      "solve_s": [],
+      "solved": true,
+      "squared_acceleration": 101.153489,
+      "stages": [
+        {
+          "approximate": false,
+          "first_s": 0.01227012,
+          "interface_success": true,
+          "search_s": 0.01227012
+        },
+        {
+          "approximate": false,
+          "first_s": 0.033256913,
+          "interface_success": true,
+          "search_s": 0.033256913
+        },
+        {
+          "approximate": false,
+          "first_s": 0.039235811,
+          "interface_success": true,
+          "search_s": 0.039235811
+        }
+      ],
+      "task": "wide_barrier",
+      "timeout_codes": 0
+    },
+    {
+      "clearance": 0.008327,
+      "clearance_checks": [
+        2956,
+        8073,
+        9788
+      ],
+      "cost": 7.678322,
+      "extension_range": 0.35,
+      "final_stages": [
+        {
+          "clearance_m": 0.019967507224937436,
+          "cost": 1.4734798677580352,
+          "length_rad": 0.8782691236490351,
+          "name": "move to pre-grasp"
+        },
+        {
+          "clearance_m": 0.010262265822986137,
+          "cost": 3.860799315751483,
+          "length_rad": 2.1159667987926705,
+          "name": "transfer above place"
+        },
+        {
+          "clearance_m": 0.008327352803244686,
+          "cost": 2.344043184790078,
+          "length_rad": 1.3317372568777333,
+          "name": "return home"
+        }
+      ],
+      "length": 4.325973,
+      "log_sha256": "8446c641039a436cfcaa76b2dbb769f7f93d952805bb971b8fd881398205e0ed",
+      "margin": 0.211028,
+      "max_joint_step": 0.019472,
+      "mode": "objective",
+      "planner": "RRTConnectkConfigDefault",
+      "planning_interface_s": 1.961289,
+      "quality": true,
+      "reason": "MTC multi-stage task planned without execution",
+      "seed": 42,
+      "solve_s": [
+        0.216916899,
+        0.714499882,
+        0.773255347
+      ],
+      "solved": true,
+      "squared_acceleration": 139.099133,
+      "stages": [
+        {
+          "accepted": 1,
+          "attempts": 1,
+          "final": 1.4734862357,
+          "first_s": 0.067751285,
+          "initial": 1.89383551927,
+          "search_s": 0.214448438
+        },
+        {
+          "accepted": 0,
+          "attempts": 1,
+          "final": 3.86085537637,
+          "first_s": 0.29317173,
+          "initial": 5.01046182667,
+          "search_s": 0.710803289
+        },
+        {
+          "accepted": 0,
+          "attempts": 1,
+          "final": 2.34407537244,
+          "first_s": 0.493031486,
+          "initial": 4.57132616601,
+          "search_s": 0.772735882
+        }
+      ],
+      "task": "wide_barrier",
+      "timeout_codes": 0,
+      "untimed_calls": []
+    }
+  ],
+  "formal_credit": 0,
+  "order": "forward",
+  "plan_sha256": "c27409467e347903ec098b9b31a92fb8c9345f19099dca913b2926689a824da0"
+}

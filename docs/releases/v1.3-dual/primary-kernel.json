@@ -1,0 +1,1746 @@
+[
+  {
+    "calls": 4424685,
+    "checks": 17284,
+    "max_relative_error": 6.851826994749461e-14,
+    "method": "accelerated",
+    "slot": 2,
+    "stage": 1
+  },
+  {
+    "calls": 4251375,
+    "checks": 16607,
+    "max_relative_error": 9.992764198545686e-14,
+    "method": "accelerated",
+    "slot": 2,
+    "stage": 2
+  },
+  {
+    "calls": 4422987,
+    "checks": 17278,
+    "max_relative_error": 1.1966608427556656e-13,
+    "method": "accelerated",
+    "slot": 2,
+    "stage": 3
+  },
+  {
+    "calls": 178,
+    "checks": 1,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 4,
+    "stage": 1
+  },
+  {
+    "calls": 473,
+    "checks": 2,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 4,
+    "stage": 2
+  },
+  {
+    "calls": 338,
+    "checks": 2,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 4,
+    "stage": 3
+  },
+  {
+    "calls": 4592000,
+    "checks": 17938,
+    "max_relative_error": 1.78903636811084e-13,
+    "method": "accelerated",
+    "slot": 5,
+    "stage": 1
+  },
+  {
+    "calls": 4567366,
+    "checks": 17842,
+    "max_relative_error": 2.2716299993070328e-13,
+    "method": "accelerated",
+    "slot": 5,
+    "stage": 2
+  },
+  {
+    "calls": 247,
+    "checks": 1,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 7,
+    "stage": 1
+  },
+  {
+    "calls": 1194,
+    "checks": 5,
+    "max_relative_error": 2.579188476206565e-16,
+    "method": "staged",
+    "slot": 7,
+    "stage": 2
+  },
+  {
+    "calls": 2446,
+    "checks": 10,
+    "max_relative_error": 2.4778034107381747e-16,
+    "method": "staged",
+    "slot": 7,
+    "stage": 3
+  },
+  {
+    "calls": 112,
+    "checks": 1,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 10,
+    "stage": 1
+  },
+  {
+    "calls": 5161,
+    "checks": 21,
+    "max_relative_error": 2.6355772186369213e-16,
+    "method": "staged",
+    "slot": 10,
+    "stage": 2
+  },
+  {
+    "calls": 2625,
+    "checks": 11,
+    "max_relative_error": 2.34780013137197e-16,
+    "method": "staged",
+    "slot": 10,
+    "stage": 3
+  },
+  {
+    "calls": 4444052,
+    "checks": 17360,
+    "max_relative_error": 8.505364268592637e-14,
+    "method": "accelerated",
+    "slot": 12,
+    "stage": 1
+  },
+  {
+    "calls": 4260297,
+    "checks": 16642,
+    "max_relative_error": 1.5528520109755987e-13,
+    "method": "accelerated",
+    "slot": 12,
+    "stage": 2
+  },
+  {
+    "calls": 260,
+    "checks": 2,
+    "max_relative_error": 1.2782269408586382e-16,
+    "method": "staged",
+    "slot": 13,
+    "stage": 1
+  },
+  {
+    "calls": 667,
+    "checks": 3,
+    "max_relative_error": 2.5356552367564805e-16,
+    "method": "staged",
+    "slot": 13,
+    "stage": 2
+  },
+  {
+    "calls": 548,
+    "checks": 3,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 13,
+    "stage": 3
+  },
+  {
+    "calls": 4106232,
+    "checks": 16040,
+    "max_relative_error": 2.2120012170571792e-13,
+    "method": "accelerated",
+    "slot": 15,
+    "stage": 1
+  },
+  {
+    "calls": 4444261,
+    "checks": 17361,
+    "max_relative_error": 1.3327619781775153e-13,
+    "method": "accelerated",
+    "slot": 15,
+    "stage": 2
+  },
+  {
+    "calls": 4515409,
+    "checks": 17639,
+    "max_relative_error": 3.2065679314301047e-13,
+    "method": "accelerated",
+    "slot": 15,
+    "stage": 3
+  },
+  {
+    "calls": 4321312,
+    "checks": 16881,
+    "max_relative_error": 3.2334629951456374e-13,
+    "method": "accelerated",
+    "slot": 18,
+    "stage": 1
+  },
+  {
+    "calls": 4353552,
+    "checks": 17007,
+    "max_relative_error": 2.6631881250537656e-13,
+    "method": "accelerated",
+    "slot": 18,
+    "stage": 2
+  },
+  {
+    "calls": 152,
+    "checks": 1,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 20,
+    "stage": 1
+  },
+  {
+    "calls": 1056,
+    "checks": 5,
+    "max_relative_error": 2.851640562360636e-16,
+    "method": "staged",
+    "slot": 20,
+    "stage": 2
+  },
+  {
+    "calls": 321,
+    "checks": 2,
+    "max_relative_error": 2.6783312324233097e-16,
+    "method": "staged",
+    "slot": 20,
+    "stage": 3
+  },
+  {
+    "calls": 4332142,
+    "checks": 16923,
+    "max_relative_error": 3.3033532346777157e-13,
+    "method": "accelerated",
+    "slot": 21,
+    "stage": 1
+  },
+  {
+    "calls": 4408333,
+    "checks": 17221,
+    "max_relative_error": 2.0681532963343044e-13,
+    "method": "accelerated",
+    "slot": 21,
+    "stage": 2
+  },
+  {
+    "calls": 3463037,
+    "checks": 13528,
+    "max_relative_error": 2.826124662458103e-13,
+    "method": "accelerated",
+    "slot": 21,
+    "stage": 3
+  },
+  {
+    "calls": 138,
+    "checks": 1,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 23,
+    "stage": 1
+  },
+  {
+    "calls": 528,
+    "checks": 3,
+    "max_relative_error": 2.6099929785141444e-16,
+    "method": "staged",
+    "slot": 23,
+    "stage": 2
+  },
+  {
+    "calls": 413,
+    "checks": 2,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 23,
+    "stage": 3
+  },
+  {
+    "calls": 248,
+    "checks": 1,
+    "max_relative_error": 2.5537421839001183e-16,
+    "method": "staged",
+    "slot": 26,
+    "stage": 1
+  },
+  {
+    "calls": 7007,
+    "checks": 28,
+    "max_relative_error": 2.7538703158170986e-16,
+    "method": "staged",
+    "slot": 26,
+    "stage": 2
+  },
+  {
+    "calls": 3077,
+    "checks": 13,
+    "max_relative_error": 1.207075153869312e-16,
+    "method": "staged",
+    "slot": 26,
+    "stage": 3
+  },
+  {
+    "calls": 4660997,
+    "checks": 18208,
+    "max_relative_error": 2.3843290653715303e-13,
+    "method": "accelerated",
+    "slot": 28,
+    "stage": 1
+  },
+  {
+    "calls": 4490814,
+    "checks": 17543,
+    "max_relative_error": 1.5608203644947281e-13,
+    "method": "accelerated",
+    "slot": 28,
+    "stage": 2
+  },
+  {
+    "calls": 162,
+    "checks": 1,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 29,
+    "stage": 1
+  },
+  {
+    "calls": 1049,
+    "checks": 5,
+    "max_relative_error": 2.741136462889875e-16,
+    "method": "staged",
+    "slot": 29,
+    "stage": 2
+  },
+  {
+    "calls": 382,
+    "checks": 2,
+    "max_relative_error": 1.2966409086983173e-16,
+    "method": "staged",
+    "slot": 29,
+    "stage": 3
+  },
+  {
+    "calls": 4541770,
+    "checks": 17742,
+    "max_relative_error": 2.578790354034032e-13,
+    "method": "accelerated",
+    "slot": 31,
+    "stage": 1
+  },
+  {
+    "calls": 4440055,
+    "checks": 17344,
+    "max_relative_error": 1.6354675048051352e-13,
+    "method": "accelerated",
+    "slot": 31,
+    "stage": 2
+  },
+  {
+    "calls": 4417029,
+    "checks": 17255,
+    "max_relative_error": 1.525574541581371e-13,
+    "method": "accelerated",
+    "slot": 34,
+    "stage": 1
+  },
+  {
+    "calls": 4650703,
+    "checks": 18167,
+    "max_relative_error": 3.2465365560240136e-13,
+    "method": "accelerated",
+    "slot": 34,
+    "stage": 2
+  },
+  {
+    "calls": 4366000,
+    "checks": 17055,
+    "max_relative_error": 6.09809612071657e-14,
+    "method": "accelerated",
+    "slot": 34,
+    "stage": 3
+  },
+  {
+    "calls": 300,
+    "checks": 2,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 36,
+    "stage": 1
+  },
+  {
+    "calls": 565,
+    "checks": 3,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 36,
+    "stage": 2
+  },
+  {
+    "calls": 457,
+    "checks": 2,
+    "max_relative_error": 2.4009555054826874e-16,
+    "method": "staged",
+    "slot": 36,
+    "stage": 3
+  },
+  {
+    "calls": 3520042,
+    "checks": 13751,
+    "max_relative_error": 1.2490294675111447e-13,
+    "method": "accelerated",
+    "slot": 37,
+    "stage": 1
+  },
+  {
+    "calls": 4260412,
+    "checks": 16643,
+    "max_relative_error": 4.622589668440694e-14,
+    "method": "accelerated",
+    "slot": 37,
+    "stage": 2
+  },
+  {
+    "calls": 161,
+    "checks": 1,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 39,
+    "stage": 1
+  },
+  {
+    "calls": 934,
+    "checks": 4,
+    "max_relative_error": 1.3544006103209754e-16,
+    "method": "staged",
+    "slot": 39,
+    "stage": 2
+  },
+  {
+    "calls": 2336,
+    "checks": 10,
+    "max_relative_error": 2.505607081263223e-16,
+    "method": "staged",
+    "slot": 39,
+    "stage": 3
+  },
+  {
+    "calls": 159,
+    "checks": 1,
+    "max_relative_error": 1.182924366847327e-16,
+    "method": "staged",
+    "slot": 42,
+    "stage": 1
+  },
+  {
+    "calls": 452,
+    "checks": 2,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 42,
+    "stage": 2
+  },
+  {
+    "calls": 353,
+    "checks": 2,
+    "max_relative_error": 2.6346916683025746e-16,
+    "method": "staged",
+    "slot": 42,
+    "stage": 3
+  },
+  {
+    "calls": 4465103,
+    "checks": 17442,
+    "max_relative_error": 1.1105739472457299e-13,
+    "method": "accelerated",
+    "slot": 44,
+    "stage": 1
+  },
+  {
+    "calls": 4473346,
+    "checks": 17475,
+    "max_relative_error": 1.0995340515430513e-13,
+    "method": "accelerated",
+    "slot": 44,
+    "stage": 2
+  },
+  {
+    "calls": 4477401,
+    "checks": 17490,
+    "max_relative_error": 1.0317596863753588e-13,
+    "method": "accelerated",
+    "slot": 44,
+    "stage": 3
+  },
+  {
+    "calls": 285,
+    "checks": 2,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 45,
+    "stage": 1
+  },
+  {
+    "calls": 1335,
+    "checks": 6,
+    "max_relative_error": 2.289406345590123e-16,
+    "method": "staged",
+    "slot": 45,
+    "stage": 2
+  },
+  {
+    "calls": 683,
+    "checks": 3,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 45,
+    "stage": 3
+  },
+  {
+    "calls": 4180618,
+    "checks": 16331,
+    "max_relative_error": 1.4804551516395732e-13,
+    "method": "accelerated",
+    "slot": 47,
+    "stage": 1
+  },
+  {
+    "calls": 4256966,
+    "checks": 16629,
+    "max_relative_error": 1.361040518076994e-13,
+    "method": "accelerated",
+    "slot": 47,
+    "stage": 2
+  },
+  {
+    "calls": 3929358,
+    "checks": 15350,
+    "max_relative_error": 4.559873551824891e-14,
+    "method": "accelerated",
+    "slot": 50,
+    "stage": 1
+  },
+  {
+    "calls": 4136381,
+    "checks": 16158,
+    "max_relative_error": 5.0601309788899e-13,
+    "method": "accelerated",
+    "slot": 50,
+    "stage": 2
+  },
+  {
+    "calls": 163,
+    "checks": 1,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 52,
+    "stage": 1
+  },
+  {
+    "calls": 1138,
+    "checks": 5,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 52,
+    "stage": 2
+  },
+  {
+    "calls": 375,
+    "checks": 2,
+    "max_relative_error": 1.2955239630587388e-16,
+    "method": "staged",
+    "slot": 52,
+    "stage": 3
+  },
+  {
+    "calls": 4452524,
+    "checks": 17393,
+    "max_relative_error": 1.5164558196914364e-13,
+    "method": "accelerated",
+    "slot": 53,
+    "stage": 1
+  },
+  {
+    "calls": 4422846,
+    "checks": 17277,
+    "max_relative_error": 3.0416194147192344e-13,
+    "method": "accelerated",
+    "slot": 53,
+    "stage": 2
+  },
+  {
+    "calls": 4331459,
+    "checks": 16920,
+    "max_relative_error": 1.212227507232501e-13,
+    "method": "accelerated",
+    "slot": 53,
+    "stage": 3
+  },
+  {
+    "calls": 370,
+    "checks": 2,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 55,
+    "stage": 1
+  },
+  {
+    "calls": 589,
+    "checks": 3,
+    "max_relative_error": 1.2866328424092018e-16,
+    "method": "staged",
+    "slot": 55,
+    "stage": 2
+  },
+  {
+    "calls": 468,
+    "checks": 2,
+    "max_relative_error": 2.4814367495861695e-16,
+    "method": "staged",
+    "slot": 55,
+    "stage": 3
+  },
+  {
+    "calls": 154,
+    "checks": 1,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 58,
+    "stage": 1
+  },
+  {
+    "calls": 1138,
+    "checks": 5,
+    "max_relative_error": 2.967285234976536e-16,
+    "method": "staged",
+    "slot": 58,
+    "stage": 2
+  },
+  {
+    "calls": 364,
+    "checks": 2,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 58,
+    "stage": 3
+  },
+  {
+    "calls": 4507677,
+    "checks": 17609,
+    "max_relative_error": 3.555148508765299e-13,
+    "method": "accelerated",
+    "slot": 60,
+    "stage": 1
+  },
+  {
+    "calls": 4559161,
+    "checks": 17810,
+    "max_relative_error": 1.506455017342634e-13,
+    "method": "accelerated",
+    "slot": 60,
+    "stage": 2
+  },
+  {
+    "calls": 169,
+    "checks": 1,
+    "max_relative_error": 1.2087471489524447e-16,
+    "method": "staged",
+    "slot": 61,
+    "stage": 1
+  },
+  {
+    "calls": 397,
+    "checks": 2,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 61,
+    "stage": 2
+  },
+  {
+    "calls": 339,
+    "checks": 2,
+    "max_relative_error": 1.2087239049643891e-16,
+    "method": "staged",
+    "slot": 61,
+    "stage": 3
+  },
+  {
+    "calls": 4279437,
+    "checks": 16717,
+    "max_relative_error": 2.9291773442794636e-13,
+    "method": "accelerated",
+    "slot": 63,
+    "stage": 1
+  },
+  {
+    "calls": 4335301,
+    "checks": 16935,
+    "max_relative_error": 2.42098457667241e-13,
+    "method": "accelerated",
+    "slot": 63,
+    "stage": 2
+  },
+  {
+    "calls": 4164924,
+    "checks": 16270,
+    "max_relative_error": 1.5942034398764382e-13,
+    "method": "accelerated",
+    "slot": 63,
+    "stage": 3
+  },
+  {
+    "calls": 4581684,
+    "checks": 17898,
+    "max_relative_error": 7.048653716112176e-14,
+    "method": "accelerated",
+    "slot": 66,
+    "stage": 1
+  },
+  {
+    "calls": 4478269,
+    "checks": 17494,
+    "max_relative_error": 2.929053983424322e-13,
+    "method": "accelerated",
+    "slot": 66,
+    "stage": 2
+  },
+  {
+    "calls": 4251102,
+    "checks": 16606,
+    "max_relative_error": 9.82168733090942e-14,
+    "method": "accelerated",
+    "slot": 66,
+    "stage": 3
+  },
+  {
+    "calls": 273,
+    "checks": 2,
+    "max_relative_error": 1.314906532089249e-16,
+    "method": "staged",
+    "slot": 68,
+    "stage": 1
+  },
+  {
+    "calls": 880,
+    "checks": 4,
+    "max_relative_error": 1.268889188227449e-16,
+    "method": "staged",
+    "slot": 68,
+    "stage": 2
+  },
+  {
+    "calls": 1862,
+    "checks": 8,
+    "max_relative_error": 2.5467631213322277e-16,
+    "method": "staged",
+    "slot": 68,
+    "stage": 3
+  },
+  {
+    "calls": 4409206,
+    "checks": 17224,
+    "max_relative_error": 7.82225041448848e-14,
+    "method": "accelerated",
+    "slot": 69,
+    "stage": 1
+  },
+  {
+    "calls": 4360497,
+    "checks": 17034,
+    "max_relative_error": 2.4615200159467655e-13,
+    "method": "accelerated",
+    "slot": 69,
+    "stage": 2
+  },
+  {
+    "calls": 226,
+    "checks": 1,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 71,
+    "stage": 1
+  },
+  {
+    "calls": 902,
+    "checks": 4,
+    "max_relative_error": 2.6062066268941695e-16,
+    "method": "staged",
+    "slot": 71,
+    "stage": 2
+  },
+  {
+    "calls": 354,
+    "checks": 2,
+    "max_relative_error": 1.302448809008923e-16,
+    "method": "staged",
+    "slot": 71,
+    "stage": 3
+  },
+  {
+    "calls": 283,
+    "checks": 2,
+    "max_relative_error": 1.3174642042961424e-16,
+    "method": "staged",
+    "slot": 74,
+    "stage": 1
+  },
+  {
+    "calls": 577,
+    "checks": 3,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 74,
+    "stage": 2
+  },
+  {
+    "calls": 501,
+    "checks": 2,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 74,
+    "stage": 3
+  },
+  {
+    "calls": 4320103,
+    "checks": 16876,
+    "max_relative_error": 5.666790884783318e-13,
+    "method": "accelerated",
+    "slot": 76,
+    "stage": 1
+  },
+  {
+    "calls": 4113538,
+    "checks": 16069,
+    "max_relative_error": 5.87303040652537e-14,
+    "method": "accelerated",
+    "slot": 76,
+    "stage": 2
+  },
+  {
+    "calls": 4466815,
+    "checks": 17449,
+    "max_relative_error": 4.87616910842339e-13,
+    "method": "accelerated",
+    "slot": 76,
+    "stage": 3
+  },
+  {
+    "calls": 167,
+    "checks": 1,
+    "max_relative_error": 1.2115370265317803e-16,
+    "method": "staged",
+    "slot": 77,
+    "stage": 1
+  },
+  {
+    "calls": 1071,
+    "checks": 5,
+    "max_relative_error": 1.3463019741766587e-16,
+    "method": "staged",
+    "slot": 77,
+    "stage": 2
+  },
+  {
+    "calls": 331,
+    "checks": 2,
+    "max_relative_error": 1.3463019741766587e-16,
+    "method": "staged",
+    "slot": 77,
+    "stage": 3
+  },
+  {
+    "calls": 4356751,
+    "checks": 17019,
+    "max_relative_error": 2.2079052785004071e-13,
+    "method": "accelerated",
+    "slot": 79,
+    "stage": 1
+  },
+  {
+    "calls": 4575850,
+    "checks": 17875,
+    "max_relative_error": 3.045346554308404e-13,
+    "method": "accelerated",
+    "slot": 79,
+    "stage": 2
+  },
+  {
+    "calls": 4496323,
+    "checks": 17564,
+    "max_relative_error": 1.1556541863807857e-13,
+    "method": "accelerated",
+    "slot": 82,
+    "stage": 1
+  },
+  {
+    "calls": 4362629,
+    "checks": 17042,
+    "max_relative_error": 2.8831123181336883e-13,
+    "method": "accelerated",
+    "slot": 82,
+    "stage": 2
+  },
+  {
+    "calls": 4560160,
+    "checks": 17814,
+    "max_relative_error": 5.1808431617136754e-14,
+    "method": "accelerated",
+    "slot": 82,
+    "stage": 3
+  },
+  {
+    "calls": 131,
+    "checks": 1,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 84,
+    "stage": 1
+  },
+  {
+    "calls": 455,
+    "checks": 2,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 84,
+    "stage": 2
+  },
+  {
+    "calls": 370,
+    "checks": 2,
+    "max_relative_error": 2.479740570159161e-16,
+    "method": "staged",
+    "slot": 84,
+    "stage": 3
+  },
+  {
+    "calls": 4515569,
+    "checks": 17639,
+    "max_relative_error": 1.8501790264168664e-13,
+    "method": "accelerated",
+    "slot": 85,
+    "stage": 1
+  },
+  {
+    "calls": 4575806,
+    "checks": 17875,
+    "max_relative_error": 2.317688912420043e-13,
+    "method": "accelerated",
+    "slot": 85,
+    "stage": 2
+  },
+  {
+    "calls": 3901830,
+    "checks": 15242,
+    "max_relative_error": 9.516158661574937e-14,
+    "method": "accelerated",
+    "slot": 85,
+    "stage": 3
+  },
+  {
+    "calls": 265,
+    "checks": 2,
+    "max_relative_error": 1.2803880616046305e-16,
+    "method": "staged",
+    "slot": 87,
+    "stage": 1
+  },
+  {
+    "calls": 1257,
+    "checks": 5,
+    "max_relative_error": 2.5665113481852445e-16,
+    "method": "staged",
+    "slot": 87,
+    "stage": 2
+  },
+  {
+    "calls": 2099,
+    "checks": 9,
+    "max_relative_error": 2.5526632107870914e-16,
+    "method": "staged",
+    "slot": 87,
+    "stage": 3
+  },
+  {
+    "calls": 134,
+    "checks": 1,
+    "max_relative_error": 1.2280642709936961e-16,
+    "method": "staged",
+    "slot": 90,
+    "stage": 1
+  },
+  {
+    "calls": 937,
+    "checks": 4,
+    "max_relative_error": 2.6340958433292724e-16,
+    "method": "staged",
+    "slot": 90,
+    "stage": 2
+  },
+  {
+    "calls": 381,
+    "checks": 2,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 90,
+    "stage": 3
+  },
+  {
+    "calls": 4393380,
+    "checks": 17162,
+    "max_relative_error": 8.741801121022875e-14,
+    "method": "accelerated",
+    "slot": 92,
+    "stage": 1
+  },
+  {
+    "calls": 4388605,
+    "checks": 17143,
+    "max_relative_error": 5.741114093557466e-14,
+    "method": "accelerated",
+    "slot": 92,
+    "stage": 2
+  },
+  {
+    "calls": 246,
+    "checks": 1,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 93,
+    "stage": 1
+  },
+  {
+    "calls": 615,
+    "checks": 3,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 93,
+    "stage": 2
+  },
+  {
+    "calls": 600,
+    "checks": 3,
+    "max_relative_error": 1.2381358667205728e-16,
+    "method": "staged",
+    "slot": 93,
+    "stage": 3
+  },
+  {
+    "calls": 4345634,
+    "checks": 16976,
+    "max_relative_error": 1.0344400237854475e-13,
+    "method": "accelerated",
+    "slot": 95,
+    "stage": 1
+  },
+  {
+    "calls": 4395032,
+    "checks": 17169,
+    "max_relative_error": 2.279475627934452e-13,
+    "method": "accelerated",
+    "slot": 95,
+    "stage": 2
+  },
+  {
+    "calls": 4535161,
+    "checks": 17716,
+    "max_relative_error": 1.850589482825165e-13,
+    "method": "accelerated",
+    "slot": 95,
+    "stage": 3
+  },
+  {
+    "calls": 4483671,
+    "checks": 17515,
+    "max_relative_error": 3.284552958440356e-13,
+    "method": "accelerated",
+    "slot": 98,
+    "stage": 1
+  },
+  {
+    "calls": 4553905,
+    "checks": 17789,
+    "max_relative_error": 1.4540448871551402e-13,
+    "method": "accelerated",
+    "slot": 98,
+    "stage": 2
+  },
+  {
+    "calls": 173,
+    "checks": 1,
+    "max_relative_error": 1.1594668202585648e-16,
+    "method": "staged",
+    "slot": 100,
+    "stage": 1
+  },
+  {
+    "calls": 1061,
+    "checks": 5,
+    "max_relative_error": 1.291033586797972e-16,
+    "method": "staged",
+    "slot": 100,
+    "stage": 2
+  },
+  {
+    "calls": 347,
+    "checks": 2,
+    "max_relative_error": 1.1673195325945865e-16,
+    "method": "staged",
+    "slot": 100,
+    "stage": 3
+  },
+  {
+    "calls": 4452666,
+    "checks": 17394,
+    "max_relative_error": 1.7938476496831367e-13,
+    "method": "accelerated",
+    "slot": 101,
+    "stage": 1
+  },
+  {
+    "calls": 4480281,
+    "checks": 17502,
+    "max_relative_error": 1.932363105872213e-13,
+    "method": "accelerated",
+    "slot": 101,
+    "stage": 2
+  },
+  {
+    "calls": 4549116,
+    "checks": 17770,
+    "max_relative_error": 1.6643168567353386e-13,
+    "method": "accelerated",
+    "slot": 101,
+    "stage": 3
+  },
+  {
+    "calls": 180,
+    "checks": 1,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 103,
+    "stage": 1
+  },
+  {
+    "calls": 456,
+    "checks": 2,
+    "max_relative_error": 1.317421080622311e-16,
+    "method": "staged",
+    "slot": 103,
+    "stage": 2
+  },
+  {
+    "calls": 349,
+    "checks": 2,
+    "max_relative_error": 1.1888278866487795e-16,
+    "method": "staged",
+    "slot": 103,
+    "stage": 3
+  },
+  {
+    "calls": 270,
+    "checks": 2,
+    "max_relative_error": 1.3175283761596012e-16,
+    "method": "staged",
+    "slot": 106,
+    "stage": 1
+  },
+  {
+    "calls": 1171,
+    "checks": 5,
+    "max_relative_error": 2.4659110185266466e-16,
+    "method": "staged",
+    "slot": 106,
+    "stage": 2
+  },
+  {
+    "calls": 992,
+    "checks": 4,
+    "max_relative_error": 1.216828955417879e-16,
+    "method": "staged",
+    "slot": 106,
+    "stage": 3
+  },
+  {
+    "calls": 3782730,
+    "checks": 14777,
+    "max_relative_error": 1.1938185385596283e-13,
+    "method": "accelerated",
+    "slot": 108,
+    "stage": 1
+  },
+  {
+    "calls": 4367582,
+    "checks": 17061,
+    "max_relative_error": 1.1772219142687845e-13,
+    "method": "accelerated",
+    "slot": 108,
+    "stage": 2
+  },
+  {
+    "calls": 138,
+    "checks": 1,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 109,
+    "stage": 1
+  },
+  {
+    "calls": 917,
+    "checks": 4,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 109,
+    "stage": 2
+  },
+  {
+    "calls": 3113,
+    "checks": 13,
+    "max_relative_error": 1.323715958315203e-16,
+    "method": "staged",
+    "slot": 109,
+    "stage": 3
+  },
+  {
+    "calls": 4464387,
+    "checks": 17440,
+    "max_relative_error": 3.0618882201934923e-13,
+    "method": "accelerated",
+    "slot": 111,
+    "stage": 1
+  },
+  {
+    "calls": 4449630,
+    "checks": 17382,
+    "max_relative_error": 1.7165694082138327e-13,
+    "method": "accelerated",
+    "slot": 111,
+    "stage": 2
+  },
+  {
+    "calls": 4457053,
+    "checks": 17411,
+    "max_relative_error": 4.928315643462404e-13,
+    "method": "accelerated",
+    "slot": 114,
+    "stage": 1
+  },
+  {
+    "calls": 4578210,
+    "checks": 17884,
+    "max_relative_error": 3.891519702879401e-14,
+    "method": "accelerated",
+    "slot": 114,
+    "stage": 2
+  },
+  {
+    "calls": 3621667,
+    "checks": 14148,
+    "max_relative_error": 1.6258643434584237e-13,
+    "method": "accelerated",
+    "slot": 114,
+    "stage": 3
+  },
+  {
+    "calls": 273,
+    "checks": 2,
+    "max_relative_error": 2.533947110800646e-16,
+    "method": "staged",
+    "slot": 116,
+    "stage": 1
+  },
+  {
+    "calls": 590,
+    "checks": 3,
+    "max_relative_error": 2.7652415759101433e-16,
+    "method": "staged",
+    "slot": 116,
+    "stage": 2
+  },
+  {
+    "calls": 649,
+    "checks": 3,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 116,
+    "stage": 3
+  },
+  {
+    "calls": 4370563,
+    "checks": 17073,
+    "max_relative_error": 1.8698313312936065e-13,
+    "method": "accelerated",
+    "slot": 117,
+    "stage": 1
+  },
+  {
+    "calls": 4199203,
+    "checks": 16404,
+    "max_relative_error": 6.557152350572267e-14,
+    "method": "accelerated",
+    "slot": 117,
+    "stage": 2
+  },
+  {
+    "calls": 152,
+    "checks": 1,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 119,
+    "stage": 1
+  },
+  {
+    "calls": 757,
+    "checks": 3,
+    "max_relative_error": 2.6218273660845016e-16,
+    "method": "staged",
+    "slot": 119,
+    "stage": 2
+  },
+  {
+    "calls": 2517,
+    "checks": 10,
+    "max_relative_error": 2.424241415360925e-16,
+    "method": "staged",
+    "slot": 119,
+    "stage": 3
+  },
+  {
+    "calls": 144,
+    "checks": 1,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 122,
+    "stage": 1
+  },
+  {
+    "calls": 381,
+    "checks": 2,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 122,
+    "stage": 2
+  },
+  {
+    "calls": 317,
+    "checks": 2,
+    "max_relative_error": 1.2991206801998143e-16,
+    "method": "staged",
+    "slot": 122,
+    "stage": 3
+  },
+  {
+    "calls": 3708440,
+    "checks": 14487,
+    "max_relative_error": 2.1036613515837185e-13,
+    "method": "accelerated",
+    "slot": 124,
+    "stage": 1
+  },
+  {
+    "calls": 4512525,
+    "checks": 17628,
+    "max_relative_error": 3.0249476162519256e-13,
+    "method": "accelerated",
+    "slot": 124,
+    "stage": 2
+  },
+  {
+    "calls": 4188317,
+    "checks": 16361,
+    "max_relative_error": 2.2027073281056553e-13,
+    "method": "accelerated",
+    "slot": 124,
+    "stage": 3
+  },
+  {
+    "calls": 233,
+    "checks": 1,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 125,
+    "stage": 1
+  },
+  {
+    "calls": 805,
+    "checks": 4,
+    "max_relative_error": 1.255555282332786e-16,
+    "method": "staged",
+    "slot": 125,
+    "stage": 2
+  },
+  {
+    "calls": 5455,
+    "checks": 22,
+    "max_relative_error": 2.750026093988896e-16,
+    "method": "staged",
+    "slot": 125,
+    "stage": 3
+  },
+  {
+    "calls": 4644127,
+    "checks": 18142,
+    "max_relative_error": 3.7869788198362366e-13,
+    "method": "accelerated",
+    "slot": 127,
+    "stage": 1
+  },
+  {
+    "calls": 4551008,
+    "checks": 17778,
+    "max_relative_error": 1.9756361999699841e-13,
+    "method": "accelerated",
+    "slot": 127,
+    "stage": 2
+  },
+  {
+    "calls": 4786352,
+    "checks": 18697,
+    "max_relative_error": 1.5733330486703435e-13,
+    "method": "accelerated",
+    "slot": 130,
+    "stage": 1
+  },
+  {
+    "calls": 4288942,
+    "checks": 16754,
+    "max_relative_error": 2.3909963517961924e-13,
+    "method": "accelerated",
+    "slot": 130,
+    "stage": 2
+  },
+  {
+    "calls": 188,
+    "checks": 1,
+    "max_relative_error": 1.1829489271793717e-16,
+    "method": "staged",
+    "slot": 132,
+    "stage": 1
+  },
+  {
+    "calls": 736,
+    "checks": 3,
+    "max_relative_error": 2.625226310031458e-16,
+    "method": "staged",
+    "slot": 132,
+    "stage": 2
+  },
+  {
+    "calls": 307,
+    "checks": 2,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 132,
+    "stage": 3
+  },
+  {
+    "calls": 4531269,
+    "checks": 17701,
+    "max_relative_error": 9.451498978286695e-14,
+    "method": "accelerated",
+    "slot": 133,
+    "stage": 1
+  },
+  {
+    "calls": 4459758,
+    "checks": 17421,
+    "max_relative_error": 5.967427211752989e-13,
+    "method": "accelerated",
+    "slot": 133,
+    "stage": 2
+  },
+  {
+    "calls": 4272494,
+    "checks": 16690,
+    "max_relative_error": 4.697420008825218e-13,
+    "method": "accelerated",
+    "slot": 133,
+    "stage": 3
+  },
+  {
+    "calls": 280,
+    "checks": 2,
+    "max_relative_error": 1.3261991865893901e-16,
+    "method": "staged",
+    "slot": 135,
+    "stage": 1
+  },
+  {
+    "calls": 578,
+    "checks": 3,
+    "max_relative_error": 1.376055072976333e-16,
+    "method": "staged",
+    "slot": 135,
+    "stage": 2
+  },
+  {
+    "calls": 657,
+    "checks": 3,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 135,
+    "stage": 3
+  },
+  {
+    "calls": 196,
+    "checks": 1,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 138,
+    "stage": 1
+  },
+  {
+    "calls": 1014,
+    "checks": 4,
+    "max_relative_error": 1.2848157029874765e-16,
+    "method": "staged",
+    "slot": 138,
+    "stage": 2
+  },
+  {
+    "calls": 332,
+    "checks": 2,
+    "max_relative_error": 2.626986438930445e-16,
+    "method": "staged",
+    "slot": 138,
+    "stage": 3
+  },
+  {
+    "calls": 4552521,
+    "checks": 17784,
+    "max_relative_error": 2.8997768143250734e-13,
+    "method": "accelerated",
+    "slot": 140,
+    "stage": 1
+  },
+  {
+    "calls": 4366235,
+    "checks": 17056,
+    "max_relative_error": 2.4513794425070355e-13,
+    "method": "accelerated",
+    "slot": 140,
+    "stage": 2
+  },
+  {
+    "calls": 195,
+    "checks": 1,
+    "max_relative_error": 1.1637138933979733e-16,
+    "method": "staged",
+    "slot": 141,
+    "stage": 1
+  },
+  {
+    "calls": 586,
+    "checks": 3,
+    "max_relative_error": 1.3460096716239e-16,
+    "method": "staged",
+    "slot": 141,
+    "stage": 2
+  },
+  {
+    "calls": 376,
+    "checks": 2,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 141,
+    "stage": 3
+  },
+  {
+    "calls": 4268257,
+    "checks": 16673,
+    "max_relative_error": 1.661642091721495e-13,
+    "method": "accelerated",
+    "slot": 143,
+    "stage": 1
+  },
+  {
+    "calls": 4619225,
+    "checks": 18044,
+    "max_relative_error": 1.1360048205720916e-13,
+    "method": "accelerated",
+    "slot": 143,
+    "stage": 2
+  },
+  {
+    "calls": 4435169,
+    "checks": 17325,
+    "max_relative_error": 2.5916494429102343e-13,
+    "method": "accelerated",
+    "slot": 143,
+    "stage": 3
+  },
+  {
+    "calls": 4160649,
+    "checks": 16253,
+    "max_relative_error": 1.2206873151383013e-13,
+    "method": "accelerated",
+    "slot": 146,
+    "stage": 1
+  },
+  {
+    "calls": 4021844,
+    "checks": 15711,
+    "max_relative_error": 2.4699247267783463e-13,
+    "method": "accelerated",
+    "slot": 146,
+    "stage": 2
+  },
+  {
+    "calls": 260,
+    "checks": 2,
+    "max_relative_error": 2.5376365482709435e-16,
+    "method": "staged",
+    "slot": 148,
+    "stage": 1
+  },
+  {
+    "calls": 723,
+    "checks": 3,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 148,
+    "stage": 2
+  },
+  {
+    "calls": 814,
+    "checks": 4,
+    "max_relative_error": 1.2647328218772651e-16,
+    "method": "staged",
+    "slot": 148,
+    "stage": 3
+  },
+  {
+    "calls": 4406420,
+    "checks": 17213,
+    "max_relative_error": 2.575345937878006e-13,
+    "method": "accelerated",
+    "slot": 149,
+    "stage": 1
+  },
+  {
+    "calls": 4375558,
+    "checks": 17093,
+    "max_relative_error": 1.474273121509311e-13,
+    "method": "accelerated",
+    "slot": 149,
+    "stage": 2
+  },
+  {
+    "calls": 155,
+    "checks": 1,
+    "max_relative_error": 2.4305673792805806e-16,
+    "method": "staged",
+    "slot": 151,
+    "stage": 1
+  },
+  {
+    "calls": 975,
+    "checks": 4,
+    "max_relative_error": 1.3279553577380254e-16,
+    "method": "staged",
+    "slot": 151,
+    "stage": 2
+  },
+  {
+    "calls": 461,
+    "checks": 2,
+    "max_relative_error": 2.532143351569216e-16,
+    "method": "staged",
+    "slot": 151,
+    "stage": 3
+  },
+  {
+    "calls": 253,
+    "checks": 1,
+    "max_relative_error": 0.0,
+    "method": "staged",
+    "slot": 154,
+    "stage": 1
+  },
+  {
+    "calls": 610,
+    "checks": 3,
+    "max_relative_error": 1.2900723862898842e-16,
+    "method": "staged",
+    "slot": 154,
+    "stage": 2
+  },
+  {
+    "calls": 671,
+    "checks": 3,
+    "max_relative_error": 2.436221977473057e-16,
+    "method": "staged",
+    "slot": 154,
+    "stage": 3
+  },
+  {
+    "calls": 4343244,
+    "checks": 16966,
+    "max_relative_error": 3.278246466582505e-14,
+    "method": "accelerated",
+    "slot": 156,
+    "stage": 1
+  },
+  {
+    "calls": 4393743,
+    "checks": 17164,
+    "max_relative_error": 1.7667244879446321e-13,
+    "method": "accelerated",
+    "slot": 156,
+    "stage": 2
+  },
+  {
+    "calls": 3423967,
+    "checks": 13375,
+    "max_relative_error": 2.2399315018619365e-13,
+    "method": "accelerated",
+    "slot": 156,
+    "stage": 3
+  },
+  {
+    "calls": 153,
+    "checks": 1,
+    "max_relative_error": 1.2037537087051276e-16,
+    "method": "staged",
+    "slot": 157,
+    "stage": 1
+  },
+  {
+    "calls": 821,
+    "checks": 4,
+    "max_relative_error": 2.651660570321901e-16,
+    "method": "staged",
+    "slot": 157,
+    "stage": 2
+  },
+  {
+    "calls": 292,
+    "checks": 2,
+    "max_relative_error": 2.728269477030521e-16,
+    "method": "staged",
+    "slot": 157,
+    "stage": 3
+  },
+  {
+    "calls": 4482165,
+    "checks": 17509,
+    "max_relative_error": 3.899832309793252e-13,
+    "method": "accelerated",
+    "slot": 159,
+    "stage": 1
+  },
+  {
+    "calls": 4356520,
+    "checks": 17018,
+    "max_relative_error": 1.1245832061185288e-13,
+    "method": "accelerated",
+    "slot": 159,
+    "stage": 2
+  }
+]

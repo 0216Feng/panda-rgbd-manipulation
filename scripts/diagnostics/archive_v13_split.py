@@ -30,7 +30,7 @@ def save(path, data):
         f.write("\n")
 
 
-def write_table(path, rows):
+def write_table(path, rows, labels=ARMS):
     keys = [
         "slot",
         "case",
@@ -66,7 +66,7 @@ def write_table(path, rows):
                     index,
                     r["task"],
                     r["seed"],
-                    ARMS[r["planner"], r["mode"]],
+                    labels[r["planner"], r["mode"]],
                     r["solved"],
                     r["timeout_codes"] > 0,
                     " ".join(r["reason"].split()),
@@ -85,15 +85,20 @@ def write_table(path, rows):
             )
 
 
-def check_block(data, block):
-    require(len(data) == 120, "incorrect number of trials")
+def check_block(data, block, dual=False):
+    if dual:
+        from diagnostics.report_v13_dual import LABELS as labels, ORDER as order, dual_case as case
+    else:
+        labels, order, case = ARMS, ("upstream", "accelerated", "staged"), split_case
+    width = len(order)
+    require(len(data) == 40 * width, "incorrect number of trials")
     for slot, row in enumerate(data):
-        task, _, _, seed = split_case(40 * block + slot // 3)
-        expected = ("upstream", "accelerated", "staged")[(slot // 3 + slot % 3) % 3]
+        task, _, _, seed = case(40 * block + slot // width)
+        expected = order[(slot // width + slot % width) % width]
         require(
             task == row["task"]
             and row["seed"] == seed
-            and ARMS[row["planner"], row["mode"]] == expected,
+            and labels[row["planner"], row["mode"]] == expected,
             "trial order changed",
         )
         stages = row["final_stages"]
@@ -147,7 +152,7 @@ def refinement(records):
         trials = [
             r
             for r in records
-            if ARMS[r["planner"], r["mode"]] == "staged" and r["task"].endswith("_" + scene)
+            if ARMS.get((r["planner"], r["mode"])) == "staged" and r["task"].endswith("_" + scene)
         ]
         measured = []
         for r in trials:
@@ -189,22 +194,69 @@ def refinement(records):
     )
 
 
-def export(source, dest):
+def schema(dual):
+    if dual:
+        from diagnostics.report_v13_dual import LABELS, summarize_dual, CRITERIA as criteria
+
+        return LABELS, summarize_dual, criteria, "report_v13_dual.py"
+    return ARMS, summarize_split, CRITERIA, "report_v13_split.py"
+
+
+def dual_trace(source, rows):
+    from diagnostics.compare_conditioning_chain import TRACE
+    from diagnostics.report_v13_dual import LABELS
+
+    checks = []
+    for slot, r in enumerate(rows, 1):
+        log = source / f"trial_{slot:03}" / "launch.log"
+        require(digest(log) == r["log_sha256"], "raw log changed")
+        text = log.read_text()
+        samples = TRACE.findall(text)
+        require(
+            len(samples) == (len(r["solve_s"]) if r["mode"] == "objective" else 0),
+            "kernel trace mismatch",
+        )
+        if not samples:
+            continue
+        for stage, match in enumerate(samples, 1):
+            count, probes, mismatches = map(int, match[:3])
+            error = float(match[3])
+            require(
+                count > 0 and probes == 1 + count // 256 and mismatches == 0 and 0 <= error <= 1e-8,
+                "invalid fast-path result",
+            )
+            checks.append(
+                dict(
+                    slot=slot,
+                    stage=stage,
+                    method=LABELS[r["planner"], r["mode"]],
+                    calls=count,
+                    checks=probes,
+                    max_relative_error=error,
+                )
+            )
+    return checks
+
+
+def export(source, dest, dual=False):
     # Run from the original, sourced, clean build to verify all receipts.
     sys.path.insert(0, str(Path.cwd() / "scripts"))
-    from diagnostics.run_v13_holdout import complete_split
+    from diagnostics.run_v13_holdout import complete_split, complete_dual
+
+    labels, summarize, criteria, decision_file = schema(dual)
+    complete = complete_dual if dual else complete_split
 
     names = ["primary"] + (["reserve"] if (source / "reserve").exists() else [])
-    records = [complete_split(source / name) for name in names]
-    calculated = summarize_split(*records)
+    records = [complete(source / name) for name in names]
+    calculated = summarize(*records)
     details = {}
     for i, (name, rows) in enumerate(zip(names, records, strict=True)):
-        check_block(rows, i)
+        check_block(rows, i, dual)
         base = source / name
         raw = read(base / "study_manifest.json")
-        require(raw["criteria"] == CRITERIA, "decision constants changed")
+        require(raw["criteria"] == criteria, "decision constants changed")
         require(
-            raw["decision_sha256"] == digest(ROOT / "scripts/diagnostics/report_v13_split.py")
+            raw["decision_sha256"] == digest(ROOT / "scripts/diagnostics" / decision_file)
             and raw["statistics_sha256"]
             == digest(ROOT / "scripts/diagnostics/report_v13_holdout.py"),
             "summary software changed",
@@ -228,13 +280,25 @@ def export(source, dest):
                     "stage_reader_sha256",
                 )
             },
-            installed_sha256=raw["runtime"]["installed"]
+            installed_sha256=raw["runtime"]["installed"],
         )
+        if dual:
+            require(
+                raw["scene_statistics_sha256"]
+                == digest(ROOT / "scripts/diagnostics/report_v13_split.py"),
+                "scene statistics changed",
+            )
+            details[name]["scene_statistics_sha256"] = raw["scene_statistics_sha256"]
+            details[name]["screen_driver_sha256"] = raw["screen_driver_sha256"]
     dest.mkdir(parents=True, exist_ok=False)
     for name, rows in zip(names, records, strict=True):
         (dest / (name + ".json")).write_bytes((source / name / "review.json").read_bytes())
-        write_table(dest / (name + ".csv"), rows)
+        write_table(dest / (name + ".csv"), rows, labels)
         details[name]["table_sha256"] = digest(dest / (name + ".csv"))
+        if dual:
+            trace = dest / (name + "-kernel.json")
+            save(trace, dual_trace(source / name, rows))
+            details[name]["kernel_sha256"] = digest(trace)
     for order in ("forward", "reverse"):
         (dest / (order + ".json")).write_bytes((source / order / "review.json").read_bytes())
     save(dest / "summary.json", calculated)
@@ -254,7 +318,8 @@ def agrees(a, b):
     return type(a) is type(b) and a == b
 
 
-def replay(dest):
+def replay(dest, dual=False):
+    _, summarize, criteria, _ = schema(dual)
     metadata = read(dest / "registration.json")
     names = ["primary"] + (["reserve"] if "reserve" in metadata else [])
     require(set(metadata) == set(names), "unknown evidence")
@@ -263,7 +328,7 @@ def replay(dest):
         item = metadata[name]
         path = dest / (name + ".json")
         require(
-            item["criteria"] == CRITERIA
+            item["criteria"] == criteria
             and digest(path) == item["review_sha256"]
             and digest(dest / (name + ".csv")) == item["table_sha256"],
             "changed records",
@@ -278,7 +343,7 @@ def replay(dest):
                 "wrong predecessor",
             )
         rows = read(path)["entries"]
-        check_block(rows, i)
+        check_block(rows, i, dual)
         require(
             {r["task"]: joint_fixture(r["task"]) for r in rows} == item["targets"],
             "changed fixtures",
@@ -288,7 +353,7 @@ def replay(dest):
         agrees(refinement([r for rows in all_rows for r in rows]), read(dest / "refinement.json")),
         "changed refinement analysis",
     )
-    result = summarize_split(*all_rows)
+    result = summarize(*all_rows)
     require(agrees(result, read(dest / "summary.json")), "decision drift")
     return result["overall"]
 
@@ -297,7 +362,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("--source", type=Path)
+    parser.add_argument("--dual", action="store_true")
     args = parser.parse_args()
     if args.source:
-        export(args.source.resolve(), args.archive.resolve())
-    print(json.dumps(replay(args.archive), sort_keys=True, allow_nan=False))
+        export(args.source.resolve(), args.archive.resolve(), args.dual)
+    print(json.dumps(replay(args.archive, args.dual), sort_keys=True, allow_nan=False))

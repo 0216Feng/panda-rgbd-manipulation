@@ -63,13 +63,12 @@ v1.1 的两条流程共用 80 份 RGB-D 输入，完成 **140/140 次抓放**和
 
 ## 规划算法
 
-在 OMPL 中加入考虑雅可比矩阵条件数和关节限位余量的路径代价，同时记录路径长度、平滑度、最小净空和关节跳变。90 次规划实验覆盖 5 种任务与 3 个随机种子。
+每阶段 3 秒，先找精确可行解，再用剩余时间缩短绕行并优化关节姿态。固定尺寸的 C++ 雅可比矩阵计算将单次代价计算均时降低 **72.56%**。
 
-| 规划器 | 上游原版 | 包装器对照 | 自定义代价 |
-| --- | ---: | ---: | ---: |
-| PRM | 15/15 | 15/15 | 15/15 |
-| RRT* | 9/15 | 9/15 | 2/15 |
+分阶段策略在 **40/40 组**关节空间任务中求解成功，原生 RRT* 为 20/40。与标准 RRTConnect 相比，24 对障碍路径的积分代价降幅中位数为 **40.81%**，分阶段路径最小采样净空为 **7.095 mm**。
 
-PRM 三种配置全部有解。在本组实验中，RRT* 采用自定义代价时求解成功的任务较少。
+![求解率和无障碍、障碍路径的配对代价降幅](docs/releases/v1.3-dual/results.zh-CN.svg)
 
-[快速上手](docs/reproduction.zh-CN.md) · [横穿结果与图表](docs/releases/v1.2-crossings/README.zh-CN.md) · [双后端数据](artifacts/baselines/v1.1.0/README.zh-CN.md) · [规划数据](artifacts/baselines/v1.1.0/planning/README.zh-CN.md) · [v1.2.0 发版说明](docs/releases/v1.2.0.zh-CN.md)
+[查看分段对照演示](docs/releases/v1.3-dual/explore.html?raw=1) · [四种方法的结果](docs/releases/v1.3-dual/README.zh-CN.md) · [早期 PRM 与 RRT* 对照](artifacts/baselines/v1.1.0/planning/README.zh-CN.md)
+
+[快速上手](docs/reproduction.zh-CN.md) · [横穿结果与图表](docs/releases/v1.2-crossings/README.zh-CN.md) · [双后端数据](artifacts/baselines/v1.1.0/README.zh-CN.md) · [v1.2.0 发版说明](docs/releases/v1.2.0.zh-CN.md)

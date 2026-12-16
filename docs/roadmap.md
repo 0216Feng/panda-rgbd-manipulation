@@ -11,7 +11,7 @@ The primary audience is manipulation and motion planning engineers. Use C++ for 
 - The [v1.1 two-backend baseline](../artifacts/baselines/v1.1.0/README.md) covers 140 static-layout pick-and-place tasks and 20 in-motion stops. Preserve that evidence.
 - The [v1.2 recovery](releases/v1.2-crossings/README.md) completed 30/30 Gazebo trials across three speed and delay combinations with 6.89 mm mean placement error. All 30 interruptions occurred before grasping. The obstacle stopped on path invalidation and the tracker latched its position. No crossing obstacle contact was observed in 2,486,795 physics steps. Continuous motion and loaded disturbances need separate experiments.
 - Recomputing the [same trial data](releases/v1.2-crossings/trials.csv) gives 29/30 placements within 10 mm and 10/30 within 5 mm. Predicted lead in trials 20 and 30 was 0.10 s along the planned trajectory. Measure observation-to-standstill latency and minimum clearance separately.
-- [v1.2.0 shipped](https://github.com/0216Feng/panda-rgbd-manipulation/releases/tag/v1.2.0) at `09728d12`. The unpublished v1.3 experiment branched from `9e31168`. See the [retrospective and confirmed v1.3 objective](releases/v1.2.0-review.md). Retrieve the old roadmap with `git show 9e31168:docs/roadmap.md`.
+- [v1.2.0 shipped](https://github.com/0216Feng/panda-rgbd-manipulation/releases/tag/v1.2.0) at `09728d12`. The unpublished v1.3 experiment branched from `9e31168`. See the [v1.2 retrospective](releases/v1.2.0-review.md). Retrieve the old roadmap with `git show 9e31168:docs/roadmap.md`.
 
 ## Version plan
 
@@ -20,7 +20,7 @@ Durations are estimates. Evidence determines progression. Research targets leave
 | Version | Question and deliverable | Comparison and exit criteria | Estimate |
 | --- | --- | --- | --- |
 | v1.2 | Can the arm cancel, verify standstill and finish after interruption? | 30 trials, 102 fault challenges and [acceptance rules](releases/v1.2.0-acceptance.md). | Released |
-| [v1.3](releases/v1.3.0-plan.md) | Can Jacobian conditioning consume less search time? Deliver an opt-in C++ implementation and profile. | Match inputs and budgets. Target ≥50% less time per cost call, ≤5 percentage points solve-rate loss versus upstream on held-out cases and verify path quality. | 3–4 weeks |
+| [v1.3](releases/v1.3.0-plan.md) | Find a feasible path and improve its cost within 3 seconds per stage. | [Independent checks](releases/v1.3-dual/README.md) passed against upstream RRT* for solve rate and stock RRTConnect for quality. | 3–4 weeks |
 | v1.4 | Can the arm predict simultaneous occupancy when the obstacle keeps moving? | Compare fixed swept boxes with arrival-time checks during approach, loaded transfer and placement. Include speed changes, reversals, brief occlusions and clear controls. Report missed conflicts, false stops, minimum clearance, latency percentiles and contacts. | 4–6 weeks |
 | v1.5 | Which recovery costs least under the same disturbance? | Compare waiting, unconditional global replanning and online selection. Filter infeasible candidates before comparing retiming, local repair and global search. Target ≥20% lower task time and ≥30% fewer avoidable global replans. | 4–6 weeks |
 | v1.6 | Can interrupted transfers still place accurately? | Compare open-loop, visual correction and visual plus drift compensation. Hold out targets and loads. Target ≥90% of all attempts within 5 mm and returned home. Report drops and timeouts. | 3–5 weeks |

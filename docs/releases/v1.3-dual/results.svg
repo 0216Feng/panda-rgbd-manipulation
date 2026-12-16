@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" width="1120" height="660" font-family="Segoe UI, Noto Sans CJK SC, Microsoft YaHei, sans-serif" role="img"><title>Planning in a three-second stage budget</title>
+<rect width="1120" height="660" rx="20" fill="#f7fafb"/>
+<text x="44" y="60" fill="#122f43" font-size="34" font-weight="700" text-anchor="start">Planning in a three-second stage budget</text>
+<text x="1076" y="56" fill="#506677" font-size="18" font-weight="600" text-anchor="end">PANDA   /   RGB-D     1.3</text>
+<text x="44" y="111" fill="#122f43" font-size="22" font-weight="700" text-anchor="start">Exact tasks</text>
+<text x="44" y="153" fill="#122f43" font-size="19" font-weight="400" text-anchor="start">RRT*</text>
+<line x1="260" y1="148" x2="930" y2="148" stroke="#dfe9ee" stroke-width="17"/>
+<line x1="260" y1="148" x2="595.0" y2="148" stroke="#587994" stroke-width="17"/>
+<text x="1076" y="154" fill="#587994" font-size="22" font-weight="700" text-anchor="end">20 / 40</text>
+<text x="44" y="195" fill="#122f43" font-size="19" font-weight="400" text-anchor="start">Staged</text>
+<line x1="260" y1="190" x2="930" y2="190" stroke="#dfe9ee" stroke-width="17"/>
+<line x1="260" y1="190" x2="930.0" y2="190" stroke="#007866" stroke-width="17"/>
+<text x="1076" y="196" fill="#007866" font-size="22" font-weight="700" text-anchor="end">40 / 40</text>
+<line x1="44" y1="226" x2="1076" y2="226" stroke="#cbdbe2" stroke-width="1"/>
+<text x="44" y="268" fill="#122f43" font-size="23" font-weight="700" text-anchor="start">Cost reduction vs standard RRTConnect</text>
+<text x="1076" y="268" fill="#506677" font-size="17" font-weight="400" text-anchor="end">One dot per matched task</text>
+<text x="44" y="326" fill="#122f43" font-size="20" font-weight="700" text-anchor="start">Barrier</text>
+<text x="44" y="364" fill="#007866" font-size="31" font-weight="700" text-anchor="start">+40.81%</text>
+<text x="44" y="396" fill="#506677" font-size="16" font-weight="400" text-anchor="start">24 / 24 paired</text>
+<line x1="265" y1="383" x2="1042" y2="383" stroke="#b7cdd8" stroke-width="1"/>
+<line x1="368.5" y1="307" x2="368.5" y2="383" stroke="#849eae" stroke-width="1"/>
+<line x1="415.1" y1="302" x2="415.1" y2="383" stroke="#b2491e" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="415.1" y="296" fill="#b2491e" font-size="15" font-weight="600" text-anchor="middle">Gate +5%</text>
+<circle cx="324.3" cy="323" r="6" fill="#5b7592" stroke="white"><title>v13q_07_wide_barrier  -4.755%</title></circle>
+<circle cx="359.2" cy="359" r="6" fill="#5b7592" stroke="white"><title>v13q_38_mirrored_barrier  -1.000%</title></circle>
+<circle cx="479.9" cy="335" r="6" fill="#007866" stroke="white"><title>v13q_03_mirrored_barrier  +11.964%</title></circle>
+<circle cx="483.9" cy="371" r="6" fill="#007866" stroke="white"><title>v13q_12_wide_barrier  +12.388%</title></circle>
+<circle cx="483.9" cy="347" r="6" fill="#007866" stroke="white"><title>v13q_22_wide_barrier  +12.396%</title></circle>
+<circle cx="491.6" cy="323" r="6" fill="#007866" stroke="white"><title>v13q_37_wide_barrier  +13.213%</title></circle>
+<circle cx="566.4" cy="359" r="6" fill="#007866" stroke="white"><title>v13q_32_wide_barrier  +21.251%</title></circle>
+<circle cx="591.4" cy="335" r="6" fill="#007866" stroke="white"><title>v13q_18_mirrored_barrier  +23.938%</title></circle>
+<circle cx="605.5" cy="371" r="6" fill="#007866" stroke="white"><title>v13q_30_baseline_barrier  +25.451%</title></circle>
+<circle cx="660.7" cy="347" r="6" fill="#007866" stroke="white"><title>v13q_20_baseline_barrier  +31.381%</title></circle>
+<circle cx="685.3" cy="323" r="6" fill="#007866" stroke="white"><title>v13q_27_wide_barrier  +34.028%</title></circle>
+<circle cx="745.4" cy="359" r="6" fill="#007866" stroke="white"><title>v13q_23_mirrored_barrier  +40.475%</title></circle>
+<circle cx="751.5" cy="335" r="6" fill="#007866" stroke="white"><title>v13q_10_baseline_barrier  +41.140%</title></circle>
+<circle cx="751.8" cy="371" r="6" fill="#007866" stroke="white"><title>v13q_15_baseline_barrier  +41.167%</title></circle>
+<circle cx="761.0" cy="347" r="6" fill="#007866" stroke="white"><title>v13q_17_wide_barrier  +42.156%</title></circle>
+<circle cx="785.9" cy="323" r="6" fill="#007866" stroke="white"><title>v13q_40_baseline_barrier  +44.828%</title></circle>
+<circle cx="787.7" cy="359" r="6" fill="#007866" stroke="white"><title>v13q_28_mirrored_barrier  +45.024%</title></circle>
+<circle cx="790.3" cy="335" r="6" fill="#007866" stroke="white"><title>v13q_25_baseline_barrier  +45.297%</title></circle>
+<circle cx="811.2" cy="371" r="6" fill="#007866" stroke="white"><title>v13q_08_mirrored_barrier  +47.552%</title></circle>
+<circle cx="820.4" cy="347" r="6" fill="#007866" stroke="white"><title>v13q_35_baseline_barrier  +48.534%</title></circle>
+<circle cx="822.4" cy="323" r="6" fill="#007866" stroke="white"><title>v13q_33_mirrored_barrier  +48.746%</title></circle>
+<circle cx="826.0" cy="359" r="6" fill="#007866" stroke="white"><title>v13q_02_wide_barrier  +49.134%</title></circle>
+<circle cx="827.7" cy="335" r="6" fill="#007866" stroke="white"><title>v13q_13_mirrored_barrier  +49.315%</title></circle>
+<circle cx="982.7" cy="371" r="6" fill="#007866" stroke="white"><title>v13q_05_baseline_barrier  +65.972%</title></circle>
+<text x="265" y="408" fill="#506677" font-size="15" font-weight="400" text-anchor="middle">-11.1%</text>
+<text x="1042" y="408" fill="#506677" font-size="15" font-weight="400" text-anchor="middle">+72.3%</text>
+<text x="44" y="485" fill="#122f43" font-size="20" font-weight="700" text-anchor="start">Free space</text>
+<text x="44" y="523" fill="#007866" font-size="31" font-weight="700" text-anchor="start">+0.40%</text>
+<text x="44" y="555" fill="#506677" font-size="16" font-weight="400" text-anchor="start">16 / 16 paired</text>
+<line x1="265" y1="542" x2="1042" y2="542" stroke="#b7cdd8" stroke-width="1"/>
+<line x1="744.5" y1="466" x2="744.5" y2="542" stroke="#849eae" stroke-width="1"/>
+<line x1="324.3" y1="461" x2="324.3" y2="542" stroke="#b2491e" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="324.3" y="455" fill="#b2491e" font-size="15" font-weight="600" text-anchor="middle">Gate -1%</text>
+<circle cx="762.8" cy="482" r="6" fill="#007866" stroke="white"><title>v13q_06_baseline_none  +0.044%</title></circle>
+<circle cx="781.3" cy="518" r="6" fill="#007866" stroke="white"><title>v13q_39_wide_none  +0.088%</title></circle>
+<circle cx="849.8" cy="494" r="6" fill="#007866" stroke="white"><title>v13q_09_wide_none  +0.251%</title></circle>
+<circle cx="865.3" cy="530" r="6" fill="#007866" stroke="white"><title>v13q_14_wide_none  +0.288%</title></circle>
+<circle cx="885.3" cy="506" r="6" fill="#007866" stroke="white"><title>v13q_21_baseline_none  +0.335%</title></circle>
+<circle cx="888.6" cy="482" r="6" fill="#007866" stroke="white"><title>v13q_29_wide_none  +0.343%</title></circle>
+<circle cx="889.8" cy="518" r="6" fill="#007866" stroke="white"><title>v13q_36_baseline_none  +0.346%</title></circle>
+<circle cx="908.9" cy="494" r="6" fill="#007866" stroke="white"><title>v13q_16_baseline_none  +0.391%</title></circle>
+<circle cx="918.2" cy="530" r="6" fill="#007866" stroke="white"><title>v13q_34_wide_none  +0.414%</title></circle>
+<circle cx="918.3" cy="506" r="6" fill="#007866" stroke="white"><title>v13q_31_baseline_none  +0.414%</title></circle>
+<circle cx="936.0" cy="482" r="6" fill="#007866" stroke="white"><title>v13q_04_wide_none  +0.456%</title></circle>
+<circle cx="955.1" cy="518" r="6" fill="#007866" stroke="white"><title>v13q_01_baseline_none  +0.501%</title></circle>
+<circle cx="960.6" cy="494" r="6" fill="#007866" stroke="white"><title>v13q_24_wide_none  +0.514%</title></circle>
+<circle cx="961.1" cy="530" r="6" fill="#007866" stroke="white"><title>v13q_11_baseline_none  +0.516%</title></circle>
+<circle cx="972.2" cy="506" r="6" fill="#007866" stroke="white"><title>v13q_26_baseline_none  +0.542%</title></circle>
+<circle cx="982.7" cy="482" r="6" fill="#007866" stroke="white"><title>v13q_19_wide_none  +0.567%</title></circle>
+<text x="265" y="567" fill="#506677" font-size="15" font-weight="400" text-anchor="middle">-1.1%</text>
+<text x="1042" y="567" fill="#506677" font-size="15" font-weight="400" text-anchor="middle">+0.7%</text>
+<text x="44" y="624" fill="#506677" font-size="17" font-weight="400" text-anchor="start">Medians use exact pairs only. Scales differ by scene. Failed trials stay in the solve-rate denominator.</text>
+</svg>

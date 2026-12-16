@@ -63,13 +63,12 @@ Minimum lift across the 140 picks was **120.45 mm**. All 140 returned home with 
 
 ## Motion planning
 
-A custom OMPL objective integrates Jacobian conditioning and joint-limit margins along the path. The study also records path length, smoothness, minimum clearance and joint steps. The 90 planning trials span five tasks and three seeds.
+With three seconds per stage, the planner finds an exact feasible path first and spends the remaining time shortening detours and improving joint configurations. Fixed-size C++ Jacobian calculations cut mean cost evaluation time by **72.56%**.
 
-| Planner | Upstream | Wrapper control | Custom cost |
-| --- | ---: | ---: | ---: |
-| PRM | 15/15 | 15/15 | 15/15 |
-| RRT* | 9/15 | 9/15 | 2/15 |
+Staged planning solved **40/40 joint-space tasks**, compared with 20/40 for upstream RRT*. Across 24 barrier pairs, median integral cost fell **40.81%** relative to stock RRTConnect. Minimum sampled clearance for staged paths was **7.095 mm**.
 
-PRM solved every case in all three configurations. With the same planning budget, RRT* solved fewer cases with the custom cost.
+![Solve rate and matched cost reductions for barrier and free-space tasks](docs/releases/v1.3-dual/results.svg)
 
-[Quick start](docs/reproduction.md) · [Crossing results and plots](docs/releases/v1.2-crossings/README.md) · [Two-backend results](artifacts/baselines/v1.1.0/README.md) · [Planning data](artifacts/baselines/v1.1.0/planning/README.md) · [v1.2.0 release notes](docs/releases/v1.2.0.md)
+[Explore individual stages](docs/releases/v1.3-dual/explore.html?raw=1) · [Four-method results](docs/releases/v1.3-dual/README.md) · [Earlier PRM and RRT* comparison](artifacts/baselines/v1.1.0/planning/README.md)
+
+[Quick start](docs/reproduction.md) · [Crossing results and plots](docs/releases/v1.2-crossings/README.md) · [Two-backend results](artifacts/baselines/v1.1.0/README.md) · [v1.2.0 release notes](docs/releases/v1.2.0.md)

@@ -2,6 +2,10 @@
 
 # 项目文档
 
+## v1.3.0 · 预算约束运动规划
+
+[四方法验收与数据](releases/v1.3-dual/README.zh-CN.md) · [逐项交互演示](releases/v1.3-dual/explore.html?raw=1) · [版本计划](releases/v1.3.0-plan.zh-CN.md)
+
 ## v1.2.0 · 动态避障
 
 Panda 在 Gazebo 中完成 30/30 次移动障碍横穿后的抓放与回零。快速、延迟和慢速各 10 次，平均落点误差 6.89 毫米，全部 2,486,795 个物理步均未检测到与横穿障碍物的接触。

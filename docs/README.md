@@ -2,6 +2,10 @@
 
 # Documentation
 
+## v1.3.0 · Motion planning under a compute budget
+
+[Four-method evaluation and data](releases/v1.3-dual/README.md) · [Interactive explorer](releases/v1.3-dual/explore.html?raw=1) · [Version plan](releases/v1.3.0-plan.md)
+
 ## v1.2.0 · Moving obstacles
 
 Panda completed 30/30 pick-and-place tasks with moving obstacles in Gazebo, including return home. Ten fast, ten delayed and ten slow crossings yielded 6.89 mm mean placement error. No contact with the crossing obstacle was detected across 2,486,795 observed physics steps.
