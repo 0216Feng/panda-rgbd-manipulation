@@ -59,7 +59,8 @@ def matrix(pilot=False):
         for j in range(3):
             budget = BUDGETS[(i + j) % 3]
             for k in range(3):
-                name = METHODS[(i + j + k) % 3]
+                # Counterbalance method position within each budget in the main study.
+                name = METHODS[((i if pilot else 2 * i) + j + k) % 3]
                 planner = ("RRTConnect" if name == "staged" else name) + "kConfigDefault"
                 result.append(
                     dict(

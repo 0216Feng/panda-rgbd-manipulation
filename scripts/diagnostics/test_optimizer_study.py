@@ -50,6 +50,9 @@ def test_no_new_layout_or_duplicate_budget():
     m = matrix()
     assert len(m) == len(set((t["method"], t["budget"], t["seed"]) for t in m)) == 360
     assert len({t["task"]["id"] for t in m}) == 40
+    for budget in (1, 2, 3):
+        starts = [t["method"] for t in m[::3] if t["budget"] == budget]
+        assert sorted(starts.count(name) for name in set(starts)) == [13, 13, 14]
     assert sum(t["task"]["scene_profile"] == "barrier" for t in m) == 216
     assert not {t["seed"] for t in m}.intersection(t["seed"] for t in matrix(True))
 
