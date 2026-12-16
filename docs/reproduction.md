@@ -2,6 +2,35 @@
 
 # Reproduction and Software CI
 
+## v1.3.0 planning study
+
+Use Python 3.12 from the repository root to reproduce the [acceptance decision](releases/v1.3-dual/README.md) and verify the [offline explorer](releases/v1.3-dual/explore.html?raw=1) without starting ROS.
+
+~~~bash
+python3 -B scripts/verify_v130_planning.py
+python3 -B scripts/render_v130_planning.py --check
+~~~
+
+To try one barrier case in the ROS Jazzy environment below, enable both opt-in planning options. This example plans without execution and uses a fresh output directory. For stock RRTConnect use `--mode upstream` with a different output directory.
+
+~~~bash
+source /opt/ros/jazzy/setup.bash
+colcon build --base-paths src --parallel-workers 2 --cmake-args \
+  -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON \
+  -DPANDA_FAST_SOFT_COST=ON -DPANDA_FEASIBLE_FIRST=ON \
+  -DPANDA_SERIALIZED_SENSOR_BOUNDED_RENDER_DEFERRAL=ON \
+  -DPANDA_BUILD_MOVE_GROUP_LIFECYCLE_FIX=ON -DPANDA_NATIVE_CLOCK_RECOVERY_PROBE=OFF
+source install/local_setup.bash
+export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+mkdir -p artifacts/runs
+demo=$(mktemp -d artifacts/runs/v13-demo.XXXXXXXX)
+python3 -B scripts/run_conditioned_ompl_smoke.py \
+  --output "$demo/staged" --mode objective --planner-id RRTConnectkConfigDefault \
+  --seed 42 --task-profile multistage --joint-fixture wide --scene-profile barrier \
+  --planning-budget-s 3.0 --planner-objective path_length --planner-log-level info
+grep -E 'FEASIBLE_FIRST_V1|FINAL_STAGES_V1' "$demo/staged/launch.log"
+~~~
+
 ## v1.2.0
 
 The tested stack used Ubuntu 24.04.5, ROS 2 Jazzy, Gazebo Sim 8.11.0, MoveIt 2.12.4, MTC 0.1.4 and OMPL 1.7.0. Current ROS packages can differ. Prefer the signed 2026-04-13 snapshot in the Dockerfile. Native setup below assumes compatible versions.

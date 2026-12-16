@@ -1,0 +1,160 @@
+{
+  "version": "1.3.0",
+  "status": "ready_for_release",
+  "scope": "budget-constrained joint-space planning",
+  "verified_on": "2026-12-16",
+  "public_release": false,
+  "plan_only": true,
+  "registration_sha256": "773d1a45f23f70890077a0d11571a274ed07b5e9a85e8ff0203b2521c19142b7",
+  "software": {
+    "colcon": {
+      "errors": 0,
+      "failures": 0,
+      "gazebo_sensor_tests": 2,
+      "python_cases": 8710,
+      "python_sha256": "0f587a8385439064174bbb33edd98e3764a07ab50a0e822e9efced62e6b3b502",
+      "skipped_before_private_replay": 341,
+      "summary_sha256": "6e3bafb932e5f584b33d8b6f0d8896e22c14a96fd8034b318efcb78e4ceaaeb1",
+      "total_records": 9255
+    },
+    "defaults": {
+      "checker_result_sha256": "5e2972ea509da0c68b8fbc00cfb16998e266c2f03a1c2f5211ac7095c3dcb4c6",
+      "clean_exit_nodes": 6,
+      "commands_sent": 0,
+      "commit": "f4998277479cb152a3da3aa25ebb58b4ba2f4055",
+      "graph_sha256": "c3806f65fb1fb8b0eb84488fe07ba98e12edb7246bbc7165deb8433156bba3f8",
+      "gtest_cases": 505,
+      "gtest_files": 38,
+      "gtest_inventory_sha256": "6b02c70fe1fd97078d40efc335a6138e368262eae61d1978a3359fbd2b9e6d3e",
+      "session_jobs": 3
+    },
+    "primary": {
+      "checker_result_sha256": "a5edb0b2140663afd19f012a2eaf91758fa5249012c8dacf0910a2080c5362bf",
+      "clean_exit_nodes": 6,
+      "commands_sent": 0,
+      "commit": "3e5db052e101d8b56dd3fb48592670d90c813911",
+      "graph_sha256": "9d4829b4d7cd2e2c746a7b3464a995e5a62fc8cebd11d4fdf76a22a5689aa7f7",
+      "gtest_cases": 505,
+      "gtest_files": 38,
+      "gtest_inventory_sha256": "9b69bee56d0f416fe455e51a8a489101398faba835850eb2fe07b47d6f7030a9",
+      "session_jobs": 3
+    },
+    "private_replay": {
+      "matched_skipped_cases": 341,
+      "passed": 341,
+      "remaining": 0,
+      "skipped": 0,
+      "xml_sha256": "e32ded1e8446519f514ea8f42ae5e9e73f91f1a16b63bf4bbf8072f858095d9e"
+    },
+    "scope": "Local software and simulation checks only. Colcon counts CTest suite summaries alongside individual cases."
+  },
+  "cost_kernel": {
+    "accelerated_mean_ns": 460.29627041815905,
+    "max_relative_error": 3.7706177383795813e-13,
+    "mean_ns": 1677.318486085699,
+    "reduction": 0.7255761060069535,
+    "spot_checks": 167798,
+    "stage_pairs": 4
+  },
+  "counterexamples": 4,
+  "live_parity": {
+    "primary": {
+      "calls": 426661177,
+      "checks": 1666760,
+      "max_relative_error": 5.967427211752989e-13,
+      "stages": 218
+    }
+  },
+  "planning_decision": {
+    "cost_vs_rrtconnect": {
+      "barrier": {
+        "gain": {
+          "mean": 0.32899732146833943,
+          "median": 0.4080726857601008,
+          "n": 24,
+          "sample_sd": 0.1814011214659976
+        },
+        "losses": 0,
+        "paired_median_bootstrap95": [
+          0.23937572645651473,
+          0.45023717297805815
+        ],
+        "paired_score95": [
+          -0.17309488312115212,
+          0.17309488312115212
+        ],
+        "solve_difference": 0.0,
+        "wins": 0
+      },
+      "free": {
+        "gain": {
+          "mean": 0.0037551670093956525,
+          "median": 0.004024729528452984,
+          "n": 16,
+          "sample_sd": 0.0015245373104606692
+        },
+        "losses": 0,
+        "paired_median_bootstrap95": [
+          0.003167467626038716,
+          0.005013634525039717
+        ],
+        "paired_score95": [
+          -0.23896087253108028,
+          0.23896087253108028
+        ],
+        "solve_difference": 0.0,
+        "wins": 0
+      }
+    },
+    "extension_eligible": false,
+    "gates": {
+      "barrier_cost": true,
+      "barrier_interval": true,
+      "barrier_pairs": true,
+      "clearance": true,
+      "free_cost": true,
+      "free_interval": true,
+      "solve_interval": true,
+      "solve_rate": true
+    },
+    "inputs": 40,
+    "passed": true,
+    "solve_vs_rrtstar": {
+      "losses": 0,
+      "paired_score95": [
+        0.22139733938626005,
+        0.667019973894655
+      ],
+      "solve_difference": 0.5,
+      "wins": 20
+    }
+  },
+  "tested_commit": "3e5db052e101d8b56dd3fb48592670d90c813911",
+  "sha256": {
+    "docs/releases/v1.3-dual/primary.json": "29b9b811759d50706958ecf089ffd319802d3ce73a816306fd9e2205b61d9694",
+    "docs/releases/v1.3-dual/primary.csv": "c51285dc69a58a951d2131e5c2ec951c4844db4f155723676a10c0bab7008e42",
+    "docs/releases/v1.3-dual/primary-kernel.json": "53ce2e51d93ca026cbe420a5c9549912a79b8c010fcba2e51ae52fe22318440f",
+    "docs/releases/v1.3-dual/summary.json": "6396c9afed024bcea939d8baa31a8ffa63e11de70596578b13b779d25a78fc7f",
+    "docs/releases/v1.3-dual/registration.json": "69adfc3a2f6a39c52f55a2f4348dafd9d3fb7a080f1c4cc406e00ec5c4156cbc",
+    "docs/releases/v1.3-dual/explore.html": "7d2476289efd68321b8251b9f97f29acc7ed3cf4f395eb6787ba8adcd50fc94d",
+    "docs/releases/v1.3-dual/results.svg": "70852de942ad41a2a16a198921131d9c3b28afc782ba8f456e03e91e53aac318",
+    "docs/releases/v1.3-dual/results.zh-CN.svg": "55d52c2a46993adb0c04ed3d92b26761b3cbc9fdffd27727080a1b4e0de7a9f3",
+    "docs/releases/v1.3-dual/forward.json": "d23a52f9e21dc45d1aa8db6a5d0e21c712d20e96b0cd8c1899bf2d676cf4d7f4",
+    "docs/releases/v1.3-dual/reverse.json": "c6b05baeb2f1b998d5e32fac2078d73df328efdcd62ba64495b00e04c8653b68",
+    "docs/releases/v1.3-dual/refinement.json": "6bc86e65ef5ed3b20be15844108f6c5c4f10d43f68922748ee4b83212f809a5d",
+    "docs/releases/v1.3-cost/native-connect-diagnostics.json": "69b05373d843ee53d0a5e6823073932ceef0ad59cc7cd70887772352a0094f51",
+    "docs/releases/v1.3-cost/round-01.json": "857d7600e080858150c669d2b79d229b27f063e0e710d2b5535827d62ec5babd",
+    "docs/releases/v1.3-cost/round-02.json": "d3f05441511cb3ebb8258e8d4af7fdb6ed5c0ea6221f6c3caac4dac406f1579c",
+    "src/panda_manipulation/panda_manipulation/conditioning_fixtures.py": "90e07cc44868d74b93aeac386904f4a5d3af093bd3255249b634f982ef8fc5c9",
+    "src/panda_manipulation_cpp/src/conditioned_ompl_planner.cpp": "3bb858f6f21b2d589aebb5e4611a9a73a4560502a5ca8ab3623807da0fdd5d1f",
+    "src/panda_manipulation_cpp/src/mtc_plan_smoke.cpp": "561c4b3627ea2849bfcd34209faa7995d711f462c1a3c00ee58bee96488f8146",
+    "src/panda_manipulation_cpp/src/conditioning_chain.cpp": "d9e90f36a34ce074ded29cf588fab9186b362d4bba362ab3b4a9d9203a3c5c1d",
+    "src/panda_manipulation_cpp/CMakeLists.txt": "2127524e70453f2f1507546fac752c99ff9c79ec71c9115016f91a1e0fa3ce8f",
+    "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_chain.hpp": "e8036e36f97581b8c2e158a7b5540b5df8808b243d925a5f702df05abee3dbe3",
+    "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_policy.hpp": "66e7236c5610ae7a9d0d8891f005bae9f45b5b935cc7b67a96208923f51c1a2b",
+    "src/panda_manipulation_cpp/include/panda_manipulation_cpp/feasible_first.hpp": "5786e1b748d03310b487d42775f40331acd4aa49781c60f36ff15a61341b9555",
+    "src/panda_manipulation_cpp/include/panda_manipulation_cpp/staged_metric.hpp": "cef015a710f000fc43ffdadaa99864a205a27055efd9ff9f0aab1437c2bd1a3c",
+    "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_trajectory_metrics.hpp": "bf2cc35648f314afafea971f81ffd91f3821fc324bfb5d7f177ca4a2dc75f5af",
+    "src/panda_manipulation_cpp/include/panda_manipulation_cpp/conditioning_robot_state.hpp": "01a5a19220a9b8ef7a7f64848bb383375079169a0a8bb7c26ec123791a5f05fb"
+  }
+}

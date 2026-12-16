@@ -2,6 +2,35 @@
 
 # 复现与软件 CI
 
+## v1.3.0 规划验证
+
+在仓库根目录使用 Python 3.12 从公开数据复算[验收判定](releases/v1.3-dual/README.zh-CN.md)并校验[离线演示](releases/v1.3-dual/explore.html?raw=1)，无需启动 ROS。
+
+~~~bash
+python3 -B scripts/verify_v130_planning.py
+python3 -B scripts/render_v130_planning.py --check
+~~~
+
+在下面的 ROS Jazzy 环境中，可单独体验一个障碍任务。两个规划选项默认关闭。下面的命令开启加速内核和分阶段策略，使用独立的输出目录，仅计算轨迹。将模式改为 `--mode upstream` 并更换输出目录即可运行标准 RRTConnect。
+
+~~~bash
+source /opt/ros/jazzy/setup.bash
+colcon build --base-paths src --parallel-workers 2 --cmake-args \
+  -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON \
+  -DPANDA_FAST_SOFT_COST=ON -DPANDA_FEASIBLE_FIRST=ON \
+  -DPANDA_SERIALIZED_SENSOR_BOUNDED_RENDER_DEFERRAL=ON \
+  -DPANDA_BUILD_MOVE_GROUP_LIFECYCLE_FIX=ON -DPANDA_NATIVE_CLOCK_RECOVERY_PROBE=OFF
+source install/local_setup.bash
+export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+mkdir -p artifacts/runs
+demo=$(mktemp -d artifacts/runs/v13-demo.XXXXXXXX)
+python3 -B scripts/run_conditioned_ompl_smoke.py \
+  --output "$demo/staged" --mode objective --planner-id RRTConnectkConfigDefault \
+  --seed 42 --task-profile multistage --joint-fixture wide --scene-profile barrier \
+  --planning-budget-s 3.0 --planner-objective path_length --planner-log-level info
+grep -E 'FEASIBLE_FIRST_V1|FINAL_STAGES_V1' "$demo/staged/launch.log"
+~~~
+
 ## v1.2.0
 
 发布验证使用 Ubuntu 24.04.5、ROS 2 Jazzy、Gazebo Sim 8.11.0、MoveIt 2.12.4、MTC 0.1.4、OMPL 1.7.0。ROS 滚动更新可能改变 SDK 版本。优先使用 Dockerfile 中的 2026-04-13 签名快照。以下原生安装步骤要求已有匹配版本。

@@ -140,6 +140,59 @@ def verify_runtime(name, item):
     )
 
 
+def check_readiness(data, result, receipt):
+    require(
+        data["version"] == "1.3.0"
+        and data["status"] == "ready_for_release"
+        and data["plan_only"] is True
+        and data["public_release"] is False,
+        "release scope",
+    )
+    from diagnostics.archive_v13_split import agrees
+
+    require(
+        data["registration_sha256"] == receipt["registration_sha256"]
+        and all(agrees(data[k], v) for k, v in result.items()),
+        "acceptance record changed",
+    )
+    for path, value in data["sha256"].items():
+        source = (ROOT / path).resolve(strict=True)
+        require(
+            source.is_relative_to(ROOT) and digest(source) == value, "changed evidence: " + path
+        )
+    require(len(data["sha256"]) >= 24, "incomplete evidence inventory")
+    software = data["software"]
+    pkg = software["colcon"]
+    extra = software["private_replay"]
+    require(
+        software["primary"]["commit"] == result["tested_commit"]
+        and pkg["errors"] == pkg["failures"] == extra["remaining"] == extra["skipped"] == 0
+        and pkg["skipped_before_private_replay"]
+        == extra["matched_skipped_cases"]
+        == extra["passed"]
+        > 0,
+        "incomplete regression",
+    )
+    for name in ("primary", "defaults"):
+        build = software[name]
+        require(
+            build["clean_exit_nodes"] == 6
+            and build["commands_sent"] == 0
+            and build["session_jobs"] == 3
+            and build["gtest_files"] == 38
+            and build["gtest_cases"] == 505,
+            "installation checks",
+        )
+    require(
+        pkg["total_records"]
+        == pkg["python_cases"]
+        + pkg["gazebo_sensor_tests"]
+        + software["primary"]["gtest_files"]
+        + software["primary"]["gtest_cases"],
+        "test accounting",
+    )
+
+
 def verify():
     speed = speed_gate([read(COST / f"round-{i:02}.json") for i in (1, 2)])
     registration = read(DATA / "registration.json")
@@ -167,13 +220,15 @@ def verify():
         check_screen(read(DATA / (order + ".json")), order, first["source_commit"])
     decision = replay(DATA, dual=True)
     require(decision["passed"] and all(decision["gates"].values()), "planning gates failed")
-    return dict(
+    result = dict(
         tested_commit=first["source_commit"],
         cost_kernel=speed,
         counterexamples=4,
         live_parity={k: verify_runtime(k, v) for k, v in registration.items()},
         planning_decision=decision,
     )
+    check_readiness(read(DATA.parent / "v1.3.0-status.json"), result, first)
+    return result
 
 
 if __name__ == "__main__":

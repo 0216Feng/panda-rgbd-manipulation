@@ -51,3 +51,17 @@ def test_summary_change_is_detected():
 
     assert not agrees(dict(passed=True), dict(passed=False))
     assert not agrees(dict(pairs=20), dict(pairs=19))
+
+
+def test_release_record_includes_exact_replay_and_both_builds():
+    data = gate.read(gate.DATA.parent / "v1.3.0-status.json")
+    registration = gate.read(gate.DATA / "registration.json")["primary"]
+    result = gate.verify()
+    assert result["planning_decision"]["passed"]
+    data["software"]["private_replay"]["remaining"] = 1
+    with pytest.raises(ValueError, match="incomplete regression"):
+        gate.check_readiness(data, result, registration)
+    data["software"]["private_replay"]["remaining"] = 0
+    data["software"]["defaults"]["commands_sent"] = 1
+    with pytest.raises(ValueError, match="installation checks"):
+        gate.check_readiness(data, result, registration)
