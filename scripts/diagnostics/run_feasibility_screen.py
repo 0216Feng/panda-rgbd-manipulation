@@ -23,7 +23,87 @@ STAGE = re.compile(
 )
 
 
-def design(folder, order):
+DUAL_METHODS = [METHODS[0], METHODS[1], ("upstream", CONNECT), METHODS[3]]
+
+
+def native_connect(log, task, manifest, reports):
+    """Verify stock plugin selection and collect native search times."""
+    import json
+
+    command = manifest["command"]
+    require(
+        manifest["mode"] == "upstream"
+        and not reports
+        and all(
+            command.count(f"{name}:={value}") == 1
+            for name, value in (
+                ("planner_id", CONNECT),
+                ("conditioned_ompl", "false"),
+                ("conditioning_objective", "false"),
+                ("planner_range", "0.0"),
+                ("planner_goal_bias", "-1.0"),
+                ("planner_objective", "path_length"),
+            )
+        ),
+        "nonstandard RRTConnect request",
+    )
+    require(
+        not any(
+            tag in log
+            for tag in (
+                "FEASIBLE_FIRST_V1",
+                "SOFT_COST_V1",
+                "BOUNDED_SEED_V1",
+                "WORLD_MARGIN_V1",
+                "RRTSTAR_CLOCK_V1",
+                "STAGED_ARCH_V1",
+                "STAGED_L2_V1",
+            )
+        ),
+        "custom planner in reference",
+    )
+    calls = task["planner_interface_wall_time_s"]
+    successes = task["planner_interface_call_success"]
+    marker = "CONNECT_CLOCK_V1 "
+    clocks = [
+        json.loads(re.sub(r"\x1b\[[0-9;]*m", "", l.partition(marker)[2]))
+        for l in log.splitlines()
+        if marker in l
+    ]
+    require(
+        1 <= len(calls) <= 3
+        and len(calls)
+        == len(clocks)
+        == len(successes)
+        == log.count(marker.strip())
+        == log.count("will use planner 'geometric::RRTConnect'")
+        and (task["final_state"] != "SUCCESS" or (len(calls) == 3 and all(successes))),
+        "missing native RRTConnect evidence",
+    )
+    items = []
+    for t, dt, ok in zip(clocks, calls, successes, strict=True):
+        require(
+            t.get("valid") is True
+            and type(t["search_s"]) in (int, float)
+            and 0 <= t["search_s"] <= dt + 1e-6
+            and isfinite(dt)
+            and type(ok) is bool
+            and type(t["approximate"]) is bool
+            and not (ok and t["approximate"]),
+            "invalid native RRTConnect interval",
+        )
+        items.append(
+            dict(
+                first_s=t["search_s"] if ok else None,
+                search_s=t["search_s"],
+                approximate=t["approximate"],
+                interface_success=ok,
+            )
+        )
+    return items
+
+
+def design(folder, order, dual=False):
     cfg = (ROOT / "build/panda_manipulation_cpp/CMakeCache.txt").read_text().splitlines()
     for flag in (
         "PANDA_FEASIBLE_FIRST:BOOL=ON",
@@ -35,7 +115,7 @@ def design(folder, order):
     require(base["protocol"]["planning_budget_s"] == 3.0, "stage budget changed")
     trials = []
     for idx in [0, 3]:
-        for mode, planner in METHODS:
+        for mode, planner in DUAL_METHODS if dual else METHODS:
             if order == "pilot" and (idx != 3 or (mode, planner) != METHODS[-1]):
                 continue
             trials.append(dict(base["matrix"][idx], planner=planner, mode=mode))
@@ -46,7 +126,7 @@ def design(folder, order):
         base,
         matrix=trials,
         selected_trials=len(trials),
-        screen="feasible_first_v1",
+        screen="feasible_dual_v1" if dual else "feasible_first_v1",
         order=order,
         screen_driver_sha256=ablation.digest(Path(__file__)),
         clock_sha256=ablation.digest(
@@ -109,7 +189,7 @@ def review(folder):
     plan = read(folder / "study_manifest.json")
     require(
         {k: v for k, v in plan.items() if k not in ("visibility", "run_id")}
-        == design(folder, plan["order"]),
+        == design(folder, plan["order"], plan["screen"] == "feasible_dual_v1"),
         "runtime or inputs changed",
     )
     receipts, pending = ablation.existing_slots(folder, plan)
@@ -186,7 +266,10 @@ def audit_rows(folder, plan, receipts):
             clearance=row["minimum_clearance_m"],
             quality=row["quality_clearance_passed"],
         )
-        if connect:
+        if connect and trial["mode"] == "upstream":
+            entry["stages"] = native_connect(log, task, manifest, reports)
+            entry["native_model_sha256"] = data["model_inputs"]["sha256"]
+        elif connect:
             require("RRTSTAR_CLOCK_V1" not in log, "unexpected RRT* events")
             entry["stages"] = check_trace(log, reports, objective, solved)
             # A failed call can return before the successful seed marker.
@@ -229,6 +312,7 @@ def main():
     cli.add_argument("--directory", type=Path, required=True)
     cli.add_argument("--execute", choices=["pilot", "forward", "reverse"])
     cli.add_argument("--lock", type=Path)
+    cli.add_argument("--dual", action="store_true")
     args = cli.parse_args()
     folder = args.directory.resolve()
     require(
@@ -240,7 +324,7 @@ def main():
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             os.environ["ROS_AUTOMATIC_DISCOVERY_RANGE"] = "LOCALHOST"
             plan = dict(
-                design(folder, args.execute),
+                design(folder, args.execute, args.dual),
                 run_id=uuid4().hex,
                 visibility=ablation.visibility_proof(),
             )

@@ -18,17 +18,18 @@ from diagnostics.run_feasibility_screen import (
     write,
     require,
     METHODS,
+    DUAL_METHODS,
 )
-from panda_manipulation.conditioning_fixtures import v13_case, joint_fixture, split_case
+from panda_manipulation.conditioning_fixtures import v13_case, joint_fixture, split_case, dual_case
 
 
 def cases(generator=v13_case, offset=0):
     rows = []
-    modes = [METHODS[0], METHODS[1], METHODS[3]]
+    modes = DUAL_METHODS if generator is dual_case else [METHODS[0], METHODS[1], METHODS[3]]
     for i in range(40):
         key, base, scene, seed = generator(offset + i)
         task = dict(id=key, joint_fixture=key, scene_profile=scene)
-        rotate = i % 3
+        rotate = i % len(modes)
         for mode, planner in modes[rotate:] + modes[:rotate]:
             rows.append(dict(task=task, seed=seed, mode=mode, planner=planner))
     return rows
@@ -129,6 +130,58 @@ def split_registration(folder):
     )
 
 
+def complete_dual(folder):
+    plan, _, rows = verify(folder)
+    require(
+        plan["screen"] == "v13_dual_01"
+        and len(rows) == 160
+        and read(folder / "review.json") == dict(entries=rows, formal_credit=0),
+        "incomplete or mismatched dual evidence",
+    )
+    return rows
+
+
+def dual_registration(folder):
+    from diagnostics.report_v13_dual import CRITERIA, summarize_dual, NATIVE_MODEL
+
+    require(folder.name in ("primary", "reserve"), "expected primary or reserve directory")
+    proofs = screen_receipts(folder.parent)
+    for order in ("forward", "reverse"):
+        screen = folder.parent / order
+        native = [r for r in read(screen / "review.json")["entries"] if "native_model_sha256" in r]
+        require(
+            len(native) == 2 and all(r["native_model_sha256"] == NATIVE_MODEL for r in native),
+            "missing stock RRTConnect controls",
+        )
+    block = int(folder.name == "reserve")
+    if block:
+        primary = folder.parent / "primary"
+        require(
+            summarize_dual(complete_dual(primary))["overall"]["extension_eligible"],
+            "reserve block not eligible",
+        )
+        proofs["primary"] = ablation.digest(primary / "review.json")
+    rows = cases(dual_case, 40 * block)
+    targets = {r["task"]["id"]: joint_fixture(r["task"]["id"]) for r in rows}
+    require(len(targets) == 40 and len(rows) == 160, "incomplete dual design")
+    return dict(
+        design(folder, "forward", True),
+        order="rotating",
+        screen="v13_dual_01",
+        block=block,
+        prerequisites=proofs,
+        matrix=rows,
+        targets=targets,
+        mode_order=", ".join(CRITERIA["ordered_methods"]),
+        selected_trials=len(rows),
+        holdout_driver_sha256=ablation.digest(Path(__file__)),
+        decision_sha256=ablation.digest(Path(__file__).with_name("report_v13_dual.py")),
+        scene_statistics_sha256=ablation.digest(Path(__file__).with_name("report_v13_split.py")),
+        statistics_sha256=ablation.digest(Path(__file__).with_name("report_v13_holdout.py")),
+        criteria=CRITERIA,
+    )
+
+
 def verify(folder):
     plan = read(folder / "study_manifest.json")
     require(
@@ -139,7 +192,13 @@ def verify(folder):
     require(
         {k: v for k, v in plan.items() if k not in ("run_id", "visibility")}
         == (
-            split_registration(folder) if plan["screen"] == "v13_split_01" else registration(folder)
+            dual_registration(folder)
+            if plan["screen"] == "v13_dual_01"
+            else (
+                split_registration(folder)
+                if plan["screen"] == "v13_split_01"
+                else registration(folder)
+            )
         ),
         "registration drift",
     )
@@ -190,7 +249,7 @@ def advance(folder, limit):
                 flush=True,
             )
     _, _, items = verify(folder)
-    if len(items) == 120:
+    if len(items) == plan["selected_trials"]:
         write(folder / "review.json", dict(entries=items, formal_credit=0))
 
 
@@ -199,7 +258,9 @@ def main():
     cli.add_argument("action", choices=["register", "next", "review"])
     cli.add_argument("--directory", type=Path, required=True)
     cli.add_argument("--lock", type=Path)
-    cli.add_argument(
+    protocols = cli.add_mutually_exclusive_group()
+    protocols.add_argument("--dual", action="store_true")
+    protocols.add_argument(
         "--split", action="store_true", help="register the independent stratified protocol"
     )
     cli.add_argument("--batch-size", type=int, default=3)
@@ -207,13 +268,13 @@ def main():
     folder = args.directory.resolve()
     require(ROOT / "artifacts/runs" in folder.parents, "independent run directory required")
     if args.action == "review":
-        _, _, items = verify(folder)
-        if len(items) == 120:
+        plan, _, items = verify(folder)
+        if len(items) == plan["selected_trials"]:
             require(
                 read(folder / "review.json") == dict(entries=items, formal_credit=0),
                 "summary differs",
             )
-        print("verified", len(items), "unrun", 120 - len(items))
+        print("verified", len(items), "unrun", plan["selected_trials"] - len(items))
         return
     require(
         args.lock and os.geteuid() != 0 and 1 <= args.batch_size <= 24,
@@ -224,7 +285,11 @@ def main():
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if args.action == "register":
             plan = dict(
-                split_registration(folder) if args.split else registration(folder),
+                (
+                    dual_registration(folder)
+                    if args.dual
+                    else split_registration(folder) if args.split else registration(folder)
+                ),
                 run_id=uuid4().hex,
                 visibility=ablation.visibility_proof(),
             )
