@@ -44,6 +44,10 @@ public:
       RCLCPP_INFO(rclcpp::get_logger("optimizer_reference"), "OPT_NO_GOAL_V1 elapsed=%.9f",wait);
       return ob::PlannerStatus::TIMEOUT;
     }
+    if constexpr (std::is_same_v<Planner, og::BITstar>) {
+      if (this->getPruning()) {throw std::runtime_error("unexpected BITstar pruning");}
+      RCLCPP_INFO(rclcpp::get_logger("optimizer_reference"), "OPT_BIT_V1 pruning=0");
+    }
     if constexpr (std::is_same_v<Planner, og::InformedRRTstar>) {
       if (!this->getInformedSampling()) {throw std::runtime_error("informed sampling disabled");}
     }
@@ -142,6 +146,11 @@ private:
         auto planner=std::make_shared<Traced<Planner>>(si);
         planner->setName(name);
         planner->params().setParams(spec.config_,true);
+        // OMPL 1.7 crashed in bestPathFromGoalToStart during publication on
+        // the training barrier. Retain the graph instead of pruning it.
+        if constexpr (std::is_same_v<Planner, og::BITstar>) {
+          planner->setPruning(false);
+        }
         return planner;
       });
   }
