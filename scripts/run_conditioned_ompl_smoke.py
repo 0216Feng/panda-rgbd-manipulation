@@ -382,6 +382,11 @@ def main():
         f'model_evidence_file:={args.output.resolve() / "model_inputs.json"}',
         'hold_after_result_s:=1.0',
     ]
+    if args.planner_id in ('InformedRRTstarkConfigDefault', 'BITstarkConfigDefault'):
+        if args.mode != 'upstream' or args.planner_objective != 'path_length':
+            parser.error('optimizer references require native path-length planning')
+        extra = ROOT / 'scripts/diagnostics/optimizer_reference/reference.launch.py'
+        command[2:4] = [str(extra)]
     stage_count = 3 if args.task_profile == 'multistage' else 1
     if args.planning_budget_s is not None:
         command.extend([f'planner_timeout_s:={args.planning_budget_s}',

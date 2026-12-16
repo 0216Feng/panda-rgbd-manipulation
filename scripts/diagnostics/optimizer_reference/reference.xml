@@ -1,0 +1,5 @@
+<library path="optimizer_reference">
+  <class name="panda_optimizer_reference/Manager" type="panda_optimizer_reference::Manager" base_class_type="planning_interface::PlannerManager">
+    <description>Native Informed RRT* and BIT* for the plan-only Panda comparison.</description>
+  </class>
+</library>
