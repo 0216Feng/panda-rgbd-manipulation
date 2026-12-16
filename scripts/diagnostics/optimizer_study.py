@@ -27,6 +27,7 @@ PROTOCOL = dict(
     eligibility="supplement to the frozen dual-reference study, never replaces its decision",
     coverage="40 original layouts per budget, all three methods remeasured in rotating order",
     primary_budget=3,
+    bitstar_pruning=False,
     # MoveIt adds optimization_objective to the requested planner's own config entry.
     model_hashes={
         "InformedRRTstar": "3ca5b6e4cd32fcda0226c4492c1cd156e88b1f86e5846e38c3bc6cbe343fe058",
@@ -86,6 +87,13 @@ def optimizer_trace(log, trial, task):
     contexts = CONTEXT.findall(log)
     samples = GOAL.findall(log)
     calls = task["planner_interface_wall_time_s"]
+    require(
+        log.count("OPT_BIT_V1 pruning=0")
+        == log.count("OPT_BIT_V1")
+        == (len(calls) if algo == "BITstar" else 0)
+        and (algo != "BITstar" or "Pruning disconnected" not in log),
+        "unexpected graph pruning",
+    )
     require(
         algo in METHODS[:2]
         and not any(
@@ -148,3 +156,177 @@ def optimizer_trace(log, trial, task):
     if task["final_state"] == "SUCCESS":
         require(len(stages) == 3 and all(s["exact"] for s in stages), "non-exact reference")
     return stages
+
+
+def validate_rows(rows):
+    """Check complete balanced order and proof fields without replaying ROS."""
+    design = matrix()
+    require(len(rows) == len(design), "incomplete optimizer study")
+    logs = set()
+    receipts = set()
+    inputs = {}
+    for i, (row, expected) in enumerate(zip(rows, design, strict=True), 1):
+        key = expected["task"]["id"]
+        method = expected["method"]
+        require(
+            row["case"] == key
+            and row["scene"] == expected["task"]["scene_profile"]
+            and row["slot"] == i
+            and row["seed"] == expected["seed"]
+            and row["budget"] == expected["budget"]
+            and row["method"] == method,
+            "changed case, method, seed, order or budget",
+        )
+        require(
+            inputs.setdefault(key, row["fingerprint"]) == row["fingerprint"]
+            and row["model_sha256"] == PROTOCOL["model_hashes"][method],
+            "mismatched problem",
+        )
+        for field, seen in (("log_sha256", logs), ("receipt_sha256", receipts)):
+            require(
+                re.fullmatch("[0-9a-f]{64}", row[field]) and row[field] not in seen,
+                "duplicate capture",
+            )
+            seen.add(row[field])
+        stages = row["stages"]
+        require(
+            type(row["solved"]) is bool and 0 < len(stages) == len(row["interface_s"]) <= 3,
+            "stage count",
+        )
+        for stage, call in zip(stages, row["interface_s"], strict=True):
+            first = stage["first_s"]
+            wall = stage["search_s"]
+            require(
+                type(call) in (int, float)
+                and math.isfinite(call)
+                and call >= 0
+                and type(stage["exact"]) is bool
+                and type(stage["approximate"]) is bool
+                and not (stage["exact"] and stage["approximate"]),
+                "invalid stage state",
+            )
+            if wall is None:
+                require(method == "staged" and first is None and not row["solved"], "missing clock")
+            else:
+                require(
+                    0 <= wall <= call + 1e-6 and (first is None or 0 <= first <= wall),
+                    "timing order",
+                )
+            if method != "staged":
+                require(
+                    0 <= stage["goal_wait_s"] <= wall
+                    and (first is None or stage["goal_wait_s"] <= first)
+                    and (first is None) == (stage["updates"] == 0),
+                    "invalid incumbent callback",
+                )
+        if row["solved"]:
+            final = row["final_stages"]
+            require(
+                len(stages) == len(final) == 3 and all(s["exact"] for s in stages),
+                "approximation credited",
+            )
+            for field, total in (("cost", "cost"), ("length_rad", "length")):
+                require(
+                    row[total] > 0 and abs(row[total] - sum(s[field] for s in final)) < 0.500001e-6,
+                    "wrong final score",
+                )
+            if row["scene"] == "barrier":
+                require(
+                    abs(row["clearance"] - min(s["clearance_m"] for s in final)) < 0.500001e-6,
+                    "wrong clearance",
+                )
+            else:
+                require(row["clearance"] is None, "unexpected clearance")
+        else:
+            require(
+                row["cost"] is None and row["length"] is None and not row["final_stages"],
+                "failed path credited",
+            )
+    require(len(set(inputs.values())) == 40, "duplicate inputs")
+
+
+def arm_summary(rows):
+    stages = [s for r in rows for s in r["stages"]]
+    ok = [r for r in rows if r["solved"]]
+    obstacles = [r for r in ok if r["scene"] == "barrier"]
+    budget = rows[0]["budget"]
+
+    def timed(stage):
+        value = stage.get("solver_wall_s", stage["search_s"])
+        return value is not None and value <= budget
+
+    observed = [dict(stages=[s for s in r["stages"] if s["search_s"] is not None]) for r in rows]
+    # Count actual solution reports and timeouts independently. A planner may
+    # hit its first goal, then fail a post-adapter check.
+    stats = first_solution_statistics(observed)
+    return dict(
+        tasks=len(rows),
+        solved=len(ok),
+        solved_wilson95=score(len(ok), len(rows)),
+        solved_by_budget=sum(all(timed(s) for s in r["stages"]) for r in ok),
+        barrier_solved=len(obstacles),
+        above_clearance=sum(r["clearance"] >= 0.005 for r in obstacles),
+        free_solved=len(ok) - len(obstacles),
+        timeout_tasks=sum(r["timeout"] for r in rows),
+        approximate_stages=sum(s["approximate"] for s in stages),
+        attempted_stages=len(stages),
+        budget_overruns=sum(not timed(s) for s in stages),
+        exact_without_first_stamp=sum(s["exact"] and s["first_s"] is None for s in stages),
+        stage_first_s=stats["first_exact_s"],
+        stage_first_median95=stats["first_exact_median_task_bootstrap95"],
+        total_interface_s=median_interval([sum(r["interface_s"]) for r in rows]),
+        barrier_clearance_m=median_interval([r["clearance"] for r in obstacles]),
+        barrier_cost=median_interval([r["cost"] for r in obstacles]),
+        free_cost=median_interval([r["cost"] for r in ok if r["scene"] == "none"]),
+    )
+
+
+def comparison(rows, reference):
+    pairs = []
+    for case in [dual_case(i)[0] for i in range(40)]:
+        pair = {r["method"]: r for r in rows if r["case"] == case}
+        pairs.append(dict(upstream=pair[reference], staged=pair["staged"]))
+    all_stats = paired(pairs)
+    scenes = {}
+    for scene in ("barrier", "none"):
+        group = [p for p in pairs if p["staged"]["scene"] == scene]
+        diff = paired(group)
+        common = [p for p in group if all(r["solved"] for r in p.values())]
+        limit = PROTOCOL["barrier_gain" if scene == "barrier" else "free_gain"]
+        ci = diff["paired_median_bootstrap95"]
+        quality = [
+            p for p in common if scene == "none" or all(r["clearance"] >= 0.005 for r in p.values())
+        ]
+        eligible = scene != "barrier" or len(common) >= PROTOCOL["minimum_barrier_pairs"]
+        scenes[scene] = dict(
+            matched=len(common),
+            gain=diff["gain"],
+            gain_bootstrap95=ci,
+            pair_count_sufficient=eligible,
+            rate_meets_limit=ci is not None and round(ci[0], 15) >= limit,
+            supported=bool(eligible and ci and round(ci[0], 15) >= limit),
+            both_clear=median_interval(
+                [1 - p["staged"]["cost"] / p["upstream"]["cost"] for p in quality]
+            ),
+            regressions=[
+                p["staged"]["case"] for p in common if p["staged"]["cost"] > p["upstream"]["cost"]
+            ],
+        )
+    return dict(
+        solve_difference=all_stats["solve_difference"],
+        solve_score95=all_stats["paired_score95"],
+        solve_supported=all_stats["paired_score95"][0] >= PROTOCOL["solve_floor"],
+        quality=scenes,
+    )
+
+
+def summarize(rows):
+    validate_rows(rows)
+    result = {}
+    for budget in BUDGETS:
+        sub = [r for r in rows if r["budget"] == budget]
+        result[str(budget)] = dict(
+            methods={m: arm_summary([r for r in sub if r["method"] == m]) for m in METHODS},
+            against={m: comparison(sub, m) for m in METHODS[:2]},
+        )
+    return dict(protocol=PROTOCOL, attempts=len(rows), by_budget=result)
