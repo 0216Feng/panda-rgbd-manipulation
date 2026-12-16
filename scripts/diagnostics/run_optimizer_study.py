@@ -150,12 +150,31 @@ def audit(root, plan, i, receipt, identities):
             len(markers) == len(reports) == len(clocks) == log.count("SOFT_COST_V1") > 0,
             "missing acceleration trace",
         )
-        for m in markers:
+        for j, (m, report) in enumerate(zip(markers, reports, strict=True)):
             calls, checks, bad = map(int, m[:3])
-            require(
-                calls > 0 and checks == 1 + calls // 256 and not bad and 0 <= float(m[3]) <= 1e-8,
-                "parity error",
-            )
+            error = float(m[3])
+            # RRTConnect may time out before a feasible seed reaches the
+            # objective. Validate both counters and retain that failed stage.
+            if calls == 0:
+                require(
+                    not ok
+                    and j == len(reports) - 1
+                    and j >= len(stages)
+                    and report["success"] is False
+                    and report["search_cost_evaluations"] == 0
+                    and checks == bad == 0
+                    and error == 0
+                    and "failed with error code TIMED_OUT" in log,
+                    "unexpected missing cost evidence",
+                )
+            else:
+                require(
+                    0 < calls <= report["search_cost_evaluations"]
+                    and checks == 1 + calls // 256
+                    and not bad
+                    and 0 <= error <= 1e-8,
+                    "parity error",
+                )
         for j, r in enumerate(reports):
             if j >= len(stages):
                 stages.append(dict(first_s=None, search_s=None))
