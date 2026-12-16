@@ -56,3 +56,18 @@ TEST(RrtStarClock, DisabledLeavesOriginalHandlerAlone)
   EXPECT_EQ(ompl::msg::getOutputHandler(), original);
 }
 }  // namespace
+
+TEST(ConnectClock, TimesStockSearchSeparatelyFromAdapters)
+{
+  RrtStarClock clock(true, true);
+  clock.log("arm[RRTConnectkConfigDefault]: Starting planning with 1 states already in datastructure",
+    ompl::msg::LOG_INFO, "RRTConnect.cpp", 1);
+  EXPECT_NE(clock.connection().find("\"valid\":false"), std::string::npos);
+  clock.log("arm[RRTConnectkConfigDefault]: Created 7 states (2 start + 5 goal)",
+    ompl::msg::LOG_INFO, "RRTConnect.cpp", 2);
+  EXPECT_NE(clock.connection().find("\"valid\":true"), std::string::npos);
+  EXPECT_NE(clock.connection().find("\"approximate\":false"), std::string::npos);
+  clock.log("ProblemDefinition: Adding approximate solution from planner arm[RRTConnectkConfigDefault]",
+    ompl::msg::LOG_INFO, "ProblemDefinition.cpp", 3);
+  EXPECT_NE(clock.connection().find("\"approximate\":true"), std::string::npos);
+}

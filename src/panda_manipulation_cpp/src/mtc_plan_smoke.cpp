@@ -49,7 +49,11 @@ public:
     const std::string & planner, std::shared_ptr<PlannerTiming> timing)
   : PipelinePlanner(node, pipeline, planner), timing_(std::move(timing))
 #ifdef PANDA_STAGE_AUDIT
-    , observe_star_(planner == "RRTstarkConfigDefault")
+    , observe_star_(planner == "RRTstarkConfigDefault"),
+    observe_connect_(planner == "RRTConnectkConfigDefault" &&
+      node->has_parameter(pipeline + ".planning_plugins") &&
+      node->get_parameter(pipeline + ".planning_plugins").as_string_array() ==
+      std::vector<std::string>{"ompl_interface/OMPLPlanner"})
 #endif
   {}
 
@@ -62,11 +66,14 @@ public:
     const auto started = std::chrono::steady_clock::now();
     try {
 #ifdef PANDA_STAGE_AUDIT
-      panda_manipulation_cpp::RrtStarClock clock(observe_star_);
+      panda_manipulation_cpp::RrtStarClock clock(observe_star_ || observe_connect_, observe_connect_);
 #endif
       auto result = PipelinePlanner::plan(from, to, group, timeout, trajectory, constraints);
       record(started, result.success);
 #ifdef PANDA_STAGE_AUDIT
+      if (observe_connect_) {
+        RCLCPP_INFO(rclcpp::get_logger("connect_clock"), "CONNECT_CLOCK_V1 %s", clock.connection().c_str());
+      }
       if (observe_star_) {
         RCLCPP_INFO(rclcpp::get_logger("rrtstar_clock"), "RRTSTAR_CLOCK_V1 %s", clock.result().c_str());
       }
@@ -88,7 +95,7 @@ private:
   }
   std::shared_ptr<PlannerTiming> timing_;
 #ifdef PANDA_STAGE_AUDIT
-  bool observe_star_;
+  bool observe_star_, observe_connect_;
 #endif
 };
 

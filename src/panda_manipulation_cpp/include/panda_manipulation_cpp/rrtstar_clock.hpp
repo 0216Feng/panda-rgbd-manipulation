@@ -17,8 +17,9 @@ class RrtStarClock final : public ompl::msg::OutputHandler
 {
 public:
   using Clock = std::chrono::steady_clock;
-  explicit RrtStarClock(bool enabled)
-  : enabled_(enabled), previous_(ompl::msg::getOutputHandler()), level_(ompl::msg::getLogLevel())
+  explicit RrtStarClock(bool enabled, bool connect = false)
+  : enabled_(enabled), connect_(connect), previous_(ompl::msg::getOutputHandler()),
+    level_(ompl::msg::getLogLevel())
   {
     if (enabled_) {
       ompl::msg::useOutputHandler(this);
@@ -37,6 +38,20 @@ public:
   void log(const std::string & text, ompl::msg::LogLevel level, const char * file, int line) override
   {
     const auto now = Clock::now();
+    if (connect_ && text.find("[RRTConnectkConfigDefault]") != std::string::npos) {
+      const std::lock_guard<std::mutex> lock(mutex_);
+      if (text.find("Adding approximate solution from planner ") != std::string::npos) {
+        approximate_ = true;
+      } else if (file && std::string_view(file).find("RRTConnect.cpp") != std::string_view::npos) {
+        if (text.find(": Starting planning with ") != std::string::npos ||
+          text.find(": Started planning with ") != std::string::npos)
+        {
+          if (++starts_ == 1) {start_ = now;}
+        } else if (text.find(": Created ") != std::string::npos) {
+          if (++ends_ == 1) {end_ = now;}
+        }
+      }
+    }
     if (text.find("Adding approximate solution from planner ") != std::string::npos &&
       text.find("[RRTstarkConfigDefault]") != std::string::npos)
     {
@@ -70,6 +85,19 @@ public:
     if (previous_ && level >= level_) {previous_->log(text, level, file, line);}
   }
 
+  // Standard RRTConnect terminates at its first connection. Report the
+  // measured search interval separately and require successful adapters.
+  std::string connection() const
+  {
+    const std::lock_guard<std::mutex> lock(mutex_);
+    if (starts_ != 1 || ends_ != 1 || end_ < start_) {return "{\"valid\":false}";}
+    std::ostringstream out;
+    out << std::setprecision(17) << "{\"valid\":true,\"search_s\":"
+        << std::chrono::duration<double>(end_ - start_).count()
+        << ",\"approximate\":" << (approximate_ ? "true" : "false") << "}";
+    return out.str();
+  }
+
   std::string result() const
   {
     const std::lock_guard<std::mutex> lock(mutex_);
@@ -92,7 +120,7 @@ public:
   }
 
 private:
-  bool enabled_;
+  bool enabled_, connect_;
   ompl::msg::OutputHandler * previous_;
   ompl::msg::LogLevel level_;
   mutable std::mutex mutex_;
