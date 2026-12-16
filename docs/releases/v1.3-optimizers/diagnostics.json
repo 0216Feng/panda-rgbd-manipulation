@@ -1,0 +1,1004 @@
+{
+  "formal_credit": 0,
+  "pilots": [
+    {
+      "name": "pilot_1",
+      "registration": "e71496ea8b232e611e8348a9fef5642d71cd0fec3cc0af0ff978e1af65b47ab2"
+    },
+    {
+      "name": "pilot_2",
+      "registration": "55d048f898bb218b34d8a7c18653df0751450464c8cd437a4d77cbc23ccbb047"
+    },
+    {
+      "name": "pilot_3",
+      "registration": "073e00a5b61277df6137731d3f171d27cb06f208c2ab036c4267ea3eefd57889"
+    }
+  ],
+  "records": [
+    {
+      "clearance": null,
+      "cost": 4.228786,
+      "elapsed": [
+        0.012669761,
+        0.013357557,
+        0.01420317
+      ],
+      "goal_sampler_error": false,
+      "group": "initial",
+      "index": "BITstar",
+      "method": "BITstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "d49f252d39dad38f594cd32646336dccebc73ac3f19a4a182f814ad288e8e19f",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": null,
+      "cost": null,
+      "elapsed": [],
+      "goal_sampler_error": true,
+      "group": "initial",
+      "index": "InformedRRTstar",
+      "method": "InformedRRTstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "8628f109b2dd5a0f9f645fbc303ad7e0ed632a89587d45d75a65bb17ed86a37e",
+      "solver_segfault": false,
+      "terminal": "FAILED"
+    },
+    {
+      "clearance": null,
+      "cost": 4.228996,
+      "elapsed": [
+        0.012834859,
+        1.000406962,
+        0.014210547
+      ],
+      "goal_sampler_error": false,
+      "group": "goal_wait",
+      "index": "BITstar",
+      "method": "BITstarkConfigDefault",
+      "pruned": 890,
+      "pruning_off_markers": 0,
+      "sha256": "6f9c57d6577712e9e93f46e214a5d6ac8fe1aff6f8404030195ecfc94e9065f0",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": null,
+      "cost": 4.228852,
+      "elapsed": [
+        1.000978039,
+        1.000164417,
+        1.004273015
+      ],
+      "goal_sampler_error": false,
+      "group": "goal_wait",
+      "index": "InformedRRTstar",
+      "method": "InformedRRTstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "46f16b0cb942d4dd97d1c6a2ee043d09ed8ee1a56903fae0f04019409006d2fd",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": 0.002209,
+      "cost": 7.435134,
+      "elapsed": [
+        0.014379691,
+        3.000831188,
+        0.016214297
+      ],
+      "goal_sampler_error": false,
+      "group": "goal_wait_wide",
+      "index": "BITstar",
+      "method": "BITstarkConfigDefault",
+      "pruned": 1571,
+      "pruning_off_markers": 0,
+      "sha256": "06e4e38ff2e4969301eba891b820525aa12fdafc0fd0ba38cb03637d3805ec40",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": 0.002752,
+      "cost": 7.941191,
+      "elapsed": [
+        3.004312096,
+        3.041985963,
+        3.005933189
+      ],
+      "goal_sampler_error": false,
+      "group": "goal_wait_wide",
+      "index": "InformedRRTstar",
+      "method": "InformedRRTstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "3f067401cd03c21218971cf9ce50f9542bfdfb6e3aaf2445c41be47009422111",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": 0.00198,
+      "cost": 5.983172,
+      "elapsed": [
+        0.014217041,
+        1.000026734,
+        0.014286822
+      ],
+      "goal_sampler_error": false,
+      "group": "metric_check",
+      "index": "BITstar",
+      "method": "BITstarkConfigDefault",
+      "pruned": 381,
+      "pruning_off_markers": 0,
+      "sha256": "e57e2f0542c1cadf2815eb6130e87adf92de3492e7e1e1b3a0823cde232eba94",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": null,
+      "cost": null,
+      "elapsed": [
+        1.000132376,
+        1.010410382
+      ],
+      "goal_sampler_error": false,
+      "group": "metric_check",
+      "index": "InformedRRTstar",
+      "method": "InformedRRTstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "8036b9e8c4e8662c1acae01afb7ad7fce7d9dfdc6ccb96ba57c3ba85abe47e21",
+      "solver_segfault": false,
+      "terminal": "FAILED"
+    },
+    {
+      "clearance": null,
+      "cost": 4.228556,
+      "elapsed": [
+        1.00146572,
+        1.002774512,
+        1.003209199
+      ],
+      "goal_sampler_error": false,
+      "group": "pilot_1",
+      "index": "trial_001",
+      "method": "InformedRRTstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "0cd39ca14166b73e7b72885c7dc40e89d522ac10b2bc5ccf1e4dd9367d520ede",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": null,
+      "cost": 4.228542,
+      "elapsed": [
+        0.012714205,
+        0.013244257,
+        0.01424631
+      ],
+      "goal_sampler_error": false,
+      "group": "pilot_1",
+      "index": "trial_002",
+      "method": "BITstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "ba851bb598c3d284460fd6c7a876a9acc85e459316991aad78d9101140fe4c3b",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": null,
+      "cost": 4.229139,
+      "elapsed": [
+        1.000323046,
+        1.000572855,
+        1.001151896
+      ],
+      "goal_sampler_error": false,
+      "group": "pilot_2",
+      "index": "trial_001",
+      "method": "InformedRRTstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "9d9047280a2302427b16610977bea054ef31f32dcb7c58e26c7b07d177545418",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": null,
+      "cost": 4.22894,
+      "elapsed": [
+        0.013082817,
+        0.01375918,
+        0.014198199
+      ],
+      "goal_sampler_error": false,
+      "group": "pilot_2",
+      "index": "trial_002",
+      "method": "BITstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "306e0d16a27e417bd7bdb8a441979738736a352a91d5fbe8f6e88c79ec071423",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": null,
+      "cost": 4.210651,
+      "elapsed": [],
+      "goal_sampler_error": false,
+      "group": "pilot_2",
+      "index": "trial_003",
+      "method": "RRTConnectkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "ab27363e21586043281e05c2d15d6cd7ecf1e245db73b319b8f5df8e93b73c7c",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": null,
+      "cost": 4.228546,
+      "elapsed": [
+        0.012614927,
+        0.013426839,
+        0.014214353
+      ],
+      "goal_sampler_error": false,
+      "group": "pilot_2",
+      "index": "trial_004",
+      "method": "BITstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "5c94f37d1a8dd0f00a3f07a0093b5dd729b0848a2e75572e1efc24ea1ed5db67",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": null,
+      "cost": 4.210816,
+      "elapsed": [],
+      "goal_sampler_error": false,
+      "group": "pilot_2",
+      "index": "trial_005",
+      "method": "RRTConnectkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "3d64f3ca39711061ea77d79087b77b3ed4d1d476873705af7add0232e8cae441",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": null,
+      "cost": 4.228573,
+      "elapsed": [
+        2.000746612,
+        2.001695715,
+        2.00098912
+      ],
+      "goal_sampler_error": false,
+      "group": "pilot_2",
+      "index": "trial_006",
+      "method": "InformedRRTstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "2387fdfa913f62908c92a9846cc6c1d43b5be9e8264c8843bee95d1df1c13b56",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": null,
+      "cost": 4.210552,
+      "elapsed": [],
+      "goal_sampler_error": false,
+      "group": "pilot_2",
+      "index": "trial_007",
+      "method": "RRTConnectkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "f05fb7f74b0e4af53d7e6e3c7eb8367e94e0488a7d1c8e501a58053da671c72c",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": null,
+      "cost": 4.228586,
+      "elapsed": [
+        3.001704504,
+        3.001635876,
+        3.003920022
+      ],
+      "goal_sampler_error": false,
+      "group": "pilot_2",
+      "index": "trial_008",
+      "method": "InformedRRTstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "60a70b95b5c9395455a0fd66fb4c05e079a818ea3e56b4d2d7012121f7924ddb",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": null,
+      "cost": 4.228899,
+      "elapsed": [
+        0.012882048,
+        0.013555884,
+        0.014230024
+      ],
+      "goal_sampler_error": false,
+      "group": "pilot_2",
+      "index": "trial_009",
+      "method": "BITstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "b2a5b8b4cde2617dd6ff28f987116c21ae50192ccc5a8246b7c9795aa9c5a00b",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": null,
+      "cost": null,
+      "elapsed": [
+        0.014338549
+      ],
+      "goal_sampler_error": false,
+      "group": "pilot_2",
+      "index": "trial_010",
+      "method": null,
+      "pruned": 1105,
+      "pruning_off_markers": 0,
+      "sha256": "357a55d9f54160fc6882508c48b32604ac707e3221ce461f17df9b8b9a8ab8b2",
+      "solver_segfault": true,
+      "terminal": "NO_TERMINAL"
+    },
+    {
+      "clearance": null,
+      "cost": 4.228933,
+      "elapsed": [
+        1.000677637,
+        1.003191654,
+        1.002847256
+      ],
+      "goal_sampler_error": false,
+      "group": "pilot_3",
+      "index": "trial_001",
+      "method": "InformedRRTstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "540b02d3edebe792743ded8cc04f5a277838bec1af6cb538984d3794080c1433",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": null,
+      "cost": 4.228991,
+      "elapsed": [
+        0.012690286,
+        0.013582765,
+        0.01530708
+      ],
+      "goal_sampler_error": false,
+      "group": "pilot_3",
+      "index": "trial_002",
+      "method": "BITstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 3,
+      "sha256": "50dd12a3f07558a3d0c9dd8d2c7f155ff9dfef40673a17c678119eac7cabe828",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": null,
+      "cost": 4.21068,
+      "elapsed": [],
+      "goal_sampler_error": false,
+      "group": "pilot_3",
+      "index": "trial_003",
+      "method": "RRTConnectkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "1ce7210a088eacc8b4c54702e7a29794bdaadadafafda93c494f7afc4130d4c6",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": null,
+      "cost": 4.228989,
+      "elapsed": [
+        0.012780433,
+        0.013628262,
+        0.013996078
+      ],
+      "goal_sampler_error": false,
+      "group": "pilot_3",
+      "index": "trial_004",
+      "method": "BITstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 3,
+      "sha256": "6f7943649f0ce4bd085b6ab244353fb73579c713cd7f7903eec93a24d83b88d6",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": null,
+      "cost": 4.210424,
+      "elapsed": [],
+      "goal_sampler_error": false,
+      "group": "pilot_3",
+      "index": "trial_005",
+      "method": "RRTConnectkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "bd06ab8bc572e9d7453f88bb24b99feec61b26e22542bf12f44fdf7d362eb247",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": null,
+      "cost": 4.228941,
+      "elapsed": [
+        2.001178512,
+        2.000950586,
+        2.000187873
+      ],
+      "goal_sampler_error": false,
+      "group": "pilot_3",
+      "index": "trial_006",
+      "method": "InformedRRTstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "d146c65d508868e79242856f9bb6ffcc19be2444d941c7994b0074dfa0d0bee5",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": null,
+      "cost": 4.210464,
+      "elapsed": [],
+      "goal_sampler_error": false,
+      "group": "pilot_3",
+      "index": "trial_007",
+      "method": "RRTConnectkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "1ee2b4a50159b01b00d0b6a1664df1cab136dfcca2aa4d9661b30cf82466b99d",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": null,
+      "cost": 4.22868,
+      "elapsed": [
+        3.00079028,
+        3.002494088,
+        3.001757066
+      ],
+      "goal_sampler_error": false,
+      "group": "pilot_3",
+      "index": "trial_008",
+      "method": "InformedRRTstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "41716d4f2887d0f93272c99017594a639ec5c8e710b97d3ff74574bf5a971a4c",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": null,
+      "cost": 4.228464,
+      "elapsed": [
+        0.013127511,
+        0.01436279,
+        0.014188744
+      ],
+      "goal_sampler_error": false,
+      "group": "pilot_3",
+      "index": "trial_009",
+      "method": "BITstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 3,
+      "sha256": "23d3079a75c4d1ec897620881512523de22e3fb11853af7868919d5989879955",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": 0.002749,
+      "cost": 7.795757,
+      "elapsed": [
+        0.014310727,
+        2.001990995,
+        0.016144883
+      ],
+      "goal_sampler_error": false,
+      "group": "pilot_3",
+      "index": "trial_010",
+      "method": "BITstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 3,
+      "sha256": "7a61b57ad066e296a5874c8fe892074dbb4c0764651d7597ad0843d0dcd453f3",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": 0.008345,
+      "cost": 7.678302,
+      "elapsed": [],
+      "goal_sampler_error": false,
+      "group": "pilot_3",
+      "index": "trial_011",
+      "method": "RRTConnectkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "538cfb4388f784de7726ccbb89f174257297e98d686cfda16d037261fbf8bde1",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": 0.00276,
+      "cost": 10.680706,
+      "elapsed": [
+        2.003294105,
+        2.005801596,
+        2.085972712
+      ],
+      "goal_sampler_error": false,
+      "group": "pilot_3",
+      "index": "trial_012",
+      "method": "InformedRRTstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "2c7717ec68f414f0a57e681b56ab3585c697ba4baeb2a995a6a690fe7b9f89c3",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": 0.008344,
+      "cost": 7.677794,
+      "elapsed": [],
+      "goal_sampler_error": false,
+      "group": "pilot_3",
+      "index": "trial_013",
+      "method": "RRTConnectkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "30aa97877b2af42d307434b63663484a4e91c7bde7b55d04cb026a32d46f5bdf",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": null,
+      "cost": null,
+      "elapsed": [
+        3.003841952,
+        3.010217622
+      ],
+      "goal_sampler_error": false,
+      "group": "pilot_3",
+      "index": "trial_014",
+      "method": "InformedRRTstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "1bfdaeb5f42be2c5f1c7825b406b60c6976e2d852033301b0d2b9bc26f39e262",
+      "solver_segfault": false,
+      "terminal": "FAILED"
+    },
+    {
+      "clearance": 0.002757,
+      "cost": 7.691344,
+      "elapsed": [
+        0.014423347,
+        3.000493302,
+        0.016169978
+      ],
+      "goal_sampler_error": false,
+      "group": "pilot_3",
+      "index": "trial_015",
+      "method": "BITstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 3,
+      "sha256": "d3ef2d0f8b83727bdea8291e052590a2a0450f08abc69854af4e6ad843b914cd",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": 0.00205,
+      "cost": 8.859901,
+      "elapsed": [
+        1.003522523,
+        1.039306079,
+        1.003050089
+      ],
+      "goal_sampler_error": false,
+      "group": "pilot_3",
+      "index": "trial_016",
+      "method": "InformedRRTstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "be23dd6fa86644786d3eb013ebbe4b31a02890ca5cc122699fb3f0508f86756d",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": 0.002285,
+      "cost": 7.797859,
+      "elapsed": [
+        0.01436975,
+        1.000622702,
+        0.017622227
+      ],
+      "goal_sampler_error": false,
+      "group": "pilot_3",
+      "index": "trial_017",
+      "method": "BITstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 3,
+      "sha256": "88a52067fb2becf0f573e85400becff278c5e574c2dc263eaf610d3c66ecf5fa",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": null,
+      "cost": null,
+      "elapsed": [],
+      "goal_sampler_error": false,
+      "group": "pilot_3",
+      "index": "trial_018",
+      "method": "RRTConnectkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "5a1376d6d7b93e39f1395b674d3761f2c8101ad440e85c554d7145b1def3be47",
+      "solver_segfault": false,
+      "terminal": "FAILED"
+    },
+    {
+      "clearance": 0.002749,
+      "cost": 7.638398,
+      "elapsed": [
+        0.014524293,
+        2.000461877,
+        0.016470946
+      ],
+      "goal_sampler_error": false,
+      "group": "gdb",
+      "index": "t0_1y_95-debug",
+      "method": "BITstarkConfigDefault",
+      "pruned": 816,
+      "pruning_off_markers": 0,
+      "sha256": "09e62bce2773e910c531ea680cdd359a0a24afceb2bdb4e4791dc9efbb287276",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": 0.002732,
+      "cost": 8.126151,
+      "elapsed": [
+        0.014634212,
+        2.000025224,
+        0.017318469
+      ],
+      "goal_sampler_error": false,
+      "group": "gdb",
+      "index": "u9c8kvq0-debug0",
+      "method": "BITstarkConfigDefault",
+      "pruned": 766,
+      "pruning_off_markers": 0,
+      "sha256": "c2de111fd9ae3d3c811598650378b6b865bc7beb332db63805abd75b880f8fe8",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": null,
+      "cost": null,
+      "elapsed": [],
+      "goal_sampler_error": false,
+      "group": "gdb",
+      "index": "u9c8kvq0-debug1",
+      "method": null,
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "e2a911e34d9372cf7875cee270deb68db5ccac35501a8eb7fcbc9b45d32f8d3a",
+      "solver_segfault": false,
+      "terminal": "NO_TERMINAL"
+    },
+    {
+      "clearance": null,
+      "cost": null,
+      "elapsed": [],
+      "goal_sampler_error": false,
+      "group": "gdb",
+      "index": "u9c8kvq0-debug2",
+      "method": null,
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "e2398f19323c642d2384bbf05dbd97c4a5ae4880e5b972b906ea8d5c9995fbe2",
+      "solver_segfault": false,
+      "terminal": "NO_TERMINAL"
+    },
+    {
+      "clearance": null,
+      "cost": null,
+      "elapsed": [],
+      "goal_sampler_error": false,
+      "group": "gdb",
+      "index": "u9c8kvq0-debug3",
+      "method": null,
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "b2b81c16d3ce4b40cf6ad4ef1ec35daaac2c52e0780a6fbd636972160e85ebbc",
+      "solver_segfault": false,
+      "terminal": "NO_TERMINAL"
+    },
+    {
+      "clearance": null,
+      "cost": null,
+      "elapsed": [],
+      "goal_sampler_error": false,
+      "group": "gdb",
+      "index": "u9c8kvq0-debug4",
+      "method": null,
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "c4cce36199109edca242a28130e61b85c65875aa53212c5dd1cc927853c696a1",
+      "solver_segfault": false,
+      "terminal": "NO_TERMINAL"
+    },
+    {
+      "clearance": null,
+      "cost": null,
+      "elapsed": [],
+      "goal_sampler_error": false,
+      "group": "gdb",
+      "index": "u9c8kvq0-debug5",
+      "method": null,
+      "pruned": 0,
+      "pruning_off_markers": 0,
+      "sha256": "47aa4f2b6e616d2682120a86fb26e3f2e52b45c00b719221ff965b0c6f9a3581",
+      "solver_segfault": false,
+      "terminal": "NO_TERMINAL"
+    },
+    {
+      "clearance": 0.002752,
+      "cost": 7.627725,
+      "elapsed": [
+        0.014213349,
+        2.000064278,
+        0.016240026
+      ],
+      "goal_sampler_error": false,
+      "group": "gdb",
+      "index": "erp1nn0h-debug0",
+      "method": "BITstarkConfigDefault",
+      "pruned": 832,
+      "pruning_off_markers": 0,
+      "sha256": "1a3b9bc1b1e43e1a42be17b5f5f7db7574b7a2e42714ff2978a4ac6cc71072c8",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": 0.002763,
+      "cost": 7.661887,
+      "elapsed": [
+        0.014315792,
+        2.000051393,
+        0.016359685
+      ],
+      "goal_sampler_error": false,
+      "group": "gdb",
+      "index": "erp1nn0h-debug1",
+      "method": "BITstarkConfigDefault",
+      "pruned": 764,
+      "pruning_off_markers": 0,
+      "sha256": "cd7019921becb3d1ede6f2017a28018889aee9f4e66310b056cfcae43e121689",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": 0.002406,
+      "cost": 7.43453,
+      "elapsed": [
+        0.014717057,
+        2.000219464,
+        0.0166638
+      ],
+      "goal_sampler_error": false,
+      "group": "gdb",
+      "index": "erp1nn0h-debug2",
+      "method": "BITstarkConfigDefault",
+      "pruned": 1041,
+      "pruning_off_markers": 0,
+      "sha256": "5fb43d5174740f197e7e649e5886cc098bb1a6d3ac77faf2bf21d47c2c3a3f53",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": 0.000605,
+      "cost": 7.412558,
+      "elapsed": [
+        0.014548406,
+        2.000028428,
+        0.017619375
+      ],
+      "goal_sampler_error": false,
+      "group": "gdb",
+      "index": "erp1nn0h-debug3",
+      "method": "BITstarkConfigDefault",
+      "pruned": 1043,
+      "pruning_off_markers": 0,
+      "sha256": "501743f10098238bf435bb0cc440f8a59e2891a1eaec5a572fd6f28399e3c286",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": null,
+      "cost": null,
+      "elapsed": [
+        0.01499749
+      ],
+      "goal_sampler_error": false,
+      "group": "gdb",
+      "index": "erp1nn0h-debug4",
+      "method": null,
+      "pruned": 1116,
+      "pruning_off_markers": 0,
+      "sha256": "ae6084722ccb187743d501fef5a6cd4c22978dc3a756173ecb9c2eef4980e0e8",
+      "solver_segfault": true,
+      "terminal": "NO_TERMINAL"
+    },
+    {
+      "clearance": 0.002754,
+      "cost": 8.11529,
+      "elapsed": [
+        0.014545386,
+        2.000604499,
+        0.01648281
+      ],
+      "goal_sampler_error": false,
+      "group": "bit_pruning_off",
+      "index": "check_0",
+      "method": "BITstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 3,
+      "sha256": "18bf25d9beff92bdd70aa9ea775467b53ebf9da7d763103880ee9cc6f9a06fac",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": 0.002752,
+      "cost": 8.045496,
+      "elapsed": [
+        0.015034365,
+        2.005427662,
+        0.016579017
+      ],
+      "goal_sampler_error": false,
+      "group": "bit_pruning_off",
+      "index": "check_1",
+      "method": "BITstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 3,
+      "sha256": "fc8607bb4f7a15584052960624002142f157f3cc9ee98f9eb0f233acda38722c",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": 0.002749,
+      "cost": 7.669326,
+      "elapsed": [
+        0.014431934,
+        2.007886602,
+        0.016138944
+      ],
+      "goal_sampler_error": false,
+      "group": "bit_pruning_off",
+      "index": "check_2",
+      "method": "BITstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 3,
+      "sha256": "51793bba6bd611b9b6b5caadd5728989a4108b2caa9e9bbc6a7354e40152e18b",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": 0.002776,
+      "cost": 7.941921,
+      "elapsed": [
+        0.014698819,
+        2.006016878,
+        0.016413124
+      ],
+      "goal_sampler_error": false,
+      "group": "bit_pruning_off",
+      "index": "check_3",
+      "method": "BITstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 3,
+      "sha256": "525db7840ac6b5093778aa2a007bba01452e07ac973bad1331f1ff714e2cd65f",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": 0.000266,
+      "cost": 7.810878,
+      "elapsed": [
+        0.014441022,
+        2.008435208,
+        0.016164101
+      ],
+      "goal_sampler_error": false,
+      "group": "bit_pruning_off",
+      "index": "check_4",
+      "method": "BITstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 3,
+      "sha256": "c2186b6e06c5b48f591708794c44460ce1ba2355f70190e8f3287a6399352892",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": 0.00274,
+      "cost": 7.911575,
+      "elapsed": [
+        0.014845354,
+        2.004172994,
+        0.016575209
+      ],
+      "goal_sampler_error": false,
+      "group": "bit_pruning_off",
+      "index": "check_5",
+      "method": "BITstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 3,
+      "sha256": "066d8f97b030069d28af6a24a190949c8af6437d15efe6a909afc863d7d25e49",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": 0.002759,
+      "cost": 7.667609,
+      "elapsed": [
+        0.0143211,
+        2.005958936,
+        0.016093489
+      ],
+      "goal_sampler_error": false,
+      "group": "bit_pruning_off",
+      "index": "check_6",
+      "method": "BITstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 3,
+      "sha256": "21dc67f0725de557c1465e0a6b5f7448ca89288b79cce89460bb7a3833153529",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    },
+    {
+      "clearance": 0.002771,
+      "cost": 7.449346,
+      "elapsed": [
+        0.014671459,
+        2.00059551,
+        0.016150383
+      ],
+      "goal_sampler_error": false,
+      "group": "bit_pruning_off",
+      "index": "check_7",
+      "method": "BITstarkConfigDefault",
+      "pruned": 0,
+      "pruning_off_markers": 3,
+      "sha256": "dd9b1d661507ed94843c738a2871ccf225857f7a33f75872e751bb83c1cc533d",
+      "solver_segfault": false,
+      "terminal": "SUCCESS"
+    }
+  ],
+  "scope": "Training and diagnostics only, including failures. Five debug invocations did not start a planner because the model output path already existed.",
+  "stack": [
+    "BITstar::Vertex::state",
+    "BITstar::bestPathFromGoalToStart",
+    "BITstar::publishSolution",
+    "BITstar::solve"
+  ]
+}

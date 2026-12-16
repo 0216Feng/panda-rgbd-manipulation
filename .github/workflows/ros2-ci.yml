@@ -29,6 +29,8 @@ jobs:
           python3 scripts/verify_v110.py
           python3 scripts/verify_v120.py
           python3 scripts/verify_v130_planning.py
+          python3 scripts/verify_v130_supplement.py
+          python3 scripts/diagnostics/plot_optimizer_study.py --check
           python3 scripts/render_v130_planning.py --check
       - name: Build the project dependency image
         run: docker build --tag panda-ci .

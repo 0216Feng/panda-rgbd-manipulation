@@ -1,0 +1,63 @@
+{
+  "installed": {
+    "conditioned_ompl_planner": "e13e6f876b1fad4a33bac99657b8f4a327a602b56a3b08efe873ab0467442da0",
+    "mtc_plan_smoke": "4b2625a07db2d58448e1bc595c2627deb59ad0af0432c838960f84afa42a8313",
+    "report_python_interface": "349d5beac43f7f8e434f6c6125fa6aa8fef3e35409dfd219a7de997abbdb3d6d"
+  },
+  "original_acceptance": "69adfc3a2f6a39c52f55a2f4348dafd9d3fb7a080f1c4cc406e00ec5c4156cbc",
+  "plugin": "15d0638bbc5275bf78779ec9677acb155201211fe7a7d7124eb5720022b1c395",
+  "protocol_sha256": "004732ba117735da409d80b6ba23f18b2b9c130d88fe52641c755de4eabfdb4d",
+  "public_digests": {
+    "summary.json": "6590c807b11210733fce5a1ed883122fb99f196c0edec1af81a46c3bb03c2631",
+    "trials.csv": "c8bf1903ffeb08c71b07bf719fe9fafca3c17969b3aebacfeed9f898629f53d4",
+    "trials.jsonl": "a901880f10656590fbed1dd473419fee77d9c65e7b1aaef9299df6b22aaf5e3a"
+  },
+  "raw_review_sha256": "a42bf23ff67bfdf5ca876d59bdd3e59e302fd36cc2ba5eee48019730c7a30af5",
+  "registration_sha256": "2e0ab5964cf06364a490afee6fccc79141523097ad41eaabcbd20c97f7cb154d",
+  "screen": {
+    "barrier_gain": 0.05,
+    "bitstar_pruning": false,
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 13013,
+    "coverage": "40 original layouts per budget, all three methods remeasured in rotating order",
+    "eligibility": "supplement to the frozen dual-reference study, never replaces its decision",
+    "free_gain": -0.01,
+    "goal": "exact task, final post-adapter cost and minimum clearance",
+    "methods": [
+      "InformedRRTstar",
+      "BITstar",
+      "staged"
+    ],
+    "min_clearance_m": 0.005,
+    "minimum_barrier_pairs": 20,
+    "model_hashes": {
+      "BITstar": "8a6f2bd3bcde73968e312e7da10844a08aac03901a6148dbdde343d1403f8f1b",
+      "InformedRRTstar": "3ca5b6e4cd32fcda0226c4492c1cd156e88b1f86e5846e38c3bc6cbe343fe058",
+      "staged": "22bb2a082a2e942580310b1f00ae56b7a415a71fbaa8333e5d0dca1473a8d507"
+    },
+    "primary_budget": 3,
+    "resolution": 0.0001,
+    "solve_floor": -0.05,
+    "stage_budgets_s": [
+      1,
+      2,
+      3
+    ],
+    "step_rad": 0.01,
+    "version": "v13-optimizer-01"
+  },
+  "selected_trials": 360,
+  "software": {
+    "scripts/diagnostics/final_stage_metrics.py": "e9397094bf42edfb9f0ca8e4265a7bc95ccc267899f3f04d68586bfcdd98d477",
+    "scripts/diagnostics/optimizer_reference/CMakeLists.txt": "edb6324743cb8ddae613ec543b936d68d0faa41a9997405bfa8d29256bb56810",
+    "scripts/diagnostics/optimizer_reference/package.xml": "a000cae31b3eb00148a047c9505efced75e63b8cd20f47a134f422ee3bd6135c",
+    "scripts/diagnostics/optimizer_reference/reference.cpp": "273ae8c41313d250a8ddf92d408a9b7446abf4dee3dd5826ff7d337c81408218",
+    "scripts/diagnostics/optimizer_reference/reference.launch.py": "8b11e952c3ccaa2a3954cffa7c52eae044dc8a2848ec012041f5e9bfbb7c0cf5",
+    "scripts/diagnostics/optimizer_reference/reference.xml": "6029078869ef6ceefa79ea07a2831029147c4d7d5b73273e4923783c53530963",
+    "scripts/diagnostics/optimizer_study.py": "bba7711c750cc700d3e39a3d5119b410182fc7201775af23798ce60c3c89ea0e",
+    "scripts/diagnostics/report_v13_holdout.py": "5d40fda3fd4100a4df8de3d2e5f2a4630983c824fc0b8b73467e73e0f56fbd98",
+    "scripts/diagnostics/run_feasibility_screen.py": "2b34a470cd5ccb7f09cc6e804106865d0b04cc9ff8e27be7d1bb095ad688d248",
+    "scripts/diagnostics/run_optimizer_study.py": "97d888d206e23a256e6f220f3bf039ac0c8f10945c83605b1efd478ada4a1762"
+  },
+  "source_commit": "d6d208b63fa21ce92b09309081973ae36376e436"
+}

@@ -4,7 +4,7 @@
 
 ## v1.3.0 · 预算约束运动规划
 
-[四方法验收与数据](releases/v1.3-dual/README.zh-CN.md) · [逐项交互演示](releases/v1.3-dual/explore.html?raw=1) · [版本计划](releases/v1.3.0-plan.zh-CN.md)
+[四方法验收与数据](releases/v1.3-dual/README.zh-CN.md) · [逐项交互演示](releases/v1.3-dual/explore.html?raw=1) · [版本计划](releases/v1.3.0-plan.zh-CN.md) · [优化型规划器与预算曲线](releases/v1.3-optimizers/README.zh-CN.md)
 
 ## v1.2.0 · 动态避障
 

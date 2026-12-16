@@ -4,7 +4,7 @@
 
 ## v1.3.0 · Motion planning under a compute budget
 
-[Four-method evaluation and data](releases/v1.3-dual/README.md) · [Interactive explorer](releases/v1.3-dual/explore.html?raw=1) · [Version plan](releases/v1.3.0-plan.md)
+[Four-method evaluation and data](releases/v1.3-dual/README.md) · [Interactive explorer](releases/v1.3-dual/explore.html?raw=1) · [Version plan](releases/v1.3.0-plan.md) · [Optimizing planners and budget curves](releases/v1.3-optimizers/README.md)
 
 ## v1.2.0 · Moving obstacles
 

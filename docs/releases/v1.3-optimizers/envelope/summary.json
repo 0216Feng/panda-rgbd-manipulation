@@ -1,0 +1,144 @@
+{
+  "decision": {
+    "cost_vs_rrtconnect": {
+      "barrier": {
+        "gain": {
+          "mean": 0.36968683858107376,
+          "median": 0.3591130033207192,
+          "n": 23,
+          "sample_sd": 0.17756017851771863
+        },
+        "losses": 1,
+        "paired_median_bootstrap95": [
+          0.2847866198697054,
+          0.4797058289099598
+        ],
+        "paired_score95": [
+          -0.23591849397310297,
+          0.167009734233199
+        ],
+        "solve_difference": -0.041666666666666664,
+        "wins": 0
+      },
+      "free": {
+        "gain": {
+          "mean": 0.0038975333124576374,
+          "median": 0.00403493740609783,
+          "n": 16,
+          "sample_sd": 0.001702272958375793
+        },
+        "losses": 0,
+        "paired_median_bootstrap95": [
+          0.0027802865484253345,
+          0.0048900280057361765
+        ],
+        "paired_score95": [
+          -0.23896087253108028,
+          0.23896087253108028
+        ],
+        "solve_difference": 0.0,
+        "wins": 0
+      }
+    },
+    "extension_eligible": false,
+    "gates": {
+      "all_candidate_pipeline_calls_within_3s": true,
+      "barrier_cost": true,
+      "barrier_interval": true,
+      "barrier_pairs": true,
+      "clearance": true,
+      "free_cost": true,
+      "free_interval": true,
+      "solve_interval": true,
+      "solve_rate": true
+    },
+    "inputs": 40,
+    "passed": true,
+    "solve_vs_rrtstar": {
+      "losses": 0,
+      "paired_score95": [
+        0.17772004609545033,
+        0.6218555358573733
+      ],
+      "solve_difference": 0.45,
+      "wins": 18
+    }
+  },
+  "envelope": {
+    "clearance_m": 0.005,
+    "min_barrier_gain": 0.05,
+    "min_barrier_pairs": 20,
+    "min_free_gain": -0.01,
+    "min_solve_difference": -0.05,
+    "models": {
+      "staged": "22bb2a082a2e942580310b1f00ae56b7a415a71fbaa8333e5d0dca1473a8d507",
+      "standard": "5f1585c238c8950dea7c216544d749fef6b7d6e35c097fde4a7fb092a000de4c",
+      "upstream": "9d4769f0bb37d84deba205975d167a2a2acf36a13f0061ba4f503ffd543b81c3"
+    },
+    "offset": 40,
+    "pipeline_limit_s": 3.0,
+    "scope": "Independent pipeline check. No pooling with the previous studies.",
+    "solver_request_s": 2.0,
+    "total_inputs": 40,
+    "trial_count": 120
+  },
+  "methods": {
+    "staged": {
+      "above_clearance": 23,
+      "barrier_solved": 23,
+      "calls": 119,
+      "max_stage_s": {
+        "median": 0.8876585,
+        "median_sign95": [
+          0.165804,
+          1.178735
+        ],
+        "n": 40
+      },
+      "maximum_s": 1.911576,
+      "minimum_clearance_m": 0.007013,
+      "overruns": 0,
+      "solved": 39,
+      "timeouts": 1,
+      "within_envelope": 39
+    },
+    "standard": {
+      "above_clearance": 5,
+      "barrier_solved": 24,
+      "calls": 120,
+      "max_stage_s": {
+        "median": 0.24760700000000002,
+        "median_sign95": [
+          0.173403,
+          0.360624
+        ],
+        "n": 40
+      },
+      "maximum_s": 1.545498,
+      "minimum_clearance_m": 5.1e-05,
+      "overruns": 0,
+      "solved": 40,
+      "timeouts": 0,
+      "within_envelope": 40
+    },
+    "upstream": {
+      "above_clearance": 3,
+      "barrier_solved": 5,
+      "calls": 102,
+      "max_stage_s": {
+        "median": 2.0492065,
+        "median_sign95": [
+          2.025359,
+          2.059149
+        ],
+        "n": 40
+      },
+      "maximum_s": 2.337948,
+      "minimum_clearance_m": 0.000769,
+      "overruns": 0,
+      "solved": 21,
+      "timeouts": 19,
+      "within_envelope": 21
+    }
+  }
+}

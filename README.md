@@ -63,12 +63,12 @@ Minimum lift across the 140 picks was **120.45 mm**. All 140 returned home with 
 
 ## Motion planning
 
-With three seconds per stage, the planner finds an exact feasible path first and spends the remaining time shortening detours and improving joint configurations. Fixed-size C++ Jacobian calculations cut mean cost evaluation time by **72.56%**.
+With a 3-second solver budget per stage, the planner finds an exact feasible path first and spends the remaining time shortening detours and improving joint configurations. Fixed-size C++ Jacobian calculations cut mean cost evaluation time by **72.56%**.
 
 Staged planning solved **40/40 joint-space tasks**, compared with 20/40 for upstream RRT*. Across 24 barrier pairs, median integral cost fell **40.81%** relative to stock RRTConnect. Minimum sampled clearance for staged paths was **7.095 mm**.
 
 ![Solve rate and matched cost reductions for barrier and free-space tasks](docs/releases/v1.3-dual/results.svg)
 
-[Explore individual stages](docs/releases/v1.3-dual/explore.html?raw=1) · [Four-method results](docs/releases/v1.3-dual/README.md) · [Earlier PRM and RRT* comparison](artifacts/baselines/v1.1.0/planning/README.md)
+[Explore individual stages](docs/releases/v1.3-dual/explore.html?raw=1) · [Four-method results](docs/releases/v1.3-dual/README.md) · [Optimizing planners and budget curves](docs/releases/v1.3-optimizers/README.md) · [Earlier PRM and RRT* comparison](artifacts/baselines/v1.1.0/planning/README.md)
 
 [Quick start](docs/reproduction.md) · [Crossing results and plots](docs/releases/v1.2-crossings/README.md) · [Two-backend results](artifacts/baselines/v1.1.0/README.md) · [v1.2.0 release notes](docs/releases/v1.2.0.md)

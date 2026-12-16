@@ -63,12 +63,12 @@ v1.1 的两条流程共用 80 份 RGB-D 输入，完成 **140/140 次抓放**和
 
 ## 规划算法
 
-每阶段 3 秒，先找精确可行解，再用剩余时间缩短绕行并优化关节姿态。固定尺寸的 C++ 雅可比矩阵计算将单次代价计算均时降低 **72.56%**。
+每阶段设置 3 秒求解预算，先找精确可行解，再用剩余时间缩短绕行并优化关节姿态。固定尺寸的 C++ 雅可比矩阵计算将单次代价计算均时降低 **72.56%**。
 
 分阶段策略在 **40/40 组**关节空间任务中求解成功，原生 RRT* 为 20/40。与标准 RRTConnect 相比，24 对障碍路径的积分代价降幅中位数为 **40.81%**，分阶段路径最小采样净空为 **7.095 mm**。
 
 ![求解率和无障碍、障碍路径的配对代价降幅](docs/releases/v1.3-dual/results.zh-CN.svg)
 
-[查看分段对照演示](docs/releases/v1.3-dual/explore.html?raw=1) · [四种方法的结果](docs/releases/v1.3-dual/README.zh-CN.md) · [早期 PRM 与 RRT* 对照](artifacts/baselines/v1.1.0/planning/README.zh-CN.md)
+[查看分段对照演示](docs/releases/v1.3-dual/explore.html?raw=1) · [四种方法的结果](docs/releases/v1.3-dual/README.zh-CN.md) · [优化型规划器与预算曲线](docs/releases/v1.3-optimizers/README.zh-CN.md) · [早期 PRM 与 RRT* 对照](artifacts/baselines/v1.1.0/planning/README.zh-CN.md)
 
 [快速上手](docs/reproduction.zh-CN.md) · [横穿结果与图表](docs/releases/v1.2-crossings/README.zh-CN.md) · [双后端数据](artifacts/baselines/v1.1.0/README.zh-CN.md) · [v1.2.0 发版说明](docs/releases/v1.2.0.zh-CN.md)

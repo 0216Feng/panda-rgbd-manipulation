@@ -8,6 +8,8 @@ Use Python 3.12 from the repository root to reproduce the [acceptance decision](
 
 ~~~bash
 python3 -B scripts/verify_v130_planning.py
+python3 -B scripts/verify_v130_supplement.py
+python3 -B scripts/diagnostics/plot_optimizer_study.py --check
 python3 -B scripts/render_v130_planning.py --check
 ~~~
 
@@ -30,6 +32,14 @@ python3 -B scripts/run_conditioned_ompl_smoke.py \
   --planning-budget-s 3.0 --planner-objective path_length --planner-log-level info
 grep -E 'FEASIBLE_FIRST_V1|FINAL_STAGES_V1' "$demo/staged/launch.log"
 ~~~
+
+For a 3-second full planning call, allocate 2 seconds to the solver and check time and clearance on return. The command writes results and `admission.json` in a fresh directory and exits with a nonzero code if checks fail.
+
+~~~bash
+python3 -B scripts/run_budgeted_planning.py --output "$demo/timed"
+~~~
+
+[Optimizing planners and budget curves](releases/v1.3-optimizers/README.md)
 
 ## v1.2.0
 

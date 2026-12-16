@@ -8,6 +8,8 @@
 
 ~~~bash
 python3 -B scripts/verify_v130_planning.py
+python3 -B scripts/verify_v130_supplement.py
+python3 -B scripts/diagnostics/plot_optimizer_study.py --check
 python3 -B scripts/render_v130_planning.py --check
 ~~~
 
@@ -30,6 +32,14 @@ python3 -B scripts/run_conditioned_ompl_smoke.py \
   --planning-budget-s 3.0 --planner-objective path_length --planner-log-level info
 grep -E 'FEASIBLE_FIRST_V1|FINAL_STAGES_V1' "$demo/staged/launch.log"
 ~~~
+
+若要求完整规划接口在 3 秒内返回，可给求解器 2 秒并在返回时检查时限和净空。运行下列命令会在新目录保存结果与 `admission.json`。检查未通过时返回非零退出码。
+
+~~~bash
+python3 -B scripts/run_budgeted_planning.py --output "$demo/timed"
+~~~
+
+[优化型规划器与预算曲线](releases/v1.3-optimizers/README.zh-CN.md)
 
 ## v1.2.0
 

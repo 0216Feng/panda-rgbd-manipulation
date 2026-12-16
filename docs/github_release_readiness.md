@@ -10,6 +10,8 @@ The four packages covered 8,710 Python cases, 505 C++ cases and 2 sensor checks.
 
 [Study and intervals](releases/v1.3-dual/README.md) · [Acceptance record and digests](releases/v1.3.0-status.json) · [Reproduction](reproduction.md)
 
+The [optimizer supplement](releases/v1.3-optimizers/README.md) added 360 trials. At the 3-second solver setting, median barrier reduction against BIT* was 4.78%, short of 5%. Only 5 pairs matched Informed RRT*. Neither comparison supports the claimed magnitude of improvement. A separate check used 40 new inputs and 120 trials, reserving 1 second for post-processing. Staged planning solved 39/40 and all 119 calls returned within 3 seconds. The existing 8 checks and the new interface deadline passed.
+
 ## v1.1.0
 
 Released 15 December 2026. All seven simulation gates closed. Both workflows passed 140 pick-and-place tasks and 20 independent moving-stop checks in total. The planning ablation returned 65/90 successful plans and did not demonstrate an advantage for the custom cost.
