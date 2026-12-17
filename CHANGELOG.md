@@ -2,6 +2,10 @@
 
 # Changelog
 
+## [1.3.0](docs/releases/v1.3.0.md) · 2026-12-17
+
+Staged planning solved all 40 tasks. Median integral cost fell 40.81% across 24 barrier pairs against stock RRTConnect. Mean cost evaluation time fell 72.56%.
+
 ## [1.2.0](docs/releases/v1.2.0.md) · 2026-12-15
 
 Panda completed 30/30 pick-and-place tasks with moving obstacles in Gazebo, including return home. Ten fast, ten delayed and ten slow crossings yielded 6.89 mm mean placement error. No contact with the crossing obstacle was detected across 2,486,795 observed physics steps.

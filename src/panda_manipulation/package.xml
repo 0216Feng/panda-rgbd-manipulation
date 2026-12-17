@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <package format="3">
   <name>panda_manipulation</name>
-  <version>1.2.0</version>
+  <version>1.3.0</version>
   <description>ROS2 + MoveIt2 Panda manipulation project for motion planning, visual pose estimation, pick-and-place, and planner benchmarking.</description>
   <maintainer email="90129509+0216Feng@users.noreply.github.com">HUO ZHIFENG</maintainer>
   <license>MIT</license>

@@ -4,6 +4,8 @@
 
 ## v1.3.0 规划验证
 
+[发版说明](releases/v1.3.0.zh-CN.md) · [验收记录](releases/v1.3.0-acceptance.zh-CN.md)
+
 在仓库根目录使用 Python 3.12 从公开数据复算[验收判定](releases/v1.3-dual/README.zh-CN.md)并校验[离线演示](releases/v1.3-dual/explore.html?raw=1)，无需启动 ROS。
 
 ~~~bash
@@ -126,7 +128,7 @@ docker run --rm -it panda-manipulation:dev bash
 
 ## CI 范围
 
-工作流使用只读仓库权限。构建环境采用 Jazzy 签名快照，检查 v1.2.0 横穿数据、v1.1.0 公开清单、历史回放摘要、四包软件测试、安装后的六节点合成 ROS 图和工作站只读验证器。Git 身份测试需要完整公开工作区，将不含凭据的公开检出的 Git 元数据只读挂载到容器。测试失败仍保留诊断。独立 Ubuntu 的本地结果与 GitHub Actions 分别报告。
+工作流使用只读仓库权限。构建环境采用 Jazzy 签名快照，检查 v1.3.0 的规划验收、优化器对照与接口时限、v1.2.0 横穿数据、v1.1.0 公开清单、历史回放摘要、四包软件测试、安装后的六节点合成 ROS 图和工作站只读验证器。Git 身份测试需要完整公开工作区，将不含凭据的公开检出的 Git 元数据只读挂载到容器。测试失败仍保留诊断。独立 Ubuntu 的本地结果与 GitHub Actions 分别报告。
 
 ## 仿真验收与规划
 

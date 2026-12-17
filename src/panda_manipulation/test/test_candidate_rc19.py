@@ -13,7 +13,7 @@ def test_candidate_matches_frozen_execution_evidence_without_claiming_a_tag_or_s
     assert record['version']=='1.1.0-rc.19'
     stable = json.loads((ROOT/'docs/releases/manifests/v1.1.0.json').read_text())
     assert stable['version']=='1.1.0' and stable['tag']=='v1.1.0' and stable['status']=='stable'
-    assert (ROOT/'VERSION').read_text().strip()=='1.2.0'
+    assert (ROOT/'VERSION').read_text().strip()=='1.3.0'
     assert record['source_boundary_commit']==data['source_boundaries']['new_execution']
     assert record['tag_state']=='not_created_pending_authorization'
     assert record['publication']['state']=='queued_local' and record['publication']['requires_explicit_authorization']

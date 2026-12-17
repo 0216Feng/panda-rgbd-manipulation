@@ -2,6 +2,14 @@
 
 # Release ledger
 
+## v1.3.0 · Motion planning under a time budget
+
+Staged planning solved all 40 tasks. Median integral cost fell 40.81% across 24 barrier pairs against stock RRTConnect. Mean cost evaluation time fell 72.56%.
+
+[Release notes](v1.3.0.md) · [Acceptance record](v1.3.0-acceptance.md)
+
+## v1.2.0
+
 Panda completed 30/30 pick-and-place tasks with moving obstacles in Gazebo, including return home. Ten fast, ten delayed and ten slow crossings yielded 6.89 mm mean placement error. No contact with the crossing obstacle was detected across 2,486,795 observed physics steps.
 
 [Release notes](v1.2.0.md) · [Acceptance](v1.2.0-acceptance.md) · [Results](v1.2-crossings/README.md) · [Reproduction](../reproduction.md)

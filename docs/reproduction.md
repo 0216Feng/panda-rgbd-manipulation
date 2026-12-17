@@ -4,6 +4,8 @@
 
 ## v1.3.0 planning study
 
+[Release notes](releases/v1.3.0.md) · [Acceptance record](releases/v1.3.0-acceptance.md)
+
 Use Python 3.12 from the repository root to reproduce the [acceptance decision](releases/v1.3-dual/README.md) and verify the [offline explorer](releases/v1.3-dual/explore.html?raw=1) without starting ROS.
 
 ~~~bash
@@ -128,7 +130,7 @@ The devcontainer binds the current checkout at `/workspace`, so edits target the
 
 ## CI scope
 
-The workflow uses read-only repository permissions. The image uses the signed Jazzy snapshot. CI checks the v1.2.0 crossing results, the public v1.1.0 inventory, historical summaries, software for all four packages, the installed six-node synthetic graph and the read-only workcell verifier. Mount the Git metadata from a clean, credential-free public checkout read-only for source identity tests. CI retains diagnostics on failure. The local independent Ubuntu run and GitHub Actions are separate results.
+The workflow uses read-only repository permissions. The image uses the signed Jazzy snapshot. CI checks v1.3.0 planning, optimizer comparisons and interface deadlines, the v1.2.0 crossing results, the public v1.1.0 inventory, historical summaries, software for all four packages, the installed six-node synthetic graph and the read-only workcell verifier. Mount the Git metadata from a clean, credential-free public checkout read-only for source identity tests. CI retains diagnostics on failure. The local independent Ubuntu run and GitHub Actions are separate results.
 
 ## Simulation acceptance and planning
 

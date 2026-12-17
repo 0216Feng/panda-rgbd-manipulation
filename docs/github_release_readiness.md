@@ -4,7 +4,9 @@
 
 ## v1.3.0 · Planning acceptance complete
 
-December 16, 2026. Tested commit `3e5db052` completed 160 trials across 40 independent inputs. All 8 four-method checks passed. Median barrier reduction was 40.81%, staged planning solved 40/40, and the longest solver call took 2.907 seconds rounded up. The default build keeps its existing behavior. Publication, tagging and remote CI are tracked separately.
+[Release notes](releases/v1.3.0.md) · [Acceptance record](releases/v1.3.0-acceptance.md)
+
+December 16, 2026. Tested commit `3e5db052` completed 160 trials across 40 independent inputs. All 8 four-method checks passed. Median barrier reduction was 40.81%, staged planning solved 40/40, and the longest solver call took 2.907 seconds rounded up. The default build keeps its existing behavior. [v1.3.0](https://github.com/0216Feng/panda-rgbd-manipulation/releases/tag/v1.3.0) was released on 17 December 2026.
 
 The four packages covered 8,710 Python cases, 505 C++ cases and 2 sensor checks. Colcon additionally counts 38 CTest suite summaries for 9,255 records. All 341 cases initially skipped for missing private inputs passed on a name-matched replay against local originals. In both builds 6 nodes exited cleanly and workcell verification sent no execution commands.
 

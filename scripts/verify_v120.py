@@ -120,16 +120,17 @@ def validate_rows(rows, stats):
 
 def verify():
     record = load(RELEASE / "manifests/v1.2.0.json")
-    version = (ROOT / "VERSION").read_text().strip()
+    version = record["version"]
+    current = (ROOT / "VERSION").read_text().strip()
     require(
-        version == record["version"] == "1.2.0"
+        version == "1.2.0"
         and record["status"] == "stable"
         and record["tag"] == "v1.2.0",
         "release identity",
     )
     manifests = list((ROOT / "src").glob("*/package.xml"))
     require(
-        len(manifests) == 4 and all(ET.parse(p).findtext("version") == version for p in manifests),
+        len(manifests) == 4 and all(ET.parse(p).findtext("version") == current for p in manifests),
         "ROS package versions",
     )
     tree = ast.parse((ROOT / "src/panda_manipulation/setup.py").read_text(encoding="utf8"))
@@ -139,7 +140,7 @@ def verify():
             for k in ast.walk(tree)
             if isinstance(k, ast.keyword) and k.arg == "version"
         ]
-        == [version],
+        == [current],
         "Python version",
     )
     for path, expected in record["sha256"].items():

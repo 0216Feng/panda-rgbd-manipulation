@@ -5,6 +5,8 @@
 
 Franka Panda picks and places a workpiece in Gazebo. When a moving obstacle intersects the predicted path, the arm cancels its trajectory, confirms standstill from joint feedback and replans from the measured pose to finish the task.
 
+**[v1.3.0](docs/releases/v1.3.0.md) · 40/40 planning tasks solved** · **40.81% median barrier cost reduction vs stock RRTConnect**
+
 **v1.2.0 · 30/30 crossings completed** · **6.89 mm mean placement error** · **Zero contacts with the crossing obstacle**
 
 [![Panda stops for the yellow obstacle, replans and moves the red block](docs/assets/demo/v1.2.0-crossing-preview.gif)](docs/assets/demo/v1.2.0-crossing.mp4?raw=1)
@@ -71,4 +73,4 @@ Staged planning solved **40/40 joint-space tasks**, compared with 20/40 for upst
 
 [Explore individual stages](docs/releases/v1.3-dual/explore.html?raw=1) · [Four-method results](docs/releases/v1.3-dual/README.md) · [Optimizing planners and budget curves](docs/releases/v1.3-optimizers/README.md) · [Earlier PRM and RRT* comparison](artifacts/baselines/v1.1.0/planning/README.md)
 
-[Quick start](docs/reproduction.md) · [Crossing results and plots](docs/releases/v1.2-crossings/README.md) · [Two-backend results](artifacts/baselines/v1.1.0/README.md) · [v1.2.0 release notes](docs/releases/v1.2.0.md)
+[Quick start](docs/reproduction.md) · [Crossing results and plots](docs/releases/v1.2-crossings/README.md) · [Two-backend results](artifacts/baselines/v1.1.0/README.md) · [v1.3.0 release notes](docs/releases/v1.3.0.md)

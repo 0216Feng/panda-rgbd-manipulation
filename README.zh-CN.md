@@ -5,6 +5,8 @@
 
 Franka Panda 在 Gazebo 中自主抓放工件。移动障碍进入预计路径时，系统取消当前轨迹，通过关节反馈确认停稳，再从实测姿态重新规划，完成抓取、放置与回零。
 
+**[v1.3.0](docs/releases/v1.3.0.zh-CN.md) · 40/40 组规划成功** · **相对标准 RRTConnect，障碍路径代价降幅中位数 40.81%**
+
 **v1.2.0 · 30/30 次动态避障抓放成功** · **平均落点误差 6.89 mm** · **横穿障碍接触 0 次**
 
 [![Panda 遇到黄色障碍后停稳，重新规划并搬运红色工件](docs/assets/demo/v1.2.0-crossing-preview.gif)](docs/assets/demo/v1.2.0-crossing.mp4?raw=1)
@@ -71,4 +73,4 @@ v1.1 的两条流程共用 80 份 RGB-D 输入，完成 **140/140 次抓放**和
 
 [查看分段对照演示](docs/releases/v1.3-dual/explore.html?raw=1) · [四种方法的结果](docs/releases/v1.3-dual/README.zh-CN.md) · [优化型规划器与预算曲线](docs/releases/v1.3-optimizers/README.zh-CN.md) · [早期 PRM 与 RRT* 对照](artifacts/baselines/v1.1.0/planning/README.zh-CN.md)
 
-[快速上手](docs/reproduction.zh-CN.md) · [横穿结果与图表](docs/releases/v1.2-crossings/README.zh-CN.md) · [双后端数据](artifacts/baselines/v1.1.0/README.zh-CN.md) · [v1.2.0 发版说明](docs/releases/v1.2.0.zh-CN.md)
+[快速上手](docs/reproduction.zh-CN.md) · [横穿结果与图表](docs/releases/v1.2-crossings/README.zh-CN.md) · [双后端数据](artifacts/baselines/v1.1.0/README.zh-CN.md) · [v1.3.0 发版说明](docs/releases/v1.3.0.zh-CN.md)

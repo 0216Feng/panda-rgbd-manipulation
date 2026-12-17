@@ -1,9 +1,13 @@
 {
   "version": "1.3.0",
-  "status": "ready_for_release",
+  "status": "stable",
+  "tag": "v1.3.0",
+  "release_date": "2026-12-17",
+  "supplement": "v1.3-optimizers/summary.json",
+  "pipeline_confirmation": "v1.3-optimizers/envelope/summary.json",
   "scope": "budget-constrained joint-space planning",
   "verified_on": "2026-12-16",
-  "public_release": false,
+  "public_release": true,
   "plan_only": true,
   "registration_sha256": "773d1a45f23f70890077a0d11571a274ed07b5e9a85e8ff0203b2521c19142b7",
   "software": {

@@ -2,6 +2,10 @@
 
 # Demo Capture Provenance
 
+## v1.3.0 · Motion planning under a time budget
+
+The [interactive planner explorer](../../releases/v1.3-dual/explore.html?raw=1) covers 40 recorded planning tasks. Download and open it locally to switch languages and inspect first-solution times, clearance and stage costs.
+
 ## [v1.2.0](v1.2.0-crossing.mp4)
 
 The yellow obstacle starts moving 1.5 seconds after approach begins and stops on invalidation. The arm confirms standstill, replans, places the red block and returns home. This separate Gazebo run recorded 128.33 mm lift, 8.03 mm placement error and 78,120 physics steps with zero obstacle contact.

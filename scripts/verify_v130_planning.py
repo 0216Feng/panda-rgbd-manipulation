@@ -143,13 +143,30 @@ def verify_runtime(name, item):
 def check_readiness(data, result, receipt):
     require(
         data["version"] == "1.3.0"
-        and data["status"] == "ready_for_release"
+        and data["status"] == "stable"
         and data["plan_only"] is True
-        and data["public_release"] is False,
+        and data["public_release"] is True,
         "release scope",
     )
     from diagnostics.archive_v13_split import agrees
 
+    manifest = read(DATA.parent / "manifests/v1.3.0.json")
+    current = (ROOT / "VERSION").read_text(encoding="utf8").strip()
+    require(
+        current == data["version"] == manifest["version"]
+        and manifest["status"] == data["status"]
+        and manifest["tag"] == data["tag"] == "v" + current
+        and manifest["runtime_evidence_commit"] == data["tested_commit"],
+        "release identity",
+    )
+    require(
+        set(manifest["sha256"]) == set(manifest["evidence"] + manifest["release_notes"])
+        and "docs/releases/v1.3.0-status.json" in manifest["evidence"],
+        "release inventory",
+    )
+    for name, expected in manifest["sha256"].items():
+        path = (ROOT / name).resolve(strict=True)
+        require(path.is_relative_to(ROOT) and digest(path) == expected, "release digest " + name)
     require(
         data["registration_sha256"] == receipt["registration_sha256"]
         and all(agrees(data[k], v) for k, v in result.items()),
@@ -173,6 +190,14 @@ def check_readiness(data, result, receipt):
         > 0,
         "incomplete regression",
     )
+    tests = manifest["validation"]
+    require(
+        tests["tests_total"] == data["software"]["colcon"]["total_records"]
+        and tests["tests_failed"] == data["software"]["colcon"]["failures"] == 0
+        and tests["tests_skipped"] == data["software"]["private_replay"]["remaining"] == 0,
+        "release test accounting",
+    )
+
     for name in ("primary", "defaults"):
         build = software[name]
         require(

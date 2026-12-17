@@ -2,7 +2,13 @@
 
 # Delivery scope and future verification
 
-## v1.2 development
+## v1.3.0 · Motion planning under a time budget
+
+Staged planning solved all 40 tasks. Median integral cost fell 40.81% across 24 barrier pairs against stock RRTConnect. Mean cost evaluation time fell 72.56%.
+
+[Release notes](releases/v1.3.0.md) · [Acceptance record](releases/v1.3.0-acceptance.md)
+
+## v1.2.0
 
 The [milestones and exit criteria](releases/v1.2.0-plan.md) cover installed checks, dynamic scene replay, recovery and planner comparisons.
 
